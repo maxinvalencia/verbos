@@ -5,8 +5,8 @@ import { TENSE, IMPERATIVE } from '../data/tenses.js';
 import { state } from '../store.js';
 import { speak, canSpeak } from '../speech.js';
 
-export const say = (text, slow = false) =>
-  speak(text, { rate: slow ? Math.max(0.5, state.settings.ttsRate - 0.35) : state.settings.ttsRate, voiceURI: state.settings.voiceURI });
+export const say = (text, slow = false, onend = undefined) =>
+  speak(text, { rate: slow ? Math.max(0.5, state.settings.ttsRate - 0.35) : state.settings.ttsRate, voiceURI: state.settings.voiceURI, onend });
 
 const PRON = ['yo', 'tú', 'él', 'nosotros', 'vosotros', 'ellos'];
 // Текст для озвучки формы (с местоимением, если включено)

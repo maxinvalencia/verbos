@@ -6,6 +6,7 @@ import { sessionStats, nextNewVerbs, unlockSuggestion, counts } from '../schedul
 import { startDaily } from './session.js';
 import { BY_INF } from '../engine/conjugate.js';
 import { TENSE } from '../data/tenses.js';
+import { avatarImg } from './avatar.js';
 
 export function renderToday(root) {
   const d = today();
@@ -16,8 +17,10 @@ export function renderToday(root) {
   const hasWork = st.due > 0 || st.newVerbs > 0 || st.gaps > 0;
   const next = nextNewVerbs(Math.max(st.newVerbs, 0));
 
+  const av = avatarImg(state.profile.avatar, 52, { animate: true, stopAfter: 8000 });
   const hello = h('div.hello',
-    h('div', h('h1', greeting()), h('div.muted', `${pl(c.introduced, 'глагол', 'глагола', 'глаголов')} в изучении · ${c.known} ${plural(c.known, 'выучен', 'выучено', 'выучено')}`)),
+    h('a.hello-av', { href: '#/more', 'aria-label': state.profile.avatar ? 'Профиль' : 'Выбрать аватар и имя' }, av),
+    h('div.hello-main', h('h1', greeting(state.profile.name)), h('div.muted', `${pl(c.introduced, 'глагол', 'глагола', 'глаголов')} в изучении · ${c.known} ${plural(c.known, 'выучен', 'выучено', 'выучено')}`)),
     h('div.streak' + (sk.todayDone ? '.on' : ''), { title: 'Дней подряд' }, icon('flame', 22), h('b', String(sk.days))));
 
   const ring = progressRing(d.n, goal, 132, `из ${goal} сегодня`);
@@ -82,12 +85,10 @@ function addBonus() {
   startDaily();
 }
 
-function greeting() {
+function greeting(name = '') {
   const hr = new Date().getHours();
-  if (hr < 5) return '¡Buenas noches!';
-  if (hr < 12) return '¡Buenos días!';
-  if (hr < 20) return '¡Buenas tardes!';
-  return '¡Buenas noches!';
+  const g = hr < 5 ? 'Buenas noches' : hr < 12 ? 'Buenos días' : hr < 20 ? 'Buenas tardes' : 'Buenas noches';
+  return name ? `¡${g}, ${name}!` : `¡${g}!`;
 }
 
 const shortRu = (s) => s.split(/[;,(]/)[0].trim();

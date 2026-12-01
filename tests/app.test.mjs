@@ -278,3 +278,33 @@ test('Произнесённая форма: ударение и окончан�
   assert.equal(matchSpokenForm(['nada que ver'], ['comieron'], 'comer').status, 'no');
   assert.equal(matchSpokenForm(['hablar'], ['hablar']).status, 'ok');
 });
+
+// Прогресс не должен теряться при обновлениях: файл в формате версии 1.2 читается без потерь
+test('Совместимость: старый прогресс читается новой версией без потерь', async () => {
+  const { readFileSync } = await import('node:fs');
+  const raw = readFileSync(new URL('./fixtures/progress-v1.json', import.meta.url), 'utf8');
+  const old = JSON.parse(raw);
+  const s = store.parseImport(raw);
+  assert.deepEqual(s.cards, old.cards);
+  assert.deepEqual(s.verbs, old.verbs);
+  assert.deepEqual(s.days, old.days);
+  assert.deepEqual(s.unlocked, old.unlocked);
+  assert.deepEqual(s.seenTenses, old.seenTenses);
+  assert.equal(s.created, old.created);
+  assert.equal(s.lastExport, old.lastExport);
+  for (const [k, v] of Object.entries(old.settings)) assert.deepEqual(s.settings[k], v, `настройка ${k} сохранена`);
+  for (const k of Object.keys(store.DEFAULT_SETTINGS)) assert.ok(k in s.settings, `новая настройка ${k} получила значение по умолчанию`);
+  assert.deepEqual(s.profile, { name: '', avatar: '' });
+});
+
+test('Версия приложения совпадает с версией service worker, все модули в офлайн-кэше', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const { APP_VERSION } = await import('../js/version.js');
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  assert.equal(sw.match(/const VERSION = '(.+?)'/)[1], 'v' + APP_VERSION);
+  const js = readdirSync(new URL('../js/', import.meta.url), { recursive: true }).filter((f) => f.endsWith('.js'));
+  for (const f of js) assert.ok(sw.includes(`'js/${f}'`), `js/${f} есть в sw.js`);
+  // Если файла из списка нет, обновление не установится на телефонах
+  const { existsSync } = await import('node:fs');
+  for (const [, f] of sw.matchAll(/^ {2}'([^']+)',?$/gm)) if (f !== './') assert.ok(existsSync(new URL('../' + f, import.meta.url)), `${f} из sw.js существует`);
+});

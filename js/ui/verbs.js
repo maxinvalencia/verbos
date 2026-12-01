@@ -10,6 +10,7 @@ import {
 import { startSession } from './session.js';
 import { compareSpeech } from '../check.js';
 import { listen, canRecognize, speechErrorText } from '../speech.js';
+import { recordIconBtn } from './voice.js';
 import { fmtDays } from './dom.js';
 
 const STATUS = {
@@ -137,12 +138,15 @@ export function renderVerb(root, { inf }) {
   const allEx = examplesOf(inf);
   const exRow = (ex, meta = true) => {
     const result = h('div.shadow-result');
+    const rcSlot = h('div.rc-slot');
     return h('div.example',
       h('div.ex-es', exampleNode(ex), ' ', audioBtn(() => plainExample(ex)), audioBtn(() => plainExample(ex), { slow: true, label: 'Медленно' }),
-        canRecognize() ? h('button.icon-btn', { type: 'button', 'aria-label': 'Повторить за диктором', title: 'Повторить вслух', onclick: (e) => shadow(ex, result, e.currentTarget) }, icon('mic', 20)) : null),
+        canRecognize() ? h('button.icon-btn', { type: 'button', 'aria-label': 'Повторить за диктором', title: 'Проверить произношение', onclick: (e) => shadow(ex, result, e.currentTarget) }, icon('mic', 20)) : null,
+        recordIconBtn(() => plainExample(ex), rcSlot)),
       h('div.ex-ru', ex.ru),
       meta ? h('div.ex-meta', TENSE[ex.t].es) : null,
-      result);
+      result,
+      rcSlot);
   };
   const okP = (e) => state.settings.vosotros || e.p !== 4;
   const featured = [];
@@ -167,7 +171,7 @@ export function renderVerb(root, { inf }) {
   root.append(h('div.page',
     head, chips, forms, actions,
     prog.length ? h('section.card', h('div.card-title', 'Прогресс'), prog) : null,
-    exs.length ? h('section', h('h2', 'Примеры'), h('p.muted.small', 'Слушайте и повторяйте вслух (🎤 — проверка произношения).', allEx.length > exs.length ? ` Ещё ${allEx.length - exs.length} — в таблицах времён ниже.` : ''), exs) : null,
+    exs.length ? h('section', h('h2', 'Примеры'), h('p.muted.small', 'Слушайте и повторяйте вслух: 🎤 — проверка произношения, ⏺ — запишите себя и сравните с образцом.', allEx.length > exs.length ? ` Ещё ${allEx.length - exs.length} — в таблицах времён ниже.` : ''), exs) : null,
     h('section', h('h2', 'Спряжение'), h('p.muted.small', h('span.irr', 'Выделено'), ' — отличие от правильного спряжения, ', h('span.orth', 'жёлтым'), ' — орфография. Нажмите на форму, чтобы услышать.'), tables)));
 }
 

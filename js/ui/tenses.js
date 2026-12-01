@@ -1,6 +1,7 @@
 // Времена: список и теория.
 import { h, icon, toast, confirmDialog } from './dom.js';
 import { audioBtn, bar, conjTable, say, personShort, exampleNode, plainExample } from './common.js';
+import { recordIconBtn } from './voice.js';
 import { VERBS, conjugate, irregularPersons, highlight } from '../engine/conjugate.js';
 import { TENSES, TENSE, IMPERATIVE } from '../data/tenses.js';
 import { state, save } from '../store.js';
@@ -122,10 +123,14 @@ export function renderTense(root, { id }) {
   let pool = exPool(VERBS.filter((v) => isIntroduced(v.inf)).map((v) => v.inf));
   if (pool.length < 10) pool = exPool(VERBS.slice(0, 60).map((v) => v.inf));
   const exBox = h('div');
-  const drawExamples = () => exBox.replaceChildren(...shuffle(pool).slice(0, 5).map(([inf, ex]) => h('div.example',
-    h('div.ex-es', exampleNode(ex), ' ', audioBtn(() => plainExample(ex))),
-    h('div.ex-ru', ex.ru),
-    h('a.ex-meta', { href: '#/verb/' + encodeURIComponent(inf) }, inf))));
+  const drawExamples = () => exBox.replaceChildren(...shuffle(pool).slice(0, 5).map(([inf, ex]) => {
+    const rcSlot = h('div.rc-slot');
+    return h('div.example',
+      h('div.ex-es', exampleNode(ex), ' ', audioBtn(() => plainExample(ex)), recordIconBtn(() => plainExample(ex), rcSlot)),
+      h('div.ex-ru', ex.ru),
+      h('a.ex-meta', { href: '#/verb/' + encodeURIComponent(inf) }, inf),
+      rcSlot);
+  }));
   drawExamples();
   const examplesCard = pool.length ? h('section.card', h('div.card-title', 'Примеры с разными глаголами'), exBox,
     pool.length > 5 ? h('button.link', { type: 'button', onclick: drawExamples }, 'Другие примеры') : null) : null;

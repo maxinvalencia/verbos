@@ -1,7 +1,7 @@
 // Точка входа: роутинг, онбординг, service worker.
 import { route, startRouter, navigate } from './router.js';
 import { h, icon, toast, pl, plural } from './ui/dom.js';
-import { state, save, loadError } from './store.js';
+import { state, save, loadError, startBackups } from './store.js';
 import { applyTheme } from './theme.js';
 import { renderToday } from './ui/today.js';
 import { renderSession, leaveSession, startDaily } from './ui/session.js';
@@ -56,6 +56,10 @@ const LEVELS = [
 ];
 
 function renderWelcome(root) {
+  if (state.onboarded) {
+    navigate('#/');
+    return undefined;
+  }
   document.body.classList.add('in-session');
   let step = 0;
   let level = 'zero';
@@ -120,7 +124,25 @@ function renderWelcome(root) {
 startRouter();
 
 if (loadError) {
-  toast('Сохранённый прогресс не удалось прочитать. Его копия сохранена; можно восстановить из файла экспорта («Ещё» → «Импорт»).', { ms: 0, action: 'Понятно', onAction: () => {} });
+  toast('Сохранённый прогресс не удалось прочитать. Его можно восстановить: «Ещё» → «Резервные копии».', { ms: 0, action: 'Открыть', onAction: () => navigate('#/more') });
+}
+addEventListener('verbos:save-error', () => {
+  toast('Не удалось сохранить прогресс: браузеру не хватает места. Сделайте экспорт («Ещё» → «Экспорт»).', { ms: 0, action: 'Понятно', onAction: () => {} });
+});
+
+// Резервные копии; если хранилище оказалось пустым — восстановление из копии
+const RESTORED = 'verbos.restored';
+startBackups().then((snap) => {
+  if (snap) {
+    sessionStorage.setItem(RESTORED, String(snap.at));
+    history.replaceState(null, '', '#/');
+    location.reload();
+  }
+}).catch((e) => console.warn('Резервные копии недоступны', e));
+if (sessionStorage.getItem(RESTORED)) {
+  const at = new Date(+sessionStorage.getItem(RESTORED));
+  sessionStorage.removeItem(RESTORED);
+  toast(`Прогресс восстановлен из резервной копии от ${at.toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}.`, { ms: 6000 });
 }
 
 // ---------- service worker и обновления ----------

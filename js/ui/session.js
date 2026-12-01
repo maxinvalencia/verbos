@@ -14,6 +14,7 @@ import {
 } from '../scheduler.js';
 import { checkForm, checkInfinitive, normalize, stripSubject, matchSpokenForm } from '../check.js';
 import { listen, canRecognize, speechErrorText, stopSpeaking } from '../speech.js';
+import { recordCompare, recordIconBtn } from './voice.js';
 import { navigate } from '../router.js';
 
 let S = null; // текущее занятие
@@ -236,20 +237,30 @@ function showFeedback(ctx, ui, result) {
   const tense = result.tense || it.tense;
   const p = result.p ?? ctx.p;
   const lines = [];
+  // Запись себя рядом с образцом: в заданиях на речь — сразу панелью, в остальных — по кнопке ⏺
+  const rcSlot = h('div.rc-slot');
+  const recText = () => result.speakText || (it.kind === 'c' ? spokenForm(tense, p, result.expected) : result.expected);
+  const speakEx = ctx.ex === 'speak' || ctx.ex === 'm-speak';
+  const recBtn = speakEx || !result.expected ? null : recordIconBtn(recText, rcSlot);
+  if (speakEx && !result.selfRated && result.expected) {
+    const rc = recordCompare(recText, { hint: 'Запишите себя и сравните с образцом' });
+    if (rc) rcSlot.replaceChildren(rc);
+  }
   lines.push(h('div.fb-status', icon(ok ? 'check' : almost ? 'bulb' : 'close', 20), ok ? pick(['Верно!', '¡Muy bien!', '¡Correcto!', '¡Perfecto!']) : almost ? 'Почти верно' : result.gaveUp ? 'Ответ' : 'Неверно'));
 
   if (it.kind === 'c' && result.expected) {
     const hl = cellOf(it.inf, tense, p) ? highlight(it.inf, tense, p, Math.max(0, cellOf(it.inf, tense, p).indexOf(result.expected))) : [[result.expected, null]];
     if (!ok && result.input && !result.choice) lines.push(h('div.fb-yours', h('span.muted', 'Ваш ответ: '), diffInput(result.input, result.expected)));
-    lines.push(h('div.fb-answer', segs(hl || [[result.expected, null]]), audioBtn(() => spokenForm(tense, p, result.expected))));
+    lines.push(h('div.fb-answer', segs(hl || [[result.expected, null]]), audioBtn(() => spokenForm(tense, p, result.expected)), recBtn));
     const all = cellOf(it.inf, tense, p);
     if (all && all.length > 1) lines.push(h('div.muted.small', 'Также верно: ' + all.filter((f) => f !== result.expected).join(', ')));
     if (hl && hl.some(([, c]) => c === 'irr')) lines.push(h('div.small.muted', h('span.irr', 'выделено'), ' — отличие от правильного спряжения'));
     if (ctx.ex !== 'choice' && ctx.ex !== 'type' && ctx.ex !== 'speak') lines.push(h('div.fb-meta', tenseChip(tense), h('span.chip.person', personText(it.inf, tense, p))));
   } else if (result.expected && result.showAnswer !== false) {
-    lines.push(h('div.fb-answer', h('b', result.expected), audioBtn(result.expected)));
+    lines.push(h('div.fb-answer', h('b', result.expected), audioBtn(result.expected), recBtn));
     if (it.kind === 'm') lines.push(h('div.muted', BY_INF[it.inf].ru));
   }
+  lines.push(rcSlot);
   if (result.note) lines.push(h('div.fb-note', result.note));
   if (result.extra) lines.push(result.extra);
 
@@ -291,7 +302,7 @@ function showFeedback(ctx, ui, result) {
     if (txt) setTimeout(() => say(txt), 150);
   }
   if (ok && state.settings.autoAdvance) {
-    const delay = ['cloze', 'context', 'listen', 'analyze'].includes(ctx.ex) ? 2600 : 1300;
+    const delay = speakEx && rcSlot.firstChild ? 4000 : ['cloze', 'context', 'listen', 'analyze'].includes(ctx.ex) ? 2600 : 1300;
     S.timer = setTimeout(() => { if (S.pending && S.pending.it === it) next(); }, delay);
     ui.card.addEventListener('pointerdown', () => clearTimeout(S.timer), { once: true });
   }
@@ -719,12 +730,16 @@ function matchSpeech(alts, forms, inf = null) {
   return m;
 }
 
+// «¡Bravo!» → «¡Bravo, Максим!»
+const withName = (s) => (state.profile.name ? s.replace(/!$/, `, ${state.profile.name}!`) : s);
+
 function selfAssess(ctx, ui, answer) {
   return h('div.self',
     h('div', 'Правильно: ', h('b', answer), ' ', audioBtn(answer)),
+    recordCompare(answer, { hint: 'Запишите себя, сравните с образцом и оцените' }),
     h('div.btn-row',
-      h('button.btn.ghost', { type: 'button', onclick: () => showFeedback(ctx, ui, { status: 'wrong', expected: answer, gaveUp: true, speak: false }) }, 'Я ошибся'),
-      h('button.btn.primary', { type: 'button', onclick: () => showFeedback(ctx, ui, { status: 'correct', expected: answer, ms: 0, speak: false }) }, 'Я сказал верно')));
+      h('button.btn.ghost', { type: 'button', onclick: () => showFeedback(ctx, ui, { status: 'wrong', expected: answer, gaveUp: true, speak: false, selfRated: true }) }, 'Я ошибся'),
+      h('button.btn.primary', { type: 'button', onclick: () => showFeedback(ctx, ui, { status: 'correct', expected: answer, ms: 0, speak: false, selfRated: true }) }, 'Я сказал верно')));
 }
 
 function cantSpeak(ctx) {
@@ -829,7 +844,7 @@ function showSummary() {
   const mode = S.mode;
   S.view.stage.replaceChildren(
     h('div.ex-card.summary',
-      h('h2', !S.answered ? 'Занятие закрыто' : acc >= 85 ? pick(['¡Excelente!', '¡Perfecto!', '¡Bravo!']) : acc >= 60 ? pick(['¡Muy bien!', '¡Buen trabajo!']) : '¡Sigue así!'),
+      h('h2', !S.answered ? 'Занятие закрыто' : withName(acc >= 85 ? pick(['¡Excelente!', '¡Perfecto!', '¡Bravo!']) : acc >= 60 ? pick(['¡Muy bien!', '¡Buen trabajo!']) : '¡Sigue así!')),
       S.answered && acc < 60 ? h('p.muted.small', { style: { textAlign: 'center' } }, 'Ошибки — это нормально: трудные формы вернутся раньше и закрепятся.') : null,
       h('div.stats-row',
         h('div.stat', h('b', String(S.answered)), h('small', 'ответов')),

@@ -439,3 +439,45 @@ body.in-session #toast { bottom: calc(24px + var(--safe-b)); }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .conj-row { grid-template-columns: 80px 1fr; }
 }
+
+/* Запись себя рядом с образцом */
+.rc { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.rc-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rc-play { display: flex; gap: 6px; flex-wrap: wrap; }
+.rc-play[hidden] { display: none; }
+.rc .btn.sm { gap: 4px; }
+.rc-rec.on {
+  color: #fff; background: var(--bad); border-color: var(--bad);
+  box-shadow: 0 0 0 calc(2px + var(--lvl, 0) * 12px) color-mix(in srgb, var(--bad) 28%, transparent);
+  transition: box-shadow .08s linear;
+}
+.self .rc { margin: 6px 0 10px; }
+.fb-answer .icon-btn + .icon-btn { margin-left: -4px; }
+
+/* Резервные копии */
+.warn-text { color: var(--almost); }
+.backups-box { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+.backups-box summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.bk-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.bk-row small { display: block; }
+
+/* Аватар и профиль */
+.avatar { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--surface-2); overflow: hidden; flex: none; line-height: 1; }
+.avatar img { width: 82%; height: 82%; object-fit: contain; }
+.avatar.empty { color: var(--muted); border: 2px dashed var(--line); background: transparent; }
+.avatar-char { font-size: inherit; }
+.hello-main { flex: 1; min-width: 0; }
+.hello-av { display: flex; text-decoration: none; }
+.profile-row { display: flex; align-items: center; gap: 14px; }
+.profile-name { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.name-input { font-size: 18px; text-align: left; }
+.av-btn { position: relative; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
+.av-edit { position: absolute; right: -2px; bottom: -2px; width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: var(--brand-ink); display: flex; align-items: center; justify-content: center; border: 2px solid var(--surface); }
+.av-picker { display: flex; flex-direction: column; gap: 8px; }
+.av-preview { display: flex; justify-content: center; padding: 4px 0 8px; }
+.av-grid { max-height: 46vh; overflow-y: auto; overscroll-behavior: contain; margin: 0 -6px; padding: 0 6px; }
+.av-cat { font-size: 13px; color: var(--muted); font-weight: 600; margin: 10px 0 6px; }
+.av-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
+.av-opt { display: flex; align-items: center; justify-content: center; padding: 4px; border-radius: 14px; border: 2px solid transparent; background: none; cursor: pointer; }
+.av-opt .avatar { background: transparent; }
+.av-opt.on { border-color: var(--brand); background: var(--brand-soft); }

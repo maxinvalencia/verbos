@@ -1,0 +1,41 @@
+{
+ "app": "verbos-es",
+ "v": 1,
+ "created": 1764000000000,
+ "onboarded": true,
+ "settings": {
+  "newVerbsPerDay": 8,
+  "newCardsPerDay": 32,
+  "sessionSize": 20,
+  "dailyGoal": 40,
+  "vosotros": false,
+  "accentMode": "strict",
+  "retention": 0.9,
+  "ex": { "choice": true, "type": true, "context": true, "cloze": true, "listen": false, "speak": true, "analyze": true },
+  "autoplay": true,
+  "ttsRate": 0.8,
+  "voiceURI": "com.apple.voice.compact.es-ES.Monica",
+  "pronounAudio": true,
+  "recogLang": "es-ES",
+  "theme": "dark",
+  "autoAdvance": false
+ },
+ "unlocked": ["pres", "prog", "perf", "indef"],
+ "cards": {
+  "m:ser": { "s": 12.4, "d": 4.1, "reps": 5, "last": 1764500000000, "ivl": 12, "due": 1765536800000, "lapses": 0 },
+  "c:ser:pres": { "s": 3.2, "d": 6.3, "reps": 4, "last": 1764500000000, "ivl": 3, "due": 1764759200000, "lapses": 1, "missP": 2 },
+  "c:tener:indef": { "s": 0.4, "d": 7.9, "reps": 2, "last": 1764400000000, "ivl": 0.0069, "due": 1764400600000, "lapses": 1 }
+ },
+ "verbs": {
+  "ser": { "intro": 1764000000000 },
+  "tener": { "intro": 1764100000000, "susp": true }
+ },
+ "days": {
+  "2025-11-24": { "n": 42, "ok": 35, "newC": 10, "newV": 5, "ms": 900000 },
+  "2025-11-30": { "n": 18, "ok": 15, "newC": 0, "newV": 0, "ms": 300000 }
+ },
+ "seenTenses": { "prog": 1764100000000 },
+ "lastExport": 1764300000000,
+ "speakOffUntil": 0,
+ "exportedAt": "2025-11-28T10:00:00.000Z"
+}

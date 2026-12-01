@@ -5,7 +5,10 @@ import { BY_INF } from '../engine/conjugate.js';
 import { TENSES } from '../data/tenses.js';
 import {
   state, save, streak, dayKey, exportData, markExported, parseImport, importData, resetAll, DEFAULT_SETTINGS,
+  snapshot, listSnapshots, restoreSnapshot,
 } from '../store.js';
+import { APP_VERSION } from '../version.js';
+import { avatarImg, pickAvatar } from './avatar.js';
 import { forecast, tenseMastery, hardestVerbs, counts } from '../scheduler.js';
 import { spanishVoices, onVoices, canSpeak, canRecognize } from '../speech.js';
 import { applyTheme } from '../theme.js';
@@ -13,10 +16,44 @@ import { applyTheme } from '../theme.js';
 export function renderMore(root) {
   root.append(h('div.page',
     h('h1', 'Ещё'),
+    profileSection(),
     statsSection(),
     dataSection(),
     settingsSection(),
     aboutSection()));
+}
+
+// ---------- профиль ----------
+function profileSection() {
+  const p = state.profile;
+  const avBtn = h('button.av-btn', { type: 'button', 'aria-label': 'Выбрать аватар', onclick: choose });
+  const drawAv = (animate) => avBtn.replaceChildren(avatarImg(p.avatar, 72, { animate, stopAfter: 8000 }), h('span.av-edit', icon('edit', 14)));
+  drawAv(true);
+  async function choose() {
+    const code = await pickAvatar(p.avatar);
+    if (code === null) return;
+    p.avatar = code;
+    save(true);
+    drawAv(true);
+  }
+  const name = h('input.answer.name-input', {
+    type: 'text',
+    value: p.name,
+    placeholder: 'Как вас зовут?',
+    maxlength: '30',
+    autocomplete: 'given-name',
+    autocapitalize: 'words',
+    enterkeyhint: 'done',
+    'aria-label': 'Имя',
+    oninput: (e) => {
+      p.name = e.target.value.trim().slice(0, 30);
+      save();
+    },
+    onkeydown: (e) => { if (e.key === 'Enter') e.target.blur(); },
+  });
+  return h('section.card.profile',
+    h('div.profile-row', avBtn, h('div.profile-name', h('small.muted', 'Имя'), name)),
+    h('p.small.muted', 'Нажмите на аватар, чтобы выбрать другой. Имя — для приветствия на главном экране.'));
 }
 
 // ---------- статистика ----------
@@ -107,13 +144,22 @@ function heatmap() {
 function dataSection() {
   const fileIn = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: onFile });
   const last = state.lastExport ? new Date(state.lastExport).toLocaleDateString('ru-RU') : 'ещё не делали';
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  const list = h('div.backups', h('div.small.muted', 'Загрузка…'));
+  const box = h('details.backups-box', { ontoggle: () => { if (box.open) drawBackups(list); } },
+    h('summary', 'Резервные копии на устройстве'), list);
   return h('section.card',
-    h('div.card-title', 'Прогресс: экспорт и импорт'),
-    h('p.small.muted', `Прогресс хранится только на этом устройстве. Последний экспорт: ${last}.`),
+    h('div.card-title', 'Прогресс и резервные копии'),
+    h('p.small.muted', 'Прогресс хранится на этом устройстве и сохраняется при обновлениях приложения. ',
+      'Каждый день и перед каждым обновлением делается резервная копия. ',
+      `Для переноса на другое устройство — экспорт в файл. Последний экспорт: ${last}.`),
+    ios && !installed ? h('p.small.warn-text', 'На iPhone установите приложение на экран «Домой» (Поделиться → «На экран Домой»): Safari может стереть данные сайта, если не открывать его неделю, а у установленного приложения такого ограничения нет. Если прогресс в приложение не перенёсся, сделайте экспорт здесь и импорт в приложении.') : null,
     h('div.btn-row.wrap',
       h('button.btn.primary', { type: 'button', onclick: doExport }, icon('download', 18), ' Экспорт'),
       h('button.btn.ghost', { type: 'button', onclick: () => fileIn.click() }, icon('upload', 18), ' Импорт'),
-      fileIn));
+      fileIn),
+    box);
 
   async function onFile(e) {
     const f = e.target.files[0];
@@ -137,10 +183,47 @@ function dataSection() {
       ],
     });
     if (!mode) return;
+    await snapshot('safety', 'Перед импортом');
     importData(data, mode);
     toast('Прогресс импортирован.');
     setTimeout(() => location.reload(), 600);
   }
+}
+
+const fmtWhen = (ts) => new Date(ts).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+
+async function drawBackups(list) {
+  let snaps;
+  try {
+    snaps = await listSnapshots();
+  } catch {
+    list.replaceChildren(h('p.small.muted', 'Резервные копии недоступны в этом браузере (например, в режиме инкогнито). Делайте экспорт в файл.'));
+    return;
+  }
+  if (!snaps.length) {
+    list.replaceChildren(h('p.small.muted', 'Копий пока нет — они появятся после первых занятий.'));
+    return;
+  }
+  list.replaceChildren(
+    ...snaps.map((snap) => h('div.bk-row',
+      h('div',
+        h('div', fmtWhen(snap.at)),
+        h('small.muted', `${snap.label || 'Копия за день'} · ${pl(snap.cards, 'карточка', 'карточки', 'карточек')}`)),
+      h('button.btn.ghost.sm', {
+        type: 'button',
+        onclick: async () => {
+          if (!(await confirmDialog('Восстановить копию?', `Прогресс будет заменён копией от ${fmtWhen(snap.at)} (${pl(snap.cards, 'карточка', 'карточки', 'карточек')}). Текущий прогресс тоже сохранится в резервных копиях.`, 'Восстановить'))) return;
+          try {
+            await restoreSnapshot(snap);
+          } catch (e) {
+            toast('Не удалось восстановить: ' + e.message, { ms: 5000 });
+            return;
+          }
+          toast('Прогресс восстановлен.');
+          setTimeout(() => location.reload(), 600);
+        },
+      }, 'Восстановить'))),
+    h('p.small.muted', 'Хранятся копии за 7 последних дней и 8 последних копий перед обновлениями, импортом и сбросом.'));
 }
 
 async function doExport() {
@@ -258,8 +341,9 @@ function settingsSection() {
         h('button.btn.danger', {
           type: 'button',
           onclick: async () => {
-            if (!(await confirmDialog('Удалить весь прогресс?', 'Все карточки, история и настройки будут удалены без возможности восстановления. Сначала сделайте экспорт.', 'Удалить', true))) return;
-            if (!(await confirmDialog('Точно удалить?', 'Это действие необратимо.', 'Да, удалить всё', true))) return;
+            if (!(await confirmDialog('Удалить весь прогресс?', 'Все карточки, история и настройки будут удалены. Вернуть их можно будет только из резервной копии на этом устройстве или из файла экспорта.', 'Удалить', true))) return;
+            if (!(await confirmDialog('Точно удалить?', 'Начнёте с чистого листа.', 'Да, удалить всё', true))) return;
+            await snapshot('safety', 'Перед удалением прогресса');
             resetAll();
             location.hash = '#/';
             location.reload();
@@ -282,6 +366,7 @@ function aboutSection() {
   return h('section.card.about',
     h('div.card-title', 'Как это работает'),
     items.map(([t, d]) => h('details', h('summary', t), h('p.small', d))),
-    h('p.small.muted', 'Verbos · работает без интернета · данные только на вашем устройстве'));
+    h('p.small.muted', `Verbos ${APP_VERSION} · работает без интернета · данные только на вашем устройстве`),
+    h('p.small.muted', 'Аватары: Noto Emoji Animation © Google, лицензия CC BY 4.0, загружаются с fonts.gstatic.com.'));
 }
 

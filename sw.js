@@ -1,12 +1,18 @@
 // Service worker: офлайн-кэш. При изменении файлов увеличьте VERSION.
-const VERSION = 'v1.2.0';
+const VERSION = 'v1.3.0';
 const CACHE = 'verbos-' + VERSION;
+// Аватары (эмодзи Noto с fonts.gstatic.com): отдельный кэш, переживает обновления
+const MEDIA = 'verbos-media';
+const MEDIA_HOST = 'fonts.gstatic.com';
 const FILES = [
   './',
   'index.html',
   'manifest.webmanifest',
   'css/app.css',
   'js/app.js',
+  'js/version.js',
+  'js/backup.js',
+  'js/recorder.js',
   'js/router.js',
   'js/store.js',
   'js/fsrs.js',
@@ -26,6 +32,8 @@ const FILES = [
   'js/ui/tenses.js',
   'js/ui/practice.js',
   'js/ui/more.js',
+  'js/ui/voice.js',
+  'js/ui/avatar.js',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
@@ -39,7 +47,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('verbos-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('verbos-') && k !== CACHE && k !== MEDIA).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -51,7 +59,12 @@ self.addEventListener('message', (e) => {
 // Сначала кэш, затем сеть (всё приложение статическое и версионируется целиком)
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const url = new URL(req.url);
+  if (req.method === 'GET' && url.host === MEDIA_HOST && url.pathname.includes('/notoemoji/')) {
+    e.respondWith(media(req));
+    return;
+  }
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then((hit) => {
       if (hit) return hit;
@@ -65,3 +78,17 @@ self.addEventListener('fetch', (e) => {
     }),
   );
 });
+
+// Картинки аватаров: сначала кэш; храним все статичные и 3 последние анимации
+async function media(req) {
+  const cache = await caches.open(MEDIA);
+  const hit = await cache.match(req);
+  if (hit) return hit;
+  const res = await fetch(req);
+  if (res.ok && res.type === 'cors') {
+    await cache.put(req, res.clone());
+    const anim = (await cache.keys()).filter((r) => r.url.endsWith('.webp'));
+    await Promise.all(anim.slice(0, -3).map((r) => cache.delete(r)));
+  }
+  return res;
+}
