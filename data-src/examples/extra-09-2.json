@@ -1,0 +1,97 @@
+{
+  "compartir": [
+    {"es": "Ahora mismo mis amigos [están compartiendo] las fotos del viaje en el grupo.", "ru": "Сейчас мои друзья делятся фотографиями из поездки в общем чате.", "t": "prog", "p": 5},
+    {"es": "Hoy [he compartido] mi comida con un compañero nuevo.", "ru": "Сегодня я поделился обедом с новым коллегой.", "t": "perf", "p": 0},
+    {"es": "En el tren, una señora [compartió] sus galletas con nosotros.", "ru": "В поезде одна женщина поделилась с нами своим печеньем.", "t": "indef", "p": 2},
+    {"es": "En el viaje, Marta y yo [compartiremos] los gastos de gasolina.", "ru": "В поездке мы с Мартой разделим расходы на бензин.", "t": "fut", "p": 3},
+    {"es": "Diego, [comparte] las patatas con tu hermana.", "ru": "Диего, поделись картошкой с сестрой.", "t": "imp", "p": 1},
+    {"es": "Yo no [compartiría] mi contraseña con nadie.", "ru": "Я бы ни с кем не стал делиться своим паролем.", "t": "cond", "p": 0},
+    {"es": "Mi jefa quiere que cada empleado [comparta] una idea en la reunión.", "ru": "Моя начальница хочет, чтобы каждый сотрудник поделился на совещании одной идеей.", "t": "subj", "p": 2}
+  ],
+  "celebrar": [
+    {"es": "¿Oyes la música? Los vecinos [están celebrando] algo.", "ru": "Слышишь музыку? Соседи что-то празднуют.", "t": "prog", "p": 5},
+    {"es": "El sábado [celebré] mi ascenso con una cena en casa.", "ru": "В субботу я отметил своё повышение ужином дома.", "t": "indef", "p": 0},
+    {"es": "De niños, mis primos y yo [celebrábamos] la Navidad en casa de los abuelos.", "ru": "В детстве мы с двоюродными братьями встречали Рождество у бабушки с дедушкой.", "t": "imperf", "p": 3},
+    {"es": "El restaurante [celebrará] su décimo aniversario en mayo.", "ru": "Ресторан отметит своё десятилетие в мае.", "t": "fut", "p": 2},
+    {"es": "¡[Celebremos] todos juntos el fin de los exámenes!", "ru": "Давайте все вместе отпразднуем конец экзаменов!", "t": "imp", "p": 3},
+    {"es": "Mis padres [celebrarían] su aniversario en París si pudieran.", "ru": "Мои родители отметили бы годовщину свадьбы в Париже, если бы могли.", "t": "cond", "p": 5},
+    {"es": "Mis amigos quieren que yo [celebre] mi cumpleaños en un karaoke.", "ru": "Друзья хотят, чтобы я отметил свой день рождения в караоке.", "t": "subj", "p": 0},
+    {"es": "El equipo quería que el entrenador [celebrara] la victoria con ellos.", "ru": "Команда хотела, чтобы тренер отпраздновал победу вместе с ними.", "t": "subjimp", "p": 2}
+  ],
+  "invitar": [
+    {"es": "Para nuestra boda [estamos invitando] solo a la familia.", "ru": "На нашу свадьбу мы приглашаем только родственников.", "t": "prog", "p": 3},
+    {"es": "¿Ya [has invitado] a tus compañeros a la fiesta?", "ru": "Ты уже пригласил коллег на вечеринку?", "t": "perf", "p": 1},
+    {"es": "Anoche Javier me [invitó] a cenar en un restaurante italiano.", "ru": "Вчера вечером Хавьер пригласил меня на ужин в итальянский ресторан.", "t": "indef", "p": 2},
+    {"es": "Antes mis vecinos siempre nos [invitaban] a su barbacoa en verano.", "ru": "Раньше соседи всегда приглашали нас летом на барбекю.", "t": "imperf", "p": 5},
+    {"es": "Cuando tenga mi propia casa, os [invitaré] a todos a comer.", "ru": "Когда у меня будет свой дом, я приглашу вас всех на обед.", "t": "fut", "p": 0},
+    {"es": "Señor Gómez, [invite] también a su esposa a la cena.", "ru": "Сеньор Гомес, пригласите на ужин и свою супругу.", "t": "imp", "p": 2},
+    {"es": "¿A quién [invitarías] a cenar si pudieras elegir a cualquier persona?", "ru": "Кого бы ты пригласил на ужин, если бы мог выбрать любого человека?", "t": "cond", "p": 1},
+    {"es": "Espero que los Martínez nos [inviten] otra vez a su casa de la playa.", "ru": "Надеюсь, Мартинесы снова пригласят нас в свой дом у моря.", "t": "subj", "p": 5},
+    {"es": "Elena quería que nosotros [invitáramos] también a su novio.", "ru": "Елена хотела, чтобы мы пригласили и её парня.", "t": "subjimp", "p": 3}
+  ],
+  "regalar": [
+    {"es": "Esta semana la librería [está regalando] un marcapáginas con cada libro.", "ru": "На этой неделе книжный магазин дарит закладку к каждой книге.", "t": "prog", "p": 2},
+    {"es": "Este año le [he regalado] a mi padre una bicicleta.", "ru": "В этом году я подарил папе велосипед.", "t": "perf", "p": 0},
+    {"es": "Cuando éramos pequeños, mi abuela siempre nos [regalaba] chocolate.", "ru": "Когда мы были маленькими, бабушка всегда дарила нам шоколад.", "t": "imperf", "p": 2},
+    {"es": "Para su aniversario, les [regalaremos] a nuestros padres un viaje.", "ru": "На годовщину свадьбы мы подарим родителям путешествие.", "t": "fut", "p": 3},
+    {"es": "Carmen, [regala] la ropa que ya no usas.", "ru": "Кармен, раздай одежду, которую ты больше не носишь.", "t": "imp", "p": 1},
+    {"es": "Yo que tú, le [regalaría] unas flores.", "ru": "На твоём месте я бы подарил ей цветы.", "t": "cond", "p": 0},
+    {"es": "No quiero que mis amigos me [regalen] nada este año.", "ru": "Я не хочу, чтобы друзья мне что-то дарили в этом году.", "t": "subj", "p": 5},
+    {"es": "Me encantaría que tú me [regalaras] un libro de cocina.", "ru": "Я была бы очень рада, если бы ты подарил мне кулинарную книгу.", "t": "subjimp", "p": 1}
+  ],
+  "llorar": [
+    {"es": "Los bebés [lloran] cuando tienen hambre.", "ru": "Младенцы плачут, когда голодны.", "t": "pres", "p": 5},
+    {"es": "Hoy [he llorado] de risa con tus mensajes.", "ru": "Сегодня я до слёз смеялся над твоими сообщениями.", "t": "perf", "p": 0},
+    {"es": "Mi hermana [lloró] de alegría en su boda.", "ru": "Моя сестра плакала от радости на своей свадьбе.", "t": "indef", "p": 2},
+    {"es": "[Llora] si lo necesitas, Sofía; luego te sentirás mejor.", "ru": "Поплачь, если нужно, София, потом тебе станет легче.", "t": "imp", "p": 1},
+    {"es": "Mis abuelos [llorarían] si vendiéramos la casa del pueblo.", "ru": "Бабушка с дедушкой расплакались бы, если бы мы продали деревенский дом.", "t": "cond", "p": 5},
+    {"es": "Dale el juguete al niño para que no [llore].", "ru": "Дай малышу игрушку, чтобы он не плакал.", "t": "subj", "p": 2},
+    {"es": "Mi amiga me contó un chiste para que yo no [llorara] más.", "ru": "Подруга рассказала мне анекдот, чтобы я перестала плакать.", "t": "subjimp", "p": 0}
+  ],
+  "gritar": [
+    {"es": "¿Por qué [estás gritando]? Te oigo perfectamente.", "ru": "Зачем ты кричишь? Я тебя прекрасно слышу.", "t": "prog", "p": 1},
+    {"es": "Cuando vi la araña, [grité] tan fuerte que vino mi vecina.", "ru": "Когда я увидела паука, я закричала так громко, что прибежала соседка.", "t": "indef", "p": 0},
+    {"es": "De pequeño, mi hermano [gritaba] cada vez que veía un perro.", "ru": "В детстве мой брат кричал каждый раз, когда видел собаку.", "t": "imperf", "p": 2},
+    {"es": "Si ganamos la final, [gritaremos] hasta quedarnos sin voz.", "ru": "Если мы выиграем финал, будем кричать, пока не охрипнем.", "t": "fut", "p": 3},
+    {"es": "Señora, si necesita algo, [grite] y vendré enseguida.", "ru": "Сеньора, если вам что-нибудь понадобится, крикните, и я сразу приду.", "t": "imp", "p": 2},
+    {"es": "¿Tú [gritarías] en una montaña rusa?", "ru": "Ты бы кричал на американских горках?", "t": "cond", "p": 1},
+    {"es": "La profesora les pidió a los niños que no [gritaran] en el pasillo.", "ru": "Учительница попросила детей не кричать в коридоре.", "t": "subjimp", "p": 5}
+  ],
+  "fumar": [
+    {"es": "Mira, esos señores [están fumando] en la parada del autobús.", "ru": "Смотри, эти мужчины курят на автобусной остановке.", "t": "prog", "p": 5},
+    {"es": "Mi marido y yo no [hemos fumado] en casa desde que nació el niño.", "ru": "Мы с мужем ни разу не курили дома с тех пор, как родился ребёнок.", "t": "perf", "p": 3},
+    {"es": "Antes la gente [fumaba] en los bares y los restaurantes.", "ru": "Раньше люди курили в барах и ресторанах.", "t": "imperf", "p": 2},
+    {"es": "Mi padre dice que a partir de enero no [fumará] más.", "ru": "Папа говорит, что с января больше не будет курить.", "t": "fut", "p": 2},
+    {"es": "Yo no [fumaría] nunca delante de un bebé.", "ru": "Я бы никогда не стал курить при младенце.", "t": "cond", "p": 0},
+    {"es": "Prefiero que no [fumes] dentro del coche.", "ru": "Мне бы не хотелось, чтобы ты курил в машине.", "t": "subj", "p": 1},
+    {"es": "Antes se permitía que los pasajeros [fumaran] en los aviones.", "ru": "Раньше пассажирам разрешалось курить в самолётах.", "t": "subjimp", "p": 5}
+  ],
+  "alquilar": [
+    {"es": "Este verano mis vecinos [están alquilando] su casa a turistas.", "ru": "Этим летом соседи сдают свой дом туристам.", "t": "prog", "p": 5},
+    {"es": "¿Ya [has alquilado] el coche para el viaje?", "ru": "Ты уже взял машину напрокат для поездки?", "t": "perf", "p": 1},
+    {"es": "El verano pasado mi novio y yo [alquilamos] un apartamento en Lisboa.", "ru": "Прошлым летом мы с моим парнем сняли квартиру в Лиссабоне.", "t": "indef", "p": 3},
+    {"es": "En Canarias [alquilaré] un coche, así podré ver toda la isla.", "ru": "На Канарах я возьму машину напрокат, так я смогу объехать весь остров.", "t": "fut", "p": 0},
+    {"es": "Señor, [alquile] una sombrilla: aquí el sol quema mucho.", "ru": "Сеньор, возьмите напрокат зонтик: солнце здесь очень печёт.", "t": "imp", "p": 2},
+    {"es": "Es mejor que los estudiantes [alquilen] una habitación cerca de la universidad.", "ru": "Студентам лучше снимать комнату рядом с университетом.", "t": "subj", "p": 5},
+    {"es": "Si Raúl [alquilara] la habitación libre, ganaría un dinero extra.", "ru": "Если бы Рауль сдавал свободную комнату, он бы немного подзаработал.", "t": "subjimp", "p": 2}
+  ],
+  "reservar": [
+    {"es": "Ahora mismo mi hermano [está reservando] mesa para diez personas.", "ru": "Прямо сейчас мой брат бронирует столик на десять человек.", "t": "prog", "p": 2},
+    {"es": "¿Al final [reservaste] el vuelo a Roma?", "ru": "Ты в итоге забронировал рейс в Рим?", "t": "indef", "p": 1},
+    {"es": "Antes mi familia y yo siempre [reservábamos] el mismo apartamento en la costa.", "ru": "Раньше мы с семьёй всегда бронировали одни и те же апартаменты на побережье.", "t": "imperf", "p": 3},
+    {"es": "Tranquilo, yo [reservaré] las entradas del museo.", "ru": "Не волнуйся, я сам забронирую билеты в музей.", "t": "fut", "p": 0},
+    {"es": "Javier, [reserva] un taxi para las seis de la mañana.", "ru": "Хавьер, закажи такси на шесть утра.", "t": "imp", "p": 1},
+    {"es": "Mis amigos [reservarían] una casa rural si fuera más barata.", "ru": "Мои друзья забронировали бы загородный дом, если бы он был дешевле.", "t": "cond", "p": 5},
+    {"es": "Le he dicho a mi secretaria que me [reserve] una sala para la reunión.", "ru": "Я попросил секретаря забронировать мне зал для совещания.", "t": "subj", "p": 2}
+  ],
+  "aprobar": [
+    {"es": "Este curso, de momento, [estoy aprobando] todo; solo me preocupa la física.", "ru": "В этом учебном году я пока всё сдаю, волнуюсь только за физику.", "t": "prog", "p": 0},
+    {"es": "¡Marta y yo [hemos aprobado] el examen de inglés!", "ru": "Мы с Мартой сдали экзамен по английскому!", "t": "perf", "p": 3},
+    {"es": "El director [aprobó] el proyecto de Elena la semana pasada.", "ru": "Директор одобрил проект Елены на прошлой неделе.", "t": "indef", "p": 2},
+    {"es": "En el colegio, mis hermanos [aprobaban] todo sin estudiar.", "ru": "В школе мои братья всё сдавали без подготовки.", "t": "imperf", "p": 5},
+    {"es": "Andrés, [aprueba] primero el examen y luego hablamos del viaje.", "ru": "Андрес, сначала сдай экзамен, а потом поговорим о поездке.", "t": "imp", "p": 1},
+    {"es": "Yo no [aprobaría] ese presupuesto: es demasiado caro.", "ru": "Я бы не стал утверждать эту смету: она слишком дорогая.", "t": "cond", "p": 0},
+    {"es": "Ojalá todos mis alumnos [aprueben] en junio.", "ru": "Вот бы все мои ученики сдали экзамены в июне!", "t": "subj", "p": 5},
+    {"es": "El profesor nos ayudó mucho para que todos [aprobáramos].", "ru": "Преподаватель очень нам помог, чтобы мы все сдали.", "t": "subjimp", "p": 3}
+  ]
+}

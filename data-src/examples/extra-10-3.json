@@ -1,0 +1,140 @@
+{
+  "dirigir": [
+    {"es": "Mis padres [están dirigiendo] la tienda mientras el abuelo está en el hospital.", "ru": "Пока дедушка в больнице, магазином руководят мои родители.", "t": "prog", "p": 5},
+    {"es": "Este año nosotros [hemos dirigido] el club de lectura del barrio.", "ru": "В этом году мы руководили читательским клубом нашего района.", "t": "perf", "p": 3},
+    {"es": "Anoche mi profesor de música [dirigió] la orquesta de la ciudad.", "ru": "Вчера вечером мой учитель музыки дирижировал городским оркестром.", "t": "indef", "p": 2},
+    {"es": "El año que viene tú [dirigirás] el departamento de ventas.", "ru": "В следующем году ты будешь руководить отделом продаж.", "t": "fut", "p": 1},
+    {"es": "Señora, [dirija] sus quejas al servicio de atención al cliente.", "ru": "Сеньора, направьте свои жалобы в службу поддержки клиентов.", "t": "imp", "p": 2},
+    {"es": "Yo [dirigiría] la empresa de otra manera.", "ru": "Я бы руководил компанией по-другому.", "t": "cond", "p": 0},
+    {"es": "Espero que el nuevo entrenador [dirija] mejor al equipo.", "ru": "Надеюсь, новый тренер будет лучше руководить командой.", "t": "subj", "p": 2},
+    {"es": "Nos pidieron que [dirigiéramos] la obra de teatro del colegio.", "ru": "Нас попросили поставить школьный спектакль.", "t": "subjimp", "p": 3}
+  ],
+  "proteger": [
+    {"es": "No es egoísmo: solo [estoy protegiendo] a mis hijos.", "ru": "Это не эгоизм: я просто защищаю своих детей.", "t": "prog", "p": 0},
+    {"es": "Anoche nosotros [protegimos] las plantas del frío con plásticos.", "ru": "Вчера вечером мы укрыли растения от холода плёнкой.", "t": "indef", "p": 3},
+    {"es": "Antes, una muralla [protegía] toda la ciudad.", "ru": "Раньше весь город защищала крепостная стена.", "t": "imperf", "p": 2},
+    {"es": "Javier, [protege] el móvil con una funda, que se te cae mucho.", "ru": "Хавьер, надень на телефон чехол, ты его часто роняешь.", "t": "imp", "p": 1},
+    {"es": "Un buen casco te [protegería] en caso de caída.", "ru": "Хороший шлем защитил бы тебя при падении.", "t": "cond", "p": 2},
+    {"es": "Quiero que mis hijos [protejan] siempre a los más débiles.", "ru": "Хочу, чтобы мои дети всегда защищали слабых.", "t": "subj", "p": 5},
+    {"es": "Me gustaría que [protegieras] mejor tus contraseñas.", "ru": "Мне бы хотелось, чтобы ты лучше защищал свои пароли.", "t": "subjimp", "p": 1}
+  ],
+  "convertir": [
+    {"es": "Este club [está convirtiendo] a mi hija en una gran nadadora.", "ru": "Этот клуб делает из моей дочери отличную пловчиху.", "t": "prog", "p": 2},
+    {"es": "Este verano [has convertido] tu balcón en un pequeño jardín.", "ru": "Этим летом ты превратил свой балкон в маленький сад.", "t": "perf", "p": 1},
+    {"es": "Mis amigos [convirtieron] mi cumpleaños en una fiesta sorpresa.", "ru": "Друзья превратили мой день рождения в вечеринку-сюрприз.", "t": "indef", "p": 5},
+    {"es": "De niña, yo [convertía] las cajas de cartón en casitas.", "ru": "В детстве я превращала картонные коробки в домики.", "t": "imperf", "p": 0},
+    {"es": "El nuevo puente [convertirá] el pueblo en un destino turístico.", "ru": "Новый мост превратит деревню в популярное туристическое место.", "t": "fut", "p": 2},
+    {"es": "Raúl, [convierte] el documento en PDF antes de enviarlo.", "ru": "Рауль, сохрани документ в PDF перед отправкой.", "t": "imp", "p": 1},
+    {"es": "Si tuviéramos dinero, [convertiríamos] la casa del pueblo en un hotel rural.", "ru": "Если бы у нас были деньги, мы бы превратили дом в деревне в сельскую гостиницу.", "t": "cond", "p": 3},
+    {"es": "Ojalá alguien [convirtiera] este solar en un parque.", "ru": "Вот бы кто-нибудь превратил этот пустырь в парк.", "t": "subjimp", "p": 2}
+  ],
+  "divertirse": [
+    {"es": "Mi abuelo [se divierte] mucho con los nietos.", "ru": "Дедушке очень весело с внуками.", "t": "pres", "p": 2},
+    {"es": "Hoy [me he divertido] muchísimo en la clase de baile.", "ru": "Сегодня мне было очень весело на занятии по танцам.", "t": "perf", "p": 0},
+    {"es": "De niños, mis primos y yo [nos divertíamos] con cualquier cosa.", "ru": "В детстве нас с двоюродными братьями развлекала любая мелочь.", "t": "imperf", "p": 3},
+    {"es": "Ven a la fiesta, ya verás cómo [te divertirás].", "ru": "Приходи на вечеринку, вот увидишь, тебе будет весело.", "t": "fut", "p": 1},
+    {"es": "Mis padres [se divertirían] mucho en un concierto así.", "ru": "Моим родителям было бы очень весело на таком концерте.", "t": "cond", "p": 5},
+    {"es": "Quiero que mi hija [se divierta] en su cumpleaños.", "ru": "Хочу, чтобы моей дочке было весело на её дне рождения.", "t": "subj", "p": 2},
+    {"es": "Te llevé al parque para que [te divirtieras], no para que miraras el móvil.", "ru": "Я повёл тебя в парк, чтобы ты повеселился, а не сидел в телефоне.", "t": "subjimp", "p": 1}
+  ],
+  "alcanzar": [
+    {"es": "Mira, los ciclistas españoles [están alcanzando] al grupo de cabeza.", "ru": "Смотри, испанские велосипедисты догоняют лидирующую группу.", "t": "prog", "p": 5},
+    {"es": "Este año [has alcanzado] todos tus objetivos.", "ru": "В этом году ты достиг всех своих целей.", "t": "perf", "p": 1},
+    {"es": "Después de cinco horas, [alcancé] la cima de la montaña.", "ru": "Через пять часов я добрался до вершины горы.", "t": "indef", "p": 0},
+    {"es": "Según el pronóstico, mañana la temperatura [alcanzará] los cuarenta grados.", "ru": "По прогнозу, завтра температура достигнет сорока градусов.", "t": "fut", "p": 2},
+    {"es": "Corre, [alcanza] a Marta, que se ha olvidado las llaves.", "ru": "Беги, догони Марту, она забыла ключи.", "t": "imp", "p": 1},
+    {"es": "Ojalá [alcancemos] a los demás antes de llegar al refugio.", "ru": "Хоть бы нам догнать остальных до того, как дойдём до приюта.", "t": "subj", "p": 3},
+    {"es": "Si mi sueldo [alcanzara] para un piso más grande, nos mudaríamos.", "ru": "Если бы моей зарплаты хватало на квартиру побольше, мы бы переехали.", "t": "subjimp", "p": 2}
+  ],
+  "resolver": [
+    {"es": "Espera, [estoy resolviendo] un sudoku muy difícil.", "ru": "Подожди, я решаю очень сложное судоку.", "t": "prog", "p": 0},
+    {"es": "¿Ya [has resuelto] lo del banco?", "ru": "Ты уже решил вопрос с банком?", "t": "perf", "p": 1},
+    {"es": "En el colegio, Sofía [resolvía] los problemas de matemáticas más rápido que nadie.", "ru": "В школе София решала задачи по математике быстрее всех.", "t": "imperf", "p": 2},
+    {"es": "Andrés, [resuelve] el ejercicio tres en la pizarra.", "ru": "Андрес, реши третье упражнение на доске.", "t": "imp", "p": 1},
+    {"es": "Una conversación sincera [resolvería] el problema.", "ru": "Откровенный разговор решил бы проблему.", "t": "cond", "p": 2},
+    {"es": "Es mejor que los niños [resuelvan] sus peleas solos.", "ru": "Лучше, чтобы дети сами улаживали свои ссоры.", "t": "subj", "p": 5},
+    {"es": "Si [resolviéramos] este asunto hoy, podríamos irnos de vacaciones tranquilos.", "ru": "Если бы мы решили этот вопрос сегодня, то могли бы спокойно уехать в отпуск.", "t": "subjimp", "p": 3}
+  ],
+  "destruir": [
+    {"es": "Los incendios [destruyen] miles de hectáreas de bosque cada verano.", "ru": "Пожары каждое лето уничтожают тысячи гектаров леса.", "t": "pres", "p": 5},
+    {"es": "La tormenta de esta noche [ha destruido] el invernadero.", "ru": "Ночная буря разрушила теплицу.", "t": "perf", "p": 2},
+    {"es": "Sin querer, [destruí] el castillo de arena de mi sobrino.", "ru": "Я нечаянно разрушил песочный замок племянника.", "t": "indef", "p": 0},
+    {"es": "Ese perro [destruirá] el sofá si lo dejas solo.", "ru": "Эта собака разнесёт диван, если оставить её одну.", "t": "fut", "p": 2},
+    {"es": "Elena, [destruye] los papeles viejos con la trituradora.", "ru": "Елена, уничтожь старые бумаги в шредере.", "t": "imp", "p": 1},
+    {"es": "Si cortáramos estos árboles, [destruiríamos] el hogar de muchos pájaros.", "ru": "Если бы мы вырубили эти деревья, то оставили бы без дома многих птиц.", "t": "cond", "p": 3},
+    {"es": "Me daba miedo que mi hermano pequeño [destruyera] mi maqueta.", "ru": "Я боялся, что младший брат сломает мой макет.", "t": "subjimp", "p": 2}
+  ],
+  "producir": [
+    {"es": "Mis gallinas [están produciendo] más huevos que nunca.", "ru": "Мои куры сейчас несут больше яиц, чем когда-либо.", "t": "prog", "p": 5},
+    {"es": "El año pasado nuestro huerto [produjo] más tomates de los que podíamos comer.", "ru": "В прошлом году наш огород дал больше помидоров, чем мы могли съесть.", "t": "indef", "p": 2},
+    {"es": "En la granja de mis padres, [producíamos] nuestro propio queso.", "ru": "На ферме у родителей мы делали собственный сыр.", "t": "imperf", "p": 3},
+    {"es": "[Produzcamos] menos basura y reciclemos más.", "ru": "Давайте производить меньше мусора и больше перерабатывать.", "t": "imp", "p": 3},
+    {"es": "Con más lluvia, el campo [produciría] el doble.", "ru": "Если бы было больше дождей, поле давало бы вдвое больший урожай.", "t": "cond", "p": 2},
+    {"es": "Es posible que este medicamento le [produzca] sueño.", "ru": "Возможно, это лекарство будет вызывать у вас сонливость.", "t": "subj", "p": 2},
+    {"es": "La empresa quería que las fábricas [produjeran] más en verano.", "ru": "Компания хотела, чтобы заводы производили больше летом.", "t": "subjimp", "p": 5}
+  ],
+  "contener": [
+    {"es": "[Estoy conteniendo] las ganas de comerme otro trozo de tarta.", "ru": "Я изо всех сил сдерживаюсь, чтобы не съесть ещё кусок торта.", "t": "prog", "p": 0},
+    {"es": "Hoy Lucía [ha contenido] las lágrimas durante toda la despedida.", "ru": "Сегодня Лусия всё прощание сдерживала слёзы.", "t": "perf", "p": 2},
+    {"es": "Las cajas del desván [contenían] fotos antiguas de mis abuelos.", "ru": "В коробках на чердаке лежали старые фотографии бабушки с дедушкой.", "t": "imperf", "p": 5},
+    {"es": "El nuevo libro de texto [contendrá] más ejercicios.", "ru": "В новом учебнике будет больше упражнений.", "t": "fut", "p": 2},
+    {"es": "Andrés, [contén] la risa, que la profesora nos está mirando.", "ru": "Андрес, сдержи смех, учительница на нас смотрит.", "t": "imp", "p": 1},
+    {"es": "Este mes es mejor que [contengamos] los gastos.", "ru": "В этом месяце нам лучше сократить расходы.", "t": "subj", "p": 3},
+    {"es": "Ojalá el informe [contuviera] menos errores.", "ru": "Вот бы в отчёте было поменьше ошибок.", "t": "subjimp", "p": 2}
+  ],
+  "detener": [
+    {"es": "Mira, el guardia [está deteniendo] el tráfico para que pasen los niños.", "ru": "Смотри, регулировщик останавливает движение, чтобы пропустить детей.", "t": "prog", "p": 2},
+    {"es": "La lluvia no nos [ha detenido]: hemos salido a correr igual.", "ru": "Дождь нас не остановил: мы всё равно вышли на пробежку.", "t": "perf", "p": 2},
+    {"es": "Durante el viaje, mis amigos y yo [detuvimos] el coche varias veces para hacer fotos.", "ru": "Во время поездки мы с друзьями несколько раз останавливали машину, чтобы пофотографировать.", "t": "indef", "p": 3},
+    {"es": "Si quieres irte, yo no te [detendré].", "ru": "Если хочешь уйти, я не буду тебя удерживать.", "t": "fut", "p": 0},
+    {"es": "Señor conductor, [detenga] el autobús un momento, por favor.", "ru": "Водитель, остановите, пожалуйста, автобус на минутку.", "t": "imp", "p": 2},
+    {"es": "Una valla más alta [detendría] a los jabalíes.", "ru": "Забор повыше остановил бы кабанов.", "t": "cond", "p": 2},
+    {"es": "No dejes que la vergüenza te [detenga].", "ru": "Не позволяй стеснительности тебя останавливать.", "t": "subj", "p": 2}
+  ],
+  "sostener": [
+    {"es": "Mira, la niña [está sosteniendo] un globo enorme.", "ru": "Смотри, девочка держит огромный воздушный шарик.", "t": "prog", "p": 2},
+    {"es": "Yo [sostuve] la linterna mientras mi padre arreglaba el enchufe.", "ru": "Я держал фонарик, пока папа чинил розетку.", "t": "indef", "p": 0},
+    {"es": "Mis padres siempre [sostenían] que el dinero no da la felicidad.", "ru": "Мои родители всегда утверждали, что не в деньгах счастье.", "t": "imperf", "p": 5},
+    {"es": "Diego, [sostén] la puerta, que viene alguien con un carrito.", "ru": "Диего, придержи дверь, там кто-то идёт с коляской.", "t": "imp", "p": 1},
+    {"es": "Si me ayudaras, entre los dos [sostendríamos] el espejo sin problema.", "ru": "Если бы ты мне помог, вдвоём мы бы без труда удержали зеркало.", "t": "cond", "p": 3},
+    {"es": "Necesito que [sostengas] este cuadro mientras busco el martillo.", "ru": "Подержи, пожалуйста, эту картину, пока я ищу молоток.", "t": "subj", "p": 1},
+    {"es": "Le pedí a Marta que [sostuviera] el paraguas mientras yo buscaba las llaves.", "ru": "Я попросил Марту подержать зонт, пока я искал ключи.", "t": "subjimp", "p": 2}
+  ],
+  "cubrir": [
+    {"es": "Mira, la niebla [está cubriendo] todo el valle.", "ru": "Смотри, туман окутывает всю долину.", "t": "prog", "p": 2},
+    {"es": "El seguro [ha cubierto] la reparación del coche.", "ru": "Страховка покрыла ремонт машины.", "t": "perf", "p": 2},
+    {"es": "Cuando empezó a llover, [cubrí] la moto con una lona.", "ru": "Когда пошёл дождь, я накрыл мотоцикл брезентом.", "t": "indef", "p": 0},
+    {"es": "Antes, unas alfombras enormes [cubrían] el suelo del salón.", "ru": "Раньше пол в гостиной был застелен огромными коврами.", "t": "imperf", "p": 5},
+    {"es": "Tranquilo, nosotros [cubriremos] los gastos del viaje.", "ru": "Не волнуйся, расходы на поездку мы возьмём на себя.", "t": "fut", "p": 3},
+    {"es": "[Cubre] la olla con una tapa para que hierva antes.", "ru": "Накрой кастрюлю крышкой, чтобы быстрее закипело.", "t": "imp", "p": 1},
+    {"es": "Mi sueldo no [cubriría] los gastos de un piso en el centro.", "ru": "Моей зарплаты не хватило бы на расходы за квартиру в центре.", "t": "cond", "p": 2},
+    {"es": "Si las nubes no [cubrieran] el cielo, veríamos las estrellas.", "ru": "Если бы тучи не закрывали небо, мы бы видели звёзды.", "t": "subjimp", "p": 5}
+  ],
+  "valer": [
+    {"es": "Este curso me [ha valido] para encontrar trabajo.", "ru": "Этот курс помог мне найти работу.", "t": "perf", "p": 2},
+    {"es": "Hace diez años, estos pisos [valían] la mitad.", "ru": "Десять лет назад эти квартиры стоили вдвое дешевле.", "t": "imperf", "p": 5},
+    {"es": "Dentro de unos años, esta moneda [valdrá] mucho dinero.", "ru": "Через несколько лет эта монета будет стоить больших денег.", "t": "fut", "p": 2},
+    {"es": "No creo que este coche [valga] tanto dinero.", "ru": "Не думаю, что эта машина стоит таких денег.", "t": "subj", "p": 2},
+    {"es": "Mi jefe me hablaba como si yo no [valiera] para nada.", "ru": "Начальник говорил со мной так, будто я ни на что не гожусь.", "t": "subjimp", "p": 0}
+  ],
+  "maquillarse": [
+    {"es": "Las actrices [se maquillan] dos horas antes de la función.", "ru": "Актрисы гримируются за два часа до спектакля.", "t": "pres", "p": 5},
+    {"es": "Mis amigas y yo [nos hemos maquillado] juntas para el concierto de esta noche.", "ru": "Мы с подругами вместе накрасились к сегодняшнему концерту.", "t": "perf", "p": 3},
+    {"es": "Ayer Carmen [se maquilló] de gata para la fiesta de disfraces.", "ru": "Вчера Кармен загримировалась под кошку для костюмированной вечеринки.", "t": "indef", "p": 2},
+    {"es": "Mañana [me maquillaré] un poco para la entrevista.", "ru": "Завтра я немного накрашусь перед собеседованием.", "t": "fut", "p": 0},
+    {"es": "Elena, [maquíllate] en el coche, que llegamos tarde.", "ru": "Елена, накрасься в машине, мы опаздываем.", "t": "imp", "p": 1},
+    {"es": "¿[Te maquillarías] así para ir a trabajar?", "ru": "Ты бы так накрасилась, чтобы пойти на работу?", "t": "cond", "p": 1},
+    {"es": "El fotógrafo quiere que la modelo [se maquille] otra vez.", "ru": "Фотограф хочет, чтобы модель заново нанесла макияж.", "t": "subj", "p": 2},
+    {"es": "La profesora de teatro quería que [nos maquilláramos] solos.", "ru": "Учительница театра хотела, чтобы мы гримировались сами.", "t": "subjimp", "p": 3}
+  ],
+  "suspender": [
+    {"es": "Este curso mi hijo [está suspendiendo] casi todas las asignaturas.", "ru": "В этом учебном году мой сын заваливает почти все предметы.", "t": "prog", "p": 2},
+    {"es": "En junio [suspendieron] a la mitad de la clase en Química.", "ru": "В июне по химии завалили половину класса.", "t": "indef", "p": 5},
+    {"es": "En el colegio, mis amigos y yo nunca [suspendíamos] nada.", "ru": "В школе мы с друзьями никогда ничего не заваливали.", "t": "imperf", "p": 3},
+    {"es": "Si no estudias más, [suspenderás] Historia.", "ru": "Если не будешь больше заниматься, завалишь историю.", "t": "fut", "p": 1},
+    {"es": "Señora, [suspenda] el tratamiento si tiene fiebre.", "ru": "Сеньора, прекратите лечение, если поднимется температура.", "t": "imp", "p": 2},
+    {"es": "¿Tú [suspenderías] a un alumno por una sola falta de ortografía?", "ru": "Ты бы завалил ученика из-за одной-единственной орфографической ошибки?", "t": "cond", "p": 1},
+    {"es": "No creo que el profesor [suspenda] a nadie este año.", "ru": "Не думаю, что преподаватель кого-нибудь завалит в этом году.", "t": "subj", "p": 2},
+    {"es": "Si yo [suspendiera] este examen, tendría que repetir curso.", "ru": "Если бы я провалил этот экзамен, мне пришлось бы остаться на второй год.", "t": "subjimp", "p": 0}
+  ]
+}

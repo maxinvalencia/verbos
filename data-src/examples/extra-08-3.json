@@ -1,0 +1,144 @@
+{
+  "entregar": [
+    {"es": "En este momento [estamos entregando] los premios a los ganadores.", "ru": "Сейчас мы вручаем призы победителям.", "t": "prog", "p": 3},
+    {"es": "Ayer [entregué] el proyecto final a mi tutor.", "ru": "Вчера я сдал итоговый проект научному руководителю.", "t": "indef", "p": 0},
+    {"es": "En el instituto, ¿siempre [entregabas] los deberes a tiempo?", "ru": "В школе ты всегда сдавал домашние задания вовремя?", "t": "imperf", "p": 1},
+    {"es": "Mañana nos [entregarán] las llaves del piso nuevo.", "ru": "Завтра нам отдадут ключи от новой квартиры.", "t": "fut", "p": 5},
+    {"es": "Señora, [entregue] este formulario en la recepción, por favor.", "ru": "Сеньора, сдайте, пожалуйста, эту анкету в регистратуру.", "t": "imp", "p": 2},
+    {"es": "Sin la furgoneta, no [entregaríamos] los pedidos a tiempo.", "ru": "Без фургона мы бы не успевали вовремя доставлять заказы.", "t": "cond", "p": 3},
+    {"es": "Le dije al mensajero que [entregara] el paquete al portero.", "ru": "Я сказал курьеру, чтобы он передал посылку консьержу.", "t": "subjimp", "p": 2}
+  ],
+  "apagar": [
+    {"es": "Papá [está apagando] las luces del jardín.", "ru": "Папа выключает свет в саду.", "t": "prog", "p": 2},
+    {"es": "¿[Has apagado] el horno antes de salir?", "ru": "Ты выключил духовку перед выходом?", "t": "perf", "p": 1},
+    {"es": "De niños, [apagábamos] la tele cuando oíamos llegar a papá.", "ru": "В детстве мы выключали телевизор, как только слышали, что идёт папа.", "t": "imperf", "p": 3},
+    {"es": "Tranquila, yo [apagaré] todo antes de irme.", "ru": "Не волнуйся, я всё выключу перед уходом.", "t": "fut", "p": 0},
+    {"es": "Señoras y señores, por favor, [apaguen] los móviles durante la función.", "ru": "Дамы и господа, пожалуйста, выключите мобильные телефоны на время спектакля.", "t": "imp", "p": 5},
+    {"es": "¿[Apagarías] la radio? Me duele la cabeza.", "ru": "Ты не мог бы выключить радио? У меня болит голова.", "t": "cond", "p": 1},
+    {"es": "Es importante que [apaguemos] la calefacción al salir de casa.", "ru": "Важно, чтобы мы выключали отопление, когда уходим из дома.", "t": "subj", "p": 3},
+    {"es": "Le pedí a mi hermano que [apagara] la música, pero no me hizo caso.", "ru": "Я попросил брата выключить музыку, но он меня не послушал.", "t": "subjimp", "p": 2}
+  ],
+  "encender": [
+    {"es": "Mira, ya [están encendiendo] las luces de Navidad en la calle.", "ru": "Смотри, на улице уже зажигают рождественскую иллюминацию.", "t": "prog", "p": 5},
+    {"es": "¿Por qué [has encendido] el aire acondicionado? Hace fresco.", "ru": "Зачем ты включил кондиционер? Прохладно же.", "t": "perf", "p": 1},
+    {"es": "Al llegar a casa, Sofía [encendió] el ordenador y se puso a trabajar.", "ru": "Придя домой, София включила компьютер и села работать.", "t": "indef", "p": 2},
+    {"es": "Cuando lleguéis, yo [encenderé] la barbacoa.", "ru": "Когда вы приедете, я разожгу гриль.", "t": "fut", "p": 0},
+    {"es": "Javier, [enciende] la luz, que no veo nada.", "ru": "Хавьер, включи свет, я ничего не вижу.", "t": "imp", "p": 1},
+    {"es": "No quiero que los niños [enciendan] el horno solos.", "ru": "Я не хочу, чтобы дети сами включали духовку.", "t": "subj", "p": 5},
+    {"es": "Nos pidieron que no [encendiéramos] fuego en el bosque.", "ru": "Нас попросили не разводить костёр в лесу.", "t": "subjimp", "p": 3}
+  ],
+  "despedirse": [
+    {"es": "[Nos estamos despidiendo] de los invitados; enseguida vamos.", "ru": "Мы прощаемся с гостями, сейчас подойдём.", "t": "prog", "p": 3},
+    {"es": "Anoche Carmen [se despidió] de nosotros con lágrimas en los ojos.", "ru": "Вчера вечером Кармен попрощалась с нами со слезами на глазах.", "t": "indef", "p": 2},
+    {"es": "Antes los vecinos [se despedían] en la puerta durante horas.", "ru": "Раньше соседи часами прощались у дверей.", "t": "imperf", "p": 5},
+    {"es": "Mañana [me despediré] de mis alumnos: me jubilo.", "ru": "Завтра я попрощаюсь со своими учениками: я выхожу на пенсию.", "t": "fut", "p": 0},
+    {"es": "Hugo, [despídete] de tus amigos, que nos vamos.", "ru": "Уго, попрощайся с друзьями, мы уходим.", "t": "imp", "p": 1},
+    {"es": "Yo que tú [me despediría] del jefe antes de irte.", "ru": "На твоём месте я бы попрощался с начальником перед уходом.", "t": "cond", "p": 0},
+    {"es": "Antes de que [te despidas], dame tu número de teléfono.", "ru": "Прежде чем прощаться, дай мне свой номер телефона.", "t": "subj", "p": 1},
+    {"es": "Me dio pena que mis amigos [se despidieran] tan rápido.", "ru": "Мне было грустно, что друзья так быстро попрощались.", "t": "subjimp", "p": 5}
+  ],
+  "casarse": [
+    {"es": "¿Sabes que Andrés [se está casando] ahora mismo en Sevilla?", "ru": "Ты знаешь, что Андрес прямо сейчас женится в Севилье?", "t": "prog", "p": 2},
+    {"es": "Este año [se han casado] tres compañeros de mi oficina.", "ru": "В этом году трое моих коллег вступили в брак.", "t": "perf", "p": 5},
+    {"es": "Mi marido y yo [nos casamos] en 2015 en una playa de Cádiz.", "ru": "Мы с мужем поженились в 2015 году на пляже в Кадисе.", "t": "indef", "p": 3},
+    {"es": "Mientras mis padres [se casaban], empezó a llover.", "ru": "Когда мои родители расписывались, пошёл дождь.", "t": "imperf", "p": 5},
+    {"es": "Si encuentro a la persona adecuada, [me casaré].", "ru": "Если встречу подходящего человека, я женюсь.", "t": "fut", "p": 0},
+    {"es": "¿[Te casarías] con alguien a quien conoces desde hace un mes?", "ru": "Ты бы вышла замуж за человека, которого знаешь всего месяц?", "t": "cond", "p": 1},
+    {"es": "Mis padres quieren que [nos casemos] en el pueblo.", "ru": "Мои родители хотят, чтобы мы поженились в деревне.", "t": "subj", "p": 3},
+    {"es": "Mi abuela quería que yo [me casara] antes de los treinta.", "ru": "Бабушка хотела, чтобы я вышла замуж до тридцати.", "t": "subjimp", "p": 0}
+  ],
+  "preocuparse": [
+    {"es": "[Me estoy preocupando]: Diego no contesta al teléfono.", "ru": "Я начинаю волноваться: Диего не берёт трубку.", "t": "prog", "p": 0},
+    {"es": "Perdona, ¿[te has preocupado]? Es que me he quedado sin batería.", "ru": "Прости, ты волновался? У меня просто сел телефон.", "t": "perf", "p": 1},
+    {"es": "De jóvenes, no [nos preocupábamos] por el dinero.", "ru": "В молодости мы не беспокоились о деньгах.", "t": "imperf", "p": 3},
+    {"es": "Si no llamas, tus padres [se preocuparán].", "ru": "Если не позвонишь, твои родители будут волноваться.", "t": "fut", "p": 5},
+    {"es": "[Preocúpate] por tu salud, no por el trabajo.", "ru": "Беспокойся лучше о своём здоровье, а не о работе.", "t": "imp", "p": 1},
+    {"es": "Cualquier madre [se preocuparía] en esta situación.", "ru": "Любая мать волновалась бы в такой ситуации.", "t": "cond", "p": 2},
+    {"es": "Es mejor que no [nos preocupemos] antes de tiempo.", "ru": "Лучше нам не волноваться раньше времени.", "t": "subj", "p": 3}
+  ],
+  "enamorarse": [
+    {"es": "Creo que [me estoy enamorando] de mi compañera de piso.", "ru": "Кажется, я влюбляюсь в свою соседку по квартире.", "t": "prog", "p": 0},
+    {"es": "Este verano mi hermana [se ha enamorado] de un chico italiano.", "ru": "Этим летом моя сестра влюбилась в итальянца.", "t": "perf", "p": 2},
+    {"es": "Nosotros [nos enamoramos] en un viaje a Lisboa hace diez años.", "ru": "Мы влюбились друг в друга во время поездки в Лиссабон десять лет назад.", "t": "indef", "p": 3},
+    {"es": "Cuando conozcas Granada, [te enamorarás] de la ciudad.", "ru": "Когда побываешь в Гранаде, ты влюбишься в этот город.", "t": "fut", "p": 1},
+    {"es": "Visite Cantabria y [enamórese] de sus paisajes.", "ru": "Посетите Кантабрию и влюбитесь в её пейзажи.", "t": "imp", "p": 2},
+    {"es": "Yo nunca [me enamoraría] de alguien sin sentido del humor.", "ru": "Я бы никогда не влюбилась в человека без чувства юмора.", "t": "cond", "p": 0},
+    {"es": "Ojalá mis padres [se enamoren] de esta casa como yo.", "ru": "Вот бы мои родители влюбились в этот дом так же, как я.", "t": "subj", "p": 5},
+    {"es": "Nadie esperaba que Raúl [se enamorara] tan rápido.", "ru": "Никто не ожидал, что Рауль так быстро влюбится.", "t": "subjimp", "p": 2}
+  ],
+  "equivocarse": [
+    {"es": "Los niños [se están equivocando] de autobús, ¡avísales!", "ru": "Дети садятся не в тот автобус, предупреди их!", "t": "prog", "p": 5},
+    {"es": "Ayer [me equivoqué] de número y llamé a un desconocido.", "ru": "Вчера я ошибся номером и позвонил незнакомому человеку.", "t": "indef", "p": 0},
+    {"es": "Mi profesor de piano nunca [se equivocaba].", "ru": "Мой учитель фортепиано никогда не ошибался.", "t": "imperf", "p": 2},
+    {"es": "Seguro que [me equivocaré] en el discurso: estoy muy nervioso.", "ru": "Наверняка я ошибусь во время речи: я очень нервничаю.", "t": "fut", "p": 0},
+    {"es": "Lucía, no tengas miedo: [equivócate] y aprende de tus errores.", "ru": "Лусия, не бойся: ошибайся и учись на своих ошибках.", "t": "imp", "p": 1},
+    {"es": "Mis padres nunca [se equivocarían] con una fecha tan importante.", "ru": "Мои родители никогда бы не ошиблись с такой важной датой.", "t": "cond", "p": 5},
+    {"es": "Revisemos la cuenta otra vez para que no [nos equivoquemos].", "ru": "Давай ещё раз проверим счёт, чтобы не ошибиться.", "t": "subj", "p": 3},
+    {"es": "Me sorprendió que tú [te equivocaras] en algo tan fácil.", "ru": "Меня удивило, что ты ошибся в таком простом деле.", "t": "subjimp", "p": 1}
+  ],
+  "acordarse": [
+    {"es": "Viendo estas fotos, [me estoy acordando] de nuestro viaje a Roma.", "ru": "Глядя на эти фотографии, я вспоминаю нашу поездку в Рим.", "t": "prog", "p": 0},
+    {"es": "Hoy los niños [se han acordado] de regar las plantas solos.", "ru": "Сегодня дети сами вспомнили, что нужно полить цветы.", "t": "perf", "p": 5},
+    {"es": "Antes [nos acordábamos] de todos los números de teléfono.", "ru": "Раньше мы помнили наизусть все номера телефонов.", "t": "imperf", "p": 3},
+    {"es": "Dentro de unos años [te acordarás] de este día con cariño.", "ru": "Через несколько лет ты будешь с нежностью вспоминать этот день.", "t": "fut", "p": 1},
+    {"es": "Señora, [acuérdese] de tomar la pastilla después de comer.", "ru": "Сеньора, не забудьте принять таблетку после еды.", "t": "imp", "p": 2},
+    {"es": "Sin la agenda, mi jefe no [se acordaría] de nada.", "ru": "Без ежедневника мой начальник ничего бы не помнил.", "t": "cond", "p": 2},
+    {"es": "Ojalá los invitados [se acuerden] de traer bebidas.", "ru": "Надеюсь, гости не забудут принести напитки.", "t": "subj", "p": 5},
+    {"es": "Mamá me llamó para que [me acordara] de la cita con el dentista.", "ru": "Мама позвонила мне, чтобы я не забыл о записи к стоматологу.", "t": "subjimp", "p": 0}
+  ],
+  "quejarse": [
+    {"es": "Mi abuela [se está quejando] otra vez del frío.", "ru": "Бабушка опять жалуется на холод.", "t": "prog", "p": 2},
+    {"es": "Hoy [me he quejado] en el restaurante porque la sopa estaba fría.", "ru": "Сегодня я пожаловался в ресторане, потому что суп был холодным.", "t": "perf", "p": 0},
+    {"es": "El verano pasado los clientes [se quejaron] del aire acondicionado.", "ru": "Прошлым летом клиенты жаловались на кондиционер.", "t": "indef", "p": 5},
+    {"es": "Si el profesor te pone mala nota sin motivo, [quéjate].", "ru": "Если преподаватель без причины поставит тебе плохую оценку — пожалуйся.", "t": "imp", "p": 1},
+    {"es": "Nosotros no [nos quejaríamos] si el piso fuera más barato.", "ru": "Мы бы не жаловались, если бы квартира была дешевле.", "t": "cond", "p": 3},
+    {"es": "Es normal que tu hermano [se queje]: trabaja demasiado.", "ru": "Неудивительно, что твой брат жалуется: он слишком много работает.", "t": "subj", "p": 2},
+    {"es": "Me molestó que mis compañeros [se quejaran] tanto del viaje.", "ru": "Меня раздражало, что мои коллеги так много жаловались на поездку.", "t": "subjimp", "p": 5}
+  ],
+  "reírse": [
+    {"es": "¿De qué [te estás riendo]? ¡Cuéntamelo!", "ru": "Над чем ты смеёшься? Расскажи мне!", "t": "prog", "p": 1},
+    {"es": "En el cumpleaños de Marta, los niños [se rieron] muchísimo con el payaso.", "ru": "На дне рождения Марты дети очень смеялись над клоуном.", "t": "indef", "p": 5},
+    {"es": "De pequeña, yo [me reía] de todo.", "ru": "В детстве я смеялась надо всем.", "t": "imperf", "p": 0},
+    {"es": "Cuéntale el chiste a tu padre; seguro que [se reirá].", "ru": "Расскажи этот анекдот папе — он точно посмеётся.", "t": "fut", "p": 2},
+    {"es": "[Ríase] usted si quiere, pero esta historia es verdad.", "ru": "Можете смеяться, но эта история правдивая.", "t": "imp", "p": 2},
+    {"es": "Yo que tú no [me reiría] de su acento.", "ru": "На твоём месте я бы не смеялся над его акцентом.", "t": "cond", "p": 0},
+    {"es": "Fue raro que el público [se riera] en la escena más triste.", "ru": "Было странно, что зрители смеялись в самой грустной сцене.", "t": "subjimp", "p": 2}
+  ],
+  "sonreír": [
+    {"es": "Cuando escucho esa canción, siempre [sonrío].", "ru": "Когда я слышу эту песню, я всегда улыбаюсь.", "t": "pres", "p": 0},
+    {"es": "¡Por fin la suerte nos [ha sonreído]!", "ru": "Наконец-то удача нам улыбнулась!", "t": "perf", "p": 2},
+    {"es": "Al vernos, los niños [sonrieron] y nos saludaron.", "ru": "Увидев нас, дети улыбнулись и помахали нам.", "t": "indef", "p": 5},
+    {"es": "En las fotos antiguas, nunca [sonreíamos].", "ru": "На старых фотографиях мы никогда не улыбались.", "t": "imperf", "p": 3},
+    {"es": "Cuando veas el regalo, [sonreirás], ya verás.", "ru": "Когда увидишь подарок, ты улыбнёшься, вот увидишь.", "t": "fut", "p": 1},
+    {"es": "Yo [sonreiría] más si no tuviera tanto trabajo.", "ru": "Я бы чаще улыбался, если бы у меня было меньше работы.", "t": "cond", "p": 0},
+    {"es": "Haz una tontería para que el bebé [sonría].", "ru": "Сделай что-нибудь смешное, чтобы малыш улыбнулся.", "t": "subj", "p": 2},
+    {"es": "El fotógrafo pidió que todos [sonrieran] a la vez.", "ru": "Фотограф попросил, чтобы все улыбнулись одновременно.", "t": "subjimp", "p": 5}
+  ],
+  "probar": [
+    {"es": "Mi padre [está probando] la cafetera que le regalamos.", "ru": "Папа испытывает кофеварку, которую мы ему подарили.", "t": "prog", "p": 2},
+    {"es": "¿Alguna vez [has probado] el gazpacho?", "ru": "Ты когда-нибудь пробовал гаспачо?", "t": "perf", "p": 1},
+    {"es": "De niños, [probábamos] todos los dulces de la pastelería del barrio.", "ru": "В детстве мы пробовали все сладости в кондитерской нашего района.", "t": "imperf", "p": 3},
+    {"es": "La próxima vez [probaré] el pescado, que tiene buena pinta.", "ru": "В следующий раз попробую рыбу, она выглядит аппетитно.", "t": "fut", "p": 0},
+    {"es": "Señora, [pruebe] este queso, es de la zona.", "ru": "Сеньора, попробуйте этот сыр, он местный.", "t": "imp", "p": 2},
+    {"es": "Quiero que mis amigos [prueben] la comida de mi madre.", "ru": "Я хочу, чтобы мои друзья попробовали, как готовит моя мама.", "t": "subj", "p": 5},
+    {"es": "Te dije que [probaras] el coche antes de comprarlo.", "ru": "Я же говорил тебе опробовать машину перед покупкой.", "t": "subjimp", "p": 1}
+  ],
+  "volar": [
+    {"es": "Ahora mismo [estamos volando] sobre los Pirineos.", "ru": "Сейчас мы пролетаем над Пиренеями.", "t": "prog", "p": 3},
+    {"es": "Esta semana [has volado] tres veces, ¿no estás cansado?", "ru": "На этой неделе ты летал три раза — не устал?", "t": "perf", "p": 1},
+    {"es": "El mes pasado [volé] a Buenos Aires por trabajo.", "ru": "В прошлом месяце я летал в Буэнос-Айрес по работе.", "t": "indef", "p": 0},
+    {"es": "Mañana mis padres [volarán] a Tenerife.", "ru": "Завтра мои родители полетят на Тенерифе.", "t": "fut", "p": 5},
+    {"es": "[Vuele] con nuestra compañía y ahorre en todos sus viajes.", "ru": "Летайте с нашей авиакомпанией и экономьте на всех поездках.", "t": "imp", "p": 2},
+    {"es": "Si fuera más barato, [volaríamos] en primera clase.", "ru": "Если бы было дешевле, мы бы летали первым классом.", "t": "cond", "p": 3},
+    {"es": "No me gusta que [vueles] con este tiempo.", "ru": "Мне не нравится, что ты летишь в такую погоду.", "t": "subj", "p": 1}
+  ],
+  "soñar": [
+    {"es": "¡No me lo creo! ¿[Estoy soñando]?", "ru": "Не могу поверить! Я что, сплю?", "t": "prog", "p": 0},
+    {"es": "Anoche mi hija [soñó] que volaba.", "ru": "Сегодня ночью моей дочери приснилось, что она летает.", "t": "indef", "p": 2},
+    {"es": "De jóvenes, mis abuelos [soñaban] con conocer el mar.", "ru": "В молодости мои бабушка с дедушкой мечтали увидеть море.", "t": "imperf", "p": 5},
+    {"es": "[Sueña] a lo grande y trabaja duro.", "ru": "Мечтай по-крупному и усердно трудись.", "t": "imp", "p": 1},
+    {"es": "Con este calor, cualquiera [soñaría] con una piscina.", "ru": "В такую жару любой мечтал бы о бассейне.", "t": "cond", "p": 2},
+    {"es": "Buenas noches, cariño, que [sueñes] bonito.", "ru": "Спокойной ночи, милый, пусть тебе приснится что-нибудь хорошее.", "t": "subj", "p": 1},
+    {"es": "Nuestro maestro nos animaba a que [soñáramos] sin miedo.", "ru": "Наш учитель призывал нас мечтать без страха.", "t": "subjimp", "p": 3}
+  ]
+}

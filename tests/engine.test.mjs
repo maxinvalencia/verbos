@@ -99,8 +99,7 @@ test('tener / hacer / decir / venir / poner / salir / poder / querer', () => {
   eq('querer', 'indef', ['quise', 'quisiste', 'quiso', 'quisimos', 'quisisteis', 'quisieron']);
   eq('querer', 'fut', ['querré', 'querrás', 'querrá', 'querremos', 'querréis', 'querrán']);
   eq('valer', 'pres', ['valgo', 'vales', 'vale', 'valemos', 'valéis', 'valen']);
-  has('valer', 'imp', 1, 'val');
-  has('valer', 'imp', 1, 'vale');
+  assert.equal(conjugate('valer').T.imp[1], null, 'императив valer в речи не используется (noimp)');
   eq('andar', 'indef', ['anduve', 'anduviste', 'anduvo', 'anduvimos', 'anduvisteis', 'anduvieron']);
   eq('traer', 'indef', ['traje', 'trajiste', 'trajo', 'trajimos', 'trajisteis', 'trajeron']);
   eq('traer', 'subj', ['traiga', 'traigas', 'traiga', 'traigamos', 'traigáis', 'traigan']);

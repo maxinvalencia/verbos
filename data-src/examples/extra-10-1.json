@@ -1,0 +1,141 @@
+{
+  "parar": [
+    {"es": "Mira, los coches [están parando] para dejar pasar a la ambulancia.", "ru": "Смотри, машины останавливаются, чтобы пропустить скорую.", "t": "prog", "p": 5},
+    {"es": "Hoy no [he parado] ni un minuto en todo el día, estoy agotada.", "ru": "Сегодня я весь день ни на минуту не останавливалась, совсем без сил.", "t": "perf", "p": 0},
+    {"es": "Antes el tren [paraba] en nuestro pueblo, pero ya no.", "ru": "Раньше поезд останавливался в нашей деревне, а теперь нет.", "t": "imperf", "p": 2},
+    {"es": "Tranquilo, nosotros [pararemos] a comer a mitad de camino.", "ru": "Не волнуйся, мы остановимся пообедать на полпути.", "t": "fut", "p": 3},
+    {"es": "Javier, [para] el coche, que tengo que bajar.", "ru": "Хавьер, останови машину, мне нужно выйти.", "t": "imp", "p": 1},
+    {"es": "Yo que tú [pararía] en la próxima gasolinera.", "ru": "Я бы на твоём месте остановился на следующей заправке.", "t": "cond", "p": 0},
+    {"es": "Ojalá [pare] de llover antes del partido.", "ru": "Хоть бы дождь перестал до начала матча.", "t": "subj", "p": 2},
+    {"es": "Si nosotros [paráramos] cada hora, llegaríamos de noche.", "ru": "Если бы мы останавливались каждый час, то приехали бы только ночью.", "t": "subjimp", "p": 3}
+  ],
+  "saltar": [
+    {"es": "Mira, los niños [están saltando] en la cama elástica.", "ru": "Смотри, дети прыгают на батуте.", "t": "prog", "p": 5},
+    {"es": "¿Alguna vez [has saltado] desde un trampolín de diez metros?", "ru": "Ты когда-нибудь прыгал с десятиметровой вышки?", "t": "perf", "p": 1},
+    {"es": "Anoche el gato [saltó] a la mesa y tiró un vaso.", "ru": "Вчера вечером кот запрыгнул на стол и опрокинул стакан.", "t": "indef", "p": 2},
+    {"es": "Venga, Raúl, [salta] al agua, que no está fría.", "ru": "Давай, Рауль, прыгай в воду, она не холодная.", "t": "imp", "p": 1},
+    {"es": "Mis hijos [saltarían] en la cama todo el día si los dejara.", "ru": "Мои дети прыгали бы на кровати целый день, если бы я им разрешала.", "t": "cond", "p": 5},
+    {"es": "No quiero que el perro [salte] al sofá con las patas sucias.", "ru": "Не хочу, чтобы собака запрыгивала на диван с грязными лапами.", "t": "subj", "p": 2},
+    {"es": "La profesora de gimnasia nos pidió que [saltáramos] más alto.", "ru": "Учительница физкультуры попросила нас прыгать выше.", "t": "subjimp", "p": 3}
+  ],
+  "odiar": [
+    {"es": "Llevo cien páginas y, la verdad, [estoy odiando] este libro.", "ru": "Я прочитал уже сто страниц и, честно говоря, просто ненавижу эту книгу.", "t": "prog", "p": 0},
+    {"es": "Lucía [odió] cada minuto de aquel viaje en barco.", "ru": "Лусия ненавидела каждую минуту той поездки на корабле.", "t": "indef", "p": 2},
+    {"es": "De pequeños, mis hermanos y yo [odiábamos] ir al dentista.", "ru": "В детстве мы с братьями ненавидели ходить к зубному.", "t": "imperf", "p": 3},
+    {"es": "Los niños [odiarán] este viaje: son seis horas en coche.", "ru": "Дети возненавидят эту поездку: шесть часов в машине.", "t": "fut", "p": 5},
+    {"es": "Yo que tú no aceptaría ese trabajo: [odiarías] los horarios.", "ru": "На твоём месте я бы не согласился на эту работу: ты бы возненавидел такой график.", "t": "cond", "p": 1},
+    {"es": "Marta me habló como si yo la [odiara].", "ru": "Марта говорила со мной так, будто я её ненавижу.", "t": "subjimp", "p": 0}
+  ],
+  "amar": [
+    {"es": "¿Alguna vez [has amado] a alguien de verdad?", "ru": "Ты когда-нибудь по-настоящему кого-нибудь любил?", "t": "perf", "p": 1},
+    {"es": "Mi abuelo [amó] a mi abuela toda su vida.", "ru": "Мой дедушка любил бабушку всю свою жизнь.", "t": "indef", "p": 2},
+    {"es": "Tu padre y yo nos [amábamos] mucho, pero éramos demasiado jóvenes.", "ru": "Мы с твоим отцом очень любили друг друга, но были слишком молоды.", "t": "imperf", "p": 3},
+    {"es": "Te [amaré] siempre, pase lo que pase.", "ru": "Я буду любить тебя всегда, что бы ни случилось.", "t": "fut", "p": 0},
+    {"es": "Hijo, [ama] tu trabajo y nunca te parecerá pesado.", "ru": "Сынок, люби свою работу, и она никогда не будет тебе в тягость.", "t": "imp", "p": 1},
+    {"es": "Quiero que mis hijos [amen] la naturaleza como yo.", "ru": "Я хочу, чтобы мои дети любили природу так же, как я.", "t": "subj", "p": 5},
+    {"es": "Ojalá alguien me [amara] así.", "ru": "Вот бы кто-нибудь любил меня так.", "t": "subjimp", "p": 2}
+  ],
+  "besar": [
+    {"es": "Mira qué tierno: el niño [está besando] a su hermanita.", "ru": "Посмотри, как мило: малыш целует сестрёнку.", "t": "prog", "p": 2},
+    {"es": "¿[Has besado] alguna vez a alguien bajo la lluvia?", "ru": "Ты когда-нибудь целовался под дождём?", "t": "perf", "p": 1},
+    {"es": "De pequeña, yo [besaba] a mi gato todas las noches.", "ru": "В детстве я каждый вечер целовала своего кота.", "t": "imperf", "p": 0},
+    {"es": "Si ganan la final, los jugadores [besarán] la copa.", "ru": "Если игроки выиграют финал, они поцелуют кубок.", "t": "fut", "p": 5},
+    {"es": "¿Tú [besarías] a alguien en la primera cita?", "ru": "Ты бы поцеловала кого-нибудь на первом свидании?", "t": "cond", "p": 1},
+    {"es": "Mi hija no quiere que la [besemos] delante de sus amigas.", "ru": "Дочь не хочет, чтобы мы целовали её при подругах.", "t": "subj", "p": 3},
+    {"es": "Ojalá Diego me [besara] esta noche en el baile.", "ru": "Вот бы Диего поцеловал меня сегодня на танцах.", "t": "subjimp", "p": 2}
+  ],
+  "sonar": [
+    {"es": "Cuando hablo en inglés, [sueno] como un robot.", "ru": "Когда я говорю по-английски, я звучу как робот.", "t": "pres", "p": 0},
+    {"es": "Esta mañana el despertador no [ha sonado] y he llegado tarde.", "ru": "Сегодня утром не прозвенел будильник, и я опоздал.", "t": "perf", "p": 2},
+    {"es": "Anoche [sonó] el teléfono a las tres de la madrugada.", "ru": "Вчера ночью, в три часа, зазвонил телефон.", "t": "indef", "p": 2},
+    {"es": "Con este micrófono [sonarás] mucho mejor en las reuniones.", "ru": "С этим микрофоном ты будешь звучать на совещаниях гораздо лучше.", "t": "fut", "p": 1},
+    {"es": "Estas canciones [sonarían] mejor con una guitarra.", "ru": "Эти песни звучали бы лучше с гитарой.", "t": "cond", "p": 5},
+    {"es": "Pon el móvil en silencio para que no [suene] durante la película.", "ru": "Поставь телефон на беззвучный, чтобы он не зазвонил во время фильма.", "t": "subj", "p": 2}
+  ],
+  "perdonar": [
+    {"es": "Últimamente le [estás perdonando] todo a tu hijo.", "ru": "В последнее время ты прощаешь сыну всё подряд.", "t": "prog", "p": 1},
+    {"es": "Al final, Elena [perdonó] a su hermana.", "ru": "В конце концов Елена простила сестру.", "t": "indef", "p": 2},
+    {"es": "De niños, mi hermano y yo siempre nos [perdonábamos] después de pelear.", "ru": "В детстве мы с братом всегда прощали друг друга после ссор.", "t": "imperf", "p": 3},
+    {"es": "[Perdona], Marta, no quería molestarte.", "ru": "Прости, Марта, я не хотел тебя беспокоить.", "t": "imp", "p": 1},
+    {"es": "Yo no le [perdonaría] una mentira así.", "ru": "Я бы не простил ему такую ложь.", "t": "cond", "p": 0},
+    {"es": "Espero que tu novia te [perdone] por olvidar su cumpleaños.", "ru": "Надеюсь, девушка простит тебя за то, что ты забыл про её день рождения.", "t": "subj", "p": 2},
+    {"es": "Les pedí a mis vecinos que me [perdonaran] por el ruido.", "ru": "Я попросил соседей простить меня за шум.", "t": "subjimp", "p": 5}
+  ],
+  "charlar": [
+    {"es": "Los domingos [charlo] con mi abuela por videollamada.", "ru": "По воскресеньям я болтаю с бабушкой по видеосвязи.", "t": "pres", "p": 0},
+    {"es": "Esta tarde Elena [ha charlado] un rato con la nueva vecina.", "ru": "Сегодня днём Елена немного поболтала с новой соседкой.", "t": "perf", "p": 2},
+    {"es": "¿Con quién [charlabas] cuando llegué?", "ru": "С кем ты болтал, когда я пришёл?", "t": "imperf", "p": 1},
+    {"es": "Ahora no puedo, pero mañana tú y yo [charlaremos] con calma.", "ru": "Сейчас не могу, но завтра мы с тобой спокойно поболтаем.", "t": "fut", "p": 3},
+    {"es": "Sofía, [charla] un poco con tu primo, que está solo.", "ru": "София, поболтай немного с двоюродным братом, а то он сидит один.", "t": "imp", "p": 1},
+    {"es": "Yo [charlaría] contigo toda la noche, pero mañana trabajo.", "ru": "Я бы болтал с тобой всю ночь, но завтра на работу.", "t": "cond", "p": 0},
+    {"es": "La profesora les pidió a los alumnos que no [charlaran] en clase.", "ru": "Учительница попросила учеников не болтать на уроке.", "t": "subjimp", "p": 5}
+  ],
+  "pronunciar": [
+    {"es": "Creo que [estoy pronunciando] mal tu apellido, ¿no?", "ru": "Кажется, я неправильно произношу твою фамилию, да?", "t": "prog", "p": 0},
+    {"es": "El alcalde todavía no [ha pronunciado] su discurso.", "ru": "Мэр ещё не произнёс свою речь.", "t": "perf", "p": 2},
+    {"es": "Ayer [pronuncié] mal el nombre de un cliente y me dio mucha vergüenza.", "ru": "Вчера я неправильно произнёс имя клиента, и мне было очень стыдно.", "t": "indef", "p": 0},
+    {"es": "En la boda, mi hermano y yo [pronunciaremos] unas palabras.", "ru": "На свадьбе мы с братом скажем несколько слов.", "t": "fut", "p": 3},
+    {"es": "Señor, [pronuncie] su nombre más despacio, por favor.", "ru": "Сеньор, произнесите, пожалуйста, своё имя помедленнее.", "t": "imp", "p": 2},
+    {"es": "¿Cómo [pronunciarías] tú esta palabra?", "ru": "А ты бы как произнёс это слово?", "t": "cond", "p": 1},
+    {"es": "Es importante que los niños [pronuncien] bien desde pequeños.", "ru": "Важно, чтобы дети с малых лет правильно произносили слова.", "t": "subj", "p": 5},
+    {"es": "La profesora me pidió que [pronunciara] la palabra otra vez.", "ru": "Учительница попросила меня ещё раз произнести это слово.", "t": "subjimp", "p": 0}
+  ],
+  "copiar": [
+    {"es": "¡Profe, Raúl [está copiando] del compañero!", "ru": "Учитель, Рауль списывает у соседа!", "t": "prog", "p": 2},
+    {"es": "Ayer mi hermana y yo [copiamos] las recetas de la abuela en un cuaderno.", "ru": "Вчера мы с сестрой переписали бабушкины рецепты в тетрадь.", "t": "indef", "p": 3},
+    {"es": "En el colegio, mis compañeros [copiaban] mis apuntes antes de los exámenes.", "ru": "В школе одноклассники переписывали мои конспекты перед экзаменами.", "t": "imperf", "p": 5},
+    {"es": "Te prometo que mañana te [copiaré] las fotos del viaje.", "ru": "Обещаю, завтра скопирую тебе фотографии из поездки.", "t": "fut", "p": 0},
+    {"es": "Carmen, [copia] la dirección en la agenda, por favor.", "ru": "Кармен, перепиши, пожалуйста, адрес в ежедневник.", "t": "imp", "p": 1},
+    {"es": "No quiero que nadie [copie] mi trabajo.", "ru": "Не хочу, чтобы кто-нибудь списал мою работу.", "t": "subj", "p": 2},
+    {"es": "Me molestó que tú [copiaras] mi idea sin decirme nada.", "ru": "Меня задело, что ты скопировал мою идею, ничего мне не сказав.", "t": "subjimp", "p": 1}
+  ],
+  "funcionar": [
+    {"es": "La nueva dieta [está funcionando]: ya he perdido tres kilos.", "ru": "Новая диета работает: я уже похудел на три килограмма.", "t": "prog", "p": 2},
+    {"es": "Hoy el wifi no [ha funcionado] en toda la mañana.", "ru": "Сегодня вай-фай всё утро не работал.", "t": "perf", "p": 2},
+    {"es": "Ayer los semáforos no [funcionaron] y hubo un atasco enorme.", "ru": "Вчера не работали светофоры, и была огромная пробка.", "t": "indef", "p": 5},
+    {"es": "Antes este móvil [funcionaba] perfectamente.", "ru": "Раньше этот телефон работал отлично.", "t": "imperf", "p": 2},
+    {"es": "Ya verás, tu plan [funcionará].", "ru": "Вот увидишь, твой план сработает.", "t": "fut", "p": 2},
+    {"es": "¡Venga, impresora, [funciona] de una vez!", "ru": "Ну давай, принтер, заработай уже наконец!", "t": "imp", "p": 1},
+    {"es": "Tú y yo [funcionaríamos] muy bien como equipo.", "ru": "Мы с тобой отлично сработались бы в одной команде.", "t": "cond", "p": 3},
+    {"es": "No creo que estas pilas [funcionen] todavía.", "ru": "Не думаю, что эти батарейки ещё работают.", "t": "subj", "p": 5},
+    {"es": "Si el metro [funcionara] por la noche, volvería más tarde.", "ru": "Если бы метро работало ночью, я бы возвращался позже.", "t": "subjimp", "p": 2}
+  ],
+  "pasear": [
+    {"es": "Mi abuelo [pasea] por el parque todas las mañanas.", "ru": "Мой дедушка каждое утро гуляет в парке.", "t": "pres", "p": 2},
+    {"es": "¿[Has paseado] alguna vez por el centro de noche?", "ru": "Ты когда-нибудь гулял по центру ночью?", "t": "perf", "p": 1},
+    {"es": "De novios, mis padres [paseaban] junto al río cada domingo.", "ru": "Когда мои родители встречались, они каждое воскресенье гуляли вдоль реки.", "t": "imperf", "p": 5},
+    {"es": "Cuando me jubile, [pasearé] por la playa todas las mañanas.", "ru": "Когда выйду на пенсию, буду каждое утро гулять по пляжу.", "t": "fut", "p": 0},
+    {"es": "Con este calor, nadie [pasearía] por el centro a mediodía.", "ru": "В такую жару никто не стал бы гулять по центру в полдень.", "t": "cond", "p": 2},
+    {"es": "El médico quiere que yo [pasee] media hora al día.", "ru": "Врач хочет, чтобы я гулял по полчаса в день.", "t": "subj", "p": 0},
+    {"es": "Me gustaría que [paseáramos] juntos por la orilla del mar.", "ru": "Мне бы хотелось, чтобы мы вместе погуляли по берегу моря.", "t": "subjimp", "p": 3}
+  ],
+  "añadir": [
+    {"es": "Mira, Diego [está añadiendo] fotos nuevas a su perfil.", "ru": "Смотри, Диего добавляет новые фото в свой профиль.", "t": "prog", "p": 2},
+    {"es": "¿Ya [has añadido] los huevos a la masa?", "ru": "Ты уже добавил яйца в тесто?", "t": "perf", "p": 1},
+    {"es": "El año pasado [añadieron] dos líneas nuevas al metro.", "ru": "В прошлом году в метро добавили две новые линии.", "t": "indef", "p": 5},
+    {"es": "Tranquilo, nosotros [añadiremos] tu nombre a la lista de invitados.", "ru": "Не волнуйся, мы добавим тебя в список гостей.", "t": "fut", "p": 3},
+    {"es": "[Añade] un poco de sal y remueve bien.", "ru": "Добавь немного соли и хорошо перемешай.", "t": "imp", "p": 1},
+    {"es": "¿Qué más [añadirías] a la presentación?", "ru": "Что бы ты ещё добавил в презентацию?", "t": "cond", "p": 1},
+    {"es": "Pídele al camarero que [añada] hielo a tu refresco.", "ru": "Попроси официанта добавить лёд в твой напиток.", "t": "subj", "p": 2}
+  ],
+  "tardar": [
+    {"es": "El autobús [está tardando] mucho hoy, ¿no?", "ru": "Автобус сегодня что-то долго не идёт, да?", "t": "prog", "p": 2},
+    {"es": "Ayer [tardé] dos horas en volver a casa por el tráfico.", "ru": "Вчера из-за пробок я два часа добирался домой.", "t": "indef", "p": 0},
+    {"es": "De pequeña, Sofía [tardaba] siglos en vestirse.", "ru": "В детстве София одевалась целую вечность.", "t": "imperf", "p": 2},
+    {"es": "Esperadnos en el coche, no [tardaremos] mucho.", "ru": "Подождите нас в машине, мы недолго.", "t": "fut", "p": 3},
+    {"es": "Tranquilo, Andrés, [tarda] lo que necesites, yo te espero.", "ru": "Спокойно, Андрес, не торопись, я тебя подожду.", "t": "imp", "p": 1},
+    {"es": "En bici [tardarías] la mitad que en coche.", "ru": "На велосипеде ты бы доезжал вдвое быстрее, чем на машине.", "t": "cond", "p": 1},
+    {"es": "Espero que el médico no [tarde] mucho.", "ru": "Надеюсь, врач не сильно задержится.", "t": "subj", "p": 2},
+    {"es": "Si los albañiles [tardaran] menos, ya tendríamos la cocina nueva.", "ru": "Если бы рабочие не возились так долго, у нас уже была бы новая кухня.", "t": "subjimp", "p": 5}
+  ],
+  "corregir": [
+    {"es": "No me molestes ahora, que [estoy corrigiendo] la presentación.", "ru": "Не мешай мне сейчас, я правлю презентацию.", "t": "prog", "p": 0},
+    {"es": "¿Ya [has corregido] el error de la factura?", "ru": "Ты уже исправил ошибку в счёте?", "t": "perf", "p": 1},
+    {"es": "De pequeño, mis padres siempre me [corregían] la postura en la mesa.", "ru": "В детстве родители всегда поправляли мне осанку за столом.", "t": "imperf", "p": 5},
+    {"es": "Mañana en clase [corregiremos] juntos los ejercicios.", "ru": "Завтра на уроке мы вместе проверим упражнения.", "t": "fut", "p": 3},
+    {"es": "Señora, [corrija] la fecha de nacimiento en el formulario, por favor.", "ru": "Сеньора, исправьте, пожалуйста, дату рождения в анкете.", "t": "imp", "p": 2},
+    {"es": "¿Tú [corregirías] algo de mi currículum?", "ru": "Ты бы что-нибудь поправил в моём резюме?", "t": "cond", "p": 1},
+    {"es": "Es importante que los alumnos [corrijan] sus propios errores.", "ru": "Важно, чтобы ученики сами исправляли свои ошибки.", "t": "subj", "p": 5},
+    {"es": "El jefe quería que [corrigiéramos] el presupuesto antes del viernes.", "ru": "Начальник хотел, чтобы мы исправили смету до пятницы.", "t": "subjimp", "p": 3}
+  ]
+}

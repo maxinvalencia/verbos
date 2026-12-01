@@ -1,0 +1,141 @@
+{
+  "comprobar": [
+    {"es": "Antes de salir de casa, siempre [compruebo] que llevo las llaves.", "ru": "Перед выходом из дома я всегда проверяю, на месте ли ключи.", "t": "pres", "p": 0},
+    {"es": "Los mecánicos ya [han comprobado] los frenos del coche.", "ru": "Механики уже проверили тормоза машины.", "t": "perf", "p": 5},
+    {"es": "¿Tú [comprobaste] el precio antes de comprar los billetes?", "ru": "Ты проверил цену, прежде чем покупать билеты?", "t": "indef", "p": 1},
+    {"es": "Mañana nosotros [comprobaremos] las notas del examen en la web.", "ru": "Завтра мы проверим оценки за экзамен на сайте.", "t": "fut", "p": 3},
+    {"es": "Señor, [compruebe] su número de asiento en la tarjeta de embarque.", "ru": "Сеньор, проверьте номер своего места в посадочном талоне.", "t": "imp", "p": 2},
+    {"es": "Yo que tú [comprobaría] la cuenta antes de pagar.", "ru": "На твоём месте я бы проверил счёт, прежде чем платить.", "t": "cond", "p": 0},
+    {"es": "Quiero que los alumnos [comprueben] sus respuestas antes de entregar el examen.", "ru": "Я хочу, чтобы ученики проверили свои ответы, прежде чем сдавать экзамен.", "t": "subj", "p": 5},
+    {"es": "Le pedí a Raúl que [comprobara] si el museo abría los lunes.", "ru": "Я попросил Рауля проверить, открыт ли музей по понедельникам.", "t": "subjimp", "p": 2}
+  ],
+  "renovar": [
+    {"es": "Estos días mis vecinos [están renovando] la cocina y hay mucho ruido.", "ru": "Сейчас соседи ремонтируют кухню, и от них много шума.", "t": "prog", "p": 5},
+    {"es": "En 2022 yo [renové] todos los muebles del salón.", "ru": "В 2022 году я обновил всю мебель в гостиной.", "t": "indef", "p": 0},
+    {"es": "Antes, mi abuela [renovaba] las cortinas cada primavera.", "ru": "Раньше бабушка каждую весну меняла шторы.", "t": "imperf", "p": 2},
+    {"es": "Tomás, ¿cuándo [renovarás] el móvil? Ese ya está muy viejo.", "ru": "Томас, когда ты обновишь телефон? Этот уже совсем старый.", "t": "fut", "p": 1},
+    {"es": "Si tuviéramos dinero, nosotros [renovaríamos] el baño.", "ru": "Если бы у нас были деньги, мы бы отремонтировали ванную.", "t": "cond", "p": 3},
+    {"es": "Los estudiantes esperan que la universidad [renueve] los ordenadores de la biblioteca.", "ru": "Студенты надеются, что университет обновит компьютеры в библиотеке.", "t": "subj", "p": 2},
+    {"es": "Mi madre me pidió que [renovara] el seguro del coche.", "ru": "Мама попросила меня продлить страховку на машину.", "t": "subjimp", "p": 0}
+  ],
+  "contribuir": [
+    {"es": "Raúl, con tus ideas [estás contribuyendo] mucho a este proyecto.", "ru": "Рауль, своими идеями ты вносишь большой вклад в этот проект.", "t": "prog", "p": 1},
+    {"es": "Todos los vecinos [han contribuido] a arreglar el parque infantil.", "ru": "Все соседи внесли свой вклад в ремонт детской площадки.", "t": "perf", "p": 5},
+    {"es": "El buen tiempo [contribuyó] mucho al éxito de la boda de Lucía.", "ru": "Хорошая погода во многом способствовала успеху свадьбы Лусии.", "t": "indef", "p": 2},
+    {"es": "De estudiante, yo [contribuía] a la revista de la universidad con dibujos.", "ru": "В студенческие годы я рисовал для университетского журнала.", "t": "imperf", "p": 0},
+    {"es": "La nueva línea de metro [contribuirá] a reducir el tráfico en el centro.", "ru": "Новая линия метро поможет сократить пробки в центре.", "t": "fut", "p": 2},
+    {"es": "[Contribuyamos] todos a mantener limpia la playa.", "ru": "Давайте все вместе поддерживать чистоту на пляже.", "t": "imp", "p": 3},
+    {"es": "Mis amigos [contribuirían] con gusto al regalo si se lo pidieras.", "ru": "Мои друзья с радостью скинулись бы на подарок, если бы ты их попросил.", "t": "cond", "p": 5},
+    {"es": "Hijo, ya trabajas, así que quiero que [contribuyas] a los gastos de casa.", "ru": "Сынок, ты уже работаешь, так что я хочу, чтобы ты вносил свою долю в домашние расходы.", "t": "subj", "p": 1}
+  ],
+  "influir": [
+    {"es": "Sin darte cuenta, tú [estás influyendo] en tu hermano pequeño.", "ru": "Сам того не замечая, ты влияешь на младшего брата.", "t": "prog", "p": 1},
+    {"es": "Las opiniones de los clientes [han influido] en el nuevo menú del restaurante.", "ru": "Отзывы клиентов повлияли на новое меню ресторана.", "t": "perf", "p": 5},
+    {"es": "De niño, yo [influía] mucho en mis primos: me copiaban en todo.", "ru": "В детстве я сильно влиял на двоюродных братьев: они во всём мне подражали.", "t": "imperf", "p": 0},
+    {"es": "Este examen [influirá] bastante en tu nota final.", "ru": "Этот экзамен сильно повлияет на твою итоговую оценку.", "t": "fut", "p": 2},
+    {"es": "Diego, eres el capitán: [influye] en tu equipo con tu ejemplo.", "ru": "Диего, ты капитан: влияй на команду своим примером.", "t": "imp", "p": 1},
+    {"es": "Nosotros no [influiríamos] en su elección: que decida ella sola.", "ru": "Мы бы не стали влиять на её выбор: пусть решает сама.", "t": "cond", "p": 3},
+    {"es": "No dejes que los comentarios de los demás [influyan] en ti.", "ru": "Не позволяй чужим комментариям влиять на тебя.", "t": "subj", "p": 5},
+    {"es": "Si el precio no [influyera] tanto en nuestras decisiones, compraríamos fruta ecológica.", "ru": "Если бы цена не так сильно влияла на наш выбор, мы бы покупали органические фрукты.", "t": "subjimp", "p": 2}
+  ],
+  "atraer": [
+    {"es": "Lucía, con ese perfume [estás atrayendo] a todas las abejas del jardín.", "ru": "Лусия, с этими духами ты притягиваешь всех пчёл в саду.", "t": "prog", "p": 1},
+    {"es": "Este año los conciertos del parque [han atraído] a muchas familias.", "ru": "В этом году концерты в парке привлекли много семей.", "t": "perf", "p": 5},
+    {"es": "Ayer en la cafetería [atraje] todas las miradas cuando se me cayó la bandeja.", "ru": "Вчера в кафе я привлёк к себе все взгляды, уронив поднос.", "t": "indef", "p": 0},
+    {"es": "El festival de música [atraerá] a miles de jóvenes al pueblo.", "ru": "Музыкальный фестиваль привлечёт в городок тысячи молодых людей.", "t": "fut", "p": 2},
+    {"es": "Señores, [atraigan] la atención del público desde el primer minuto.", "ru": "Господа, привлекайте внимание публики с первой минуты.", "t": "imp", "p": 5},
+    {"es": "Con una terraza, nosotros [atraeríamos] a más clientes en verano.", "ru": "С террасой мы бы привлекали больше клиентов летом.", "t": "cond", "p": 3},
+    {"es": "Necesitamos un anuncio que [atraiga] a los jóvenes.", "ru": "Нам нужна реклама, которая будет привлекать молодёжь.", "t": "subj", "p": 2},
+    {"es": "Si las playas [atrajeran] menos turistas, serían más tranquilas.", "ru": "Если бы пляжи привлекали меньше туристов, они были бы спокойнее.", "t": "subjimp", "p": 5}
+  ],
+  "componer": [
+    {"es": "Ahora mismo [estoy componiendo] una melodía para el cumpleaños de mi madre.", "ru": "Сейчас я сочиняю мелодию к маминому дню рождения.", "t": "prog", "p": 0},
+    {"es": "¿Tú [compusiste] la música de este vídeo? ¡Es genial!", "ru": "Это ты написал музыку к этому видео? Здорово!", "t": "indef", "p": 1},
+    {"es": "De joven, mi abuelo [componía] versos para mi abuela.", "ru": "В молодости дедушка сочинял стихи для бабушки.", "t": "imperf", "p": 2},
+    {"es": "Para el aniversario del colegio, los alumnos [compondrán] un himno.", "ru": "К годовщине школы ученики сочинят гимн.", "t": "fut", "p": 5},
+    {"es": "Javier, [compón] algo bonito para la boda de tu hermana.", "ru": "Хавьер, сочини что-нибудь красивое на свадьбу сестры.", "t": "imp", "p": 1},
+    {"es": "Yo [compondría] música para películas si tuviera más talento.", "ru": "Я бы сочинял музыку для фильмов, если бы у меня было больше таланта.", "t": "cond", "p": 0},
+    {"es": "La profesora quiere que [compongamos] un poema sobre el otoño.", "ru": "Учительница хочет, чтобы мы сочинили стихотворение об осени.", "t": "subj", "p": 3},
+    {"es": "Me encantaría que mis hijos [compusieran] su propia música.", "ru": "Мне бы очень хотелось, чтобы мои дети сочиняли собственную музыку.", "t": "subjimp", "p": 5}
+  ],
+  "oponerse": [
+    {"es": "Estos días los vecinos [se están oponiendo] a la tala de los árboles del parque.", "ru": "Сейчас соседи выступают против вырубки деревьев в парке.", "t": "prog", "p": 5},
+    {"es": "Todos nosotros [nos hemos opuesto] a trabajar los domingos.", "ru": "Мы все выступили против работы по воскресеньям.", "t": "perf", "p": 3},
+    {"es": "Al principio mi madre [se oponía] a que yo tuviera perro.", "ru": "Сначала мама была против того, чтобы я завёл собаку.", "t": "imperf", "p": 2},
+    {"es": "Señor, si no le gusta el plan, [opóngase] en la reunión, no después.", "ru": "Сеньор, если вам не нравится план, возражайте на собрании, а не потом.", "t": "imp", "p": 2},
+    {"es": "Yo no [me opondría] a mudarnos a una casa con jardín.", "ru": "Я бы не возражал против переезда в дом с садом.", "t": "cond", "p": 0},
+    {"es": "Espero que no [te opongas] a que invite a mis primos.", "ru": "Надеюсь, ты не будешь против, если я приглашу своих двоюродных братьев.", "t": "subj", "p": 1},
+    {"es": "Me sorprendió que mis hermanos [se opusieran] a vender la casa del pueblo.", "ru": "Меня удивило, что братья были против продажи дома в деревне.", "t": "subjimp", "p": 5}
+  ],
+  "prevenir": [
+    {"es": "Con este nuevo sistema, [estamos previniendo] muchos errores en los pedidos.", "ru": "С этой новой системой мы предотвращаем много ошибок в заказах.", "t": "prog", "p": 3},
+    {"es": "Esta semana los socorristas [han prevenido] dos accidentes en la playa.", "ru": "На этой неделе спасатели предотвратили два несчастных случая на пляже.", "t": "perf", "p": 5},
+    {"es": "Ayer yo [previne] una inundación en la cocina: cerré el grifo a tiempo.", "ru": "Вчера я предотвратил потоп на кухне: вовремя закрыл кран.", "t": "indef", "p": 0},
+    {"es": "Si revisas el coche antes del viaje, [prevendrás] muchos problemas.", "ru": "Если проверишь машину перед поездкой, избежишь многих проблем.", "t": "fut", "p": 1},
+    {"es": "Conductor, [prevenga] el cansancio: descanse cada dos horas.", "ru": "Водитель, не допускайте усталости: отдыхайте каждые два часа.", "t": "imp", "p": 2},
+    {"es": "Más carriles bici [prevendrían] muchos accidentes en la ciudad.", "ru": "Больше велодорожек помогло бы предотвратить много аварий в городе.", "t": "cond", "p": 5},
+    {"es": "Si yo [previniera] las averías a tiempo, no gastaría tanto en el taller.", "ru": "Если бы я вовремя предотвращал поломки, я бы не тратил столько на ремонт.", "t": "subjimp", "p": 0}
+  ],
+  "deshacer": [
+    {"es": "¡Mira! El gato [está deshaciendo] el ovillo de lana.", "ru": "Смотри! Кот разматывает клубок шерсти.", "t": "prog", "p": 2},
+    {"es": "Ayer los niños [deshicieron] el puzle en un minuto.", "ru": "Вчера дети за минуту разобрали пазл.", "t": "indef", "p": 5},
+    {"es": "Mientras yo [deshacía] las cajas de la mudanza, mis amigos montaban los muebles.", "ru": "Пока я распаковывал коробки после переезда, друзья собирали мебель.", "t": "imperf", "p": 0},
+    {"es": "En cuanto lleguemos al hotel, [desharemos] las maletas.", "ru": "Как только приедем в отель, разберём чемоданы.", "t": "fut", "p": 3},
+    {"es": "Raúl, ¿[desharías] los últimos cambios del documento, por favor?", "ru": "Рауль, не мог бы ты отменить последние изменения в документе?", "t": "cond", "p": 1},
+    {"es": "Cuando [deshagas] la cama, lleva las sábanas a la lavadora.", "ru": "Когда снимешь постельное бельё, отнеси простыни в стиральную машину.", "t": "subj", "p": 1},
+    {"es": "Mi madre nos pidió que [deshiciéramos] las bolsas de la compra.", "ru": "Мама попросила нас разобрать пакеты с покупками.", "t": "subjimp", "p": 3}
+  ],
+  "envolver": [
+    {"es": "Yo siempre [envuelvo] el queso en papel antes de meterlo en la nevera.", "ru": "Я всегда заворачиваю сыр в бумагу, прежде чем убрать его в холодильник.", "t": "pres", "p": 0},
+    {"es": "Ya [hemos envuelto] los bocadillos para la excursión.", "ru": "Мы уже завернули бутерброды для похода.", "t": "perf", "p": 3},
+    {"es": "¿Tú [envolviste] bien el pescado? Huele toda la nevera.", "ru": "Ты хорошо завернул рыбу? Весь холодильник пропах.", "t": "indef", "p": 1},
+    {"es": "Antes, en las tiendas [envolvían] el pan en papel.", "ru": "Раньше в магазинах хлеб заворачивали в бумагу.", "t": "imperf", "p": 5},
+    {"es": "Los de la mudanza [envolverán] los muebles en plástico.", "ru": "Грузчики завернут мебель в плёнку.", "t": "fut", "p": 5},
+    {"es": "Andrés, [envuelve] al bebé en la manta, que hace frío.", "ru": "Андрес, укутай малыша в одеяло, на улице холодно.", "t": "imp", "p": 1},
+    {"es": "Pídele al dependiente que te [envuelva] la camisa.", "ru": "Попроси продавца завернуть тебе рубашку.", "t": "subj", "p": 2},
+    {"es": "La niña quería que yo [envolviera] su muñeca en una toalla.", "ru": "Девочка хотела, чтобы я завернул её куклу в полотенце.", "t": "subjimp", "p": 0}
+  ],
+  "reducir": [
+    {"es": "Estos días [estoy reduciendo] las horas que paso delante de la pantalla.", "ru": "Сейчас я сокращаю время, которое провожу перед экраном.", "t": "prog", "p": 0},
+    {"es": "Este año la empresa [ha reducido] el número de reuniones.", "ru": "В этом году компания сократила количество совещаний.", "t": "perf", "p": 2},
+    {"es": "Antes, en invierno, mis padres [reducían] la calefacción por la noche.", "ru": "Раньше зимой родители на ночь убавляли отопление.", "t": "imperf", "p": 5},
+    {"es": "El año que viene nosotros [reduciremos] el uso del plástico en casa.", "ru": "В следующем году мы сократим использование пластика дома.", "t": "fut", "p": 3},
+    {"es": "Señor, [reduzca] la velocidad: hay un colegio cerca.", "ru": "Сеньор, снизьте скорость: рядом школа.", "t": "imp", "p": 2},
+    {"es": "Si caminaras más, [reducirías] el estrés.", "ru": "Если бы ты больше ходил пешком, ты бы снизил уровень стресса.", "t": "cond", "p": 1},
+    {"es": "Los padres quieren que los profesores [reduzcan] los deberes del fin de semana.", "ru": "Родители хотят, чтобы учителя задавали меньше домашних заданий на выходные.", "t": "subj", "p": 5}
+  ],
+  "introducir": [
+    {"es": "Ahora mismo [estoy introduciendo] los datos en el ordenador.", "ru": "Сейчас я ввожу данные в компьютер.", "t": "prog", "p": 0},
+    {"es": "Este año los dueños del restaurante [han introducido] platos veganos en la carta.", "ru": "В этом году владельцы ресторана ввели в меню веганские блюда.", "t": "perf", "p": 5},
+    {"es": "Creo que tú [introdujiste] mal la dirección en el GPS.", "ru": "Думаю, ты неправильно ввёл адрес в навигатор.", "t": "indef", "p": 1},
+    {"es": "Señora, [introduzca] el billete en la máquina, por favor.", "ru": "Сеньора, вставьте билет в автомат, пожалуйста.", "t": "imp", "p": 2},
+    {"es": "Si pudiera, mi hermana [introduciría] la semana de cuatro días en su empresa.", "ru": "Если бы могла, моя сестра ввела бы в своей компании четырёхдневную рабочую неделю.", "t": "cond", "p": 2},
+    {"es": "Ojalá en mi trabajo [introduzcan] el horario flexible.", "ru": "Хоть бы у меня на работе ввели гибкий график.", "t": "subj", "p": 5},
+    {"es": "El técnico me pidió que [introdujera] el código otra vez.", "ru": "Техник попросил меня ввести код ещё раз.", "t": "subjimp", "p": 0}
+  ],
+  "caber": [
+    {"es": "Ayer no [cupieron] todos los invitados en el salón.", "ru": "Вчера не все гости поместились в гостиной.", "t": "indef", "p": 5},
+    {"es": "De pequeño, yo [cabía] debajo de la mesa de la cocina.", "ru": "В детстве я помещался под кухонным столом.", "t": "imperf", "p": 0},
+    {"es": "En la tienda de campaña [cabremos] los cuatro sin problema.", "ru": "В палатке мы вчетвером поместимся без проблем.", "t": "fut", "p": 3},
+    {"es": "Con lo alto que eres, no [cabrías] en esa cama.", "ru": "С твоим ростом ты бы не поместился на этой кровати.", "t": "cond", "p": 1},
+    {"es": "Si la mesa [cupiera] en la cocina, la compraría.", "ru": "Если бы стол поместился на кухне, я бы его купил.", "t": "subjimp", "p": 2}
+  ],
+  "reunirse": [
+    {"es": "En este momento los profesores [se están reuniendo] con los padres.", "ru": "Сейчас учителя встречаются с родителями.", "t": "prog", "p": 5},
+    {"es": "Esta semana [nos hemos reunido] tres veces para preparar la boda.", "ru": "На этой неделе мы встречались три раза, чтобы подготовить свадьбу.", "t": "perf", "p": 3},
+    {"es": "De estudiante, yo [me reunía] con mis compañeros en la biblioteca.", "ru": "В студенчестве я встречался с однокурсниками в библиотеке.", "t": "imperf", "p": 0},
+    {"es": "Carmen, ¿cuándo [te reunirás] con el cliente nuevo?", "ru": "Кармен, когда ты встретишься с новым клиентом?", "t": "fut", "p": 1},
+    {"es": "Señor Gómez, [reúnase] con el equipo antes de las diez.", "ru": "Сеньор Гомес, встретьтесь с командой до десяти.", "t": "imp", "p": 2},
+    {"es": "Quiero que mis hijos [se reúnan] más a menudo con sus primos.", "ru": "Я хочу, чтобы мои дети чаще встречались с двоюродными братьями и сёстрами.", "t": "subj", "p": 5},
+    {"es": "Diego me pidió que [me reuniera] con él después de clase.", "ru": "Диего попросил меня встретиться с ним после занятий.", "t": "subjimp", "p": 0}
+  ],
+  "prohibir": [
+    {"es": "Cada vez más ciudades [están prohibiendo] los patinetes en las aceras.", "ru": "Всё больше городов запрещают самокаты на тротуарах.", "t": "prog", "p": 5},
+    {"es": "El médico le [ha prohibido] el chocolate a mi padre.", "ru": "Врач запретил моему отцу шоколад.", "t": "perf", "p": 2},
+    {"es": "Ayer, en la cena, yo les [prohibí] a los niños usar el móvil.", "ru": "Вчера за ужином я запретил детям пользоваться телефоном.", "t": "indef", "p": 0},
+    {"es": "En nuestra boda [prohibiremos] los discursos de más de cinco minutos.", "ru": "На нашей свадьбе мы запретим речи длиннее пяти минут.", "t": "fut", "p": 3},
+    {"es": "Si quieres que tu hijo duerma mejor, [prohíbe] las pantallas después de las nueve.", "ru": "Если хочешь, чтобы сын лучше спал, запрети ему экраны после девяти.", "t": "imp", "p": 1},
+    {"es": "No me gusta que [prohíban] los perros en el parque.", "ru": "Мне не нравится, что в парк не пускают собак.", "t": "subj", "p": 5},
+    {"es": "Mis hijos querían que yo no les [prohibiera] nada.", "ru": "Мои дети хотели, чтобы я им ничего не запрещал.", "t": "subjimp", "p": 0}
+  ]
+}

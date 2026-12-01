@@ -1,0 +1,95 @@
+{
+  "recomendar": [
+    {"es": "Últimamente todos mis amigos me [están recomendando] la misma serie.", "ru": "В последнее время все друзья советуют мне один и тот же сериал.", "t": "prog", "p": 5},
+    {"es": "¿Qué libro les [has recomendado] a tus alumnos este año?", "ru": "Какую книгу ты посоветовал своим ученикам в этом году?", "t": "perf", "p": 1},
+    {"es": "Mi profesor de piano siempre me [recomendaba] practicar despacio.", "ru": "Мой учитель по фортепиано всегда советовал мне заниматься в медленном темпе.", "t": "imperf", "p": 2},
+    {"es": "Tranquila, yo te [recomendaré] a mi jefe.", "ru": "Не волнуйся, я порекомендую тебя своему начальнику.", "t": "fut", "p": 0},
+    {"es": "Si les ha gustado la visita, [recomienden] nuestro museo a sus amigos.", "ru": "Если вам понравилась экскурсия, порекомендуйте наш музей друзьям.", "t": "imp", "p": 5},
+    {"es": "¿Qué vino nos [recomendaría] usted para la carne?", "ru": "Какое вино вы бы нам посоветовали к мясу?", "t": "cond", "p": 2},
+    {"es": "Mis vecinos me pidieron que les [recomendara] un buen dentista.", "ru": "Соседи попросили меня посоветовать им хорошего стоматолога.", "t": "subjimp", "p": 0}
+  ],
+  "despertar": [
+    {"es": "Ahora no puedo hablar: [estoy despertando] a los niños para el colegio.", "ru": "Сейчас не могу говорить: бужу детей в школу.", "t": "prog", "p": 0},
+    {"es": "Esta mañana me [ha despertado] el ruido de las obras.", "ru": "Сегодня утром меня разбудил шум стройки.", "t": "perf", "p": 2},
+    {"es": "Anoche los perros del vecino nos [despertaron] a las tres.", "ru": "Вчера ночью соседские собаки разбудили нас в три часа.", "t": "indef", "p": 5},
+    {"es": "Mañana mi hermana y yo [despertaremos] a papá con el desayuno en la cama.", "ru": "Завтра мы с сестрой разбудим папу завтраком в постель.", "t": "fut", "p": 3},
+    {"es": "Yo no la [despertaría]: está muy cansada.", "ru": "Я бы не стал её будить: она очень устала.", "t": "cond", "p": 0},
+    {"es": "No quiero que [despiertes] a la abuela con la tele.", "ru": "Я не хочу, чтобы ты разбудил бабушку телевизором.", "t": "subj", "p": 1},
+    {"es": "Le pedí a la recepcionista que me [despertara] a las seis.", "ru": "Я попросил администратора разбудить меня в шесть.", "t": "subjimp", "p": 2}
+  ],
+  "encontrarse": [
+    {"es": "Últimamente tú y yo [nos estamos encontrando] mucho en el gimnasio.", "ru": "В последнее время мы с тобой часто встречаемся в спортзале.", "t": "prog", "p": 3},
+    {"es": "Ayer mis padres [se encontraron] con un antiguo amigo en el mercado.", "ru": "Вчера мои родители встретили на рынке старого друга.", "t": "indef", "p": 5},
+    {"es": "Después del viaje, mi abuela [se encontraba] muy cansada.", "ru": "После поездки бабушка чувствовала себя очень уставшей.", "t": "imperf", "p": 2},
+    {"es": "Ya verás, en la fiesta [te encontrarás] con muchos amigos del colegio.", "ru": "Вот увидишь, на вечеринке ты встретишь многих школьных друзей.", "t": "fut", "p": 1},
+    {"es": "[Encontrémonos] en la entrada del cine a las ocho.", "ru": "Давайте встретимся у входа в кинотеатр в восемь.", "t": "imp", "p": 3},
+    {"es": "Espero que tus padres [se encuentren] bien.", "ru": "Надеюсь, твои родители хорошо себя чувствуют.", "t": "subj", "p": 5},
+    {"es": "¡Ojalá [me encontrara] mejor! Así no puedo ir a la boda.", "ru": "Вот бы мне стало получше! В таком состоянии я не могу пойти на свадьбу.", "t": "subjimp", "p": 0}
+  ],
+  "esquiar": [
+    {"es": "Mamá, Diego y yo [estamos esquiando] en los Pirineos, ¡es genial!", "ru": "Мама, мы с Диего катаемся на лыжах в Пиренеях, это здорово!", "t": "prog", "p": 3},
+    {"es": "Esta temporada mi hija ya [ha esquiado] diez días.", "ru": "В этом сезоне моя дочь каталась на лыжах уже десять дней.", "t": "perf", "p": 2},
+    {"es": "El invierno pasado [esquié] por primera vez y me encantó.", "ru": "Прошлой зимой я впервые встал на лыжи, и мне очень понравилось.", "t": "indef", "p": 0},
+    {"es": "Antes mis padres [esquiaban] todos los inviernos.", "ru": "Раньше мои родители каждую зиму катались на лыжах.", "t": "imperf", "p": 5},
+    {"es": "Con este curso, en una semana [esquiarás] sin miedo.", "ru": "С этим курсом через неделю ты будешь кататься на лыжах без страха.", "t": "fut", "p": 1},
+    {"es": "Señores esquiadores, [esquíen] solo por las pistas señalizadas.", "ru": "Уважаемые лыжники, катайтесь только по обозначенным трассам.", "t": "imp", "p": 5},
+    {"es": "Mi abuelo todavía [esquiaría] si no le dolieran las rodillas.", "ru": "Мой дедушка до сих пор катался бы на лыжах, если бы у него не болели колени.", "t": "cond", "p": 2},
+    {"es": "Prefiero que no [esquíes] sola fuera de las pistas.", "ru": "Мне не хочется, чтобы ты каталась одна вне трасс.", "t": "subj", "p": 1}
+  ],
+  "secar": [
+    {"es": "Mi hijo [está secando] al perro con una toalla.", "ru": "Мой сын вытирает собаку полотенцем.", "t": "prog", "p": 2},
+    {"es": "¿Ya [has secado] los vasos? Guárdalos en el armario.", "ru": "Ты уже вытер стаканы? Убери их в шкаф.", "t": "perf", "p": 1},
+    {"es": "En el pueblo, mi abuela y yo [secábamos] tomates al sol.", "ru": "В деревне мы с бабушкой сушили помидоры на солнце.", "t": "imperf", "p": 3},
+    {"es": "Raúl, [seca] la mesa, que está mojada.", "ru": "Рауль, вытри стол, он мокрый.", "t": "imp", "p": 1},
+    {"es": "Yo no [secaría] ese jersey en la secadora: se encoge.", "ru": "Я бы не сушил этот свитер в сушилке: он сядет.", "t": "cond", "p": 0},
+    {"es": "Necesito que alguien [seque] el suelo de la cocina.", "ru": "Нужно, чтобы кто-нибудь вытер пол на кухне.", "t": "subj", "p": 2},
+    {"es": "Mi madre siempre me pedía que [secara] las copas con un paño especial.", "ru": "Мама всегда просила меня вытирать бокалы специальным полотенцем.", "t": "subjimp", "p": 0}
+  ],
+  "pescar": [
+    {"es": "Los osos [pescan] salmones con las patas.", "ru": "Медведи ловят лосося лапами.", "t": "pres", "p": 5},
+    {"es": "Hoy no [he pescado] nada, pero lo he pasado genial.", "ru": "Сегодня я ничего не поймал, но отлично провёл время.", "t": "perf", "p": 0},
+    {"es": "¿Es verdad que [pescaste] un pez de cinco kilos?", "ru": "Это правда, что ты поймал рыбу весом пять килограммов?", "t": "indef", "p": 1},
+    {"es": "Este sábado Andrés y yo [pescaremos] en el puerto.", "ru": "В эту субботу мы с Андресом будем рыбачить в порту.", "t": "fut", "p": 3},
+    {"es": "Abuelo, [pesca] un pez grande para la cena.", "ru": "Дедушка, поймай большую рыбу на ужин.", "t": "imp", "p": 1},
+    {"es": "Con mejor tiempo, mi padre [pescaría] todos los días.", "ru": "Будь погода получше, папа рыбачил бы каждый день.", "t": "cond", "p": 2},
+    {"es": "Ojalá yo [pescara] tanto como tú.", "ru": "Вот бы мне ловить столько же рыбы, сколько ты.", "t": "subjimp", "p": 0}
+  ],
+  "abrazar": [
+    {"es": "Mira, el entrenador [está abrazando] a cada jugador.", "ru": "Смотри, тренер обнимает каждого игрока.", "t": "prog", "p": 2},
+    {"es": "Cuando la vi en el aeropuerto, la [abracé] muy fuerte.", "ru": "Когда я увидел её в аэропорту, я крепко её обнял.", "t": "indef", "p": 0},
+    {"es": "Mi abuela siempre me [abrazaba] al despedirse.", "ru": "Бабушка всегда обнимала меня на прощание.", "t": "imperf", "p": 2},
+    {"es": "Cuando los niños vean a su padre, lo [abrazarán] enseguida.", "ru": "Когда дети увидят отца, они сразу его обнимут.", "t": "fut", "p": 5},
+    {"es": "Carmen, [abraza] a tu prima, que se va mañana.", "ru": "Кармен, обними двоюродную сестру, она завтра уезжает.", "t": "imp", "p": 1},
+    {"es": "Yo [abrazaría] a ese perro, pero me da miedo.", "ru": "Я бы обнял эту собаку, но я её боюсь.", "t": "cond", "p": 0},
+    {"es": "Ven aquí, quiero que me [abraces].", "ru": "Иди сюда, я хочу, чтобы ты меня обнял.", "t": "subj", "p": 1},
+    {"es": "Ojalá mi padre me [abrazara] más a menudo.", "ru": "Вот бы папа обнимал меня почаще.", "t": "subjimp", "p": 2}
+  ],
+  "coger": [
+    {"es": "Mi madre [está cogiendo] fresas en el huerto.", "ru": "Мама собирает клубнику в огороде.", "t": "prog", "p": 2},
+    {"es": "Mi hermana y yo ya [hemos cogido] sitio en la primera fila.", "ru": "Мы с сестрой уже заняли места в первом ряду.", "t": "perf", "p": 3},
+    {"es": "De pequeño, yo [cogía] caracoles en el jardín después de la lluvia.", "ru": "В детстве я собирал улиток в саду после дождя.", "t": "imperf", "p": 0},
+    {"es": "Si sales sin abrigo, [cogerás] frío.", "ru": "Если выйдешь без пальто, простынешь.", "t": "fut", "p": 1},
+    {"es": "Señora, [coja] un número y espere su turno.", "ru": "Сеньора, возьмите номерок и ждите своей очереди.", "t": "imp", "p": 2},
+    {"es": "No dejes que los niños [cojan] las tijeras.", "ru": "Не позволяй детям брать ножницы.", "t": "subj", "p": 5},
+    {"es": "La profesora me pidió que [cogiera] una tiza de su mesa.", "ru": "Учительница попросила меня взять мел с её стола.", "t": "subjimp", "p": 0}
+  ],
+  "crear": [
+    {"es": "Mis alumnos y yo [estamos creando] un huerto en el patio del colegio.", "ru": "Мы с учениками создаём огород во дворе школы.", "t": "prog", "p": 3},
+    {"es": "¿[Has creado] ya tu cuenta en la aplicación?", "ru": "Ты уже создал аккаунт в приложении?", "t": "perf", "p": 1},
+    {"es": "El año pasado [creé] un blog sobre mis viajes y ya tengo mil lectores.", "ru": "В прошлом году я создал блог о своих путешествиях, и у меня уже тысяча читателей.", "t": "indef", "p": 0},
+    {"es": "El nuevo centro comercial [creará] doscientos puestos de trabajo.", "ru": "Новый торговый центр создаст двести рабочих мест.", "t": "fut", "p": 2},
+    {"es": "Sofía, [crea] una contraseña segura, con números y letras.", "ru": "София, придумай надёжный пароль, с цифрами и буквами.", "t": "imp", "p": 1},
+    {"es": "Si yo tuviera dinero, [crearía] una escuela de música.", "ru": "Если бы у меня были деньги, я бы открыл музыкальную школу.", "t": "cond", "p": 0},
+    {"es": "Los profesores quieren que los alumnos [creen] su propio videojuego.", "ru": "Учителя хотят, чтобы ученики создали собственную видеоигру.", "t": "subj", "p": 5},
+    {"es": "Sería genial que alguien [creara] una aplicación para encontrar aparcamiento.", "ru": "Было бы здорово, если бы кто-нибудь создал приложение для поиска парковки.", "t": "subjimp", "p": 2}
+  ],
+  "aceptar": [
+    {"es": "Poco a poco, mi padre [está aceptando] su jubilación.", "ru": "Мало-помалу мой отец смиряется с выходом на пенсию.", "t": "prog", "p": 2},
+    {"es": "Al final [acepté] la invitación y me lo pasé genial.", "ru": "В итоге я принял приглашение и отлично провёл время.", "t": "indef", "p": 0},
+    {"es": "Antes la tienda de mi barrio no [aceptaba] pagos con el móvil.", "ru": "Раньше магазин в моём районе не принимал оплату телефоном.", "t": "imperf", "p": 2},
+    {"es": "Estoy seguro de que tus padres [aceptarán] a tu novio.", "ru": "Я уверен, что твои родители примут твоего парня.", "t": "fut", "p": 5},
+    {"es": "Yo no [aceptaría] un regalo tan caro de un desconocido.", "ru": "Я бы не принял такой дорогой подарок от незнакомца.", "t": "cond", "p": 0},
+    {"es": "Es importante que [aceptes] tus errores.", "ru": "Важно, чтобы ты признавал свои ошибки.", "t": "subj", "p": 1},
+    {"es": "Mis amigos querían que mi marido y yo [aceptáramos] su ayuda con la mudanza.", "ru": "Друзья хотели, чтобы мы с мужем приняли их помощь с переездом.", "t": "subjimp", "p": 3}
+  ]
+}

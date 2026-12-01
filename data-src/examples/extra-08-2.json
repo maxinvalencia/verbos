@@ -1,0 +1,144 @@
+{
+  "acabar": [
+    {"es": "¿[Estás acabando]? Necesito el ordenador un momento.", "ru": "Ты заканчиваешь? Мне нужен компьютер на минутку.", "t": "prog", "p": 1},
+    {"es": "Por fin [he acabado] el libro que me regalaste.", "ru": "Наконец-то я дочитал книгу, которую ты мне подарил.", "t": "perf", "p": 0},
+    {"es": "Anoche los vecinos [acabaron] la fiesta a las cuatro.", "ru": "Вчера соседи закончили вечеринку только в четыре утра.", "t": "indef", "p": 5},
+    {"es": "Si trabajamos todos juntos, [acabaremos] antes de las ocho.", "ru": "Если будем работать все вместе, закончим до восьми.", "t": "fut", "p": 3},
+    {"es": "Señora, [acabe] su café tranquila, no hay prisa.", "ru": "Сеньора, допивайте спокойно свой кофе, не торопитесь.", "t": "imp", "p": 2},
+    {"es": "Sin ayuda, los chicos no [acabarían] nunca la mudanza.", "ru": "Без помощи ребята никогда бы не закончили с переездом.", "t": "cond", "p": 5},
+    {"es": "Mi jefe quería que yo [acabara] el proyecto antes del viernes.", "ru": "Начальник хотел, чтобы я закончил проект до пятницы.", "t": "subjimp", "p": 0}
+  ],
+  "presentar": [
+    {"es": "Ahora mismo [estamos presentando] el nuevo modelo a los clientes.", "ru": "Прямо сейчас мы представляем клиентам новую модель.", "t": "prog", "p": 3},
+    {"es": "El lunes Sofía [presentó] su dimisión.", "ru": "В понедельник София подала заявление об уходе.", "t": "indef", "p": 2},
+    {"es": "Antes, en la radio, dos hermanos [presentaban] el programa de la mañana.", "ru": "Раньше утреннюю программу на радио вели два брата.", "t": "imperf", "p": 5},
+    {"es": "¿Cuándo [presentarás] tu libro en Madrid?", "ru": "Когда ты представишь свою книгу в Мадриде?", "t": "fut", "p": 1},
+    {"es": "Señor, [presente] este documento en la ventanilla tres.", "ru": "Сеньор, подайте этот документ в третье окно.", "t": "imp", "p": 2},
+    {"es": "Yo que tú, [presentaría] la queja por escrito.", "ru": "На твоём месте я бы подал жалобу в письменном виде.", "t": "cond", "p": 0},
+    {"es": "Es necesario que los candidatos [presenten] el currículum antes del día quince.", "ru": "Кандидатам необходимо подать резюме до пятнадцатого числа.", "t": "subj", "p": 5},
+    {"es": "Mis amigos querían que yo [presentara] la fiesta de fin de curso.", "ru": "Друзья хотели, чтобы я вёл праздник в честь окончания учебного года.", "t": "subjimp", "p": 0}
+  ],
+  "conseguir": [
+    {"es": "¡Muy bien! Poco a poco [estás consiguiendo] hablar sin miedo.", "ru": "Отлично! Понемногу у тебя получается говорить без страха.", "t": "prog", "p": 1},
+    {"es": "Por fin mis padres [han conseguido] vender el piso.", "ru": "Наконец моим родителям удалось продать квартиру.", "t": "perf", "p": 5},
+    {"es": "De niño, yo nunca [conseguía] dormir la noche antes de un viaje.", "ru": "В детстве я никогда не мог уснуть накануне поездки.", "t": "imperf", "p": 0},
+    {"es": "Si estudiamos juntos, [conseguiremos] aprobar el examen.", "ru": "Если будем заниматься вместе, мы сможем сдать экзамен.", "t": "fut", "p": 3},
+    {"es": "¡Llame ahora y [consiga] un regalo exclusivo!", "ru": "Позвоните прямо сейчас и получите эксклюзивный подарок!", "t": "imp", "p": 2},
+    {"es": "Espero que [consigas] el trabajo que quieres.", "ru": "Надеюсь, ты получишь работу, о которой мечтаешь.", "t": "subj", "p": 1},
+    {"es": "Nos sorprendió que los niños [consiguieran] montar la tienda de campaña solos.", "ru": "Нас удивило, что дети сами сумели поставить палатку.", "t": "subjimp", "p": 5}
+  ],
+  "servir": [
+    {"es": "Ahora no puedo hablar: [estoy sirviendo] la cena.", "ru": "Сейчас не могу говорить: я подаю ужин.", "t": "prog", "p": 0},
+    {"es": "Hoy el camarero nos [ha servido] el vino equivocado.", "ru": "Сегодня официант принёс нам не то вино.", "t": "perf", "p": 2},
+    {"es": "En la boda [sirvieron] un pescado buenísimo.", "ru": "На свадьбе подавали очень вкусную рыбу.", "t": "indef", "p": 5},
+    {"es": "Mañana en la fiesta [serviremos] paella para cuarenta personas.", "ru": "Завтра на празднике мы подадим паэлью на сорок человек.", "t": "fut", "p": 3},
+    {"es": "Lucía, [sirve] el agua a los invitados, por favor.", "ru": "Лусия, налей, пожалуйста, гостям воды.", "t": "imp", "p": 1},
+    {"es": "Esta caja vieja [serviría] para guardar los juguetes.", "ru": "Эта старая коробка подошла бы для игрушек.", "t": "cond", "p": 2},
+    {"es": "No creo que estas botas [sirvan] para la nieve.", "ru": "Не думаю, что эти ботинки годятся для снега.", "t": "subj", "p": 5},
+    {"es": "Te pedí que [sirvieras] la tarta, no que te la comieras.", "ru": "Я просил тебя подать торт, а не съесть его.", "t": "subjimp", "p": 1}
+  ],
+  "repetir": [
+    {"es": "Últimamente mi loro [está repitiendo] todo lo que digo.", "ru": "В последнее время мой попугай повторяет всё, что я говорю.", "t": "prog", "p": 2},
+    {"es": "El año pasado dos alumnos [repitieron] curso.", "ru": "В прошлом году двое учеников остались на второй год.", "t": "indef", "p": 5},
+    {"es": "De pequeño, yo [repetía] las canciones en inglés sin entenderlas.", "ru": "В детстве я повторял песни на английском, не понимая их.", "t": "imperf", "p": 0},
+    {"es": "Cuando pruebes el cocido de mi madre, seguro que [repetirás].", "ru": "Когда попробуешь мамино рагу, точно попросишь добавки.", "t": "fut", "p": 1},
+    {"es": "Fue un viaje perfecto: nosotros lo [repetiríamos] mañana mismo.", "ru": "Это была идеальная поездка: мы бы повторили её хоть завтра.", "t": "cond", "p": 3},
+    {"es": "No quiero que mis hijos [repitan] mis errores.", "ru": "Я не хочу, чтобы мои дети повторяли мои ошибки.", "t": "subj", "p": 5},
+    {"es": "El profesor le pidió a Tomás que [repitiera] la frase más despacio.", "ru": "Преподаватель попросил Томаса повторить фразу медленнее.", "t": "subjimp", "p": 2}
+  ],
+  "elegir": [
+    {"es": "Mi hija [está eligiendo] el vestido para la boda de su prima.", "ru": "Моя дочь выбирает платье на свадьбу двоюродной сестры.", "t": "prog", "p": 2},
+    {"es": "Ya [hemos elegido] el nombre del bebé: se llamará Lucas.", "ru": "Мы уже выбрали имя для малыша: его будут звать Лукас.", "t": "perf", "p": 3},
+    {"es": "Ayer los vecinos [eligieron] a un nuevo presidente de la comunidad.", "ru": "Вчера жильцы выбрали нового председателя домового совета.", "t": "indef", "p": 5},
+    {"es": "Cuando íbamos a esa heladería, siempre [elegíamos] el helado de chocolate.", "ru": "Когда мы ходили в то кафе-мороженое, мы всегда выбирали шоколадное.", "t": "imperf", "p": 3},
+    {"es": "Tranquilo, la próxima vez [elegirás] tú la película.", "ru": "Не переживай, в следующий раз фильм выберешь ты.", "t": "fut", "p": 1},
+    {"es": "Señor, [elija] el asiento que prefiera.", "ru": "Сеньор, выбирайте любое место, какое вам больше нравится.", "t": "imp", "p": 2},
+    {"es": "Yo [elegiría] el menú del día, que es más barato.", "ru": "Я бы выбрал комплексный обед — он дешевле.", "t": "cond", "p": 0},
+    {"es": "Dejaremos que los niños [elijan] el destino de las vacaciones.", "ru": "Мы позволим детям выбрать, куда поехать в отпуск.", "t": "subj", "p": 5}
+  ],
+  "recoger": [
+    {"es": "Mi marido [recoge] la cocina después de cenar.", "ru": "Мой муж убирает на кухне после ужина.", "t": "pres", "p": 2},
+    {"es": "¿Ya [has recogido] tu habitación?", "ru": "Ты уже убрал свою комнату?", "t": "perf", "p": 1},
+    {"es": "En verano, mis abuelos [recogían] uvas en el pueblo.", "ru": "Летом мои бабушка с дедушкой собирали виноград в деревне.", "t": "imperf", "p": 5},
+    {"es": "Nosotros te [recogeremos] en el aeropuerto a las diez.", "ru": "Мы заберём тебя из аэропорта в десять.", "t": "fut", "p": 3},
+    {"es": "Señor, [recoja] su maleta en la cinta número cuatro.", "ru": "Сеньор, получите свой чемодан на ленте номер четыре.", "t": "imp", "p": 2},
+    {"es": "Yo [recogería] los platos, pero tengo que irme ya.", "ru": "Я бы убрал посуду со стола, но мне уже пора идти.", "t": "cond", "p": 0},
+    {"es": "Es importante que los turistas [recojan] su basura en la playa.", "ru": "Важно, чтобы туристы убирали за собой мусор на пляже.", "t": "subj", "p": 5},
+    {"es": "Mamá quería que [recogiéramos] la mesa antes de ver la tele.", "ru": "Мама хотела, чтобы мы убрали со стола, прежде чем смотреть телевизор.", "t": "subjimp", "p": 3}
+  ],
+  "escoger": [
+    {"es": "¿Todavía [estás escogiendo] los zapatos? ¡Llevamos una hora aquí!", "ru": "Ты всё ещё выбираешь туфли? Мы здесь уже час!", "t": "prog", "p": 1},
+    {"es": "Esta vez Raúl [ha escogido] un regalo perfecto.", "ru": "На этот раз Рауль выбрал идеальный подарок.", "t": "perf", "p": 2},
+    {"es": "Al final mis hermanos [escogieron] la casa más grande.", "ru": "В итоге мои братья выбрали самый большой дом.", "t": "indef", "p": 5},
+    {"es": "En septiembre [escogeré] las asignaturas optativas.", "ru": "В сентябре я выберу факультативные предметы.", "t": "fut", "p": 0},
+    {"es": "[Escoge] una carta y no me la enseñes.", "ru": "Выбери карту и не показывай её мне.", "t": "imp", "p": 1},
+    {"es": "Mis padres nunca [escogerían] un piso sin ascensor.", "ru": "Мои родители никогда бы не выбрали квартиру без лифта.", "t": "cond", "p": 5},
+    {"es": "Me da igual el color que [escoja] tu hermana.", "ru": "Мне всё равно, какой цвет выберет твоя сестра.", "t": "subj", "p": 2},
+    {"es": "Nuestro profesor quería que nosotros [escogiéramos] un tema original.", "ru": "Наш преподаватель хотел, чтобы мы выбрали оригинальную тему.", "t": "subjimp", "p": 3}
+  ],
+  "sacar": [
+    {"es": "Mamá [está sacando] la ropa de la lavadora.", "ru": "Мама вынимает бельё из стиральной машины.", "t": "prog", "p": 2},
+    {"es": "En la excursión, los niños [sacaron] fotos de todos los animales.", "ru": "На экскурсии дети фотографировали всех животных.", "t": "indef", "p": 5},
+    {"es": "De pequeños, [sacábamos] las bicis todas las tardes.", "ru": "В детстве мы каждый вечер выкатывали велосипеды на улицу.", "t": "imperf", "p": 3},
+    {"es": "¿Cuándo [sacarás] el carné de conducir?", "ru": "Когда ты получишь водительские права?", "t": "fut", "p": 1},
+    {"es": "Señora, [saque] la lengua y diga «aaa».", "ru": "Сеньора, высуньте язык и скажите «а-а-а».", "t": "imp", "p": 2},
+    {"es": "Yo que tú, [sacaría] el abrigo del armario: mañana hará frío.", "ru": "На твоём месте я бы достал пальто из шкафа: завтра будет холодно.", "t": "cond", "p": 0},
+    {"es": "Necesito que [saques] el pollo del horno a las seis.", "ru": "Мне нужно, чтобы ты вынул курицу из духовки в шесть.", "t": "subj", "p": 1},
+    {"es": "El policía le pidió al conductor que [sacara] los papeles del coche.", "ru": "Полицейский попросил водителя достать документы на машину.", "t": "subjimp", "p": 2}
+  ],
+  "practicar": [
+    {"es": "Mis hijos [practican] judo dos veces por semana.", "ru": "Мои дети занимаются дзюдо два раза в неделю.", "t": "pres", "p": 5},
+    {"es": "¿Alguna vez [has practicado] yoga?", "ru": "Ты когда-нибудь занимался йогой?", "t": "perf", "p": 1},
+    {"es": "En el instituto, mi amiga y yo [practicábamos] baloncesto cada tarde.", "ru": "В школе мы с подругой каждый вечер занимались баскетболом.", "t": "imperf", "p": 3},
+    {"es": "Señor, [practique] algún deporte suave, como la natación.", "ru": "Сеньор, займитесь каким-нибудь лёгким видом спорта, например плаванием.", "t": "imp", "p": 2},
+    {"es": "Yo [practicaría] más el piano si tuviera tiempo.", "ru": "Я бы больше занимался на пианино, если бы у меня было время.", "t": "cond", "p": 0},
+    {"es": "Es importante que [practiques] la pronunciación cada día.", "ru": "Важно, чтобы ты каждый день отрабатывал произношение.", "t": "subj", "p": 1},
+    {"es": "El entrenador quería que los jugadores [practicaran] más los penaltis.", "ru": "Тренер хотел, чтобы игроки больше отрабатывали пенальти.", "t": "subjimp", "p": 5}
+  ],
+  "utilizar": [
+    {"es": "Ahora [estamos utilizando] solo bombillas de bajo consumo.", "ru": "Сейчас мы используем только энергосберегающие лампочки.", "t": "prog", "p": 3},
+    {"es": "Esta semana [he utilizado] la bici para ir al trabajo.", "ru": "На этой неделе я ездил на работу на велосипеде.", "t": "perf", "p": 0},
+    {"es": "Los romanos [utilizaron] este camino durante siglos.", "ru": "Римляне пользовались этой дорогой на протяжении веков.", "t": "indef", "p": 5},
+    {"es": "A partir de enero, la empresa [utilizará] un nuevo programa.", "ru": "С января компания будет использовать новую программу.", "t": "fut", "p": 2},
+    {"es": "Andrés, [utiliza] este cuchillo para cortar el pan.", "ru": "Андрес, режь хлеб вот этим ножом.", "t": "imp", "p": 1},
+    {"es": "¿Tú [utilizarías] un coche eléctrico en la ciudad?", "ru": "Ты бы стал ездить по городу на электромобиле?", "t": "cond", "p": 1},
+    {"es": "Mi padre no quería que yo [utilizara] su cámara nueva.", "ru": "Папа не хотел, чтобы я пользовался его новой камерой.", "t": "subjimp", "p": 0}
+  ],
+  "realizar": [
+    {"es": "Estos días [están realizando] obras en la estación de tren.", "ru": "В эти дни на вокзале идут ремонтные работы.", "t": "prog", "p": 5},
+    {"es": "El verano pasado por fin [realicé] mi sueño de ver la aurora boreal.", "ru": "Прошлым летом я наконец осуществил свою мечту увидеть северное сияние.", "t": "indef", "p": 0},
+    {"es": "En la universidad, [realizábamos] prácticas en el laboratorio cada semana.", "ru": "В университете мы каждую неделю делали лабораторные работы.", "t": "imperf", "p": 3},
+    {"es": "Mañana el médico te [realizará] varias pruebas.", "ru": "Завтра врач сделает тебе несколько анализов.", "t": "fut", "p": 2},
+    {"es": "Yo que tú [realizaría] el pago con tarjeta: es más seguro.", "ru": "На твоём месте я бы оплатил картой: так надёжнее.", "t": "cond", "p": 0},
+    {"es": "El director quiere que los empleados [realicen] un curso de primeros auxilios.", "ru": "Директор хочет, чтобы сотрудники прошли курс первой помощи.", "t": "subj", "p": 5},
+    {"es": "Me encantaría que [realizaras] tu sueño de abrir una librería.", "ru": "Мне бы очень хотелось, чтобы ты осуществил свою мечту открыть книжный магазин.", "t": "subjimp", "p": 1}
+  ],
+  "comenzar": [
+    {"es": "Ahora mismo [estamos comenzando] la reunión, ¿puedes conectarte?", "ru": "Мы прямо сейчас начинаем совещание, можешь подключиться?", "t": "prog", "p": 3},
+    {"es": "Este mes [he comenzado] un curso de alemán.", "ru": "В этом месяце я начал ходить на курсы немецкого.", "t": "perf", "p": 0},
+    {"es": "Mi abuela [comenzó] a pintar a los setenta años.", "ru": "Моя бабушка начала рисовать в семьдесят лет.", "t": "indef", "p": 2},
+    {"es": "Antes las clases [comenzaban] a las ocho y media.", "ru": "Раньше занятия начинались в половине девятого.", "t": "imperf", "p": 5},
+    {"es": "Mañana [comenzarás] en tu nuevo trabajo: ¿estás nervioso?", "ru": "Завтра ты выходишь на новую работу — волнуешься?", "t": "fut", "p": 1},
+    {"es": "Señora, [comience] por el principio y cuénteme qué pasó.", "ru": "Сеньора, начните с самого начала и расскажите, что случилось.", "t": "imp", "p": 2},
+    {"es": "Vámonos a casa antes de que [comience] a llover.", "ru": "Пойдём домой, пока не начался дождь.", "t": "subj", "p": 2},
+    {"es": "Mi madre quería que yo [comenzara] a trabajar en su tienda.", "ru": "Мама хотела, чтобы я начал работать в её магазине.", "t": "subjimp", "p": 0}
+  ],
+  "cruzar": [
+    {"es": "Cuidado, un niño [está cruzando] la calle.", "ru": "Осторожно, ребёнок переходит улицу.", "t": "prog", "p": 2},
+    {"es": "Esta mañana [hemos cruzado] la frontera con Portugal.", "ru": "Сегодня утром мы пересекли границу с Португалией.", "t": "perf", "p": 3},
+    {"es": "Antes, los pastores [cruzaban] estas montañas con sus ovejas.", "ru": "Раньше пастухи переходили эти горы со своими овцами.", "t": "imperf", "p": 5},
+    {"es": "Al final de la calle [cruzarás] un puente y verás el museo.", "ru": "В конце улицы ты перейдёшь мост и увидишь музей.", "t": "fut", "p": 1},
+    {"es": "Señora, [cruce] por el paso de peatones, por favor.", "ru": "Сеньора, переходите, пожалуйста, по пешеходному переходу.", "t": "imp", "p": 2},
+    {"es": "Yo nunca [cruzaría] el desierto sin un guía.", "ru": "Я бы никогда не стал пересекать пустыню без проводника.", "t": "cond", "p": 0},
+    {"es": "Es peligroso que los niños [crucen] solos esta avenida.", "ru": "Опасно, когда дети переходят этот проспект одни.", "t": "subj", "p": 5}
+  ],
+  "organizar": [
+    {"es": "Cada verano mis primos [organizan] una barbacoa en el campo.", "ru": "Каждое лето мои двоюродные братья устраивают барбекю за городом.", "t": "pres", "p": 5},
+    {"es": "¡Qué bien [has organizado] el armario!", "ru": "Как здорово ты навёл порядок в шкафу!", "t": "perf", "p": 1},
+    {"es": "El año pasado yo [organicé] la boda de mi hermana.", "ru": "В прошлом году я организовала свадьбу своей сестры.", "t": "indef", "p": 0},
+    {"es": "Señor, [organice] los documentos por fecha, por favor.", "ru": "Сеньор, разложите документы по датам, пожалуйста.", "t": "imp", "p": 2},
+    {"es": "Si tuviéramos más tiempo, [organizaríamos] un viaje por Andalucía.", "ru": "Если бы у нас было больше времени, мы бы организовали поездку по Андалусии.", "t": "cond", "p": 3},
+    {"es": "Mi madre quiere que Raúl [organice] la cena de Nochevieja.", "ru": "Мама хочет, чтобы Рауль организовал ужин в новогоднюю ночь.", "t": "subj", "p": 2},
+    {"es": "Nos encantaría que los vecinos [organizaran] más fiestas en la plaza.", "ru": "Нам бы очень хотелось, чтобы соседи чаще устраивали праздники на площади.", "t": "subjimp", "p": 5}
+  ]
+}

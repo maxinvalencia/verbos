@@ -1,0 +1,120 @@
+{
+  "formar": [
+    {"es": "Estos días la empresa [está formando] a los nuevos empleados.", "ru": "Сейчас компания обучает новых сотрудников.", "t": "prog", "p": 2},
+    {"es": "Los niños [formaron] un círculo alrededor del payaso.", "ru": "Дети встали в круг вокруг клоуна.", "t": "indef", "p": 5},
+    {"es": "En el colegio, nosotros [formábamos] fila antes de entrar en clase.", "ru": "В школе мы выстраивались в ряд, прежде чем зайти в класс.", "t": "imperf", "p": 3},
+    {"es": "Sofía, [forma] una palabra con estas letras.", "ru": "София, составь слово из этих букв.", "t": "imp", "p": 1},
+    {"es": "Si yo fuera el director, [formaría] mejor a los profesores nuevos.", "ru": "Будь я директором, я бы лучше готовил новых учителей.", "t": "cond", "p": 0},
+    {"es": "Me encanta que mi hermano [forme] parte del coro del colegio.", "ru": "Мне очень нравится, что мой брат поёт в школьном хоре.", "t": "subj", "p": 2},
+    {"es": "Mi abuelo quería que yo [formara] una familia grande.", "ru": "Дедушка хотел, чтобы я завёл большую семью.", "t": "subjimp", "p": 0}
+  ],
+  "partir": [
+    {"es": "Ahora mismo [estoy partiendo] el pan para los bocadillos.", "ru": "Сейчас я режу хлеб для бутербродов.", "t": "prog", "p": 0},
+    {"es": "Esta mañana el autobús [ha partido] con una hora de retraso.", "ru": "Сегодня утром автобус отправился с опозданием на час.", "t": "perf", "p": 2},
+    {"es": "En 1960 mis abuelos [partieron] hacia Argentina en barco.", "ru": "В 1960 году мои бабушка с дедушкой отправились в Аргентину на корабле.", "t": "indef", "p": 5},
+    {"es": "Mi abuelo [partía] las nueces con las manos.", "ru": "Дедушка колол орехи руками.", "t": "imperf", "p": 2},
+    {"es": "Mañana nosotros [partiremos] hacia Granada a las siete.", "ru": "Завтра мы отправимся в Гранаду в семь.", "t": "fut", "p": 3},
+    {"es": "Diego, [parte] la leña para la chimenea.", "ru": "Диего, наколи дров для камина.", "t": "imp", "p": 1},
+    {"es": "Sin esta niebla, los aviones [partirían] a su hora.", "ru": "Если бы не этот туман, самолёты вылетали бы вовремя.", "t": "cond", "p": 5},
+    {"es": "El guía quería que [partiéramos] antes del amanecer.", "ru": "Гид хотел, чтобы мы вышли до рассвета.", "t": "subjimp", "p": 3}
+  ],
+  "existir": [
+    {"es": "Siempre [han existido] personas que no saben perder.", "ru": "Всегда были люди, которые не умеют проигрывать.", "t": "perf", "p": 5},
+    {"es": "Cuando mis padres eran jóvenes, no [existía] internet.", "ru": "Когда мои родители были молодыми, интернета не существовало.", "t": "imperf", "p": 2},
+    {"es": "¿Crees que dentro de cien años [existirá] el dinero en efectivo?", "ru": "Думаешь, через сто лет ещё будут существовать наличные?", "t": "fut", "p": 2},
+    {"es": "Sin el sol, no [existiría] la vida en la Tierra.", "ru": "Без солнца жизни на Земле не существовало бы.", "t": "cond", "p": 2},
+    {"es": "Ojalá [existieran] más parques en mi barrio.", "ru": "Вот бы в моём районе было больше парков.", "t": "subjimp", "p": 5}
+  ],
+  "ocurrir": [
+    {"es": "¿Qué [está ocurriendo] ahí fuera? Hay mucho ruido.", "ru": "Что там происходит? Очень шумно.", "t": "prog", "p": 2},
+    {"es": "Esta semana [han ocurrido] muchas cosas en la oficina.", "ru": "На этой неделе в офисе много всего произошло.", "t": "perf", "p": 5},
+    {"es": "Anoche se me [ocurrió] una idea genial para tu cumpleaños.", "ru": "Вчера вечером мне пришла в голову отличная идея для твоего дня рождения.", "t": "indef", "p": 2},
+    {"es": "No te preocupes, no [ocurrirá] nada malo.", "ru": "Не волнуйся, ничего плохого не случится.", "t": "fut", "p": 2},
+    {"es": "Es raro que en este barrio [ocurran] cosas así.", "ru": "Странно, что в этом районе происходят такие вещи.", "t": "subj", "p": 5},
+    {"es": "Diego siguió comiendo como si no [ocurriera] nada.", "ru": "Диего продолжал есть как ни в чём не бывало.", "t": "subjimp", "p": 2}
+  ],
+  "suceder": [
+    {"es": "Últimamente [están sucediendo] cosas muy raras en el edificio.", "ru": "В последнее время в доме происходят очень странные вещи.", "t": "prog", "p": 5},
+    {"es": "¿Qué [sucedió] ayer en la fiesta? Nadie me cuenta nada.", "ru": "Что случилось вчера на вечеринке? Мне никто ничего не рассказывает.", "t": "indef", "p": 2},
+    {"es": "Mientras esto [sucedía], yo estaba en la ducha.", "ru": "Пока это происходило, я был в душе.", "t": "imperf", "p": 2},
+    {"es": "Nadie sabe qué [sucederá] con el precio de la vivienda.", "ru": "Никто не знает, что будет с ценами на жильё.", "t": "fut", "p": 2},
+    {"es": "¿Qué [sucedería] si todos trabajáramos desde casa?", "ru": "Что было бы, если бы все работали из дома?", "t": "cond", "p": 2},
+    {"es": "Te llamaré cuando [suceda] algo nuevo.", "ru": "Я позвоню тебе, когда произойдёт что-нибудь новое.", "t": "subj", "p": 2},
+    {"es": "Si [sucedieran] más cosas en este pueblo, no me aburriría tanto.", "ru": "Если бы в этой деревне происходило больше событий, мне бы не было так скучно.", "t": "subjimp", "p": 5}
+  ],
+  "resultar": [
+    {"es": "El viaje [está resultando] más caro de lo previsto.", "ru": "Поездка обходится дороже, чем планировалось.", "t": "prog", "p": 2},
+    {"es": "Este año las vacaciones [han resultado] un desastre por la lluvia.", "ru": "В этом году отпуск из-за дождя оказался катастрофой.", "t": "perf", "p": 5},
+    {"es": "De niño, me [resultaba] imposible estarme quieto.", "ru": "В детстве мне было невозможно усидеть на месте.", "t": "imperf", "p": 2},
+    {"es": "Ir en tren [resultaría] más barato que ir en coche.", "ru": "Ехать поездом было бы дешевле, чем на машине.", "t": "cond", "p": 2},
+    {"es": "Espero que los cambios [resulten] positivos para todos.", "ru": "Надеюсь, изменения окажутся полезными для всех.", "t": "subj", "p": 5},
+    {"es": "Si el plan [resultara] bien, lo repetiríamos cada año.", "ru": "Если бы план удался, мы бы повторяли его каждый год.", "t": "subjimp", "p": 2}
+  ],
+  "ocupar": [
+    {"es": "Tu bici [está ocupando] medio pasillo.", "ru": "Твой велосипед занимает полкоридора.", "t": "prog", "p": 2},
+    {"es": "Esta mañana los turistas [han ocupado] todas las mesas de la terraza.", "ru": "Сегодня утром туристы заняли все столики на террасе.", "t": "perf", "p": 5},
+    {"es": "En la boda yo [ocupé] el sitio de mi hermana, que estaba enferma.", "ru": "На свадьбе я занял место сестры, которая заболела.", "t": "indef", "p": 0},
+    {"es": "Tú [ocuparás] la habitación grande y yo, la pequeña.", "ru": "Ты займёшь большую комнату, а я — маленькую.", "t": "fut", "p": 1},
+    {"es": "Señores, [ocupen] sus asientos, por favor: la película va a empezar.", "ru": "Господа, займите свои места, пожалуйста: фильм начинается.", "t": "imp", "p": 5},
+    {"es": "Yo no [ocuparía] dos asientos en un tren lleno.", "ru": "Я бы не стал занимать два места в переполненном поезде.", "t": "cond", "p": 0},
+    {"es": "Es mejor que [ocupemos] las primeras filas para ver bien.", "ru": "Лучше нам занять первые ряды, чтобы всё хорошо видеть.", "t": "subj", "p": 3}
+  ],
+  "representar": [
+    {"es": "Esta semana mis hijos [están representando] «Caperucita Roja» en el colegio.", "ru": "На этой неделе мои дети играют «Красную Шапочку» в школе.", "t": "prog", "p": 5},
+    {"es": "En el campeonato, Raúl [representó] a su ciudad en natación.", "ru": "На чемпионате Рауль представлял свой город в плавании.", "t": "indef", "p": 2},
+    {"es": "Para mí, aquel viaje [representaba] la libertad.", "ru": "Для меня та поездка олицетворяла свободу.", "t": "imperf", "p": 2},
+    {"es": "Lucía, tú [representarás] a la clase en el consejo escolar.", "ru": "Лусия, ты будешь представлять класс в школьном совете.", "t": "fut", "p": 1},
+    {"es": "Javier, [representa] bien a tu país en el concurso.", "ru": "Хавьер, достойно представь свою страну на конкурсе.", "t": "imp", "p": 1},
+    {"es": "Un actor más joven [representaría] mejor este papel.", "ru": "Более молодой актёр сыграл бы эту роль лучше.", "t": "cond", "p": 2},
+    {"es": "El club quiere que [representemos] a la ciudad en el torneo.", "ru": "Клуб хочет, чтобы мы представляли город на турнире.", "t": "subj", "p": 3},
+    {"es": "Mi jefe me pidió que lo [representara] en la reunión.", "ru": "Начальник попросил меня представлять его на совещании.", "t": "subjimp", "p": 0}
+  ],
+  "desarrollar": [
+    {"es": "El ajedrez [desarrolla] la memoria y la concentración.", "ru": "Шахматы развивают память и концентрацию.", "t": "pres", "p": 2},
+    {"es": "Este año los científicos [han desarrollado] una nueva vacuna contra la gripe.", "ru": "В этом году учёные разработали новую вакцину от гриппа.", "t": "perf", "p": 5},
+    {"es": "En mi último trabajo, yo [desarrollé] la web de la empresa.", "ru": "На прошлой работе я разработал сайт компании.", "t": "indef", "p": 0},
+    {"es": "Mi abuela [desarrollaba] sus propias recetas sin libros.", "ru": "Бабушка придумывала собственные рецепты без всяких книг.", "t": "imperf", "p": 2},
+    {"es": "En el próximo curso nosotros [desarrollaremos] la comprensión oral.", "ru": "На следующем курсе мы будем развивать понимание на слух.", "t": "fut", "p": 3},
+    {"es": "Marta, [desarrolla] un poco más la idea en el segundo párrafo.", "ru": "Марта, раскрой эту мысль подробнее во втором абзаце.", "t": "imp", "p": 1},
+    {"es": "Si tuviera tiempo, yo [desarrollaría] más mi talento para el dibujo.", "ru": "Если бы у меня было время, я бы больше развивал свой талант к рисованию.", "t": "cond", "p": 0},
+    {"es": "Los profesores quieren que los niños [desarrollen] su creatividad.", "ru": "Учителя хотят, чтобы дети развивали свои творческие способности.", "t": "subj", "p": 5},
+    {"es": "Me encantaría que mi hijo [desarrollara] su talento para la música.", "ru": "Мне бы очень хотелось, чтобы мой сын развивал свой музыкальный талант.", "t": "subjimp", "p": 2}
+  ],
+  "señalar": [
+    {"es": "Mira, el camarero nos [está señalando] una mesa libre.", "ru": "Смотри, официант показывает нам на свободный столик.", "t": "prog", "p": 2},
+    {"es": "Hoy el médico [ha señalado] la importancia de dormir bien.", "ru": "Сегодня врач подчеркнул, как важно хорошо высыпаться.", "t": "perf", "p": 2},
+    {"es": "En el museo, yo [señalaba] los cuadros y mi hija decía los colores.", "ru": "В музее я показывал на картины, а дочка называла цвета.", "t": "imperf", "p": 0},
+    {"es": "Con estas cintas [señalaremos] el camino a la fiesta.", "ru": "Этими лентами мы обозначим дорогу к месту праздника.", "t": "fut", "p": 3},
+    {"es": "Señora, [señale] en el mapa dónde vive.", "ru": "Сеньора, покажите на карте, где вы живёте.", "t": "imp", "p": 2},
+    {"es": "Sofía, ¿me [señalarías] en la foto quién es tu novio?", "ru": "София, не покажешь мне на фото, кто твой парень?", "t": "cond", "p": 1},
+    {"es": "Es normal que los niños pequeños [señalen] todo lo que ven.", "ru": "Это нормально, что маленькие дети показывают на всё, что видят.", "t": "subj", "p": 5},
+    {"es": "La maestra nos pidió que [señaláramos] las palabras desconocidas.", "ru": "Учительница попросила нас отметить незнакомые слова.", "t": "subjimp", "p": 3}
+  ],
+  "observar": [
+    {"es": "Los domingos [observo] los pájaros del parque con prismáticos.", "ru": "По воскресеньям я наблюдаю за птицами в парке в бинокль.", "t": "pres", "p": 0},
+    {"es": "Hoy la profesora [ha observado] que Diego estaba muy cansado.", "ru": "Сегодня учительница заметила, что Диего очень устал.", "t": "perf", "p": 2},
+    {"es": "Los médicos [observaron] al paciente durante toda la noche.", "ru": "Врачи наблюдали за пациентом всю ночь.", "t": "indef", "p": 5},
+    {"es": "Andrés, [observa] bien cómo corta la cebolla el cocinero.", "ru": "Андрес, внимательно смотри, как повар режет лук.", "t": "imp", "p": 1},
+    {"es": "Desde ese balcón nosotros [observaríamos] el desfile perfectamente.", "ru": "С того балкона мы бы прекрасно видели парад.", "t": "cond", "p": 3},
+    {"es": "Es importante que los alumnos [observen] el experimento en silencio.", "ru": "Важно, чтобы ученики наблюдали за опытом молча.", "t": "subj", "p": 5},
+    {"es": "El médico me pidió que [observara] si el niño tenía fiebre.", "ru": "Врач попросил меня следить, не поднимется ли у ребёнка температура.", "t": "subjimp", "p": 0}
+  ],
+  "evitar": [
+    {"es": "¿Por qué me [estás evitando]? ¿Estás enfadada?", "ru": "Почему ты меня избегаешь? Ты сердишься?", "t": "prog", "p": 1},
+    {"es": "El portero [evitó] el gol en el último minuto.", "ru": "Вратарь в последнюю минуту не дал забить гол.", "t": "indef", "p": 2},
+    {"es": "De niño, yo [evitaba] las verduras siempre que podía.", "ru": "В детстве я при любой возможности избегал овощей.", "t": "imperf", "p": 0},
+    {"es": "Con el nuevo horario, los empleados [evitarán] los atascos.", "ru": "С новым графиком сотрудники не будут попадать в пробки.", "t": "fut", "p": 5},
+    {"es": "Señor, [evite] la sal y el azúcar durante un mes.", "ru": "Сеньор, избегайте соли и сахара в течение месяца.", "t": "imp", "p": 2},
+    {"es": "Yo en tu lugar [evitaría] la autopista los viernes por la tarde.", "ru": "На твоём месте я бы не ездил по трассе в пятницу вечером.", "t": "cond", "p": 0},
+    {"es": "Te dije que [evitaras] los dulces antes de cenar.", "ru": "Я же говорил тебе избегать сладкого перед ужином.", "t": "subjimp", "p": 1}
+  ],
+  "echar": [
+    {"es": "Ahora mismo [estoy echando] gasolina; llego en diez minutos.", "ru": "Я сейчас заправляюсь, буду через десять минут.", "t": "prog", "p": 0},
+    {"es": "¡Los niños [han echado] todo el jabón en la bañera!", "ru": "Дети вылили всё мыло в ванну!", "t": "perf", "p": 5},
+    {"es": "Mi abuela [echaba] migas de pan a las palomas del parque.", "ru": "Бабушка бросала хлебные крошки голубям в парке.", "t": "imperf", "p": 2},
+    {"es": "¿[Echarás] de menos a tus amigos cuando te mudes?", "ru": "Ты будешь скучать по друзьям, когда переедешь?", "t": "fut", "p": 1},
+    {"es": "Si tuviéramos tiempo, [echaríamos] una partida de cartas.", "ru": "Если бы у нас было время, мы бы сыграли партию в карты.", "t": "cond", "p": 3},
+    {"es": "Espero que no me [echen] del piso por la fiesta de ayer.", "ru": "Надеюсь, меня не выгонят из квартиры из-за вчерашней вечеринки.", "t": "subj", "p": 5},
+    {"es": "Le pedí al camarero que me [echara] un poco más de vino.", "ru": "Я попросил официанта налить мне ещё немного вина.", "t": "subjimp", "p": 2}
+  ]
+}

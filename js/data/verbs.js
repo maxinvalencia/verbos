@@ -10,7 +10,7 @@
 
 const RAW = `
 ser|быть (суть, характеристика)|A1|noctx
-estar|быть, находиться (состояние, место)|A1|noctx
+estar|быть, находиться (состояние, место)|A1|noctx noprog
 tener|иметь|A1|ie yo=tengo pret=tuv fut=tendr tu=ten noctx
 hacer|делать|A1|yo=hago pret=hic fut=har pp=hecho tu=haz
 ir|идти, ехать|A1|
@@ -36,7 +36,7 @@ pensar|думать|A1|ie
 conocer|знать (быть знакомым), знакомиться|A1|zc noctx
 llegar|прибывать, приходить|A1|
 pasar|проходить; проводить (время); случаться|A1|
-creer|верить; полагать|A1|noctx
+creer|верить; полагать|A1|noctx noprog
 llamar|звать; звонить|A1|
 dejar|оставлять; позволять|A1|
 llevar|носить, нести; отвозить|A1|
@@ -50,7 +50,7 @@ escribir|писать|A1|pp=escrito
 leer|читать|A1|
 entender|понимать|A1|ie
 pedir|просить; заказывать|A1|i
-necesitar|нуждаться (мне нужно)|A1|noctx
+necesitar|нуждаться (мне нужно)|A1|noctx noprog noimp
 comprar|покупать|A1|
 abrir|открывать|A1|pp=abierto
 cerrar|закрывать|A1|ie
@@ -67,7 +67,7 @@ encontrar|находить|A1|ue
 seguir|следовать; продолжать|A1|i
 sentir|чувствовать; сожалеть|A1|ie
 contar|считать; рассказывать|A1|ue
-preferir|предпочитать|A1|ie noctx
+preferir|предпочитать|A1|ie noctx noprog noimp
 recordar|помнить, вспоминать|A1|ue
 terminar|заканчивать|A1|
 vender|продавать|A1|
@@ -93,7 +93,7 @@ preguntar|спрашивать|A1|
 responder|отвечать|A1|
 tocar|трогать; играть (на инструменте)|A1|
 visitar|навещать, посещать|A1|
-costar|стоить|A1|ue noctx
+costar|стоить|A1|ue noctx p3
 explicar|объяснять|A1|
 recibir|получать|A1|
 subir|подниматься|A1|
@@ -103,7 +103,7 @@ traer|приносить|A1|yo=traigo pret=traj
 oír|слышать|A1|
 cambiar|менять|A1|
 comprender|понимать|A1|
-deber|быть должным|A1|noprog noctx
+deber|быть должным|A1|noprog noctx noimp
 parecer|казаться|A1|zc noctx noprog
 quedar|оставаться; договариваться о встрече|A1|
 quedarse|оставаться (где-то)|A1|
@@ -116,7 +116,7 @@ doler|болеть (о части тела)|A1|ue p3
 dibujar|рисовать|A1|
 mandar|посылать; приказывать|A1|
 morir|умирать|A2|ue pp=muerto noctx
-nacer|рождаться|A2|zc noctx
+nacer|рождаться|A2|zc noctx noimp
 crecer|расти|A2|zc
 ofrecer|предлагать|A2|zc
 mostrar|показывать|A2|ue
@@ -196,7 +196,7 @@ preparar|готовить|A2|
 pintar|рисовать (красками); красить|A2|
 aparecer|появляться|A2|zc
 importar|иметь значение; импортировать|A2|noctx
-interesar|интересовать|A2|noctx
+interesar|интересовать|A2|noctx noimp
 molestar|мешать, беспокоить|A2|noctx
 recomendar|рекомендовать|A2|ie
 despertar|будить|A2|ie
@@ -209,7 +209,7 @@ coger|брать, хватать|A2|
 crear|создавать|A2|
 aceptar|принимать; соглашаться|A2|
 permitir|разрешать|A2|
-significar|значить|A2|noprog noctx
+significar|значить|A2|noprog noctx noimp
 imaginar|представлять (себе)|A2|
 acompañar|сопровождать|A2|
 desear|желать|A2|
@@ -229,9 +229,9 @@ girar|поворачивать|A2|
 parar|останавливать(ся)|A2|
 saltar|прыгать|A2|
 odiar|ненавидеть|A2|noctx
-amar|любить|A2|noctx
+amar|любить|A2|noctx noprog
 besar|целовать|A2|
-sonar|звучать, звенеть|A2|ue
+sonar|звучать, звенеть|A2|ue noimp
 perdonar|прощать|A2|
 charlar|болтать|A2|
 pronunciar|произносить|A2|
@@ -253,14 +253,14 @@ contener|содержать|B1|base=tener
 detener|задерживать, останавливать|B1|base=tener
 sostener|поддерживать; держать|B1|base=tener
 cubrir|покрывать|B1|pp=cubierto
-valer|стоить|B1|yo=valgo fut=valdr tu=val/vale noprog noctx
+valer|стоить|B1|yo=valgo fut=valdr tu=val/vale noprog noctx noimp
 maquillarse|краситься|B1|
 suspender|проваливать (экзамен); приостанавливать|B1|
 hacerse|становиться|B1|
-pertenecer|принадлежать|B1|zc noprog noctx
+pertenecer|принадлежать|B1|zc noprog noctx noimp
 desaparecer|исчезать|B1|zc
 agradecer|благодарить|B1|zc
-merecer|заслуживать|B1|zc noprog noctx
+merecer|заслуживать|B1|zc noprog noctx noimp
 obedecer|слушаться|B1|zc
 establecer|устанавливать|B1|zc
 faltar|не хватать|B1|noctx
@@ -297,7 +297,7 @@ deshacer|распаковывать; разбирать|B1|base=hacer
 envolver|заворачивать|B1|base=volver
 reducir|уменьшать|B1|zc pret=reduj
 introducir|вводить|B1|zc pret=introduj
-caber|вмещаться|B1|noprog noctx
+caber|вмещаться|B1|noprog noctx noimp
 reunirse|собираться, встречаться|B1|acc=ú
 prohibir|запрещать|B1|acc=í
 confiar|доверять|B1|acc=í
@@ -332,10 +332,10 @@ considerar|считать, рассматривать|B1|
 lograr|добиваться|B1|
 formar|формировать|B1|
 partir|отправляться; делить|B1|
-existir|существовать|B1|noprog noctx
-ocurrir|случаться|B1|noctx
-suceder|случаться, происходить|B1|noctx
-resultar|оказываться|B1|
+existir|существовать|B1|noprog noctx noimp
+ocurrir|случаться|B1|noctx p3
+suceder|случаться, происходить|B1|noctx p3
+resultar|оказываться|B1|noimp
 ocupar|занимать|B1|
 representar|представлять|B1|
 desarrollar|развивать|B1|
@@ -367,7 +367,7 @@ aprovechar|пользоваться (возможностью)|B1|
 alojarse|останавливаться (в гостинице)|B1|
 mezclar|смешивать|B1|
 herir|ранить|B2|ie
-requerir|требовать|B2|ie
+requerir|требовать|B2|ie noimp
 adquirir|приобретать|B2|iie
 perseguir|преследовать|B2|base=seguir
 ejercer|осуществлять (профессию)|B2|
@@ -381,12 +381,12 @@ distraer|отвлекать|B2|base=traer
 disponer|располагать|B2|base=poner
 exponer|выставлять; излагать|B2|base=poner
 imponer|навязывать|B2|base=poner
-convenir|подходить, быть выгодным|B2|base=venir
+convenir|подходить, быть выгодным|B2|base=venir noprog
 intervenir|вмешиваться|B2|base=venir
 entretener|развлекать|B2|base=tener
 satisfacer|удовлетворять|B2|base=hacer tu+=satisface
-deducir|выводить (заключение)|B2|zc pret=deduj
-permanecer|оставаться, пребывать|B2|zc
+deducir|выводить (заключение)|B2|zc pret=deduj noprog
+permanecer|оставаться, пребывать|B2|zc noprog
 enfriar|охлаждать|B2|acc=í
 vaciar|опустошать|B2|acc=í
 evaluar|оценивать|B2|acc=ú

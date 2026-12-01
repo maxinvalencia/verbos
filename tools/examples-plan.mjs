@@ -10,9 +10,17 @@ export const TOP = new Set([...VERBS].sort((a, b) => a.rank - b.rank).slice(0, T
 // Основные времена для остальных глаголов: по одному примеру
 export const MAIN = ['pres', 'prog', 'perf', 'indef', 'imperf', 'fut', 'imp', 'cond', 'subj', 'subjimp'];
 
+// Формы, которые в речи почти не встречаются: примеры не нужны (карточки при этом остаются).
+// Если неестественны обе формы императива или estar + gerundio — это тег noimp / noprog в verbs.js.
+export const SKIP = new Set([
+  'cansarse:imp', 'aburrirse:imp', 'odiar:imp', 'faltar:imp', 'morir:imp', 'parecer:imp', 'depender:imp',
+  'parecerse:imp', 'herir:imp', 'rogar:imp', 'tropezar:imp', 'arrepentirse:imp',
+  'saber:impneg', 'oír:impneg', 'comprender:impneg', 'deber:futperf',
+]);
+
 // Сколько примеров должно быть у пары (не считая лишних базовых)
 export function target(inf, t) {
-  if (!personsFor(inf, t, true).length) return 0;
+  if (!personsFor(inf, t, true).length || SKIP.has(`${inf}:${t}`)) return 0;
   if (TOP.has(inf)) return 2;
   return MAIN.includes(t) ? 1 : 0;
 }

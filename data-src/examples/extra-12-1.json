@@ -1,0 +1,140 @@
+{
+  "sufrir": [
+    {"es": "Yo [sufro] mucho cuando tengo que hablar en público.", "ru": "Я ужасно мучаюсь, когда мне приходится выступать на публике.", "t": "pres", "p": 0},
+    {"es": "Esta semana mis hijos [han sufrido] mucho con los exámenes.", "ru": "На этой неделе мои дети сильно намучились с экзаменами.", "t": "perf", "p": 5},
+    {"es": "El año pasado Tomás [sufrió] un accidente de moto, pero ya está bien.", "ru": "В прошлом году Томас попал в аварию на мотоцикле, но сейчас он уже в порядке.", "t": "indef", "p": 2},
+    {"es": "Si te pones esos zapatos nuevos, [sufrirás] mucho en la boda.", "ru": "Если наденешь эти новые туфли, намучаешься на свадьбе.", "t": "fut", "p": 1},
+    {"es": "Lucía, [sufre] un poco ahora en el gimnasio y en verano verás el resultado.", "ru": "Лусия, потерпи сейчас немного в спортзале, а летом увидишь результат.", "t": "imp", "p": 1},
+    {"es": "El veterinario hará todo lo posible para que tu gato no [sufra].", "ru": "Ветеринар сделает всё возможное, чтобы твой кот не мучился.", "t": "subj", "p": 2},
+    {"es": "Mis padres hicieron todo para que nosotros no [sufriéramos] como ellos.", "ru": "Мои родители сделали всё, чтобы мы не страдали так, как они.", "t": "subjimp", "p": 3}
+  ],
+  "depender": [
+    {"es": "Estos días [estoy dependiendo] de mi hermano porque tengo el coche en el taller.", "ru": "Сейчас я завишу от брата, потому что моя машина в ремонте.", "t": "prog", "p": 0},
+    {"es": "En el viaje a China, nosotros [dependimos] totalmente del guía.", "ru": "Во время поездки в Китай мы полностью зависели от гида.", "t": "indef", "p": 3},
+    {"es": "De pequeña, mi hermana [dependía] de mí para todo.", "ru": "В детстве моя сестра во всём зависела от меня.", "t": "imperf", "p": 2},
+    {"es": "Nuestro plan para el domingo [dependerá] del tiempo.", "ru": "Наши планы на воскресенье будут зависеть от погоды.", "t": "fut", "p": 2},
+    {"es": "Sin el turismo, muchos pueblos de la costa [dependerían] solo de la pesca.", "ru": "Без туризма многие прибрежные посёлки зависели бы только от рыбалки.", "t": "cond", "p": 5},
+    {"es": "No quiero que [dependas] de mí toda la vida, ya eres mayor.", "ru": "Я не хочу, чтобы ты всю жизнь зависел от меня, ты уже взрослый.", "t": "subj", "p": 1}
+  ],
+  "asegurar": [
+    {"es": "Los vecinos [están asegurando] las macetas del balcón porque hace mucho viento.", "ru": "Соседи закрепляют цветочные горшки на балконе, потому что очень ветрено.", "t": "prog", "p": 5},
+    {"es": "Con este gol, el equipo [ha asegurado] la victoria.", "ru": "Этим голом команда обеспечила себе победу.", "t": "perf", "p": 2},
+    {"es": "Ayer le [aseguré] a mi jefe que el informe estaría listo el lunes.", "ru": "Вчера я заверил начальника, что отчёт будет готов к понедельнику.", "t": "indef", "p": 0},
+    {"es": "¡Pero si tú me [asegurabas] siempre que este restaurante era barato!", "ru": "Но ты же всегда уверял меня, что этот ресторан недорогой!", "t": "imperf", "p": 1},
+    {"es": "Señora, [asegure] bien al niño en la silla del coche.", "ru": "Сеньора, хорошенько пристегните ребёнка в автокресле.", "t": "imp", "p": 2},
+    {"es": "Con más personal, nosotros [aseguraríamos] un servicio más rápido.", "ru": "Будь у нас больше сотрудников, мы обеспечили бы более быстрое обслуживание.", "t": "cond", "p": 3},
+    {"es": "Papá quiere que tú [asegures] bien la escalera antes de subir.", "ru": "Папа хочет, чтобы ты хорошенько закрепил лестницу, прежде чем лезть наверх.", "t": "subj", "p": 1},
+    {"es": "Yo necesitaba que alguien me [asegurara] que todo iba a salir bien.", "ru": "Мне нужно было, чтобы кто-нибудь заверил меня, что всё будет хорошо.", "t": "subjimp", "p": 2}
+  ],
+  "apoyar": [
+    {"es": "Estos días toda la familia [está apoyando] a mi tía en el hospital.", "ru": "Сейчас вся семья поддерживает мою тётю, которая лежит в больнице.", "t": "prog", "p": 2},
+    {"es": "Yo siempre te [he apoyado], y lo sabes.", "ru": "Я всегда тебя поддерживал, и ты это знаешь.", "t": "perf", "p": 0},
+    {"es": "De jóvenes, nosotros [apoyábamos] al equipo de la ciudad en todos los partidos.", "ru": "В молодости мы болели за городскую команду на всех матчах.", "t": "imperf", "p": 3},
+    {"es": "¿Tú me [apoyarás] si decido cambiar de carrera?", "ru": "Ты поддержишь меня, если я решу сменить специальность?", "t": "fut", "p": 1},
+    {"es": "Señor, [apoye] la espalda en la pared y respire hondo.", "ru": "Сеньор, прислонитесь спиной к стене и глубоко вдохните.", "t": "imp", "p": 2},
+    {"es": "Yo nunca [apoyaría] la bici en un coche ajeno.", "ru": "Я бы никогда не прислонил велосипед к чужой машине.", "t": "cond", "p": 0},
+    {"es": "Me encantaría que mi jefe [apoyara] más mis ideas.", "ru": "Мне бы очень хотелось, чтобы начальник больше поддерживал мои идеи.", "t": "subjimp", "p": 2}
+  ],
+  "matar": [
+    {"es": "[Estoy matando] el tiempo en una cafetería hasta que salga mi tren.", "ru": "Я убиваю время в кафе, пока не отправится мой поезд.", "t": "prog", "p": 0},
+    {"es": "¿[Has matado] tú alguna vez una avispa con la mano?", "ru": "Ты когда-нибудь убивал осу рукой?", "t": "perf", "p": 1},
+    {"es": "Anoche mi gato [mató] un ratón y lo dejó en la puerta.", "ru": "Ночью мой кот убил мышь и оставил её у двери.", "t": "indef", "p": 2},
+    {"es": "Estas pastillas [matarán] las bacterias en pocos días.", "ru": "Эти таблетки убьют бактерии за несколько дней.", "t": "fut", "p": 5},
+    {"es": "Mamá, [mata] la cucaracha, ¡que yo no me atrevo!", "ru": "Мама, убей таракана, а то я боюсь!", "t": "imp", "p": 1},
+    {"es": "Ahora mismo yo [mataría] por un buen café.", "ru": "Я бы сейчас всё отдал за хорошую чашку кофе.", "t": "cond", "p": 0},
+    {"es": "Mamá nos ha traído un bocadillo para que [matemos] el hambre hasta la cena.", "ru": "Мама принесла нам бутерброд, чтобы мы заморили червячка до ужина.", "t": "subj", "p": 3},
+    {"es": "Ojalá alguien [matara] ese mosquito, ¡no me deja dormir!", "ru": "Хоть бы кто-нибудь убил этого комара, он не даёт мне спать!", "t": "subjimp", "p": 2}
+  ],
+  "aumentar": [
+    {"es": "Cuando llueve, los accidentes de tráfico [aumentan] mucho.", "ru": "Когда идёт дождь, аварий на дорогах становится гораздо больше.", "t": "pres", "p": 5},
+    {"es": "El año pasado nosotros [aumentamos] las ventas un veinte por ciento.", "ru": "В прошлом году мы увеличили продажи на двадцать процентов.", "t": "indef", "p": 3},
+    {"es": "Mientras subíamos la montaña, el frío [aumentaba] cada vez más.", "ru": "Пока мы поднимались в гору, становилось всё холоднее.", "t": "imperf", "p": 2},
+    {"es": "Desde enero, [aumentaré] mis horas de estudio para el examen.", "ru": "С января я увеличу время занятий, чтобы подготовиться к экзамену.", "t": "fut", "p": 0},
+    {"es": "Marta, [aumenta] el peso poco a poco para no lesionarte.", "ru": "Марта, увеличивай вес постепенно, чтобы не получить травму.", "t": "imp", "p": 1},
+    {"es": "Es normal que los precios de los hoteles [aumenten] en agosto.", "ru": "Неудивительно, что в августе цены на отели растут.", "t": "subj", "p": 5},
+    {"es": "El médico nos dijo que [aumentáramos] el consumo de fruta y verdura.", "ru": "Врач сказал нам есть больше фруктов и овощей.", "t": "subjimp", "p": 3}
+  ],
+  "atreverse": [
+    {"es": "Poco a poco, mi hijo [se está atreviendo] a nadar sin flotador.", "ru": "Мой сын понемногу набирается смелости плавать без круга.", "t": "prog", "p": 2},
+    {"es": "Mis padres nunca [se han atrevido] a subir a un avión.", "ru": "Мои родители так и не решились полететь на самолёте.", "t": "perf", "p": 5},
+    {"es": "De niña, no [te atrevías] a dormir con la luz apagada, ¿te acuerdas?", "ru": "В детстве ты боялась спать с выключенным светом, помнишь?", "t": "imperf", "p": 1},
+    {"es": "¿Crees que Andrés [se atreverá] a pedirle matrimonio a Carmen?", "ru": "Думаешь, Андрес решится сделать Кармен предложение?", "t": "fut", "p": 2},
+    {"es": "Venga, Sofía, [atrévete] a probar el pulpo.", "ru": "Давай, София, рискни попробовать осьминога.", "t": "imp", "p": 1},
+    {"es": "Yo no [me atrevería] a conducir en una ciudad como Roma.", "ru": "Я бы не рискнул водить машину в таком городе, как Рим.", "t": "cond", "p": 0},
+    {"es": "Ojalá mis primos [se atrevan] a hacer rafting conmigo este verano.", "ru": "Надеюсь, мои двоюродные братья решатся этим летом заняться со мной рафтингом.", "t": "subj", "p": 5},
+    {"es": "La profesora quería que [nos atreviéramos] a hablar más en inglés.", "ru": "Учительница хотела, чтобы мы смелее говорили по-английски.", "t": "subjimp", "p": 3}
+  ],
+  "convertirse": [
+    {"es": "Creo que [me estoy convirtiendo] en mi madre: ya hablo como ella.", "ru": "Кажется, я превращаюсь в свою маму: я уже говорю, как она.", "t": "prog", "p": 0},
+    {"es": "Este año el pádel [se ha convertido] en mi deporte favorito.", "ru": "В этом году падел стал моим любимым видом спорта.", "t": "perf", "p": 2},
+    {"es": "En la universidad, mis compañeros de piso [se convirtieron] en mis mejores amigos.", "ru": "В университете соседи по квартире стали моими лучшими друзьями.", "t": "indef", "p": 5},
+    {"es": "Cada noche, el salón [se convertía] en el dormitorio de mi hermano.", "ru": "Каждый вечер гостиная превращалась в спальню моего брата.", "t": "imperf", "p": 2},
+    {"es": "Señora, [conviértase] en socia del club y tendrá descuentos.", "ru": "Сеньора, станьте членом клуба, и у вас будут скидки.", "t": "imp", "p": 2},
+    {"es": "Si pudiera, yo [me convertiría] en gato para dormir todo el día.", "ru": "Если бы я мог, я бы превратился в кота и спал целыми днями.", "t": "cond", "p": 0},
+    {"es": "No quiero que nosotros [nos convirtamos] en una pareja aburrida.", "ru": "Я не хочу, чтобы мы превратились в скучную пару.", "t": "subj", "p": 3},
+    {"es": "Tus padres querían que [te convirtieras] en médico, ¿verdad?", "ru": "Твои родители хотели, чтобы ты стал врачом, да?", "t": "subjimp", "p": 1}
+  ],
+  "volverse": [
+    {"es": "Con el teletrabajo, yo [me estoy volviendo] un poco vago.", "ru": "На удалёнке я становлюсь немного ленивым.", "t": "prog", "p": 0},
+    {"es": "Cuando la llamé, Marta [se volvió] y me sonrió.", "ru": "Когда я её окликнул, Марта обернулась и улыбнулась мне.", "t": "indef", "p": 2},
+    {"es": "Cada vez que perdía su equipo, mis tíos [se volvían] insoportables.", "ru": "Каждый раз, когда их команда проигрывала, мои дяди становились невыносимыми.", "t": "imperf", "p": 5},
+    {"es": "Si lees tantas noticias, [te volverás] muy pesimista.", "ru": "Если будешь читать столько новостей, станешь жутким пессимистом.", "t": "fut", "p": 1},
+    {"es": "Señora, [vuélvase] un poco hacia la ventana para la foto.", "ru": "Сеньора, повернитесь немного к окну для фотографии.", "t": "imp", "p": 2},
+    {"es": "Sin vacaciones, nosotros [nos volveríamos] locos.", "ru": "Без отпуска мы бы сошли с ума.", "t": "cond", "p": 3},
+    {"es": "No quiero que mis hijos [se vuelvan] adictos al móvil.", "ru": "Я не хочу, чтобы мои дети стали зависимы от телефона.", "t": "subj", "p": 5}
+  ],
+  "parecerse": [
+    {"es": "Mis hermanos nunca [se han parecido] en nada: uno es rubio y el otro moreno.", "ru": "Мои братья никогда не были похожи: один светлый, другой тёмный.", "t": "perf", "p": 5},
+    {"es": "Al final, el viaje no [se pareció] en nada a lo que habíamos planeado.", "ru": "В итоге поездка оказалась совсем не такой, как мы планировали.", "t": "indef", "p": 2},
+    {"es": "Si te dejas bigote, [te parecerás] todavía más a tu abuelo.", "ru": "Если отрастишь усы, будешь ещё больше похож на дедушку.", "t": "fut", "p": 1},
+    {"es": "Es normal que [nos parezcamos], ¡somos gemelos!", "ru": "Неудивительно, что мы похожи, мы же близнецы!", "t": "subj", "p": 3},
+    {"es": "Mi madre quería que yo [me pareciera] más a mi prima Elena.", "ru": "Мама хотела, чтобы я была больше похожа на свою двоюродную сестру Елену.", "t": "subjimp", "p": 0}
+  ],
+  "ahorrar": [
+    {"es": "Mi hermana [ahorra] el diez por ciento de su sueldo cada mes.", "ru": "Моя сестра каждый месяц откладывает десять процентов зарплаты.", "t": "pres", "p": 2},
+    {"es": "Mis amigos [han ahorrado] durante todo este año para ir a Japón.", "ru": "Мои друзья весь этот год копили на поездку в Японию.", "t": "perf", "p": 5},
+    {"es": "De estudiantes, nosotros [ahorrábamos] cocinando siempre en casa.", "ru": "Когда мы были студентами, мы экономили и всегда готовили дома.", "t": "imperf", "p": 3},
+    {"es": "Con la bici [ahorrarás] mucho tiempo por las mañanas, ya verás.", "ru": "На велосипеде ты будешь экономить кучу времени по утрам, вот увидишь.", "t": "fut", "p": 1},
+    {"es": "Hija, [ahorra] algo de tu paga, aunque sean cinco euros.", "ru": "Дочка, откладывай что-нибудь из карманных денег, хоть пять евро.", "t": "imp", "p": 1},
+    {"es": "Con un trabajo fijo, yo [ahorraría] mucho más.", "ru": "Будь у меня постоянная работа, я бы откладывал гораздо больше.", "t": "cond", "p": 0},
+    {"es": "En la oficina quieren que los empleados [ahorren] papel.", "ru": "В офисе хотят, чтобы сотрудники экономили бумагу.", "t": "subj", "p": 5},
+    {"es": "Mi abuela siempre le pedía a mi padre que [ahorrara] más y gastara menos.", "ru": "Бабушка всегда просила папу больше откладывать и меньше тратить.", "t": "subjimp", "p": 2}
+  ],
+  "prestar": [
+    {"es": "Estos días le [estoy prestando] mi portátil a una compañera de clase.", "ru": "В эти дни я даю однокласснице попользоваться своим ноутбуком.", "t": "prog", "p": 0},
+    {"es": "Esta mañana los vecinos me [han prestado] una escalera.", "ru": "Сегодня утром соседи одолжили мне стремянку.", "t": "perf", "p": 5},
+    {"es": "El verano pasado le [prestamos] nuestra tienda de campaña a Raúl.", "ru": "Прошлым летом мы одолжили Раулю нашу палатку.", "t": "indef", "p": 3},
+    {"es": "Sin un contrato fijo, el banco no te [prestará] dinero.", "ru": "Без постоянного контракта банк не даст тебе кредит.", "t": "fut", "p": 2},
+    {"es": "Javi, [presta] tus juguetes a tu primo, no seas así.", "ru": "Хави, дай двоюродному брату поиграть твоими игрушками, не жадничай.", "t": "imp", "p": 1},
+    {"es": "Yo te [prestaría] el dinero, pero ahora no tengo.", "ru": "Я бы одолжил тебе денег, но сейчас у меня нет.", "t": "cond", "p": 0},
+    {"es": "Espero que tus padres nos [presten] la casa de la playa en agosto.", "ru": "Надеюсь, в августе твои родители пустят нас в свой дом у моря.", "t": "subj", "p": 5},
+    {"es": "Le pedí a Nuria que me [prestara] su cámara para el viaje.", "ru": "Я попросил Нурию одолжить мне фотоаппарат для поездки.", "t": "subjimp", "p": 2}
+  ],
+  "quemar": [
+    {"es": "Mi vecino [está quemando] hojas secas y todo huele a humo.", "ru": "Сосед жжёт сухие листья, и всё пахнет дымом.", "t": "prog", "p": 2},
+    {"es": "¿[Quemaste] tú la sartén nueva? Está toda negra.", "ru": "Это ты сжёг новую сковородку? Она вся чёрная.", "t": "indef", "p": 1},
+    {"es": "Antes, mis abuelos [quemaban] leña para calentar la casa.", "ru": "Раньше мои бабушка с дедушкой топили дом дровами.", "t": "imperf", "p": 5},
+    {"es": "Diego, si quieres adelgazar, [quema] más calorías de las que comes.", "ru": "Диего, если хочешь похудеть, сжигай больше калорий, чем съедаешь.", "t": "imp", "p": 1},
+    {"es": "Yo que tú, no [quemaría] esas fotos; algún día te arrepentirás.", "ru": "На твоём месте я бы не сжигал эти фотографии: когда-нибудь пожалеешь.", "t": "cond", "p": 0},
+    {"es": "No dejes que los niños [quemen] nada en el balcón.", "ru": "Не позволяй детям ничего жечь на балконе.", "t": "subj", "p": 5},
+    {"es": "Le dije a mi padre que no [quemara] tanto la carne en la barbacoa.", "ru": "Я сказал папе, чтобы он не пережаривал так мясо на барбекю.", "t": "subjimp", "p": 2}
+  ],
+  "empujar": [
+    {"es": "¡Me [estás empujando]! Deja un poco de espacio, por favor.", "ru": "Ты меня толкаешь! Подвинься немного, пожалуйста.", "t": "prog", "p": 1},
+    {"es": "Esta tarde los niños [han empujado] el carrito por todo el supermercado.", "ru": "Сегодня днём дети катали тележку по всему супермаркету.", "t": "perf", "p": 5},
+    {"es": "De niño, yo [empujaba] el columpio de mi hermana durante horas.", "ru": "В детстве я часами раскачивал сестру на качелях.", "t": "imperf", "p": 0},
+    {"es": "No te preocupes, Javier [empujará] la silla de ruedas del abuelo en el paseo.", "ru": "Не волнуйся, на прогулке Хавьер будет катить инвалидное кресло дедушки.", "t": "fut", "p": 2},
+    {"es": "Elena, [empuja] la puerta, que está abierta.", "ru": "Елена, толкни дверь, она открыта.", "t": "imp", "p": 1},
+    {"es": "Si fuéramos más, [empujaríamos] el sofá hasta el otro cuarto.", "ru": "Если бы нас было больше, мы бы передвинули диван в другую комнату.", "t": "cond", "p": 3},
+    {"es": "El profesor pidió a los alumnos que no [empujaran] en la fila.", "ru": "Учитель попросил учеников не толкаться в очереди.", "t": "subjimp", "p": 5}
+  ],
+  "doblar": [
+    {"es": "Mi hija [dobla] el papel y hace unos barcos preciosos.", "ru": "Моя дочка складывает бумагу и делает чудесные кораблики.", "t": "pres", "p": 2},
+    {"es": "¿Tú [has doblado] las servilletas así? ¡Qué bonitas!", "ru": "Это ты так сложил салфетки? Какие красивые!", "t": "perf", "p": 1},
+    {"es": "Los turistas [doblaron] la esquina y se perdieron en el casco antiguo.", "ru": "Туристы свернули за угол и заблудились в старом городе.", "t": "indef", "p": 5},
+    {"es": "Si todo va bien, el año que viene [doblaremos] nuestro número de clientes.", "ru": "Если всё пойдёт хорошо, в следующем году мы удвоим число наших клиентов.", "t": "fut", "p": 3},
+    {"es": "Por esta calle hay atasco; yo [doblaría] en la próxima a la derecha.", "ru": "На этой улице пробка, я бы свернул на следующей направо.", "t": "cond", "p": 0},
+    {"es": "El fisio quiere que sus pacientes [doblen] bien las rodillas al agacharse.", "ru": "Физиотерапевт хочет, чтобы его пациенты хорошо сгибали колени, когда приседают.", "t": "subj", "p": 5},
+    {"es": "Si la empresa [doblara] los sueldos, nadie se iría.", "ru": "Если бы компания удвоила зарплаты, никто бы не уходил.", "t": "subjimp", "p": 2}
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "enfadarse": [
+    {"es": "Te lo digo en serio: [me estoy enfadando].", "ru": "Я тебе серьёзно говорю: я начинаю сердиться.", "t": "prog", "p": 0},
+    {"es": "Hoy el jefe [se ha enfadado] con todos por el retraso.", "ru": "Сегодня начальник рассердился на всех из-за задержки.", "t": "perf", "p": 2},
+    {"es": "De niños, mi hermano y yo [nos enfadábamos] por cualquier cosa.", "ru": "В детстве мы с братом злились по любому поводу.", "t": "imperf", "p": 3},
+    {"es": "Si llegamos tarde otra vez, mis padres [se enfadarán].", "ru": "Если мы снова опоздаем, родители рассердятся.", "t": "fut", "p": 5},
+    {"es": "[Enfádate] si quieres, pero es la verdad.", "ru": "Злись, если хочешь, но это правда.", "t": "imp", "p": 1},
+    {"es": "¿Tú [te enfadarías] si tu novia leyera tus mensajes?", "ru": "Ты бы рассердился, если бы твоя девушка читала твои сообщения?", "t": "cond", "p": 1},
+    {"es": "No le dije nada a Elena para que no [se enfadara].", "ru": "Я ничего не сказал Елене, чтобы она не рассердилась.", "t": "subjimp", "p": 2}
+  ],
+  "alegrarse": [
+    {"es": "La verdad, [me estoy alegrando] de haber venido: la fiesta está genial.", "ru": "Честно говоря, я уже рад, что пришёл: вечеринка отличная.", "t": "prog", "p": 0},
+    {"es": "Mi madre [se ha alegrado] mucho con tu llamada.", "ru": "Мама очень обрадовалась твоему звонку.", "t": "perf", "p": 2},
+    {"es": "Cuando supimos que venías, [nos alegramos] muchísimo.", "ru": "Когда мы узнали, что ты приедешь, мы очень обрадовались.", "t": "indef", "p": 3},
+    {"es": "Cuando tus padres sepan la noticia, [se alegrarán] muchísimo.", "ru": "Когда твои родители узнают новость, они очень обрадуются.", "t": "fut", "p": 5},
+    {"es": "¡[Alégrate], Raúl: mañana empiezan las vacaciones!", "ru": "Радуйся, Рауль: завтра начинаются каникулы!", "t": "imp", "p": 1},
+    {"es": "Tu abuela [se alegraría] mucho si la llamaras.", "ru": "Бабушка очень обрадовалась бы, если бы ты ей позвонил.", "t": "cond", "p": 2},
+    {"es": "No creo que Diego [se alegre] de vernos aquí.", "ru": "Не думаю, что Диего обрадуется, увидев нас здесь.", "t": "subj", "p": 2},
+    {"es": "Me gustaría que [te alegraras] un poco por mí.", "ru": "Мне бы хотелось, чтобы ты хоть немного порадовался за меня.", "t": "subjimp", "p": 1}
+  ],
+  "sentirse": [
+    {"es": "Poco a poco, mi madre [se está sintiendo] mejor.", "ru": "Маме понемногу становится лучше.", "t": "prog", "p": 2},
+    {"es": "Cuando llegué a Londres, [me sentí] muy solo al principio.", "ru": "Когда я приехал в Лондон, поначалу я чувствовал себя очень одиноким.", "t": "indef", "p": 0},
+    {"es": "Mi mujer y yo [nos sentíamos] muy tranquilos en aquel pueblo.", "ru": "Мы с женой чувствовали себя очень спокойно в той деревне.", "t": "imperf", "p": 3},
+    {"es": "Después de una buena siesta, [te sentirás] mucho mejor.", "ru": "После хорошего дневного сна ты почувствуешь себя гораздо лучше.", "t": "fut", "p": 1},
+    {"es": "[Siéntase] como en casa, señora.", "ru": "Чувствуйте себя как дома, сеньора.", "t": "imp", "p": 2},
+    {"es": "Queremos que los alumnos nuevos [se sientan] parte del grupo.", "ru": "Мы хотим, чтобы новые ученики почувствовали себя частью коллектива.", "t": "subj", "p": 5},
+    {"es": "Mis compañeros hicieron todo lo posible para que yo [me sintiera] a gusto.", "ru": "Коллеги сделали всё возможное, чтобы мне было комфортно.", "t": "subjimp", "p": 0}
+  ],
+  "arreglar": [
+    {"es": "En esa tienda [arreglan] móviles en una hora.", "ru": "В том магазине чинят телефоны за час.", "t": "pres", "p": 5},
+    {"es": "¿Ya [has arreglado] la lavadora? ¡Eres un genio!", "ru": "Ты уже починил стиральную машину? Ты гений!", "t": "perf", "p": 1},
+    {"es": "Mi abuelo [arreglaba] todos los relojes del barrio.", "ru": "Мой дедушка чинил все часы в округе.", "t": "imperf", "p": 2},
+    {"es": "No te preocupes, yo [arreglaré] el grifo mañana.", "ru": "Не волнуйся, я завтра починю кран.", "t": "fut", "p": 0},
+    {"es": "[Arreglemos] esto hablando, sin gritar.", "ru": "Давайте уладим это спокойно, без крика.", "t": "imp", "p": 3},
+    {"es": "Yo [arreglaría] el coche, pero no tengo herramientas.", "ru": "Я бы починил машину, но у меня нет инструментов.", "t": "cond", "p": 0},
+    {"es": "Mamá quiere que [arregles] tu cuarto antes de cenar.", "ru": "Мама хочет, чтобы ты прибрался в своей комнате до ужина.", "t": "subj", "p": 1},
+    {"es": "Les pedimos a los vecinos que [arreglaran] la valla del jardín.", "ru": "Мы попросили соседей починить забор в саду.", "t": "subjimp", "p": 5}
+  ],
+  "preparar": [
+    {"es": "Por las mañanas yo [preparo] el desayuno para toda la familia.", "ru": "По утрам я готовлю завтрак для всей семьи.", "t": "pres", "p": 0},
+    {"es": "¿[Has preparado] ya la presentación para mañana?", "ru": "Ты уже подготовил презентацию на завтра?", "t": "perf", "p": 1},
+    {"es": "Para mi cumpleaños, mis hijos me [prepararon] una sorpresa.", "ru": "На мой день рождения дети приготовили мне сюрприз.", "t": "indef", "p": 5},
+    {"es": "Esta noche Andrés [preparará] su famosa tortilla.", "ru": "Сегодня вечером Андрес приготовит свою знаменитую тортилью.", "t": "fut", "p": 2},
+    {"es": "Si tuviéramos tiempo, [prepararíamos] un pastel.", "ru": "Если бы у нас было время, мы бы испекли торт.", "t": "cond", "p": 3},
+    {"es": "El profesor quiere que los alumnos [preparen] un pequeño discurso.", "ru": "Учитель хочет, чтобы ученики подготовили небольшую речь.", "t": "subj", "p": 5},
+    {"es": "Mi jefa me pidió que [preparara] un informe para el lunes.", "ru": "Начальница попросила меня подготовить отчёт к понедельнику.", "t": "subjimp", "p": 0}
+  ],
+  "pintar": [
+    {"es": "En mi tiempo libre [pinto] paisajes con acuarelas.", "ru": "В свободное время я рисую пейзажи акварелью.", "t": "pres", "p": 0},
+    {"es": "El verano pasado mi novia y yo [pintamos] la cocina de amarillo.", "ru": "Прошлым летом мы с девушкой покрасили кухню в жёлтый цвет.", "t": "indef", "p": 3},
+    {"es": "De pequeña, mi hija [pintaba] en las paredes de su cuarto.", "ru": "В детстве моя дочка рисовала на стенах своей комнаты.", "t": "imperf", "p": 2},
+    {"es": "Mañana vienen los pintores y [pintarán] el salón.", "ru": "Завтра придут маляры и покрасят гостиную.", "t": "fut", "p": 5},
+    {"es": "Tomás, [pinta] un sol en la esquina del dibujo.", "ru": "Томас, нарисуй солнце в углу рисунка.", "t": "imp", "p": 1},
+    {"es": "Yo [pintaría] las paredes de blanco: la casa parecería más grande.", "ru": "Я бы покрасил стены в белый: дом казался бы больше.", "t": "cond", "p": 0},
+    {"es": "Prefiero que un profesional [pinte] el techo: es muy alto.", "ru": "Я предпочитаю, чтобы потолок покрасил профессионал: он очень высокий.", "t": "subj", "p": 2}
+  ],
+  "aparecer": [
+    {"es": "En la pantalla [está apareciendo] un mensaje de error.", "ru": "На экране появляется сообщение об ошибке.", "t": "prog", "p": 2},
+    {"es": "Esta semana [han aparecido] muchas setas en el bosque.", "ru": "На этой неделе в лесу появилось много грибов.", "t": "perf", "p": 5},
+    {"es": "Anoche [apareciste] en mi sueño.", "ru": "Прошлой ночью ты мне приснился.", "t": "indef", "p": 1},
+    {"es": "Cuando yo era pequeño, mi tío siempre [aparecía] con regalos.", "ru": "Когда я был маленьким, дядя всегда появлялся с подарками.", "t": "imperf", "p": 2},
+    {"es": "Te prometo que [apareceré] en tu cumpleaños, aunque sea tarde.", "ru": "Обещаю, что появлюсь на твоём дне рождения, пусть и поздно.", "t": "fut", "p": 0},
+    {"es": "Marta, [aparece] por casa un día de estos.", "ru": "Марта, загляни к нам как-нибудь на днях.", "t": "imp", "p": 1},
+    {"es": "Yo nunca [aparecería] en una fiesta sin avisar antes.", "ru": "Я бы никогда не пришёл на вечеринку без предупреждения.", "t": "cond", "p": 0},
+    {"es": "Espero que mi cartera [aparezca] pronto.", "ru": "Надеюсь, мой кошелёк скоро найдётся.", "t": "subj", "p": 2},
+    {"es": "Esperábamos que los invitados [aparecieran] antes de las nueve.", "ru": "Мы надеялись, что гости появятся до девяти.", "t": "subjimp", "p": 5}
+  ],
+  "importar": [
+    {"es": "Ahora en mi empresa [estamos importando] fruta tropical de Brasil.", "ru": "Сейчас наша компания импортирует тропические фрукты из Бразилии.", "t": "prog", "p": 3},
+    {"es": "¿Alguna vez te [he importado] de verdad?", "ru": "Я хоть когда-нибудь был тебе по-настоящему дорог?", "t": "perf", "p": 0},
+    {"es": "De adolescente, no me [importaban] las notas.", "ru": "В подростковом возрасте меня не волновали оценки.", "t": "imperf", "p": 5},
+    {"es": "El año que viene mi socio y yo [importaremos] vino de Chile.", "ru": "В следующем году мы с партнёром будем импортировать вино из Чили.", "t": "fut", "p": 3},
+    {"es": "Si quiere precios más bajos, [importe] el café directamente de Colombia.", "ru": "Если хотите цены пониже, импортируйте кофе напрямую из Колумбии.", "t": "imp", "p": 2},
+    {"es": "¿Te [importaría] cerrar la ventana? Tengo frío.", "ru": "Тебе не трудно закрыть окно? Мне холодно.", "t": "cond", "p": 2},
+    {"es": "No es que no me [importen] tus problemas, es que estoy cansado.", "ru": "Дело не в том, что меня не волнуют твои проблемы, просто я устал.", "t": "subj", "p": 5},
+    {"es": "Hablaba como si no le [importara] nada.", "ru": "Он говорил так, будто ему всё безразлично.", "t": "subjimp", "p": 2}
+  ],
+  "interesar": [
+    {"es": "Este libro me [está interesando] cada vez más.", "ru": "Эта книга становится мне всё интереснее.", "t": "prog", "p": 2},
+    {"es": "Creo que [he interesado] al director con mi propuesta.", "ru": "Кажется, я заинтересовал директора своим предложением.", "t": "perf", "p": 0},
+    {"es": "Al director le [interesaste] mucho en la entrevista.", "ru": "На собеседовании ты очень заинтересовал директора.", "t": "indef", "p": 1},
+    {"es": "Creo que este documental sobre el océano te [interesará].", "ru": "Думаю, тебя заинтересует этот документальный фильм об океане.", "t": "fut", "p": 2},
+    {"es": "¿Te [interesarían] unas clases de cocina los sábados?", "ru": "Тебе были бы интересны уроки кулинарии по субботам?", "t": "cond", "p": 5},
+    {"es": "Dudo que a mi hijo le [interese] la ópera.", "ru": "Сомневаюсь, что моему сыну будет интересна опера.", "t": "subj", "p": 2},
+    {"es": "Me sorprendió que a los niños les [interesaran] tanto los dinosaurios.", "ru": "Меня удивило, что детям так интересны динозавры.", "t": "subjimp", "p": 5}
+  ],
+  "molestar": [
+    {"es": "Señor, su perro [está molestando] a los clientes.", "ru": "Сеньор, ваша собака мешает посетителям.", "t": "prog", "p": 2},
+    {"es": "Perdona si ayer te [molesté] con tantas preguntas.", "ru": "Извини, если вчера я надоел тебе своими вопросами.", "t": "indef", "p": 0},
+    {"es": "Antes me [molestaban] los ruidos de la calle, pero ya no los oigo.", "ru": "Раньше меня раздражал уличный шум, а теперь я его уже не замечаю.", "t": "imperf", "p": 5},
+    {"es": "Hijo, [molesta] a tu padre un rato, que yo estoy trabajando.", "ru": "Сынок, поприставай немного к папе, я работаю.", "t": "imp", "p": 1},
+    {"es": "¿Te [molestaría] bajar un poco la música?", "ru": "Тебе не трудно сделать музыку чуть потише?", "t": "cond", "p": 2},
+    {"es": "No quiero que [molestes] al abuelo mientras duerme.", "ru": "Я не хочу, чтобы ты мешал дедушке, пока он спит.", "t": "subj", "p": 1},
+    {"es": "Mi madre nos pedía que no [molestáramos] a los vecinos de abajo.", "ru": "Мама просила нас не беспокоить соседей снизу.", "t": "subjimp", "p": 3}
+  ]
+}

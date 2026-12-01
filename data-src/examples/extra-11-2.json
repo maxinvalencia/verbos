@@ -1,0 +1,145 @@
+{
+  "confiar": [
+    {"es": "Cada vez más clientes [están confiando] en nuestra tienda online.", "ru": "Всё больше клиентов доверяют нашему интернет-магазину.", "t": "prog", "p": 5},
+    {"es": "Yo [confié] en el GPS y acabé en un camino de tierra.", "ru": "Я доверился навигатору и оказался на грунтовой дороге.", "t": "indef", "p": 0},
+    {"es": "De niña, Sofía [confiaba] en todo el mundo.", "ru": "В детстве София доверяла всем подряд.", "t": "imperf", "p": 2},
+    {"es": "Si nos dices la verdad, [confiaremos] en ti.", "ru": "Если ты скажешь нам правду, мы будем тебе доверять.", "t": "fut", "p": 3},
+    {"es": "Marta, [confía] en ti misma: lo vas a hacer genial.", "ru": "Марта, верь в себя: у тебя всё отлично получится.", "t": "imp", "p": 1},
+    {"es": "Mi abuelo nunca [confiaría] su dinero a un desconocido.", "ru": "Мой дедушка никогда бы не доверил свои деньги незнакомцу.", "t": "cond", "p": 2},
+    {"es": "Quiero que mis alumnos [confíen] en mí.", "ru": "Я хочу, чтобы мои ученики мне доверяли.", "t": "subj", "p": 5},
+    {"es": "Me gustaría que tú [confiaras] más en mí.", "ru": "Мне бы хотелось, чтобы ты больше мне доверял.", "t": "subjimp", "p": 1}
+  ],
+  "fotografiar": [
+    {"es": "Ahora mismo [estoy fotografiando] los pájaros del lago.", "ru": "Сейчас я фотографирую птиц на озере.", "t": "prog", "p": 0},
+    {"es": "Elena, ¿ya [has fotografiado] la factura para enviarla?", "ru": "Елена, ты уже сфотографировала счёт, чтобы его отправить?", "t": "perf", "p": 1},
+    {"es": "Durante el viaje, mis padres [fotografiaron] cada puente de la ciudad.", "ru": "Во время поездки мои родители сфотографировали каждый мост в городе.", "t": "indef", "p": 5},
+    {"es": "Mi abuelo [fotografiaba] a toda la familia en cada cumpleaños.", "ru": "Дедушка фотографировал всю семью на каждом дне рождения.", "t": "imperf", "p": 2},
+    {"es": "Mañana nosotros [fotografiaremos] el amanecer desde la montaña.", "ru": "Завтра мы сфотографируем рассвет с горы.", "t": "fut", "p": 3},
+    {"es": "Yo no [fotografiaría] a desconocidos sin pedir permiso.", "ru": "Я бы не стал фотографировать незнакомых людей, не спросив разрешения.", "t": "cond", "p": 0},
+    {"es": "El museo no permite que nadie [fotografíe] los cuadros.", "ru": "Музей никому не разрешает фотографировать картины.", "t": "subj", "p": 2},
+    {"es": "Te pedí que [fotografiaras] el menú, no a mí.", "ru": "Я просил тебя сфотографировать меню, а не меня.", "t": "subjimp", "p": 1}
+  ],
+  "actuar": [
+    {"es": "¿Es verdad que tú [estás actuando] en una serie de televisión?", "ru": "Это правда, что ты снимаешься в телесериале?", "t": "prog", "p": 1},
+    {"es": "Hoy mi hija [ha actuado] por primera vez delante de cien personas.", "ru": "Сегодня моя дочь впервые выступила перед сотней зрителей.", "t": "perf", "p": 2},
+    {"es": "Cuando eran pequeños, mis hijos [actuaban] en todas las fiestas del colegio.", "ru": "Когда мои дети были маленькими, они выступали на всех школьных праздниках.", "t": "imperf", "p": 5},
+    {"es": "Si hay algún problema, nosotros [actuaremos] rápido.", "ru": "Если возникнет какая-то проблема, мы будем действовать быстро.", "t": "fut", "p": 3},
+    {"es": "Señora, [actúe] con calma y llame a emergencias.", "ru": "Сеньора, действуйте спокойно и позвоните в службу спасения.", "t": "imp", "p": 2},
+    {"es": "Yo en tu lugar [actuaría] de otra manera.", "ru": "На твоём месте я бы поступил по-другому.", "t": "cond", "p": 0},
+    {"es": "Espero que los actores [actúen] mejor que en el ensayo.", "ru": "Надеюсь, актёры сыграют лучше, чем на репетиции.", "t": "subj", "p": 5}
+  ],
+  "graduarse": [
+    {"es": "En este momento mis compañeros [se están graduando] y yo estoy enfermo en casa.", "ru": "Прямо сейчас у моих однокурсников выпускной, а я болею дома.", "t": "prog", "p": 5},
+    {"es": "¿Ya [te has graduado] o todavía estás en la universidad?", "ru": "Ты уже окончил учёбу или ещё учишься в университете?", "t": "perf", "p": 1},
+    {"es": "Yo [me gradué] en 2015 y empecé a trabajar enseguida.", "ru": "Я окончил университет в 2015 году и сразу начал работать.", "t": "indef", "p": 0},
+    {"es": "Si todo va bien, Raúl y yo [nos graduaremos] en junio.", "ru": "Если всё пойдёт хорошо, мы с Раулем окончим учёбу в июне.", "t": "fut", "p": 3},
+    {"es": "Hijo, primero [gradúate] y después piensa en viajar.", "ru": "Сынок, сначала окончи учёбу, а потом думай о путешествиях.", "t": "imp", "p": 1},
+    {"es": "Si Diego estudiara un poco más, [se graduaría] este año.", "ru": "Если бы Диего учился чуть больше, он окончил бы учёбу в этом году.", "t": "cond", "p": 2},
+    {"es": "Mis padres quieren que [me gradúe] antes de los veinticinco.", "ru": "Родители хотят, чтобы я окончил университет до двадцати пяти.", "t": "subj", "p": 0},
+    {"es": "Mi abuela soñaba con que su nieto [se graduara] en la universidad.", "ru": "Бабушка мечтала, чтобы её внук окончил университет.", "t": "subjimp", "p": 2}
+  ],
+  "averiguar": [
+    {"es": "Los técnicos [están averiguando] por qué se ha ido la luz.", "ru": "Техники выясняют, почему пропал свет.", "t": "prog", "p": 5},
+    {"es": "¿Tú [averiguaste] a qué hora sale el último autobús?", "ru": "Ты выяснил, во сколько уходит последний автобус?", "t": "indef", "p": 1},
+    {"es": "De pequeño, yo siempre [averiguaba] dónde escondían mis padres los regalos.", "ru": "В детстве я всегда узнавал, где родители прячут подарки.", "t": "imperf", "p": 0},
+    {"es": "Mañana nosotros [averiguaremos] cuánto cuesta el alquiler en ese barrio.", "ru": "Завтра мы выясним, сколько стоит аренда в этом районе.", "t": "fut", "p": 3},
+    {"es": "Señor López, [averigüe] si quedan habitaciones libres para el sábado.", "ru": "Сеньор Лопес, узнайте, есть ли свободные номера на субботу.", "t": "imp", "p": 2},
+    {"es": "Un buen detective lo [averiguaría] en cinco minutos.", "ru": "Хороший детектив выяснил бы это за пять минут.", "t": "cond", "p": 2},
+    {"es": "No quiero que mis padres [averigüen] lo de la fiesta.", "ru": "Не хочу, чтобы родители узнали о вечеринке.", "t": "subj", "p": 5},
+    {"es": "Mi jefe me pidió que [averiguara] el precio de los billetes.", "ru": "Начальник попросил меня выяснить цену билетов.", "t": "subjimp", "p": 0}
+  ],
+  "atacar": [
+    {"es": "Ahora mismo nuestro equipo [está atacando] por la banda izquierda.", "ru": "Сейчас наша команда атакует по левому флангу.", "t": "prog", "p": 2},
+    {"es": "Este verano los pulgones [han atacado] las rosas del jardín.", "ru": "Этим летом тля напала на розы в саду.", "t": "perf", "p": 5},
+    {"es": "Durante todo el partido, nosotros [atacábamos] y ellos solo defendían.", "ru": "Весь матч мы атаковали, а они только защищались.", "t": "imperf", "p": 3},
+    {"es": "Mañana, en el partido, tú [atacarás] y Javier defenderá.", "ru": "Завтра в матче ты будешь в нападении, а Хавьер — в защите.", "t": "fut", "p": 1},
+    {"es": "[Ataquemos] por el centro en la segunda parte.", "ru": "Давайте во втором тайме атаковать через центр.", "t": "imp", "p": 3},
+    {"es": "Yo en tu lugar [atacaría] con la reina.", "ru": "На твоём месте я бы атаковал ферзём.", "t": "cond", "p": 0},
+    {"es": "Cuidado, no dejes que el perro [ataque] a las gallinas.", "ru": "Осторожно, не дай собаке напасть на кур.", "t": "subj", "p": 2},
+    {"es": "Si tú [atacaras] más, marcarías más goles.", "ru": "Если бы ты больше атаковал, ты бы забивал больше голов.", "t": "subjimp", "p": 1}
+  ],
+  "indicar": [
+    {"es": "Mira, el policía nos [está indicando] que paremos.", "ru": "Смотри, полицейский даёт нам знак остановиться.", "t": "prog", "p": 2},
+    {"es": "Los médicos me [han indicado] reposo durante una semana.", "ru": "Врачи прописали мне покой на неделю.", "t": "perf", "p": 5},
+    {"es": "Yo le [indiqué] al taxista la dirección, pero se equivocó igual.", "ru": "Я назвал таксисту адрес, но он всё равно поехал не туда.", "t": "indef", "p": 0},
+    {"es": "Señora, [indique] su nombre en la parte de arriba del formulario.", "ru": "Сеньора, укажите своё имя в верхней части анкеты.", "t": "imp", "p": 2},
+    {"es": "Nosotros [indicaríamos] la salida con flechas más grandes.", "ru": "Мы бы обозначили выход стрелками побольше.", "t": "cond", "p": 3},
+    {"es": "Elena, es importante que [indiques] tus alergias al camarero.", "ru": "Елена, важно, чтобы ты сообщила официанту о своей аллергии.", "t": "subj", "p": 1},
+    {"es": "El profesor pidió a los alumnos que [indicaran] su nivel de español.", "ru": "Преподаватель попросил студентов указать свой уровень испанского.", "t": "subjimp", "p": 5}
+  ],
+  "comunicar": [
+    {"es": "En este momento [estoy comunicando] la noticia a todo el equipo.", "ru": "Сейчас я сообщаю новость всей команде.", "t": "prog", "p": 0},
+    {"es": "Ayer nos [comunicaron] que el vuelo estaba cancelado.", "ru": "Вчера нам сообщили, что рейс отменён.", "t": "indef", "p": 5},
+    {"es": "Llamé tres veces, pero el teléfono de la farmacia [comunicaba].", "ru": "Я звонил три раза, но в аптеке было занято.", "t": "imperf", "p": 2},
+    {"es": "Mañana [comunicaremos] la fecha de la boda a toda la familia.", "ru": "Завтра мы сообщим дату свадьбы всей семье.", "t": "fut", "p": 3},
+    {"es": "Lucía, [comunica] a todos que la reunión empieza a las once.", "ru": "Лусия, сообщи всем, что совещание начинается в одиннадцать.", "t": "imp", "p": 1},
+    {"es": "Un buen jefe [comunicaría] los cambios con más antelación.", "ru": "Хороший начальник сообщал бы об изменениях заранее.", "t": "cond", "p": 2},
+    {"es": "Les pedí que me [comunicaran] el precio por escrito.", "ru": "Я попросил их сообщить мне цену в письменном виде.", "t": "subjimp", "p": 5}
+  ],
+  "aplicar": [
+    {"es": "Me alegra ver que tú [estás aplicando] los consejos del entrenador.", "ru": "Я рад видеть, что ты применяешь советы тренера.", "t": "prog", "p": 1},
+    {"es": "Hoy Carmen [ha aplicado] en la cocina todo lo que aprendió en el curso.", "ru": "Сегодня Кармен применила на кухне всё, чему научилась на курсах.", "t": "perf", "p": 2},
+    {"es": "Ayer yo [apliqué] el truco de tu abuela y la mancha salió.", "ru": "Вчера я применил способ твоей бабушки, и пятно отстиралось.", "t": "indef", "p": 0},
+    {"es": "Antes, los médicos [aplicaban] hielo en todas las lesiones.", "ru": "Раньше врачи прикладывали лёд при любых травмах.", "t": "imperf", "p": 5},
+    {"es": "Desde enero [aplicaremos] un precio especial a los estudiantes.", "ru": "С января мы будем предоставлять студентам специальную цену.", "t": "fut", "p": 3},
+    {"es": "¿Tú [aplicarías] esta pintura directamente sobre la pared vieja?", "ru": "Ты бы стал наносить эту краску прямо на старую стену?", "t": "cond", "p": 1},
+    {"es": "El director quiere que los profesores [apliquen] las nuevas tecnologías en clase.", "ru": "Директор хочет, чтобы учителя применяли на уроках новые технологии.", "t": "subj", "p": 5},
+    {"es": "El médico me dijo que [aplicara] calor en la espalda.", "ru": "Врач велел мне прогревать спину.", "t": "subjimp", "p": 0}
+  ],
+  "dedicar": [
+    {"es": "Estos días [estoy dedicando] las tardes a pintar la casa.", "ru": "Сейчас я трачу все вечера на покраску дома.", "t": "prog", "p": 0},
+    {"es": "Mis abuelos [han dedicado] toda su vida al campo.", "ru": "Мои бабушка с дедушкой посвятили всю жизнь работе на земле.", "t": "perf", "p": 5},
+    {"es": "Antes, mi padre [dedicaba] los domingos a arreglar cosas en casa.", "ru": "Раньше папа посвящал воскресенья мелкому ремонту по дому.", "t": "imperf", "p": 2},
+    {"es": "El sábado [dedicaremos] la mañana a limpiar el garaje.", "ru": "В субботу мы посвятим утро уборке гаража.", "t": "fut", "p": 3},
+    {"es": "Raúl, [dedica] más tiempo a tus amigos y menos al móvil.", "ru": "Рауль, уделяй больше времени друзьям и меньше — телефону.", "t": "imp", "p": 1},
+    {"es": "Es importante que cada alumno [dedique] veinte minutos a leer cada día.", "ru": "Важно, чтобы каждый ученик уделял чтению двадцать минут в день.", "t": "subj", "p": 2},
+    {"es": "Mi madre quería que yo [dedicara] más tiempo a la música.", "ru": "Мама хотела, чтобы я уделял больше времени музыке.", "t": "subjimp", "p": 0}
+  ],
+  "publicar": [
+    {"es": "Estos días los periódicos [están publicando] muchas noticias sobre el festival.", "ru": "В эти дни газеты публикуют много новостей о фестивале.", "t": "prog", "p": 5},
+    {"es": "Hoy por fin [he publicado] mi primer artículo en un blog de viajes.", "ru": "Сегодня я наконец опубликовал свою первую статью в блоге о путешествиях.", "t": "perf", "p": 0},
+    {"es": "En 2010 la escritora [publicó] su primera novela.", "ru": "В 2010 году писательница опубликовала свой первый роман.", "t": "indef", "p": 2},
+    {"es": "El mes que viene [publicaremos] la revista del colegio.", "ru": "В следующем месяце мы выпустим школьный журнал.", "t": "fut", "p": 3},
+    {"es": "Elena, [publica] tus recetas en un blog: ¡son buenísimas!", "ru": "Елена, публикуй свои рецепты в блоге: они просто отличные!", "t": "imp", "p": 1},
+    {"es": "Yo no [publicaría] eso en las redes: es demasiado personal.", "ru": "Я бы не стал выкладывать это в соцсети: это слишком личное.", "t": "cond", "p": 0},
+    {"es": "Espero que en la web [publiquen] pronto las notas del examen.", "ru": "Надеюсь, оценки за экзамен скоро опубликуют на сайте.", "t": "subj", "p": 5}
+  ],
+  "marcar": [
+    {"es": "Espera, [estoy marcando] el número de la pizzería.", "ru": "Подожди, я набираю номер пиццерии.", "t": "prog", "p": 0},
+    {"es": "Mis hijos [marcaron] en el calendario los días que faltaban para las vacaciones.", "ru": "Мои дети отметили в календаре дни, оставшиеся до каникул.", "t": "indef", "p": 5},
+    {"es": "El viejo reloj de la cocina siempre [marcaba] la hora equivocada.", "ru": "Старые часы на кухне всегда показывали неправильное время.", "t": "imperf", "p": 2},
+    {"es": "Señora, [marque] la respuesta correcta con una cruz.", "ru": "Сеньора, отметьте правильный ответ крестиком.", "t": "imp", "p": 2},
+    {"es": "Andrés, ¿me [marcarías] en el mapa dónde está tu casa?", "ru": "Андрес, не мог бы ты отметить мне на карте, где твой дом?", "t": "cond", "p": 1},
+    {"es": "Es mejor que [marquemos] el camino con piedras para no perdernos.", "ru": "Лучше нам отмечать дорогу камнями, чтобы не заблудиться.", "t": "subj", "p": 3},
+    {"es": "El profesor me pidió que [marcara] los errores en rojo.", "ru": "Учитель попросил меня отметить ошибки красным.", "t": "subjimp", "p": 0}
+  ],
+  "colocar": [
+    {"es": "Ahora mismo el camarero [está colocando] las mesas en la terraza.", "ru": "Сейчас официант расставляет столы на террасе.", "t": "prog", "p": 2},
+    {"es": "Ya [hemos colocado] los platos y los vasos en la mesa.", "ru": "Мы уже расставили тарелки и стаканы на столе.", "t": "perf", "p": 3},
+    {"es": "De niña, yo [colocaba] los muñecos en fila sobre la cama.", "ru": "В детстве я расставляла игрушки в ряд на кровати.", "t": "imperf", "p": 0},
+    {"es": "Mañana [colocarán] un semáforo nuevo en esta esquina.", "ru": "Завтра на этом углу установят новый светофор.", "t": "fut", "p": 5},
+    {"es": "Marta, [coloca] el jarrón junto a la ventana.", "ru": "Марта, поставь вазу у окна.", "t": "imp", "p": 1},
+    {"es": "Un buen decorador [colocaría] el sofá frente a la chimenea.", "ru": "Хороший дизайнер поставил бы диван напротив камина.", "t": "cond", "p": 2},
+    {"es": "La profesora nos pidió que [colocáramos] las sillas en círculo.", "ru": "Учительница попросила нас поставить стулья в круг.", "t": "subjimp", "p": 3}
+  ],
+  "provocar": [
+    {"es": "Las obras de la calle [están provocando] atascos en todo el barrio.", "ru": "Ремонт улицы вызывает пробки во всём районе.", "t": "prog", "p": 5},
+    {"es": "La lluvia de esta mañana [ha provocado] varios accidentes.", "ru": "Утренний дождь стал причиной нескольких аварий.", "t": "perf", "p": 2},
+    {"es": "Ayer, con una broma, yo [provoqué] una discusión en la cena.", "ru": "Вчера своей шуткой я спровоцировал спор за ужином.", "t": "indef", "p": 0},
+    {"es": "El calor [provocará] tormentas por la tarde.", "ru": "Жара вызовет грозы во второй половине дня.", "t": "fut", "p": 2},
+    {"es": "Raúl, [provoca] la curiosidad del público con una pregunta.", "ru": "Рауль, пробуди любопытство публики вопросом.", "t": "imp", "p": 1},
+    {"es": "Si dijéramos la verdad, [provocaríamos] un drama familiar.", "ru": "Если бы мы сказали правду, мы бы устроили семейную драму.", "t": "cond", "p": 3},
+    {"es": "Apaga la vela antes de dormir, no sea que [provoque] un incendio.", "ru": "Задуй свечу перед сном, а то ещё пожар случится.", "t": "subj", "p": 2},
+    {"es": "Me sorprendió que sus palabras [provocaran] tanta risa.", "ru": "Меня удивило, что его слова вызвали столько смеха.", "t": "subjimp", "p": 5}
+  ],
+  "criticar": [
+    {"es": "¿Otra vez [estás criticando] a tus compañeros?", "ru": "Ты опять критикуешь своих коллег?", "t": "prog", "p": 1},
+    {"es": "El mes pasado los clientes [criticaron] el servicio del restaurante en internet.", "ru": "В прошлом месяце клиенты раскритиковали обслуживание ресторана в интернете.", "t": "indef", "p": 5},
+    {"es": "Antes, yo [criticaba] mucho la comida de mi madre; ahora la echo de menos.", "ru": "Раньше я часто критиковал мамину еду, а теперь скучаю по ней.", "t": "imperf", "p": 0},
+    {"es": "Seguro que tu tía [criticará] el vestido que llevas.", "ru": "Наверняка твоя тётя раскритикует твоё платье.", "t": "fut", "p": 2},
+    {"es": "Javier, [critica] las ideas, no a las personas.", "ru": "Хавьер, критикуй идеи, а не людей.", "t": "imp", "p": 1},
+    {"es": "Nosotros nunca [criticaríamos] a un amigo delante de otros.", "ru": "Мы бы никогда не стали критиковать друга при других.", "t": "cond", "p": 3},
+    {"es": "No soporto que mi hermano [critique] mi forma de conducir.", "ru": "Терпеть не могу, когда брат критикует мою манеру вождения.", "t": "subj", "p": 2},
+    {"es": "Me dolió que tú [criticaras] mi trabajo delante de todos.", "ru": "Мне было обидно, что ты раскритиковал мою работу при всех.", "t": "subjimp", "p": 1}
+  ]
+}

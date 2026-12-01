@@ -1,0 +1,78 @@
+{
+  "aburrirse": [
+    {"es": "Vámonos ya, [me estoy aburriendo] muchísimo.", "ru": "Пойдём уже, мне ужасно скучно.", "t": "prog", "p": 0},
+    {"es": "Ayer en el concierto mi novio y yo [nos aburrimos] bastante.", "ru": "Вчера на концерте нам с парнем было довольно скучно.", "t": "indef", "p": 3},
+    {"es": "De pequeño, mi hijo [se aburría] en las clases de matemáticas.", "ru": "В детстве мой сын скучал на уроках математики.", "t": "imperf", "p": 2},
+    {"es": "Ven con nosotros, no [te aburrirás], te lo prometo.", "ru": "Пойдём с нами, тебе не будет скучно, обещаю.", "t": "fut", "p": 1},
+    {"es": "Mis hijos [se aburrirían] en un hotel sin piscina.", "ru": "Моим детям было бы скучно в отеле без бассейна.", "t": "cond", "p": 5},
+    {"es": "Me daba miedo que el público [se aburriera] durante mi charla.", "ru": "Я боялся, что публике станет скучно во время моего выступления.", "t": "subjimp", "p": 2}
+  ],
+  "cuidar": [
+    {"es": "Estos días mis padres [están cuidando] a mi perro mientras viajo.", "ru": "В эти дни родители присматривают за моей собакой, пока я в поездке.", "t": "prog", "p": 5},
+    {"es": "Gracias por todo: me [has cuidado] muy bien estos días.", "ru": "Спасибо за всё: ты очень хорошо обо мне заботился все эти дни.", "t": "perf", "p": 1},
+    {"es": "Cuando yo era pequeño, mi abuela me [cuidaba] por las tardes.", "ru": "Когда я был маленьким, бабушка присматривала за мной после обеда.", "t": "imperf", "p": 2},
+    {"es": "Tranquila, yo [cuidaré] tus plantas mientras estás fuera.", "ru": "Не волнуйся, я позабочусь о твоих растениях, пока тебя не будет.", "t": "fut", "p": 0},
+    {"es": "Elena, [cuida] tu salud y descansa más.", "ru": "Елена, береги здоровье и больше отдыхай.", "t": "imp", "p": 1},
+    {"es": "Espero que mis hijos [cuiden] bien el coche nuevo.", "ru": "Надеюсь, дети будут бережно обращаться с новой машиной.", "t": "subj", "p": 5},
+    {"es": "Nuestros padres querían que [cuidáramos] a nuestra hermana pequeña.", "ru": "Родители хотели, чтобы мы присматривали за младшей сестрой.", "t": "subjimp", "p": 3}
+  ],
+  "gastar": [
+    {"es": "Este coche [está gastando] demasiada gasolina.", "ru": "Эта машина расходует слишком много бензина.", "t": "prog", "p": 2},
+    {"es": "Hoy ya [he gastado] cien euros y todavía no he comprado el regalo.", "ru": "Сегодня я уже потратил сто евро, а подарок так и не купил.", "t": "perf", "p": 0},
+    {"es": "En las vacaciones, mis amigos [gastaron] mucho dinero en restaurantes.", "ru": "В отпуске мои друзья потратили много денег на рестораны.", "t": "indef", "p": 5},
+    {"es": "Con este coche eléctrico [gastarás] mucho menos.", "ru": "С этой электромашиной ты будешь тратить гораздо меньше.", "t": "fut", "p": 1},
+    {"es": "Este mes [gastemos] menos en comida a domicilio y cocinemos más.", "ru": "Давайте в этом месяце меньше тратить на доставку еды и больше готовить сами.", "t": "imp", "p": 3},
+    {"es": "Yo no [gastaría] tanto dinero en un teléfono.", "ru": "Я бы не стал тратить столько денег на телефон.", "t": "cond", "p": 0},
+    {"es": "No quiero que el niño [gaste] su paga en caramelos.", "ru": "Не хочу, чтобы ребёнок тратил карманные деньги на конфеты.", "t": "subj", "p": 2},
+    {"es": "Si [gastaras] menos en café, podrías ahorrar bastante.", "ru": "Если бы ты меньше тратил на кофе, ты мог бы прилично накопить.", "t": "subjimp", "p": 1}
+  ],
+  "contestar": [
+    {"es": "Espera un momento, [estoy contestando] un mensaje de mi jefa.", "ru": "Подожди минутку, я отвечаю на сообщение начальницы.", "t": "prog", "p": 0},
+    {"es": "Mandé el currículum a diez empresas y solo me [contestaron] dos.", "ru": "Я отправил резюме в десять компаний, и ответили только две.", "t": "indef", "p": 5},
+    {"es": "Antes [contestabas] a todos mis mensajes enseguida.", "ru": "Раньше ты сразу отвечал на все мои сообщения.", "t": "imperf", "p": 1},
+    {"es": "Mañana el director [contestará] a todas vuestras preguntas.", "ru": "Завтра директор ответит на все ваши вопросы.", "t": "fut", "p": 2},
+    {"es": "Señor García, [conteste] solo sí o no, por favor.", "ru": "Сеньор Гарсия, отвечайте только «да» или «нет», пожалуйста.", "t": "imp", "p": 2},
+    {"es": "Yo no [contestaría] a un correo tan maleducado.", "ru": "Я бы не стал отвечать на такое грубое письмо.", "t": "cond", "p": 0},
+    {"es": "Necesito que me [contestes] antes del viernes.", "ru": "Мне нужно, чтобы ты ответил мне до пятницы.", "t": "subj", "p": 1},
+    {"es": "La profesora nos pidió que [contestáramos] en español.", "ru": "Учительница попросила нас отвечать по-испански.", "t": "subjimp", "p": 3}
+  ],
+  "llenar": [
+    {"es": "Mi hijo [está llenando] la piscina de plástico en el jardín.", "ru": "Мой сын наполняет надувной бассейн в саду.", "t": "prog", "p": 2},
+    {"es": "¿Ya [has llenado] el formulario de inscripción?", "ru": "Ты уже заполнил регистрационную форму?", "t": "perf", "p": 1},
+    {"es": "Los aficionados [llenaron] el estadio para la final.", "ru": "Болельщики заполнили стадион на финал.", "t": "indef", "p": 5},
+    {"es": "De niño, yo [llenaba] cuadernos enteros de dibujos.", "ru": "В детстве я изрисовывал целые тетради.", "t": "imperf", "p": 0},
+    {"es": "Mañana Raúl y yo [llenaremos] la nevera para la fiesta.", "ru": "Завтра мы с Раулем забьём холодильник продуктами к вечеринке.", "t": "fut", "p": 3},
+    {"es": "Con tantos libros, mi abuelo [llenaría] una biblioteca entera.", "ru": "Своими книгами дедушка заполнил бы целую библиотеку.", "t": "cond", "p": 2},
+    {"es": "Avísame cuando [llenes] la bañera.", "ru": "Скажи мне, когда наполнишь ванну.", "t": "subj", "p": 1},
+    {"es": "Era como si la música [llenara] toda la casa.", "ru": "Казалось, будто музыка заполняет весь дом.", "t": "subjimp", "p": 2}
+  ],
+  "cortar": [
+    {"es": "Estas tijeras no [cortan] nada.", "ru": "Эти ножницы совсем не режут.", "t": "pres", "p": 5},
+    {"es": "Estoy agotado: hoy [he cortado] el césped de todo el jardín.", "ru": "Я выбился из сил: сегодня я подстриг газон во всём саду.", "t": "perf", "p": 0},
+    {"es": "Mi abuelo [cortaba] la leña para todo el invierno.", "ru": "Мой дедушка рубил дрова на всю зиму.", "t": "imperf", "p": 2},
+    {"es": "Mi madre y yo [cortaremos] la tarta después de cenar.", "ru": "Мы с мамой разрежем торт после ужина.", "t": "fut", "p": 3},
+    {"es": "Andrés, [corta] los tomates en trozos pequeños.", "ru": "Андрес, нарежь помидоры маленькими кусочками.", "t": "imp", "p": 1},
+    {"es": "Un buen editor [cortaría] la mitad de este libro.", "ru": "Хороший редактор сократил бы эту книгу вдвое.", "t": "cond", "p": 2},
+    {"es": "Espero que no nos [corten] la luz por la tormenta.", "ru": "Надеюсь, из-за грозы нам не отключат свет.", "t": "subj", "p": 5}
+  ],
+  "tirar": [
+    {"es": "¿Por qué [estás tirando] esos libros? ¡Son de mi padre!", "ru": "Зачем ты выбрасываешь эти книги? Они моего отца!", "t": "prog", "p": 1},
+    {"es": "Creo que [he tirado] a la basura mi billete de tren.", "ru": "Кажется, я выбросил в мусор свой билет на поезд.", "t": "perf", "p": 0},
+    {"es": "El niño [tiró] la pelota por encima de la valla.", "ru": "Мальчик перебросил мяч через забор.", "t": "indef", "p": 2},
+    {"es": "Cuando nos mudemos, [tiraremos] el sofá viejo.", "ru": "Когда мы переедем, выбросим старый диван.", "t": "fut", "p": 3},
+    {"es": "Señora, [tire] el papel en esta papelera, por favor.", "ru": "Сеньора, выбросьте, пожалуйста, бумагу в эту урну.", "t": "imp", "p": 2},
+    {"es": "Yo no [tiraría] esa chaqueta: todavía está como nueva.", "ru": "Я бы не выбрасывал эту куртку: она ещё как новая.", "t": "cond", "p": 0},
+    {"es": "No quiero que mis hijos [tiren] la comida.", "ru": "Я не хочу, чтобы мои дети выбрасывали еду.", "t": "subj", "p": 5},
+    {"es": "Te dije que no [tiraras] las pilas a la basura.", "ru": "Я же говорил тебе не выбрасывать батарейки в мусор.", "t": "subjimp", "p": 1}
+  ],
+  "girar": [
+    {"es": "Mira, los niños [están girando] en el tiovivo.", "ru": "Смотри, дети кружатся на карусели.", "t": "prog", "p": 5},
+    {"es": "En la rotonda [giré] a la izquierda y me perdí.", "ru": "На кольце я повернул налево и заблудился.", "t": "indef", "p": 0},
+    {"es": "De pequeña, Carmen [giraba] sobre sí misma hasta marearse.", "ru": "В детстве Кармен кружилась на месте, пока у неё не начинала кружиться голова.", "t": "imperf", "p": 2},
+    {"es": "Cuando veas la farmacia, [girarás] a la derecha.", "ru": "Когда увидишь аптеку, повернёшь направо.", "t": "fut", "p": 1},
+    {"es": "Señor, [gire] a la izquierda en el próximo semáforo.", "ru": "Сеньор, поверните налево на следующем светофоре.", "t": "imp", "p": 2},
+    {"es": "Yo [giraría] aquí: por esa calle hay menos tráfico.", "ru": "Я бы свернул здесь: на той улице меньше машин.", "t": "cond", "p": 0},
+    {"es": "Es mejor que los camiones no [giren] en esta calle tan estrecha.", "ru": "Лучше, чтобы грузовики не поворачивали на эту узкую улицу.", "t": "subj", "p": 5},
+    {"es": "El policía nos indicó que [giráramos] a la derecha.", "ru": "Полицейский жестом показал нам повернуть направо.", "t": "subjimp", "p": 3}
+  ]
+}

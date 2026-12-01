@@ -1,0 +1,121 @@
+{
+  "vaciar": [
+    {"es": "Ahora mismo Elena [está vaciando] la piscina para limpiarla.", "ru": "Елена сейчас сливает воду из бассейна, чтобы его почистить.", "t": "prog", "p": 2},
+    {"es": "Esta tarde los niños [han vaciado] la nevera en un momento.", "ru": "Сегодня днём дети мигом опустошили холодильник.", "t": "perf", "p": 5},
+    {"es": "De niño, yo [vaciaba] la hucha cada verano para comprar helados.", "ru": "В детстве я каждое лето опустошал копилку, чтобы покупать мороженое.", "t": "imperf", "p": 0},
+    {"es": "Este viaje [vaciará] mi cuenta bancaria, pero vale la pena.", "ru": "Эта поездка опустошит мой банковский счёт, но оно того стоит.", "t": "fut", "p": 2},
+    {"es": "Hugo, [vacía] los bolsillos antes de meter los pantalones en la lavadora.", "ru": "Уго, вытащи всё из карманов, прежде чем класть брюки в стиральную машину.", "t": "imp", "p": 1},
+    {"es": "Diles a los niños que [vacíen] la arena de los zapatos antes de entrar.", "ru": "Скажи детям, чтобы вытряхнули песок из обуви, прежде чем войти.", "t": "subj", "p": 5},
+    {"es": "El fontanero nos pidió que [vaciáramos] la bañera antes de empezar.", "ru": "Сантехник попросил нас слить воду из ванны, прежде чем он начнёт работу.", "t": "subjimp", "p": 3}
+  ],
+  "evaluar": [
+    {"es": "Antes de aceptar un trabajo, yo siempre [evalúo] bien las condiciones.", "ru": "Прежде чем согласиться на работу, я всегда тщательно оцениваю условия.", "t": "pres", "p": 0},
+    {"es": "Hoy el médico [ha evaluado] los resultados de mis análisis.", "ru": "Сегодня врач оценил результаты моих анализов.", "t": "perf", "p": 2},
+    {"es": "Ayer los jueces [evaluaron] las tartas del concurso.", "ru": "Вчера судьи оценили торты на конкурсе.", "t": "indef", "p": 5},
+    {"es": "¿Cómo [evaluarás] a tus alumnos este año?", "ru": "Как ты будешь оценивать своих учеников в этом году?", "t": "fut", "p": 1},
+    {"es": "Estimado cliente, [evalúe] nuestro servicio del uno al diez.", "ru": "Уважаемый клиент, оцените наше обслуживание по шкале от одного до десяти.", "t": "imp", "p": 2},
+    {"es": "Yo, en tu lugar, [evaluaría] todas las opciones antes de decidir.", "ru": "На твоём месте я бы взвесил все варианты, прежде чем решать.", "t": "cond", "p": 0},
+    {"es": "Es normal que los profesores [evalúen] también la participación en clase.", "ru": "Вполне нормально, что учителя оценивают и работу на уроке.", "t": "subj", "p": 5}
+  ],
+  "situar": [
+    {"es": "Ahora mismo el técnico [está situando] las cámaras en la entrada del edificio.", "ru": "Сейчас техник устанавливает камеры у входа в здание.", "t": "prog", "p": 2},
+    {"es": "En la cena de empresa, me [situaron] al lado del director.", "ru": "На корпоративном ужине меня посадили рядом с директором.", "t": "indef", "p": 5},
+    {"es": "De pequeño, yo nunca [situaba] bien los países en el mapa.", "ru": "В детстве я никогда не мог правильно найти страны на карте.", "t": "imperf", "p": 0},
+    {"es": "Marta, [sitúa] tu pueblo en este mapa, que no sé dónde está.", "ru": "Марта, покажи на этой карте свою деревню, а то я не знаю, где она.", "t": "imp", "p": 1},
+    {"es": "Si tuviera un restaurante, yo lo [situaría] en el puerto.", "ru": "Если бы у меня был ресторан, я бы открыл его в порту.", "t": "cond", "p": 0},
+    {"es": "Tomás, es mejor que [sitúes] el escritorio junto a la ventana.", "ru": "Томас, лучше поставь письменный стол у окна.", "t": "subj", "p": 1},
+    {"es": "Me sorprendió que los organizadores [situaran] el escenario tan lejos de la entrada.", "ru": "Меня удивило, что организаторы поставили сцену так далеко от входа.", "t": "subjimp", "p": 5}
+  ],
+  "identificar": [
+    {"es": "Los científicos [están identificando] nuevas especies en la selva.", "ru": "Учёные сейчас выявляют новые виды в тропическом лесу.", "t": "prog", "p": 5},
+    {"es": "¡Por fin [he identificado] el ruido raro de mi coche!", "ru": "Наконец-то я понял, откуда этот странный шум в моей машине!", "t": "perf", "p": 0},
+    {"es": "Mi abuela [identificaba] a cada pájaro solo por su canto.", "ru": "Моя бабушка узнавала каждую птицу только по пению.", "t": "imperf", "p": 2},
+    {"es": "Con un poco de práctica, tú también [identificarás] los acentos de cada país.", "ru": "Немного попрактиковавшись, ты тоже начнёшь различать акценты разных стран.", "t": "fut", "p": 1},
+    {"es": "Escucha la canción e [identifica] los verbos en pasado.", "ru": "Послушай песню и найди глаголы в прошедшем времени.", "t": "imp", "p": 1},
+    {"es": "Sin la etiqueta, los clientes no [identificarían] el producto.", "ru": "Без этикетки покупатели не узнали бы этот продукт.", "t": "cond", "p": 5},
+    {"es": "El médico quería que yo [identificara] qué alimentos me sientan mal.", "ru": "Врач хотел, чтобы я выяснил, какие продукты мне не подходят.", "t": "subjimp", "p": 0}
+  ],
+  "gozar": [
+    {"es": "Mi hermano [está gozando] de su primer año en la universidad.", "ru": "Мой брат вовсю наслаждается первым годом в университете.", "t": "prog", "p": 2},
+    {"es": "Este verano mi familia y yo [hemos gozado] de unas vacaciones increíbles.", "ru": "Этим летом мы с семьёй провели потрясающий отпуск.", "t": "perf", "p": 3},
+    {"es": "El año pasado, la obra de teatro [gozó] de un gran éxito.", "ru": "В прошлом году спектакль пользовался огромным успехом.", "t": "indef", "p": 2},
+    {"es": "Papá, [goza] de tu jubilación, que te la has ganado.", "ru": "Папа, наслаждайся пенсией, ты её заслужил.", "t": "imp", "p": 1},
+    {"es": "Con un jardín, yo [gozaría] mucho más de la primavera.", "ru": "Будь у меня сад, я бы гораздо больше радовался весне.", "t": "cond", "p": 0},
+    {"es": "Espero que tus padres [gocen] mucho del crucero.", "ru": "Надеюсь, твои родители получат массу удовольствия от круиза.", "t": "subj", "p": 5},
+    {"es": "Mi abuela quería que yo [gozara] de la vida sin preocupaciones.", "ru": "Бабушка хотела, чтобы я наслаждался жизнью без забот.", "t": "subjimp", "p": 0}
+  ],
+  "garantizar": [
+    {"es": "Con tantas excusas, [estás garantizando] que nadie vuelva a creerte.", "ru": "Такими отговорками ты добиваешься лишь того, что тебе больше никто не поверит.", "t": "prog", "p": 1},
+    {"es": "Los médicos me [garantizaron] que no me dolería nada.", "ru": "Врачи заверили меня, что мне совсем не будет больно.", "t": "indef", "p": 5},
+    {"es": "Antes, un título universitario [garantizaba] un buen trabajo.", "ru": "Раньше университетский диплом гарантировал хорошую работу.", "t": "imperf", "p": 2},
+    {"es": "Si te apuntas hoy, [garantizarás] tu plaza en el curso de verano.", "ru": "Если запишешься сегодня, обеспечишь себе место на летнем курсе.", "t": "fut", "p": 1},
+    {"es": "Señor, [garantice] por escrito que la reparación es gratuita.", "ru": "Сеньор, дайте письменную гарантию, что ремонт будет бесплатным.", "t": "imp", "p": 2},
+    {"es": "Exigimos que los organizadores [garanticen] la seguridad del público.", "ru": "Мы требуем, чтобы организаторы обеспечили безопасность зрителей.", "t": "subj", "p": 5},
+    {"es": "El hotel quería que nosotros [garantizáramos] la reserva con una tarjeta.", "ru": "Отель хотел, чтобы мы гарантировали бронь банковской картой.", "t": "subjimp", "p": 3}
+  ],
+  "tropezar": [
+    {"es": "Hoy no sé qué me pasa: [estoy tropezando] con todo.", "ru": "Не знаю, что со мной сегодня: я обо всё спотыкаюсь.", "t": "prog", "p": 0},
+    {"es": "Esta mañana dos turistas [han tropezado] con el escalón de la entrada.", "ru": "Сегодня утром два туриста споткнулись о ступеньку у входа.", "t": "perf", "p": 5},
+    {"es": "Ayer Andrés [tropezó] en la calle y se le rompió el móvil.", "ru": "Вчера Андрес споткнулся на улице и разбил телефон.", "t": "indef", "p": 2},
+    {"es": "De pequeño, tú siempre [tropezabas] con tus propios pies.", "ru": "В детстве ты постоянно спотыкался о собственные ноги.", "t": "imperf", "p": 1},
+    {"es": "Si no encendemos la luz, [tropezaremos] con los muebles.", "ru": "Если не включим свет, мы будем натыкаться на мебель.", "t": "fut", "p": 3},
+    {"es": "Con esos tacones tan altos, yo [tropezaría] seguro.", "ru": "На таких высоких каблуках я бы точно споткнулась.", "t": "cond", "p": 0},
+    {"es": "Pon una luz en la escalera para que los invitados no [tropiecen].", "ru": "Повесь на лестнице лампу, чтобы гости не спотыкались.", "t": "subj", "p": 5},
+    {"es": "Quité la alfombra del salón para que el abuelo no [tropezara] con ella.", "ru": "Я убрал ковёр из гостиной, чтобы дедушка о него не споткнулся.", "t": "subjimp", "p": 2}
+  ],
+  "fingir": [
+    {"es": "Sofía, [estás fingiendo] que te gusta el regalo, ¿verdad?", "ru": "София, ты делаешь вид, что тебе нравится подарок, да?", "t": "prog", "p": 1},
+    {"es": "Hoy mi jefe [ha fingido] no verme en el pasillo.", "ru": "Сегодня начальник сделал вид, что не заметил меня в коридоре.", "t": "perf", "p": 2},
+    {"es": "De niños, [fingíamos] que el sofá era un barco pirata.", "ru": "В детстве мы воображали, что диван — это пиратский корабль.", "t": "imperf", "p": 3},
+    {"es": "En la cena, [fingiré] que me encanta la comida de mi suegra.", "ru": "За ужином я буду делать вид, что обожаю стряпню свекрови.", "t": "fut", "p": 0},
+    {"es": "Mis hermanos nunca [fingirían] estar contentos si no lo están.", "ru": "Мои братья никогда не стали бы притворяться довольными, если это не так.", "t": "cond", "p": 5},
+    {"es": "No quiero que [finjas] que todo va bien.", "ru": "Я не хочу, чтобы ты делал вид, что всё хорошо.", "t": "subj", "p": 1},
+    {"es": "Mi amiga me pidió que [fingiera] ser su novio en la boda de su prima.", "ru": "Подруга попросила меня притвориться её парнем на свадьбе её кузины.", "t": "subjimp", "p": 0}
+  ],
+  "arrepentirse": [
+    {"es": "Uf, yo ya [me estoy arrepintiendo] de haber comido tanto.", "ru": "Уф, я уже жалею, что столько съел.", "t": "prog", "p": 0},
+    {"es": "Mis amigos ya [se han arrepentido] de no haber venido al concierto.", "ru": "Мои друзья уже пожалели, что не пришли на концерт.", "t": "perf", "p": 5},
+    {"es": "Al final, Diego [se arrepintió] de haber vendido su guitarra.", "ru": "В итоге Диего пожалел, что продал свою гитару.", "t": "indef", "p": 2},
+    {"es": "Si no vienes a la fiesta, [te arrepentirás].", "ru": "Если не придёшь на вечеринку, пожалеешь.", "t": "fut", "p": 1},
+    {"es": "Si vendiéramos la casa del pueblo, [nos arrepentiríamos] toda la vida.", "ru": "Если бы мы продали дом в деревне, мы бы жалели об этом всю жизнь.", "t": "cond", "p": 3},
+    {"es": "No quiero que mis hijos [se arrepientan] de sus decisiones.", "ru": "Я не хочу, чтобы мои дети жалели о своих решениях.", "t": "subj", "p": 5}
+  ],
+  "castigar": [
+    {"es": "Estos días el calor [está castigando] mucho a los agricultores.", "ru": "В эти дни жара сильно бьёт по фермерам.", "t": "prog", "p": 2},
+    {"es": "Marta, ¿[castigaste] ayer a los niños sin tele?", "ru": "Марта, ты вчера наказала детей и запретила им смотреть телевизор?", "t": "indef", "p": 1},
+    {"es": "Mi abuelo nunca nos [castigaba], aunque hiciéramos travesuras.", "ru": "Дедушка никогда нас не наказывал, даже когда мы шалили.", "t": "imperf", "p": 2},
+    {"es": "Si vuelves a mentirme, te [castigaré] sin salir una semana.", "ru": "Если ещё раз мне соврёшь, я накажу тебя и неделю не буду выпускать гулять.", "t": "fut", "p": 0},
+    {"es": "¡Mamá, [castiga] a Raúl, que me ha quitado la muñeca!", "ru": "Мама, накажи Рауля, он отобрал у меня куклу!", "t": "imp", "p": 1},
+    {"es": "No quiero que el profesor me [castigue] otra vez.", "ru": "Не хочу, чтобы учитель опять меня наказал.", "t": "subj", "p": 2},
+    {"es": "Fue injusto que los jueces [castigaran] a todo el equipo por un jugador.", "ru": "Было несправедливо, что судьи наказали всю команду из-за одного игрока.", "t": "subjimp", "p": 5}
+  ],
+  "apreciar": [
+    {"es": "Ahora que vivo lejos, [estoy apreciando] mucho más a mi familia.", "ru": "Теперь, когда я живу далеко, я гораздо больше ценю свою семью.", "t": "prog", "p": 0},
+    {"es": "Este año [hemos apreciado] una gran mejora en tus notas.", "ru": "В этом году мы заметили, что твои оценки стали намного лучше.", "t": "perf", "p": 3},
+    {"es": "De jóvenes, mis hermanos no [apreciaban] la música clásica.", "ru": "В молодости мои братья не ценили классическую музыку.", "t": "imperf", "p": 5},
+    {"es": "Tu abuela [apreciará] mucho una visita tuya.", "ru": "Твоя бабушка очень оценит, если ты её навестишь.", "t": "fut", "p": 2},
+    {"es": "Hija, [aprecia] lo que tienes y no te compares con nadie.", "ru": "Дочка, цени то, что у тебя есть, и не сравнивай себя ни с кем.", "t": "imp", "p": 1},
+    {"es": "Si vivieras en el campo, [apreciarías] más el silencio.", "ru": "Если бы ты жил в деревне, ты бы больше ценил тишину.", "t": "cond", "p": 1},
+    {"es": "Espero que tu pareja [aprecie] todo lo que haces por ella.", "ru": "Надеюсь, твоя девушка ценит всё, что ты для неё делаешь.", "t": "subj", "p": 2},
+    {"es": "Mis padres querían que nosotros [apreciáramos] las cosas sencillas de la vida.", "ru": "Родители хотели, чтобы мы ценили простые вещи в жизни.", "t": "subjimp", "p": 3}
+  ],
+  "aterrizar": [
+    {"es": "El vuelo de Londres [aterriza] a las ocho y media.", "ru": "Рейс из Лондона приземляется в восемь тридцать.", "t": "pres", "p": 2},
+    {"es": "Mamá, ya [he aterrizado]; te llamo desde el taxi.", "ru": "Мама, я уже приземлился, позвоню тебе из такси.", "t": "perf", "p": 0},
+    {"es": "Ayer los paracaidistas [aterrizaron] en medio de la plaza.", "ru": "Вчера парашютисты приземлились посреди площади.", "t": "indef", "p": 5},
+    {"es": "¿A qué hora [aterrizarás] en Barcelona?", "ru": "Во сколько ты приземлишься в Барселоне?", "t": "fut", "p": 1},
+    {"es": "Marta, [aterriza], que estás en las nubes.", "ru": "Марта, спустись на землю, ты витаешь в облаках.", "t": "imp", "p": 1},
+    {"es": "Sin niebla, el avión [aterrizaría] sin problemas.", "ru": "Не будь тумана, самолёт приземлился бы без проблем.", "t": "cond", "p": 2},
+    {"es": "Avísame en cuanto tus padres [aterricen], ¿vale?", "ru": "Сообщи мне, как только твои родители приземлятся, ладно?", "t": "subj", "p": 5},
+    {"es": "Si [aterrizáramos] a tiempo, podríamos coger el último tren.", "ru": "Если бы мы приземлились вовремя, мы бы успели на последний поезд.", "t": "subjimp", "p": 3}
+  ],
+  "despegar": [
+    {"es": "Mira por la ventana: ya [estamos despegando].", "ru": "Посмотри в окно: мы уже взлетаем.", "t": "prog", "p": 3},
+    {"es": "La carrera de Elena [despegó] cuando se mudó a Madrid.", "ru": "Карьера Елены пошла в гору, когда она переехала в Мадрид.", "t": "indef", "p": 2},
+    {"es": "De niños, nos encantaba ver los aviones que [despegaban] cerca de casa.", "ru": "В детстве мы обожали смотреть на самолёты, которые взлетали рядом с домом.", "t": "imperf", "p": 5},
+    {"es": "Clara, [despega] el papel con cuidado, que no se rompa la foto.", "ru": "Клара, отклей бумагу аккуратно, чтобы фотография не порвалась.", "t": "imp", "p": 1},
+    {"es": "Si yo fuera el piloto, no [despegaría] con esta tormenta.", "ru": "Будь я пилотом, я бы не стал взлетать в такую грозу.", "t": "cond", "p": 0},
+    {"es": "Apaga el móvil antes de que el avión [despegue].", "ru": "Выключи телефон, пока самолёт не взлетел.", "t": "subj", "p": 2},
+    {"es": "Ojalá [despegáramos] ya; llevamos una hora en la pista.", "ru": "Хоть бы мы уже взлетели: мы целый час стоим на взлётной полосе.", "t": "subjimp", "p": 3}
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "distinguir": [
+    {"es": "Poco a poco [estoy distinguiendo] los acentos de cada región.", "ru": "Постепенно я начинаю различать акценты разных регионов.", "t": "prog", "p": 0},
+    {"es": "Este año la universidad [ha distinguido] a mi profesora con un premio.", "ru": "В этом году университет отметил мою преподавательницу премией.", "t": "perf", "p": 2},
+    {"es": "En la cata, mis amigos no [distinguieron] el vino caro del barato.", "ru": "На дегустации мои друзья не отличили дорогое вино от дешёвого.", "t": "indef", "p": 5},
+    {"es": "Con la práctica, [distinguirás] los pájaros por su canto.", "ru": "С практикой ты научишься различать птиц по пению.", "t": "fut", "p": 1},
+    {"es": "Mi abuela [distinguiría] ese perfume entre mil.", "ru": "Моя бабушка узнала бы эти духи из тысячи.", "t": "cond", "p": 2},
+    {"es": "Es importante que los niños [distingan] lo verdadero de lo falso en internet.", "ru": "Важно, чтобы дети отличали правду от лжи в интернете.", "t": "subj", "p": 5},
+    {"es": "El profesor quería que [distinguiéramos] cada instrumento de la orquesta.", "ru": "Преподаватель хотел, чтобы мы различали каждый инструмент оркестра.", "t": "subjimp", "p": 3}
+  ],
+  "vencer": [
+    {"es": "Poco a poco, mi abuela [está venciendo] la enfermedad.", "ru": "Понемногу бабушка побеждает болезнь.", "t": "prog", "p": 2},
+    {"es": "Ayer [vencí] a mi padre al tenis por primera vez.", "ru": "Вчера я впервые обыграл папу в теннис.", "t": "indef", "p": 0},
+    {"es": "En las peleas de almohadas, mis hermanas siempre me [vencían].", "ru": "В боях подушками сёстры всегда меня побеждали.", "t": "imperf", "p": 5},
+    {"es": "Con esta raqueta nueva, [vencerás] a tu hermano seguro.", "ru": "С этой новой ракеткой ты точно обыграешь брата.", "t": "fut", "p": 1},
+    {"es": "Venga, Andrés, [vence] la pereza y sal a correr.", "ru": "Давай, Андрес, пересиль лень и выйди на пробежку.", "t": "imp", "p": 1},
+    {"es": "Con un buen portero, [venceríamos] a cualquier equipo.", "ru": "С хорошим вратарём мы бы обыграли любую команду.", "t": "cond", "p": 3},
+    {"es": "Ojalá nuestro equipo [venza] en la final.", "ru": "Хоть бы наша команда победила в финале.", "t": "subj", "p": 2}
+  ],
+  "convencer": [
+    {"es": "Poco a poco [estamos convenciendo] a los vecinos de reciclar.", "ru": "Понемногу мы убеждаем соседей сортировать мусор.", "t": "prog", "p": 3},
+    {"es": "Al final, el vendedor nos [ha convencido] y hemos comprado el sofá.", "ru": "В итоге продавец нас уговорил, и мы купили диван.", "t": "perf", "p": 2},
+    {"es": "Mis amigos me [convencieron] para apuntarme a clases de salsa.", "ru": "Друзья уговорили меня записаться на сальсу.", "t": "indef", "p": 5},
+    {"es": "De niña, yo [convencía] a mis padres de cualquier cosa con una sonrisa.", "ru": "В детстве я могла уговорить родителей на что угодно одной улыбкой.", "t": "imperf", "p": 0},
+    {"es": "Tranquila, seguro que tu madre [convencerá] a tu padre.", "ru": "Не волнуйся, твоя мама наверняка уговорит папу.", "t": "fut", "p": 2},
+    {"es": "Sofía, [convence] a tu hermano para que venga a la cena.", "ru": "София, уговори брата прийти на ужин.", "t": "imp", "p": 1},
+    {"es": "Unas buenas fotos [convencerían] a más clientes.", "ru": "Хорошие фотографии убедили бы больше клиентов.", "t": "cond", "p": 5},
+    {"es": "Di lo que quieras, pero no creo que me [convenzas].", "ru": "Говори что хочешь, но вряд ли ты меня убедишь.", "t": "subj", "p": 1},
+    {"es": "Ojalá alguien [convenciera] a mi abuelo de ir al médico.", "ru": "Вот бы кто-нибудь уговорил дедушку сходить к врачу.", "t": "subjimp", "p": 2}
+  ],
+  "morder": [
+    {"es": "¡Ay, el loro me [está mordiendo] el dedo!", "ru": "Ай, попугай кусает меня за палец!", "t": "prog", "p": 2},
+    {"es": "Esta mañana [he mordido] una manzana y se me ha movido un diente.", "ru": "Сегодня утром я надкусил яблоко, и у меня зашатался зуб.", "t": "perf", "p": 0},
+    {"es": "De cachorros, mis perros [mordían] todos los zapatos.", "ru": "Щенками мои собаки грызли всю обувь.", "t": "imperf", "p": 5},
+    {"es": "Si le tiras de la cola, el gato te [morderá].", "ru": "Если будешь тянуть кошку за хвост, она тебя укусит.", "t": "fut", "p": 2},
+    {"es": "Señora, [muerda] fuerte este algodón durante diez minutos.", "ru": "Сеньора, крепко прикусите эту ватку на десять минут.", "t": "imp", "p": 2},
+    {"es": "¿Tú [morderías] un limón sin hacer muecas?", "ru": "Ты бы смог откусить лимон и не поморщиться?", "t": "cond", "p": 1},
+    {"es": "Dale un mordedor al bebé para que no [muerda] los cables.", "ru": "Дай малышу прорезыватель, чтобы он не грыз провода.", "t": "subj", "p": 2},
+    {"es": "Mi abuela tenía miedo de que sus perros [mordieran] al cartero.", "ru": "Бабушка боялась, что её собаки укусят почтальона.", "t": "subjimp", "p": 5}
+  ],
+  "oler": [
+    {"es": "Mira, el perro [está oliendo] tu maleta.", "ru": "Смотри, собака обнюхивает твой чемодан.", "t": "prog", "p": 2},
+    {"es": "¿Alguna vez [has olido] una trufa fresca?", "ru": "Ты когда-нибудь нюхал свежий трюфель?", "t": "perf", "p": 1},
+    {"es": "Al abrir la nevera, [olí] algo raro.", "ru": "Открыв холодильник, я почувствовал странный запах.", "t": "indef", "p": 0},
+    {"es": "Con estas flores, la casa [olerá] a primavera.", "ru": "С этими цветами в доме будет пахнуть весной.", "t": "fut", "p": 2},
+    {"es": "Carmen, [huele] este perfume: ¿te gusta?", "ru": "Кармен, понюхай эти духи: нравятся?", "t": "imp", "p": 1},
+    {"es": "Si abrieras la ventana, las sábanas no [olerían] a humedad.", "ru": "Если бы ты открывал окно, простыни не пахли бы сыростью.", "t": "cond", "p": 5},
+    {"es": "No quiero que mi ropa [huela] a tabaco.", "ru": "Не хочу, чтобы моя одежда пахла табаком.", "t": "subj", "p": 2},
+    {"es": "El cocinero nos pidió que [oliéramos] las especias una por una.", "ru": "Повар попросил нас понюхать специи одну за другой.", "t": "subjimp", "p": 3}
+  ],
+  "colgar": [
+    {"es": "Mi padre [está colgando] una hamaca entre los dos árboles.", "ru": "Папа вешает гамак между двумя деревьями.", "t": "prog", "p": 2},
+    {"es": "Anoche Diego me [colgó] el teléfono sin despedirse.", "ru": "Вчера вечером Диего бросил трубку, даже не попрощавшись.", "t": "indef", "p": 2},
+    {"es": "¿Tú también [colgabas] pósters en tu habitación de adolescente?", "ru": "Ты тоже вешал постеры у себя в комнате, когда был подростком?", "t": "imperf", "p": 1},
+    {"es": "Los profesores [colgarán] las notas en el tablón el lunes.", "ru": "Учителя вывесят оценки на доске объявлений в понедельник.", "t": "fut", "p": 5},
+    {"es": "Yo [colgaría] este cuadro encima del sofá.", "ru": "Я бы повесил эту картину над диваном.", "t": "cond", "p": 0},
+    {"es": "Antes de que [cuelgues], dime a qué hora quedamos.", "ru": "Пока ты не повесил трубку, скажи, во сколько встречаемся.", "t": "subj", "p": 1},
+    {"es": "La profesora quería que [colgáramos] nuestros dibujos en el pasillo.", "ru": "Учительница хотела, чтобы мы развесили свои рисунки в коридоре.", "t": "subjimp", "p": 3}
+  ],
+  "negar": [
+    {"es": "Diego lo [está negando] todo, pero tiene chocolate en la cara.", "ru": "Диего всё отрицает, но у него лицо в шоколаде.", "t": "prog", "p": 2},
+    {"es": "Nosotros nunca [hemos negado] que fue un error.", "ru": "Мы никогда не отрицали, что это была ошибка.", "t": "perf", "p": 3},
+    {"es": "Mis abuelos siempre [negaban] estar cansados, aunque se les notaba.", "ru": "Бабушка с дедушкой всегда отрицали, что устали, хотя это было заметно.", "t": "imperf", "p": 5},
+    {"es": "Tranquilo, nadie te [negará] la entrada con esta invitación.", "ru": "Не волнуйся, с этим приглашением тебя точно пропустят.", "t": "fut", "p": 2},
+    {"es": "Si no estás de acuerdo, [niega] con la cabeza.", "ru": "Если не согласен, покачай головой.", "t": "imp", "p": 1},
+    {"es": "¿Tú le [negarías] ayuda a un amigo?", "ru": "Ты бы отказал другу в помощи?", "t": "cond", "p": 1},
+    {"es": "Me molestó que el camarero nos [negara] un vaso de agua.", "ru": "Меня возмутило, что официант отказал нам в стакане воды.", "t": "subjimp", "p": 2}
+  ],
+  "fregar": [
+    {"es": "En mi casa, mi padre [friega] el suelo los sábados.", "ru": "У нас дома по субботам пол моет папа.", "t": "pres", "p": 2},
+    {"es": "¿Quién [ha fregado] la sartén? ¡Está brillante!", "ru": "Кто помыл сковородку? Блестит!", "t": "perf", "p": 2},
+    {"es": "Ayer mis hijos [fregaron] los platos sin que se lo pidiera.", "ru": "Вчера дети помыли посуду, хотя я их не просила.", "t": "indef", "p": 5},
+    {"es": "Tranquila, después de cenar [fregaré] yo.", "ru": "Не волнуйся, после ужина посуду помою я.", "t": "fut", "p": 0},
+    {"es": "Si tuviéramos lavavajillas, no [fregaríamos] a mano.", "ru": "Если бы у нас была посудомойка, мы бы не мыли посуду руками.", "t": "cond", "p": 3},
+    {"es": "Es justo que hoy [friegue] tu hermano, ¿no?", "ru": "Будет справедливо, если сегодня посуду помоет твой брат, правда?", "t": "subj", "p": 2},
+    {"es": "Si [fregaras] los platos al momento, no se pegaría la comida.", "ru": "Если бы ты мыл посуду сразу, еда бы не присыхала.", "t": "subjimp", "p": 1}
+  ],
+  "regar": [
+    {"es": "Mira, los jardineros [están regando] el parque.", "ru": "Смотри, садовники поливают парк.", "t": "prog", "p": 5},
+    {"es": "Ayer mi hermano y yo [regamos] las macetas dos veces por el calor.", "ru": "Вчера из-за жары мы с братом дважды поливали цветы в горшках.", "t": "indef", "p": 3},
+    {"es": "En verano, mi abuelo [regaba] el huerto al atardecer.", "ru": "Летом дедушка поливал огород на закате.", "t": "imperf", "p": 2},
+    {"es": "Mientras estés de viaje, yo [regaré] tus plantas.", "ru": "Пока ты будешь в отъезде, я буду поливать твои цветы.", "t": "fut", "p": 0},
+    {"es": "Hijo, [riega] los geranios, que hace mucho calor.", "ru": "Сынок, полей герани, сегодня очень жарко.", "t": "imp", "p": 1},
+    {"es": "Dile al jardinero que no [riegue] a mediodía.", "ru": "Скажи садовнику, чтобы не поливал в полдень.", "t": "subj", "p": 2},
+    {"es": "Si [regaras] menos el cactus, no se pudriría.", "ru": "Если бы ты поливал кактус пореже, он бы не гнил.", "t": "subjimp", "p": 1}
+  ],
+  "calentar": [
+    {"es": "Los jugadores [están calentando] antes del partido.", "ru": "Игроки разминаются перед матчем.", "t": "prog", "p": 5},
+    {"es": "¿[Has calentado] ya el horno?", "ru": "Ты уже разогрел духовку?", "t": "perf", "p": 1},
+    {"es": "Ayer [calenté] la pizza en la sartén y quedó perfecta.", "ru": "Вчера я разогрел пиццу на сковородке, и она получилась идеальной.", "t": "indef", "p": 0},
+    {"es": "Antes, una estufa de leña [calentaba] toda la casa.", "ru": "Раньше весь дом обогревала дровяная печь.", "t": "imperf", "p": 2},
+    {"es": "Cuando lleguemos a casa, [calentaremos] las lentejas de la abuela.", "ru": "Когда приедем домой, разогреем бабушкину чечевицу.", "t": "fut", "p": 3},
+    {"es": "Diego, [calienta] el agua para el té, por favor.", "ru": "Диего, подогрей, пожалуйста, воду для чая.", "t": "imp", "p": 1},
+    {"es": "Con un buen aislamiento, los radiadores [calentarían] mucho mejor.", "ru": "С хорошей теплоизоляцией батареи грели бы гораздо лучше.", "t": "cond", "p": 5},
+    {"es": "Pon el parasol para que el sol no [caliente] tanto el coche.", "ru": "Поставь шторку от солнца, чтобы машина не так нагревалась.", "t": "subj", "p": 2}
+  ],
+  "defender": [
+    {"es": "Nuestro equipo [está defendiendo] muy bien en esta segunda parte.", "ru": "Наша команда очень хорошо защищается во втором тайме.", "t": "prog", "p": 2},
+    {"es": "Esta tarde [hemos defendido] nuestra idea delante del jefe.", "ru": "Сегодня днём мы отстаивали свою идею перед начальником.", "t": "perf", "p": 3},
+    {"es": "De niña, yo siempre [defendía] a los compañeros más tímidos.", "ru": "В детстве я всегда защищала самых застенчивых одноклассников.", "t": "imperf", "p": 0},
+    {"es": "Marta, [defiende] tus ideas aunque nadie esté de acuerdo.", "ru": "Марта, отстаивай свои идеи, даже если никто с тобой не согласен.", "t": "imp", "p": 1},
+    {"es": "¿Tú me [defenderías] si el jefe me criticara?", "ru": "Ты бы заступился за меня, если бы начальник меня раскритиковал?", "t": "cond", "p": 1},
+    {"es": "Necesitamos un portero que [defienda] bien la portería.", "ru": "Нам нужен вратарь, который хорошо защищает ворота.", "t": "subj", "p": 2},
+    {"es": "Esperaba que mis padres me [defendieran], pero no dijeron nada.", "ru": "Я надеялся, что родители за меня заступятся, но они промолчали.", "t": "subjimp", "p": 5}
+  ],
+  "atravesar": [
+    {"es": "Este tren [atraviesa] los Pirineos en tres horas.", "ru": "Этот поезд пересекает Пиренеи за три часа.", "t": "pres", "p": 2},
+    {"es": "Esta mañana un zorro [ha atravesado] la carretera delante de nuestro coche.", "ru": "Сегодня утром прямо перед нашей машиной дорогу перебежала лиса.", "t": "perf", "p": 2},
+    {"es": "El verano pasado mis amigos [atravesaron] España en bicicleta.", "ru": "Прошлым летом мои друзья проехали через всю Испанию на велосипеде.", "t": "indef", "p": 5},
+    {"es": "Mañana [atravesarás] el río en barca: ¡te encantará!", "ru": "Завтра ты переправишься через реку на лодке — тебе понравится!", "t": "fut", "p": 1},
+    {"es": "Señor, [atraviese] el parque y verá la estación a la derecha.", "ru": "Сеньор, пройдите через парк, и справа увидите вокзал.", "t": "imp", "p": 2},
+    {"es": "Si fuéramos por la autopista, no [atravesaríamos] tantos pueblos.", "ru": "Если бы мы ехали по автостраде, то не проезжали бы через столько деревень.", "t": "cond", "p": 3},
+    {"es": "Le pedí al taxista que no [atravesara] el centro por el tráfico.", "ru": "Я попросил таксиста не ехать через центр из-за пробок.", "t": "subjimp", "p": 2}
+  ],
+  "confesar": [
+    {"es": "Mira, Javier le [está confesando] su amor a Lucía.", "ru": "Смотри, Хавьер признаётся Лусии в любви.", "t": "prog", "p": 2},
+    {"es": "Mis hijos [confesaron] que habían roto el jarrón.", "ru": "Дети признались, что разбили вазу.", "t": "indef", "p": 5},
+    {"es": "De pequeño, ¿tú siempre [confesabas] tus travesuras?", "ru": "В детстве ты всегда признавался в своих проделках?", "t": "imperf", "p": 1},
+    {"es": "Mañana les [confesaré] a mis padres que he dejado la carrera.", "ru": "Завтра я признаюсь родителям, что бросил университет.", "t": "fut", "p": 0},
+    {"es": "Si nos pillaran, lo [confesaríamos] todo.", "ru": "Если бы нас поймали, мы бы во всём признались.", "t": "cond", "p": 3},
+    {"es": "No creo que Marta [confiese] su edad.", "ru": "Не думаю, что Марта признается, сколько ей лет.", "t": "subj", "p": 2},
+    {"es": "La profesora esperaba que alguien [confesara] quién había dibujado en la pizarra.", "ru": "Учительница ждала, что кто-нибудь признается, кто рисовал на доске.", "t": "subjimp", "p": 2}
+  ],
+  "demostrar": [
+    {"es": "Esta temporada, Sofía [está demostrando] que es la mejor del equipo.", "ru": "В этом сезоне София доказывает, что она лучшая в команде.", "t": "prog", "p": 2},
+    {"es": "Hoy [he demostrado] que puedo correr diez kilómetros.", "ru": "Сегодня я доказал, что могу пробежать десять километров.", "t": "perf", "p": 0},
+    {"es": "Mis padres nunca [demostraban] sus emociones delante de nosotros.", "ru": "Родители никогда не показывали своих чувств при нас.", "t": "imperf", "p": 5},
+    {"es": "En el partido del sábado [demostraremos] lo que valemos.", "ru": "В субботнем матче мы покажем, чего стоим.", "t": "fut", "p": 3},
+    {"es": "Elena, [demuestra] lo que sabes hacer.", "ru": "Елена, покажи, на что ты способна.", "t": "imp", "p": 1},
+    {"es": "Es importante que el candidato [demuestre] experiencia en ventas.", "ru": "Важно, чтобы кандидат подтвердил опыт в продажах.", "t": "subj", "p": 2},
+    {"es": "Me gustaría que [demostraras] un poco más de paciencia con tu hermano.", "ru": "Мне бы хотелось, чтобы ты проявлял немного больше терпения к брату.", "t": "subjimp", "p": 1}
+  ]
+}

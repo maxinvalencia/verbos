@@ -1,0 +1,95 @@
+{
+  "andar": [
+    {"es": "No te oigo bien: [estoy andando] por una calle con mucho tráfico.", "ru": "Плохо тебя слышу: я иду по улице с оживлённым движением.", "t": "prog", "p": 0},
+    {"es": "¿Cuántos kilómetros [has andado] hoy?", "ru": "Сколько километров ты сегодня прошёл?", "t": "perf", "p": 1},
+    {"es": "El sábado Sofía [anduvo] tres horas por la montaña.", "ru": "В субботу София три часа ходила по горам.", "t": "indef", "p": 2},
+    {"es": "Mañana [andaremos] hasta el lago y volveremos en barco.", "ru": "Завтра мы дойдём пешком до озера, а обратно вернёмся на лодке.", "t": "fut", "p": 3},
+    {"es": "Señora, [ande] con cuidado, que el suelo está mojado.", "ru": "Сеньора, идите осторожнее, пол мокрый.", "t": "imp", "p": 2},
+    {"es": "Mis hijos [andarían] más si el parque estuviera más cerca.", "ru": "Мои дети больше ходили бы пешком, если бы парк был ближе.", "t": "cond", "p": 5},
+    {"es": "Si tú [anduvieras] media hora al día, dormirías mejor.", "ru": "Если бы ты ходил пешком полчаса в день, ты бы лучше спал.", "t": "subjimp", "p": 1}
+  ],
+  "caer": [
+    {"es": "No salgas sin paraguas: [está cayendo] una buena tormenta.", "ru": "Не выходи без зонта: идёт сильная гроза.", "t": "prog", "p": 2},
+    {"es": "Me resbalé en el barco y [caí] al agua con la ropa puesta.", "ru": "Я поскользнулся на лодке и упал в воду прямо в одежде.", "t": "indef", "p": 0},
+    {"es": "Cuando llegamos al pueblo, ya [caía] la noche.", "ru": "Когда мы добрались до деревни, уже темнело.", "t": "imperf", "p": 2},
+    {"es": "Según el pronóstico, esta noche las temperaturas [caerán] por debajo de cero.", "ru": "По прогнозу, этой ночью температура опустится ниже нуля.", "t": "fut", "p": 5},
+    {"es": "Elena, al saltar, [cae] siempre con las rodillas dobladas.", "ru": "Елена, когда прыгаешь, всегда приземляйся на согнутые ноги.", "t": "imp", "p": 1},
+    {"es": "No creo que el precio de la gasolina [caiga] este mes.", "ru": "Не думаю, что цена на бензин в этом месяце упадёт.", "t": "subj", "p": 2},
+    {"es": "Pusimos una red para que los balones no [cayeran] a la calle.", "ru": "Мы натянули сетку, чтобы мячи не падали на улицу.", "t": "subjimp", "p": 5}
+  ],
+  "romper": [
+    {"es": "Mira, el perro [está rompiendo] los cojines del sofá.", "ru": "Смотри, собака рвёт диванные подушки.", "t": "prog", "p": 2},
+    {"es": "Esta semana ya [hemos roto] tres vasos en la cocina.", "ru": "На этой неделе мы уже разбили на кухне три стакана.", "t": "perf", "p": 3},
+    {"es": "De niña, Carmen [rompía] los lápices de tanto apretar.", "ru": "В детстве Кармен ломала карандаши — так сильно она на них давила.", "t": "imperf", "p": 2},
+    {"es": "Si cierras la puerta tan fuerte, [romperás] el cristal.", "ru": "Если будешь так сильно хлопать дверью, разобьёшь стекло.", "t": "fut", "p": 1},
+    {"es": "Yo jamás [rompería] una promesa a mi mejor amiga.", "ru": "Я бы никогда не нарушила обещание, данное лучшей подруге.", "t": "cond", "p": 0},
+    {"es": "Vigila al niño para que no [rompa] nada en la tienda.", "ru": "Присмотри за ребёнком, чтобы он ничего не разбил в магазине.", "t": "subj", "p": 2},
+    {"es": "Les dije a los chicos que no [rompieran] las ramas de los árboles.", "ru": "Я сказал ребятам, чтобы они не ломали ветки деревьев.", "t": "subjimp", "p": 5}
+  ],
+  "ponerse": [
+    {"es": "Un momento, [me estoy poniendo] los zapatos y salgo.", "ru": "Минутку, я обуваюсь и выхожу.", "t": "prog", "p": 0},
+    {"es": "¡Qué elegante estás! ¿[Te has puesto] el traje nuevo?", "ru": "Какой ты элегантный! Ты надел новый костюм?", "t": "perf", "p": 1},
+    {"es": "Cuando le dieron la noticia, mi madre [se puso] muy contenta.", "ru": "Когда маме сообщили эту новость, она очень обрадовалась.", "t": "indef", "p": 2},
+    {"es": "Para la boda de mi prima, Diego y yo [nos pondremos] traje y corbata.", "ru": "На свадьбу моей двоюродной сестры мы с Диего наденем костюмы и галстуки.", "t": "fut", "p": 3},
+    {"es": "Hace mucho frío, Tomás, [ponte] la bufanda.", "ru": "Очень холодно, Томас, надень шарф.", "t": "imp", "p": 1},
+    {"es": "¿Qué [te pondrías] tú para una entrevista de trabajo?", "ru": "Что бы ты надел на собеседование?", "t": "cond", "p": 1},
+    {"es": "Es mejor que los niños [se pongan] crema antes de ir a la piscina.", "ru": "Лучше, чтобы дети намазались кремом перед бассейном.", "t": "subj", "p": 5}
+  ],
+  "quitarse": [
+    {"es": "En este momento el actor [se está quitando] el maquillaje.", "ru": "Сейчас актёр снимает грим.", "t": "prog", "p": 2},
+    {"es": "Al llegar a casa, Javier [se quitó] la corbata y se tumbó en el sofá.", "ru": "Придя домой, Хавьер снял галстук и улёгся на диван.", "t": "indef", "p": 2},
+    {"es": "Antes, los hombres [se quitaban] el sombrero para saludar.", "ru": "Раньше мужчины снимали шляпу, когда здоровались.", "t": "imperf", "p": 5},
+    {"es": "Lucía, [quítate] las gafas de sol para la foto.", "ru": "Лусия, сними солнечные очки для фото.", "t": "imp", "p": 1},
+    {"es": "Si no hiciera tanto viento, mi hermana y yo [nos quitaríamos] la chaqueta.", "ru": "Если бы не было такого ветра, мы с сестрой сняли бы куртки.", "t": "cond", "p": 3},
+    {"es": "Señor, es necesario que [se quite] el cinturón para pasar el control.", "ru": "Сеньор, вам нужно снять ремень, чтобы пройти досмотр.", "t": "subj", "p": 2},
+    {"es": "La enfermera me pidió que [me quitara] la camisa.", "ru": "Медсестра попросила меня снять рубашку.", "t": "subjimp", "p": 0}
+  ],
+  "lavarse": [
+    {"es": "Ahora voy, [me estoy lavando] la cara.", "ru": "Сейчас иду, я умываюсь.", "t": "prog", "p": 0},
+    {"es": "El niño ya [se ha lavado] y está en pijama.", "ru": "Малыш уже помылся и сидит в пижаме.", "t": "perf", "p": 2},
+    {"es": "¿[Te lavaste] el pelo anoche? Todavía lo tienes mojado.", "ru": "Ты вчера вечером мыла голову? Волосы ещё мокрые.", "t": "indef", "p": 1},
+    {"es": "De niños, en el pueblo [nos lavábamos] con agua fría.", "ru": "В детстве, в деревне, мы умывались холодной водой.", "t": "imperf", "p": 3},
+    {"es": "En el campamento, los niños [se lavarán] en el río.", "ru": "В лагере дети будут мыться в реке.", "t": "fut", "p": 5},
+    {"es": "Raúl, [lávate] los pies antes de meterte en la cama.", "ru": "Рауль, помой ноги, прежде чем ложиться в кровать.", "t": "imp", "p": 1},
+    {"es": "Mi hijo no [se lavaría] nunca si no se lo recordáramos.", "ru": "Мой сын никогда бы не мылся, если бы мы ему не напоминали.", "t": "cond", "p": 2},
+    {"es": "La abuela siempre nos decía que [nos laváramos] bien las orejas.", "ru": "Бабушка всегда говорила нам хорошенько мыть уши.", "t": "subjimp", "p": 3}
+  ],
+  "afeitarse": [
+    {"es": "Muchos ciclistas [se afeitan] las piernas.", "ru": "Многие велосипедисты бреют ноги.", "t": "pres", "p": 5},
+    {"es": "¿Todavía no [te has afeitado]? Salimos en diez minutos.", "ru": "Ты ещё не побрился? Мы выходим через десять минут.", "t": "perf", "p": 1},
+    {"es": "De joven, Andrés [se afeitaba] la cabeza cada semana.", "ru": "В молодости Андрес каждую неделю брил голову.", "t": "imperf", "p": 2},
+    {"es": "Esta noche no tengo tiempo; [me afeitaré] mañana antes del trabajo.", "ru": "Сегодня вечером у меня нет времени, побреюсь завтра перед работой.", "t": "fut", "p": 0},
+    {"es": "Papá, [aféitate], que pinchas mucho.", "ru": "Папа, побрейся, ты очень колючий.", "t": "imp", "p": 1},
+    {"es": "Mi abuelo no [se afeitaría] el bigote ni por mil euros.", "ru": "Мой дедушка не сбрил бы усы даже за тысячу евро.", "t": "cond", "p": 2},
+    {"es": "Mi madre quiere que yo [me afeite] para la foto familiar.", "ru": "Мама хочет, чтобы я побрился к семейной фотографии.", "t": "subj", "p": 0},
+    {"es": "Si [te afeitaras], parecerías más joven.", "ru": "Если бы ты побрился, ты бы выглядел моложе.", "t": "subjimp", "p": 1}
+  ],
+  "bañarse": [
+    {"es": "Ahora mismo los niños [se están bañando] con su padre.", "ru": "Сейчас дети купаются с папой.", "t": "prog", "p": 5},
+    {"es": "Esta mañana Sofía [se ha bañado] en la piscina del hotel.", "ru": "Сегодня утром София искупалась в бассейне отеля.", "t": "perf", "p": 2},
+    {"es": "El verano pasado [me bañé] en el océano por primera vez.", "ru": "Прошлым летом я впервые искупался в океане.", "t": "indef", "p": 0},
+    {"es": "¿Mañana [te bañarás] con nosotros en la playa?", "ru": "Завтра искупаешься с нами на пляже?", "t": "fut", "p": 1},
+    {"es": "Señor, [báñese] solo en la zona vigilada.", "ru": "Сеньор, купайтесь только в охраняемой зоне.", "t": "imp", "p": 2},
+    {"es": "Es peligroso que los niños [se bañen] sin un adulto cerca.", "ru": "Опасно, когда дети купаются без взрослых рядом.", "t": "subj", "p": 5},
+    {"es": "Mi madre no quería que mis hermanos y yo [nos bañáramos] después de comer.", "ru": "Мама не хотела, чтобы мы с братьями купались после еды.", "t": "subjimp", "p": 3}
+  ],
+  "mudarse": [
+    {"es": "Nuestros vecinos [se están mudando]: hay un camión enorme en la calle.", "ru": "Наши соседи переезжают: на улице стоит огромный грузовик.", "t": "prog", "p": 5},
+    {"es": "En 2019 mi familia y yo [nos mudamos] a Valencia.", "ru": "В 2019 году мы с семьёй переехали в Валенсию.", "t": "indef", "p": 3},
+    {"es": "Antes mi tío [se mudaba] de piso casi cada año.", "ru": "Раньше мой дядя переезжал почти каждый год.", "t": "imperf", "p": 2},
+    {"es": "Ya lo he decidido: el año que viene [me mudaré] a un piso más grande.", "ru": "Я уже решил: в следующем году перееду в квартиру побольше.", "t": "fut", "p": 0},
+    {"es": "Si le molesta tanto el ruido, [múdese] a un barrio más tranquilo.", "ru": "Если вас так беспокоит шум, переезжайте в более тихий район.", "t": "imp", "p": 2},
+    {"es": "¿Tú [te mudarías] a otro país por amor?", "ru": "Ты бы переехал в другую страну ради любви?", "t": "cond", "p": 1},
+    {"es": "Quiero que mis padres [se muden] más cerca de nosotros.", "ru": "Я хочу, чтобы родители переехали поближе к нам.", "t": "subj", "p": 5},
+    {"es": "Mi novia quería que yo [me mudara] a su ciudad.", "ru": "Моя девушка хотела, чтобы я переехал в её город.", "t": "subjimp", "p": 0}
+  ],
+  "cumplir": [
+    {"es": "Por fin [estoy cumpliendo] mi sueño: vivir junto al mar.", "ru": "Наконец-то я осуществляю свою мечту — жить у моря.", "t": "prog", "p": 0},
+    {"es": "Este mes mi equipo y yo [hemos cumplido] todos los objetivos de ventas.", "ru": "В этом месяце мы с командой выполнили все планы по продажам.", "t": "perf", "p": 3},
+    {"es": "Antes este tren siempre [cumplía] el horario.", "ru": "Раньше этот поезд всегда ходил строго по расписанию.", "t": "imperf", "p": 2},
+    {"es": "Sé que tú [cumplirás] tu palabra.", "ru": "Я знаю, что ты сдержишь слово.", "t": "fut", "p": 1},
+    {"es": "Con más personal, la empresa [cumpliría] los plazos sin problema.", "ru": "Будь у компании больше сотрудников, она бы без проблем укладывалась в сроки.", "t": "cond", "p": 2},
+    {"es": "Es importante que todos [cumplan] las normas de la piscina.", "ru": "Важно, чтобы все соблюдали правила бассейна.", "t": "subj", "p": 5},
+    {"es": "El médico me pidió que [cumpliera] la dieta al pie de la letra.", "ru": "Врач попросил меня строго соблюдать диету.", "t": "subjimp", "p": 0}
+  ]
+}

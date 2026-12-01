@@ -1,0 +1,94 @@
+{
+  "permitir": [
+    {"es": "¿Por qué [estoy permitiendo] que me hables así?", "ru": "Почему я позволяю тебе так со мной разговаривать?", "t": "prog", "p": 0},
+    {"es": "¿Por qué le [has permitido] al niño comer tantos dulces?", "ru": "Почему ты разрешил ребёнку съесть столько сладкого?", "t": "perf", "p": 1},
+    {"es": "Los guardias nos [permitieron] entrar aunque el museo estaba cerrado.", "ru": "Охранники разрешили нам войти, хотя музей был закрыт.", "t": "indef", "p": 5},
+    {"es": "Mi mujer y yo no [permitíamos] que los niños vieran la tele entre semana.", "ru": "Мы с женой не разрешали детям смотреть телевизор по будням.", "t": "imperf", "p": 3},
+    {"es": "El nuevo puente [permitirá] llegar al centro en diez minutos.", "ru": "Новый мост позволит добираться до центра за десять минут.", "t": "fut", "p": 2},
+    {"es": "Señora, [permita] que le ayude con las maletas.", "ru": "Сеньора, позвольте помочь вам с чемоданами.", "t": "imp", "p": 2},
+    {"es": "¿Tú [permitirías] que tu hija de quince años viajara sola?", "ru": "Ты бы разрешил своей пятнадцатилетней дочери путешествовать одной?", "t": "cond", "p": 1},
+    {"es": "Mi hermano quiere que yo le [permita] usar mi coche.", "ru": "Брат хочет, чтобы я разрешил ему пользоваться моей машиной.", "t": "subj", "p": 0}
+  ],
+  "significar": [
+    {"es": "Todos estos años [has significado] mucho para mí.", "ru": "Все эти годы ты очень много для меня значил.", "t": "perf", "p": 1},
+    {"es": "Para mi abuela, las fotos antiguas [significaban] muchísimo.", "ru": "Для бабушки старые фотографии значили очень много.", "t": "imperf", "p": 5},
+    {"es": "Este trabajo [significará] un gran cambio en mi vida.", "ru": "Эта работа принесёт большие перемены в мою жизнь.", "t": "fut", "p": 2},
+    {"es": "Ganar este premio [significaría] mucho para nuestro equipo.", "ru": "Получить эту награду очень много значило бы для нашей команды.", "t": "cond", "p": 2},
+    {"es": "No creo que su silencio [signifique] que está enfadado.", "ru": "Не думаю, что его молчание означает, что он сердится.", "t": "subj", "p": 2},
+    {"es": "Me miró como si mis palabras no [significaran] nada.", "ru": "Он посмотрел на меня так, словно мои слова ничего не значили.", "t": "subjimp", "p": 5}
+  ],
+  "imaginar": [
+    {"es": "Mis hijos ya [están imaginando] cómo decorar su nueva habitación.", "ru": "Мои дети уже представляют, как будут украшать свою новую комнату.", "t": "prog", "p": 5},
+    {"es": "Nunca [he imaginado] mi vida sin ti.", "ru": "Я никогда не представлял свою жизнь без тебя.", "t": "perf", "p": 0},
+    {"es": "Al ver la casa, Sofía [imaginó] cómo sería vivir allí.", "ru": "Увидев дом, София представила, каково было бы там жить.", "t": "indef", "p": 2},
+    {"es": "Como [imaginarás], estoy muy nervioso antes de la boda.", "ru": "Как ты, наверное, догадываешься, перед свадьбой я очень нервничаю.", "t": "fut", "p": 1},
+    {"es": "[Imagine] que está en una playa tranquila y respire hondo.", "ru": "Представьте, что вы на тихом пляже, и сделайте глубокий вдох.", "t": "imp", "p": 2},
+    {"es": "Jamás [imaginaría] a mi jefe bailando salsa.", "ru": "Я бы никогда не смог представить своего начальника танцующим сальсу.", "t": "cond", "p": 0},
+    {"es": "No quiero que mis padres [imaginen] lo peor.", "ru": "Я не хочу, чтобы родители думали о худшем.", "t": "subj", "p": 5},
+    {"es": "El profesor nos pidió que [imagináramos] un mundo sin coches.", "ru": "Учитель попросил нас представить мир без машин.", "t": "subjimp", "p": 3}
+  ],
+  "acompañar": [
+    {"es": "Ahora no puedo hablar, [estoy acompañando] a mi abuela a la farmacia.", "ru": "Сейчас не могу говорить: я иду с бабушкой в аптеку.", "t": "prog", "p": 0},
+    {"es": "Anoche Diego me [acompañó] hasta la puerta de casa.", "ru": "Вчера вечером Диего проводил меня до дверей дома.", "t": "indef", "p": 2},
+    {"es": "De pequeños, mi hermano y yo [acompañábamos] a papá al mercado.", "ru": "В детстве мы с братом ходили с папой на рынок.", "t": "imperf", "p": 3},
+    {"es": "Mañana temprano mis amigos me [acompañarán] al aeropuerto.", "ru": "Завтра рано утром друзья проводят меня в аэропорт.", "t": "fut", "p": 5},
+    {"es": "Enfermera, [acompañe] a este señor a la sala de espera, por favor.", "ru": "Сестра, проводите, пожалуйста, этого мужчину в зал ожидания.", "t": "imp", "p": 2},
+    {"es": "Yo te [acompañaría], pero tengo que trabajar.", "ru": "Я бы пошёл с тобой, но мне нужно работать.", "t": "cond", "p": 0},
+    {"es": "Es mejor que dos profesores [acompañen] a los niños en la excursión.", "ru": "Лучше, чтобы детей на экскурсии сопровождали двое учителей.", "t": "subj", "p": 5},
+    {"es": "Me gustaría que tú me [acompañaras] a la entrevista.", "ru": "Мне бы хотелось, чтобы ты пошёл со мной на собеседование.", "t": "subjimp", "p": 1}
+  ],
+  "desear": [
+    {"es": "[Estoy deseando] que lleguen las vacaciones.", "ru": "Жду не дождусь отпуска.", "t": "prog", "p": 0},
+    {"es": "Mi hijo siempre [ha deseado] tener un perro.", "ru": "Мой сын всегда мечтал о собаке.", "t": "perf", "p": 2},
+    {"es": "Mis abuelos [deseaban] con todo el corazón conocer a su nieta.", "ru": "Бабушка с дедушкой всем сердцем мечтали познакомиться с внучкой.", "t": "imperf", "p": 5},
+    {"es": "Amigos, [deseemos] a los novios mucha felicidad.", "ru": "Друзья, пожелаем молодожёнам большого счастья.", "t": "imp", "p": 3},
+    {"es": "¿[Desearían] ustedes ver la carta de postres?", "ru": "Не желаете взглянуть на десертное меню?", "t": "cond", "p": 5},
+    {"es": "Puedes pedir lo que [desees] del menú.", "ru": "Можешь заказать из меню всё, что пожелаешь.", "t": "subj", "p": 1},
+    {"es": "Me miró como si [deseara] decirme algo.", "ru": "Он посмотрел на меня так, будто хотел мне что-то сказать.", "t": "subjimp", "p": 2}
+  ],
+  "mejorar": [
+    {"es": "Algunos vinos [mejoran] con el tiempo.", "ru": "Некоторые вина с годами становятся лучше.", "t": "pres", "p": 5},
+    {"es": "¡Cuánto [has mejorado] en el tenis este año!", "ru": "Как же ты стал лучше играть в теннис в этом году!", "t": "perf", "p": 1},
+    {"es": "El tiempo [mejoró] por la tarde y pudimos ir a la playa.", "ru": "После обеда погода улучшилась, и мы смогли пойти на пляж.", "t": "indef", "p": 2},
+    {"es": "Te prometo que [mejoraré] mi nota en el próximo examen.", "ru": "Обещаю, что исправлю оценку на следующем экзамене.", "t": "fut", "p": 0},
+    {"es": "Javier, antes del viaje [mejora] un poco tu inglés.", "ru": "Хавьер, перед поездкой подтяни немного свой английский.", "t": "imp", "p": 1},
+    {"es": "Con más luz, las fotos [mejorarían] mucho.", "ru": "При лучшем освещении фотографии стали бы намного лучше.", "t": "cond", "p": 5},
+    {"es": "Si [mejoráramos] la comunicación, trabajaríamos mejor.", "ru": "Если бы мы наладили общение, мы бы работали лучше.", "t": "subjimp", "p": 3}
+  ],
+  "callarse": [
+    {"es": "[Me estoy callando] muchas cosas para no discutir.", "ru": "Я о многом молчу, чтобы не ссориться.", "t": "prog", "p": 0},
+    {"es": "Cuando entró la profesora, todos los alumnos [se callaron].", "ru": "Когда вошла учительница, все ученики замолчали.", "t": "indef", "p": 5},
+    {"es": "En las reuniones, mi padre siempre [se callaba] para evitar problemas.", "ru": "На собраниях папа всегда молчал, чтобы избежать проблем.", "t": "imperf", "p": 2},
+    {"es": "Prometemos que [nos callaremos] durante la película.", "ru": "Обещаем, что будем молчать во время фильма.", "t": "fut", "p": 3},
+    {"es": "Yo que tú, [me callaría]: no es buen momento para discutir.", "ru": "На твоём месте я бы промолчал: сейчас не лучший момент для спора.", "t": "cond", "p": 0},
+    {"es": "Esperaré a que los niños [se callen] para empezar.", "ru": "Подожду, пока дети замолчат, чтобы начать.", "t": "subj", "p": 5},
+    {"es": "Te pedí que [te callaras] y no me hiciste caso.", "ru": "Я просил тебя замолчать, а ты меня не послушал.", "t": "subjimp", "p": 1}
+  ],
+  "dormirse": [
+    {"es": "Mi abuelo siempre [se duerme] viendo las noticias.", "ru": "Дедушка всегда засыпает за просмотром новостей.", "t": "pres", "p": 2},
+    {"es": "Hoy [me he dormido] y he llegado tarde al trabajo.", "ru": "Сегодня я проспал и опоздал на работу.", "t": "perf", "p": 0},
+    {"es": "Anoche mis padres [se durmieron] en el sofá antes de las diez.", "ru": "Вчера вечером родители уснули на диване ещё до десяти.", "t": "indef", "p": 5},
+    {"es": "De niños, mi hermana y yo [nos dormíamos] escuchando cuentos.", "ru": "В детстве мы с сестрой засыпали под сказки.", "t": "imperf", "p": 3},
+    {"es": "Con esta infusión [te dormirás] enseguida.", "ru": "С этим травяным чаем ты сразу уснёшь.", "t": "fut", "p": 1},
+    {"es": "[Duérmete] ya, Tomás, que mañana hay colegio.", "ru": "Засыпай уже, Томас, завтра в школу.", "t": "imp", "p": 1},
+    {"es": "Pon música suave para que el bebé [se duerma].", "ru": "Включи тихую музыку, чтобы малыш уснул.", "t": "subj", "p": 2},
+    {"es": "Mi mujer tenía miedo de que yo [me durmiera] al volante.", "ru": "Жена боялась, что я усну за рулём.", "t": "subjimp", "p": 0}
+  ],
+  "relajarse": [
+    {"es": "Déjame en paz un rato, [me estoy relajando] en la bañera.", "ru": "Оставь меня ненадолго в покое, я отдыхаю в ванне.", "t": "prog", "p": 0},
+    {"es": "¿[Te has relajado] este fin de semana?", "ru": "Ты отдохнул в эти выходные?", "t": "perf", "p": 1},
+    {"es": "En la playa, mis padres [se relajaban] leyendo bajo los árboles.", "ru": "На пляже мои родители отдыхали с книгой в тени деревьев.", "t": "imperf", "p": 5},
+    {"es": "En el spa, tu madre [se relajará] muchísimo.", "ru": "В спа твоя мама отлично расслабится.", "t": "fut", "p": 2},
+    {"es": "Señora, [relájese] y respire hondo.", "ru": "Сеньора, расслабьтесь и глубоко вдохните.", "t": "imp", "p": 2},
+    {"es": "Yo [me relajaría] más si no tuviera tanto trabajo.", "ru": "Я бы больше отдыхал, если бы у меня не было столько работы.", "t": "cond", "p": 0},
+    {"es": "Es importante que los pacientes [se relajen] antes de la prueba.", "ru": "Важно, чтобы пациенты расслабились перед обследованием.", "t": "subj", "p": 5}
+  ],
+  "cansarse": [
+    {"es": "Vamos más despacio, [me estoy cansando].", "ru": "Давай помедленнее, я начинаю уставать.", "t": "prog", "p": 0},
+    {"es": "El perro [se ha cansado] de correr y se ha tumbado.", "ru": "Собака устала бегать и улеглась.", "t": "perf", "p": 2},
+    {"es": "Empezamos a subir la montaña, pero a mitad de camino [nos cansamos].", "ru": "Мы начали подниматься в гору, но на полпути устали.", "t": "indef", "p": 3},
+    {"es": "Tú [te cansarías] muy pronto de vivir en el campo.", "ru": "Тебе бы очень скоро надоело жить в деревне.", "t": "cond", "p": 1},
+    {"es": "Haremos pausas para que los niños no [se cansen].", "ru": "Будем делать перерывы, чтобы дети не устали.", "t": "subj", "p": 5},
+    {"es": "El médico no quería que mi padre [se cansara] demasiado.", "ru": "Врач не хотел, чтобы папа слишком уставал.", "t": "subjimp", "p": 2}
+  ]
+}

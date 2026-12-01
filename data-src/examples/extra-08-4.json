@@ -1,0 +1,135 @@
+{
+  "devolver": [
+    {"es": "Ahora mismo [estamos devolviendo] el coche de alquiler.", "ru": "Прямо сейчас мы сдаём арендованную машину.", "t": "prog", "p": 3},
+    {"es": "¿Ya me [has devuelto] el cargador? No lo encuentro.", "ru": "Ты мне уже вернул зарядку? Не могу её найти.", "t": "perf", "p": 1},
+    {"es": "Mi vecino siempre [devolvía] las cosas que le prestábamos.", "ru": "Наш сосед всегда возвращал вещи, которые мы ему одалживали.", "t": "imperf", "p": 2},
+    {"es": "El lunes sin falta te [devolveré] el dinero.", "ru": "В понедельник я обязательно верну тебе деньги.", "t": "fut", "p": 0},
+    {"es": "Señor, [devuelva] el carrito a su sitio, por favor.", "ru": "Сеньор, верните, пожалуйста, тележку на место.", "t": "imp", "p": 2},
+    {"es": "Si encontraran una cartera, mis hijos la [devolverían].", "ru": "Если бы мои дети нашли кошелёк, они бы его вернули.", "t": "cond", "p": 5},
+    {"es": "Te pedí que me [devolvieras] la bici antes del sábado.", "ru": "Я просил тебя вернуть мне велосипед до субботы.", "t": "subjimp", "p": 1}
+  ],
+  "construir": [
+    {"es": "En mi tiempo libre, yo [construyo] casitas de madera para pájaros.", "ru": "В свободное время я мастерю деревянные скворечники.", "t": "pres", "p": 0},
+    {"es": "Este año [han construido] un nuevo puente sobre el río.", "ru": "В этом году через реку построили новый мост.", "t": "perf", "p": 5},
+    {"es": "Gaudí [construyó] muchos edificios en Barcelona.", "ru": "Гауди построил много зданий в Барселоне.", "t": "indef", "p": 2},
+    {"es": "El año que viene [construiremos] una piscina en el jardín.", "ru": "В следующем году мы построим бассейн в саду.", "t": "fut", "p": 3},
+    {"es": "Martín, con estas piezas [construye] un avión como el de la caja.", "ru": "Мартин, собери из этих деталей самолёт, как на коробке.", "t": "imp", "p": 1},
+    {"es": "Si pudiera, mi abuelo [construiría] una casa en el árbol para los nietos.", "ru": "Если бы мог, дедушка построил бы для внуков домик на дереве.", "t": "cond", "p": 2},
+    {"es": "Los vecinos piden que [construyan] un parque infantil en la plaza.", "ru": "Жители просят, чтобы на площади построили детскую площадку.", "t": "subj", "p": 5},
+    {"es": "Los abuelos nos pidieron que [construyéramos] la casa cerca de la suya.", "ru": "Бабушка с дедушкой попросили нас построить дом рядом с их домом.", "t": "subjimp", "p": 3}
+  ],
+  "incluir": [
+    {"es": "Este año [estamos incluyendo] más verduras en el menú del colegio.", "ru": "В этом году мы включаем в школьное меню больше овощей.", "t": "prog", "p": 3},
+    {"es": "Al final, los organizadores [incluyeron] una visita al museo.", "ru": "В итоге организаторы включили в программу посещение музея.", "t": "indef", "p": 5},
+    {"es": "Antes el billete de tren [incluía] un café gratis.", "ru": "Раньше в стоимость билета на поезд входил бесплатный кофе.", "t": "imperf", "p": 2},
+    {"es": "¿[Incluirás] a tu hermano en la lista de invitados?", "ru": "Ты включишь брата в список гостей?", "t": "fut", "p": 1},
+    {"es": "Señor, [incluya] su número de teléfono en el formulario.", "ru": "Сеньор, укажите в анкете свой номер телефона.", "t": "imp", "p": 2},
+    {"es": "Mi jefe quiere que yo [incluya] más gráficos en el informe.", "ru": "Начальник хочет, чтобы я добавил в отчёт больше графиков.", "t": "subj", "p": 0},
+    {"es": "Me alegré de que [incluyeras] a Rosa en tu equipo.", "ru": "Я обрадовалась, что ты взял Росу в свою команду.", "t": "subjimp", "p": 1}
+  ],
+  "conducir": [
+    {"es": "No llames a papá ahora: [está conduciendo].", "ru": "Не звони сейчас папе: он за рулём.", "t": "prog", "p": 2},
+    {"es": "Hoy [hemos conducido] seiscientos kilómetros sin parar.", "ru": "Сегодня мы проехали шестьсот километров без остановки.", "t": "perf", "p": 3},
+    {"es": "El verano pasado [conduje] por toda la costa de Portugal.", "ru": "Прошлым летом я проехал на машине по всему побережью Португалии.", "t": "indef", "p": 0},
+    {"es": "Antes mis padres [conducían] un coche viejo sin aire acondicionado.", "ru": "Раньше мои родители ездили на старой машине без кондиционера.", "t": "imperf", "p": 5},
+    {"es": "Mañana [conducirás] tú, que yo quiero dormir en el viaje.", "ru": "Завтра поведёшь ты: я хочу поспать в дороге.", "t": "fut", "p": 1},
+    {"es": "Señor, [conduzca] con cuidado, que la carretera está mojada.", "ru": "Сеньор, ведите машину осторожно, дорога мокрая.", "t": "imp", "p": 2},
+    {"es": "Con este tiempo, nosotros no [conduciríamos] de noche.", "ru": "В такую погоду мы бы не стали ехать ночью.", "t": "cond", "p": 3},
+    {"es": "Mis padres no quieren que yo [conduzca] su coche nuevo.", "ru": "Родители не хотят, чтобы я водил их новую машину.", "t": "subj", "p": 0},
+    {"es": "Si [condujeras] más despacio, gastarías menos gasolina.", "ru": "Если бы ты ездил медленнее, ты бы тратил меньше бензина.", "t": "subjimp", "p": 1}
+  ],
+  "traducir": [
+    {"es": "Yo [traduzco] manuales técnicos del alemán al español.", "ru": "Я перевожу технические инструкции с немецкого на испанский.", "t": "pres", "p": 0},
+    {"es": "¿Ya [has traducido] la carta de la abogada?", "ru": "Ты уже перевёл письмо от адвоката?", "t": "perf", "p": 1},
+    {"es": "Cuando viajábamos, mi madre nos [traducía] todos los menús.", "ru": "Когда мы путешествовали, мама переводила нам все меню.", "t": "imperf", "p": 2},
+    {"es": "Mañana [traduciremos] la página web al francés.", "ru": "Завтра мы переведём сайт на французский.", "t": "fut", "p": 3},
+    {"es": "¿Me [traducirías] este mensaje? Está en italiano.", "ru": "Ты не мог бы перевести мне это сообщение? Оно на итальянском.", "t": "cond", "p": 1},
+    {"es": "Es importante que los alumnos no [traduzcan] palabra por palabra.", "ru": "Важно, чтобы ученики не переводили слово в слово.", "t": "subj", "p": 5},
+    {"es": "Le pedí a Diego que [tradujera] la canción al ruso.", "ru": "Я попросил Диего перевести песню на русский.", "t": "subjimp", "p": 2}
+  ],
+  "reconocer": [
+    {"es": "Poco a poco [estoy reconociendo] las calles de mi infancia.", "ru": "Понемногу я узнаю улицы своего детства.", "t": "prog", "p": 0},
+    {"es": "¿No me [has reconocido]? ¡Me he cortado el pelo!", "ru": "Ты меня не узнал? Я подстриглась!", "t": "perf", "p": 1},
+    {"es": "El perro [reconoció] a su dueño después de dos años.", "ru": "Собака узнала своего хозяина спустя два года.", "t": "indef", "p": 2},
+    {"es": "Mis abuelos no [reconocerán] el barrio: ha cambiado muchísimo.", "ru": "Бабушка с дедушкой не узнают район: он очень сильно изменился.", "t": "fut", "p": 5},
+    {"es": "[Reconozcamos] que esta vez no lo hemos hecho bien.", "ru": "Давайте признаем: на этот раз у нас не очень получилось.", "t": "imp", "p": 3},
+    {"es": "¿[Reconocerías] su voz después de tantos años?", "ru": "Ты бы узнал его голос через столько лет?", "t": "cond", "p": 1},
+    {"es": "Es importante que un niño [reconozca] sus errores.", "ru": "Важно, чтобы ребёнок умел признавать свои ошибки.", "t": "subj", "p": 2}
+  ],
+  "obtener": [
+    {"es": "Últimamente los alumnos [están obteniendo] muy buenos resultados.", "ru": "В последнее время ученики показывают очень хорошие результаты.", "t": "prog", "p": 5},
+    {"es": "En 2019 [obtuve] la nacionalidad española.", "ru": "В 2019 году я получил испанское гражданство.", "t": "indef", "p": 0},
+    {"es": "Antes [obteníamos] la información en la biblioteca; ahora, en internet.", "ru": "Раньше мы получали информацию в библиотеке, а теперь — в интернете.", "t": "imperf", "p": 3},
+    {"es": "Con este curso [obtendrás] un certificado oficial.", "ru": "Пройдя этот курс, ты получишь официальный сертификат.", "t": "fut", "p": 1},
+    {"es": "[Obtenga] un diez por ciento de descuento con su tarjeta de cliente.", "ru": "Получите скидку десять процентов по своей карте покупателя.", "t": "imp", "p": 2},
+    {"es": "Con más publicidad, ellos [obtendrían] más clientes.", "ru": "Если бы у них было больше рекламы, они бы привлекли больше клиентов.", "t": "cond", "p": 5},
+    {"es": "Espero que mi hija [obtenga] la beca.", "ru": "Надеюсь, моя дочь получит стипендию.", "t": "subj", "p": 2},
+    {"es": "Si [obtuviéramos] el permiso, abriríamos la terraza en mayo.", "ru": "Если бы мы получили разрешение, мы бы открыли летнюю террасу в мае.", "t": "subjimp", "p": 3}
+  ],
+  "mantener": [
+    {"es": "Este año [estoy manteniendo] mi peso gracias al deporte.", "ru": "В этом году мне удаётся держать вес благодаря спорту.", "t": "prog", "p": 0},
+    {"es": "Hasta ahora mis tíos [han mantenido] la vieja casa familiar en buen estado.", "ru": "До сих пор дядя с тётей поддерживали старый семейный дом в хорошем состоянии.", "t": "perf", "p": 5},
+    {"es": "Mi abuelo [mantenía] a toda la familia con su sueldo.", "ru": "Мой дедушка содержал всю семью на свою зарплату.", "t": "imperf", "p": 2},
+    {"es": "Si nadas cada semana, [mantendrás] la forma.", "ru": "Если будешь плавать каждую неделю, сохранишь хорошую форму.", "t": "fut", "p": 1},
+    {"es": "Señor, [mantenga] al perro atado dentro del parque.", "ru": "Сеньор, держите собаку на поводке в парке.", "t": "imp", "p": 2},
+    {"es": "Sin tu ayuda, no [mantendríamos] el jardín tan bonito.", "ru": "Без твоей помощи мы бы не смогли содержать сад в таком порядке.", "t": "cond", "p": 3},
+    {"es": "Es importante que los conductores [mantengan] la distancia de seguridad.", "ru": "Важно, чтобы водители соблюдали безопасную дистанцию.", "t": "subj", "p": 5},
+    {"es": "Mis padres querían que yo [mantuviera] mi habitación ordenada.", "ru": "Родители хотели, чтобы я поддерживал порядок в своей комнате.", "t": "subjimp", "p": 0}
+  ],
+  "proponer": [
+    {"es": "Los vecinos [están proponiendo] cambiar el horario de la piscina.", "ru": "Жильцы предлагают изменить расписание бассейна.", "t": "prog", "p": 5},
+    {"es": "Hoy les [he propuesto] a mis amigos ir de excursión.", "ru": "Сегодня я предложил друзьям сходить в поход.", "t": "perf", "p": 0},
+    {"es": "Anoche Diego le [propuso] matrimonio a Elena.", "ru": "Вчера вечером Диего сделал Элене предложение.", "t": "indef", "p": 2},
+    {"es": "¿Qué [propondrás] en la reunión de mañana?", "ru": "Что ты предложишь на завтрашнем совещании?", "t": "fut", "p": 1},
+    {"es": "Señores, [propongan] ustedes una fecha para la próxima reunión.", "ru": "Господа, предложите дату следующего совещания.", "t": "imp", "p": 5},
+    {"es": "Yo [propondría] cenar en casa, que hace mucho frío.", "ru": "Я бы предложил поужинать дома: очень холодно.", "t": "cond", "p": 0},
+    {"es": "Espero que el profesor [proponga] un tema fácil.", "ru": "Надеюсь, преподаватель предложит лёгкую тему.", "t": "subj", "p": 2},
+    {"es": "Nos pidieron que [propusiéramos] un nombre para el perro.", "ru": "Нас попросили предложить кличку для собаки.", "t": "subjimp", "p": 3}
+  ],
+  "suponer": [
+    {"es": "Ojo, [estamos suponiendo] que vendrán todos, y eso todavía no lo sabemos.", "ru": "Осторожно: мы исходим из того, что придут все, а этого мы пока не знаем.", "t": "prog", "p": 3},
+    {"es": "Como no contestabas, [supuse] que estabas dormido.", "ru": "Раз ты не отвечал, я решил, что ты спишь.", "t": "indef", "p": 0},
+    {"es": "Mis padres [suponían] que yo estudiaba, pero estaba jugando.", "ru": "Родители думали, что я занимаюсь, а я играл.", "t": "imperf", "p": 5},
+    {"es": "[Supón] que vives en una isla desierta: ¿qué te llevarías?", "ru": "Представь, что ты живёшь на необитаемом острове: что бы ты взял с собой?", "t": "imp", "p": 1},
+    {"es": "El viaje [supondría] un gasto enorme para nosotros.", "ru": "Эта поездка стала бы для нас огромной тратой.", "t": "cond", "p": 2},
+    {"es": "No creo que estos cambios [supongan] un problema.", "ru": "Не думаю, что эти изменения станут проблемой.", "t": "subj", "p": 5},
+    {"es": "No me gustó que [supusieras] que yo no sabía cocinar.", "ru": "Мне не понравилось, что ты решил, будто я не умею готовить.", "t": "subjimp", "p": 1}
+  ],
+  "descubrir": [
+    {"es": "Gracias a este viaje [estoy descubriendo] la cocina peruana.", "ru": "Благодаря этой поездке я открываю для себя перуанскую кухню.", "t": "prog", "p": 0},
+    {"es": "Este verano [hemos descubierto] una playa preciosa cerca de casa.", "ru": "Этим летом мы открыли для себя чудесный пляж недалеко от дома.", "t": "perf", "p": 3},
+    {"es": "En 2021 unos científicos [descubrieron] una nueva especie de rana.", "ru": "В 2021 году учёные открыли новый вид лягушек.", "t": "indef", "p": 5},
+    {"es": "Cada día en el pueblo, mi hijo [descubría] algo nuevo.", "ru": "Каждый день в деревне мой сын открывал для себя что-то новое.", "t": "imperf", "p": 2},
+    {"es": "En este museo [descubrirás] la historia de la ciudad.", "ru": "В этом музее ты узнаешь историю города.", "t": "fut", "p": 1},
+    {"es": "[Descubra] los secretos de Toledo con su guía personal.", "ru": "Откройте для себя секреты Толедо с личным гидом.", "t": "imp", "p": 2},
+    {"es": "Si viajáramos más, [descubriríamos] lugares increíbles.", "ru": "Если бы мы больше путешествовали, мы бы открыли для себя удивительные места.", "t": "cond", "p": 3},
+    {"es": "Fue una suerte que los vecinos [descubrieran] la fuga de agua a tiempo.", "ru": "Хорошо, что соседи вовремя обнаружили утечку воды.", "t": "subjimp", "p": 5}
+  ],
+  "describir": [
+    {"es": "En clase [estamos describiendo] a nuestras familias en español.", "ru": "На уроке мы сейчас описываем свои семьи по-испански.", "t": "prog", "p": 3},
+    {"es": "¡Qué bien [has descrito] el paisaje en tu cuento!", "ru": "Как хорошо ты описал пейзаж в своём рассказе!", "t": "perf", "p": 1},
+    {"es": "Mi abuela nos [describía] su pueblo como un lugar mágico.", "ru": "Бабушка описывала нам свою деревню как волшебное место.", "t": "imperf", "p": 2},
+    {"es": "En el examen oral, los alumnos [describirán] una foto.", "ru": "На устном экзамене ученики будут описывать фотографию.", "t": "fut", "p": 5},
+    {"es": "Yo [describiría] a mi jefe como una persona justa.", "ru": "Я бы описал своего начальника как справедливого человека.", "t": "cond", "p": 0},
+    {"es": "Quiero que me [describas] tu piso nuevo.", "ru": "Я хочу, чтобы ты описал мне свою новую квартиру.", "t": "subj", "p": 1},
+    {"es": "El médico le pidió a mi padre que [describiera] el dolor.", "ru": "Врач попросил моего отца описать боль.", "t": "subjimp", "p": 2}
+  ],
+  "enviar": [
+    {"es": "Espera, te [estoy enviando] la ubicación ahora mismo.", "ru": "Подожди, я прямо сейчас отправляю тебе геолокацию.", "t": "prog", "p": 0},
+    {"es": "Me han dicho que ya [han enviado] mi pedido.", "ru": "Мне сказали, что мой заказ уже отправили.", "t": "perf", "p": 5},
+    {"es": "Ayer Raúl me [envió] un mensaje muy raro.", "ru": "Вчера Рауль прислал мне очень странное сообщение.", "t": "indef", "p": 2},
+    {"es": "Mañana os [enviaremos] las entradas por correo electrónico.", "ru": "Завтра мы отправим вам билеты по электронной почте.", "t": "fut", "p": 3},
+    {"es": "Lucía, [envía] las invitaciones antes del viernes.", "ru": "Лусия, разошли приглашения до пятницы.", "t": "imp", "p": 1},
+    {"es": "Espero que la tienda me [envíe] el paquete pronto.", "ru": "Надеюсь, магазин скоро пришлёт мне посылку.", "t": "subj", "p": 2},
+    {"es": "Mi jefa quería que yo [enviara] el informe antes de las doce.", "ru": "Начальница хотела, чтобы я отправил отчёт до двенадцати.", "t": "subjimp", "p": 0}
+  ],
+  "continuar": [
+    {"es": "Mi hija [está continuando] sus estudios en Alemania.", "ru": "Моя дочь сейчас продолжает учёбу в Германии.", "t": "prog", "p": 2},
+    {"es": "Este año [he continuado] con las clases de guitarra.", "ru": "В этом году я продолжил заниматься гитарой.", "t": "perf", "p": 0},
+    {"es": "Aunque llovía, los músicos [continuaban] tocando en la plaza.", "ru": "Хотя шёл дождь, музыканты продолжали играть на площади.", "t": "imperf", "p": 5},
+    {"es": "Muy bien, Sofía, [continúa] leyendo desde aquí.", "ru": "Очень хорошо, София, читай дальше отсюда.", "t": "imp", "p": 1},
+    {"es": "Sin este calor, [continuaríamos] la excursión hasta el lago.", "ru": "Если бы не эта жара, мы бы продолжили поход до самого озера.", "t": "cond", "p": 3},
+    {"es": "Ojalá las obras no [continúen] hasta Navidad.", "ru": "Хоть бы ремонт не продолжался до самого Рождества.", "t": "subj", "p": 5},
+    {"es": "El médico te dijo que [continuaras] con las pastillas una semana más.", "ru": "Врач сказал тебе продолжать принимать таблетки ещё неделю.", "t": "subjimp", "p": 1}
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "hacerse": [
+    {"es": "Con tantos turistas, el barrio [se está haciendo] muy caro.", "ru": "Из-за такого количества туристов район становится очень дорогим.", "t": "prog", "p": 2},
+    {"es": "¡Qué mayor [te has hecho], Tomás! Casi no te reconozco.", "ru": "Как ты вырос, Томас! Я тебя почти не узнаю.", "t": "perf", "p": 1},
+    {"es": "Con los años, la cuesta [se hacía] cada vez más dura para mi abuelo.", "ru": "С годами этот подъём становился для дедушки всё тяжелее.", "t": "imperf", "p": 2},
+    {"es": "Si seguimos ahorrando así, [nos haremos] ricos.", "ru": "Если мы и дальше будем так копить, то разбогатеем.", "t": "fut", "p": 3},
+    {"es": "Si se conocieran, tu hermana y la mía [se harían] amigas enseguida.", "ru": "Если бы твоя сестра и моя познакомились, они бы сразу подружились.", "t": "cond", "p": 5},
+    {"es": "Espero que el viaje no [se haga] muy largo.", "ru": "Надеюсь, дорога не покажется слишком долгой.", "t": "subj", "p": 2},
+    {"es": "Mis padres querían que yo [me hiciera] abogada, pero elegí la música.", "ru": "Родители хотели, чтобы я стала юристом, но я выбрала музыку.", "t": "subjimp", "p": 0}
+  ],
+  "pertenecer": [
+    {"es": "Este cuadro siempre [ha pertenecido] a nuestra familia.", "ru": "Эта картина всегда принадлежала нашей семье.", "t": "perf", "p": 2},
+    {"es": "Durante cinco años yo [pertenecí] al coro del colegio.", "ru": "Пять лет я состоял в школьном хоре.", "t": "indef", "p": 0},
+    {"es": "Desde mañana, tú también [pertenecerás] a nuestro equipo.", "ru": "С завтрашнего дня ты тоже будешь в нашей команде.", "t": "fut", "p": 1},
+    {"es": "Si nos mudáramos al centro, [perteneceríamos] a otro centro de salud.", "ru": "Если бы мы переехали в центр, мы были бы прикреплены к другой поликлинике.", "t": "cond", "p": 3},
+    {"es": "No creo que este paraguas [pertenezca] a nadie de la oficina.", "ru": "Не думаю, что этот зонт принадлежит кому-то из офиса.", "t": "subj", "p": 2}
+  ],
+  "desaparecer": [
+    {"es": "Las tiendas pequeñas del barrio [están desapareciendo] poco a poco.", "ru": "Маленькие магазины в районе постепенно исчезают.", "t": "prog", "p": 5},
+    {"es": "Ayer mi gato [desapareció] y volvió por la noche.", "ru": "Вчера мой кот пропал, а вечером вернулся.", "t": "indef", "p": 2},
+    {"es": "¿Adónde [desaparecías] todas las tardes después de clase?", "ru": "Куда ты пропадал каждый день после уроков?", "t": "imperf", "p": 1},
+    {"es": "Tranquilo, el dolor [desaparecerá] en un par de días.", "ru": "Не волнуйся, боль пройдёт через пару дней.", "t": "fut", "p": 2},
+    {"es": "Venga, [desaparece] un rato, que tengo que preparar tu sorpresa.", "ru": "Давай-ка исчезни ненадолго, мне нужно подготовить тебе сюрприз.", "t": "imp", "p": 1},
+    {"es": "Si pudiera, yo [desaparecería] una semana en una isla.", "ru": "Если бы я мог, я бы исчез на недельку на какой-нибудь остров.", "t": "cond", "p": 0},
+    {"es": "Quiero que estas cajas [desaparezcan] del pasillo antes de la cena.", "ru": "Хочу, чтобы эти коробки исчезли из коридора до ужина.", "t": "subj", "p": 5},
+    {"es": "Ojalá [desapareciera] el ruido de las obras.", "ru": "Вот бы исчез этот шум от стройки.", "t": "subjimp", "p": 2}
+  ],
+  "agradecer": [
+    {"es": "Mira, el cantante [está agradeciendo] al público su cariño.", "ru": "Смотри, певец благодарит публику за тёплый приём.", "t": "prog", "p": 2},
+    {"es": "Todavía no les [hemos agradecido] a los abuelos el regalo de boda.", "ru": "Мы ещё не поблагодарили бабушку с дедушкой за свадебный подарок.", "t": "perf", "p": 3},
+    {"es": "Al despedirme, [agradecí] al guía su paciencia.", "ru": "Прощаясь, я поблагодарил гида за терпение.", "t": "indef", "p": 0},
+    {"es": "De niño, Javier nunca [agradecía] los regalos de cumpleaños.", "ru": "В детстве Хавьер никогда не благодарил за подарки на день рождения.", "t": "imperf", "p": 2},
+    {"es": "Algún día [agradecerás] que tus padres fueran tan estrictos.", "ru": "Когда-нибудь ты будешь благодарен родителям за их строгость.", "t": "fut", "p": 1},
+    {"es": "Raúl, deja de quejarte y [agradece] lo que tienes.", "ru": "Рауль, хватит жаловаться, будь благодарен за то, что у тебя есть.", "t": "imp", "p": 1},
+    {"es": "Los clientes [agradecerían] un horario más amplio.", "ru": "Клиенты были бы благодарны, если бы магазин работал дольше.", "t": "cond", "p": 5},
+    {"es": "Es justo que [agradezcamos] al equipo todo su esfuerzo.", "ru": "Будет справедливо, если мы поблагодарим команду за все её старания.", "t": "subj", "p": 3},
+    {"es": "Me pidió que le [agradeciera] a tu madre la cena.", "ru": "Он попросил меня поблагодарить твою маму за ужин.", "t": "subjimp", "p": 0}
+  ],
+  "merecer": [
+    {"es": "El viaje ha sido largo, pero [ha merecido] la pena.", "ru": "Поездка была долгой, но она того стоила.", "t": "perf", "p": 2},
+    {"es": "Yo [merecía] aquel ascenso más que nadie, pero se lo dieron a otro.", "ru": "Я заслуживал того повышения больше всех, но его дали другому.", "t": "imperf", "p": 0},
+    {"es": "Si aprueban todo, los niños [merecerán] un buen regalo.", "ru": "Если дети сдадут все экзамены, они заслужат хороший подарок.", "t": "fut", "p": 5},
+    {"es": "Esta foto [merecería] un premio.", "ru": "Эта фотография заслуживала бы премии.", "t": "cond", "p": 2},
+    {"es": "No creo que [merezcas] un castigo tan duro.", "ru": "Не думаю, что ты заслуживаешь такого сурового наказания.", "t": "subj", "p": 1},
+    {"es": "Mi padre quería que nosotros [mereciéramos] cada euro de la paga.", "ru": "Отец хотел, чтобы мы заслуживали каждый евро карманных денег.", "t": "subjimp", "p": 3}
+  ],
+  "obedecer": [
+    {"es": "Mira, por fin el cachorro [está obedeciendo].", "ru": "Смотри, щенок наконец-то слушается.", "t": "prog", "p": 2},
+    {"es": "Hoy los alumnos no me [han obedecido] en toda la clase.", "ru": "Сегодня ученики весь урок меня не слушались.", "t": "perf", "p": 5},
+    {"es": "Ayer [obedecí] a mi madre y me llevé el paraguas. ¡Menos mal!", "ru": "Вчера я послушался маму и взял зонт. И хорошо!", "t": "indef", "p": 0},
+    {"es": "Lucía, [obedece] a tu abuela y no salgas sin abrigo.", "ru": "Лусия, слушайся бабушку и не выходи без пальто.", "t": "imp", "p": 1},
+    {"es": "Si las normas fueran lógicas, todos las [obedeceríamos].", "ru": "Если бы правила были логичными, мы бы все их соблюдали.", "t": "cond", "p": 3},
+    {"es": "Diego, quiero que me [obedezcas] cuando hablo en serio.", "ru": "Диего, я хочу, чтобы ты слушался меня, когда я говорю серьёзно.", "t": "subj", "p": 1},
+    {"es": "Mi abuelo quería que sus perros le [obedecieran] con un solo silbido.", "ru": "Дедушка хотел, чтобы его собаки слушались его по одному свисту.", "t": "subjimp", "p": 5}
+  ],
+  "establecer": [
+    {"es": "El ayuntamiento [está estableciendo] nuevas normas para las terrazas.", "ru": "Мэрия устанавливает новые правила для летних террас.", "t": "prog", "p": 2},
+    {"es": "En 1990, mis abuelos [establecieron] su negocio en este barrio.", "ru": "В 1990 году бабушка с дедушкой основали своё дело в этом районе.", "t": "indef", "p": 5},
+    {"es": "Cuando era jefa, yo [establecía] los turnos de la semana.", "ru": "Когда я была начальницей, я устанавливала график смен на неделю.", "t": "imperf", "p": 0},
+    {"es": "Cuando seas jefe, tú [establecerás] las reglas.", "ru": "Когда станешь начальником, будешь сам устанавливать правила.", "t": "fut", "p": 1},
+    {"es": "Antes de empezar, [establezcamos] unas reglas básicas.", "ru": "Прежде чем начать, давайте установим несколько основных правил.", "t": "imp", "p": 3},
+    {"es": "Un buen jefe [establecería] objetivos claros desde el principio.", "ru": "Хороший руководитель с самого начала поставил бы чёткие цели.", "t": "cond", "p": 2},
+    {"es": "El médico me pidió que [estableciera] un horario fijo para comer.", "ru": "Врач попросил меня установить чёткий режим питания.", "t": "subjimp", "p": 0}
+  ],
+  "faltar": [
+    {"es": "Últimamente [estás faltando] mucho al trabajo, ¿pasa algo?", "ru": "В последнее время ты часто пропускаешь работу, что-то случилось?", "t": "prog", "p": 1},
+    {"es": "En la cena de hoy no [ha faltado] de nada.", "ru": "На сегодняшнем ужине всего было вдоволь.", "t": "perf", "p": 2},
+    {"es": "En el colegio, yo no [faltaba] nunca, ni siquiera enfermo.", "ru": "В школе я никогда не пропускал занятия, даже когда болел.", "t": "imperf", "p": 0},
+    {"es": "No te preocupes, nosotros no [faltaremos] a la boda.", "ru": "Не волнуйся, мы обязательно придём на свадьбу.", "t": "fut", "p": 3},
+    {"es": "Sin ti, a esta casa le [faltaría] alegría.", "ru": "Без тебя этому дому не хватало бы радости.", "t": "cond", "p": 2},
+    {"es": "Revisa la lista para que no [falten] ingredientes.", "ru": "Проверь список, чтобы всех ингредиентов хватило.", "t": "subj", "p": 5},
+    {"es": "Si me [faltara] dinero, te lo pediría.", "ru": "Если бы мне не хватало денег, я бы попросил у тебя.", "t": "subjimp", "p": 2}
+  ],
+  "mentir": [
+    {"es": "Te lo juro, no [miento]: he visto un zorro en el parque.", "ru": "Клянусь, я не вру: я видел лису в парке.", "t": "pres", "p": 0},
+    {"es": "Mamá, nosotros nunca te [hemos mentido].", "ru": "Мама, мы тебе никогда не врали.", "t": "perf", "p": 3},
+    {"es": "Mis hijos me [mintieron] sobre las notas, pero lo descubrí.", "ru": "Дети соврали мне про оценки, но я всё узнала.", "t": "indef", "p": 5},
+    {"es": "Si le preguntas, Raúl no te [mentirá].", "ru": "Если ты его спросишь, Рауль тебе не соврёт.", "t": "fut", "p": 2},
+    {"es": "Si Marta te pregunta por la fiesta sorpresa, [miente].", "ru": "Если Марта спросит про вечеринку-сюрприз, соври.", "t": "imp", "p": 1},
+    {"es": "Me molesta que mis compañeros [mientan] por tonterías.", "ru": "Меня раздражает, что коллеги врут по пустякам.", "t": "subj", "p": 5},
+    {"es": "Mi hermana me pidió que [mintiera] por ella a nuestros padres.", "ru": "Сестра попросила меня соврать за неё родителям.", "t": "subjimp", "p": 0}
+  ],
+  "advertir": [
+    {"es": "En la radio [están advirtiendo] de fuertes tormentas para esta tarde.", "ru": "По радио предупреждают о сильных грозах сегодня днём.", "t": "prog", "p": 5},
+    {"es": "El guía nos [advirtió] que el camino era peligroso.", "ru": "Гид предупредил нас, что тропа опасная.", "t": "indef", "p": 2},
+    {"es": "Los profesores siempre nos [advertían] que el examen sería difícil.", "ru": "Учителя всегда предупреждали нас, что экзамен будет трудным.", "t": "imperf", "p": 5},
+    {"es": "Tranquila, si veo algo raro, te [advertiré].", "ru": "Не волнуйся, если замечу что-то странное, я тебя предупрежу.", "t": "fut", "p": 0},
+    {"es": "Lucía, [advierte] a los niños que el suelo está mojado.", "ru": "Лусия, предупреди детей, что пол мокрый.", "t": "imp", "p": 1},
+    {"es": "Si lo supiéramos, te [advertiríamos], ya lo sabes.", "ru": "Если бы мы знали, мы бы тебя предупредили, ты же знаешь.", "t": "cond", "p": 3},
+    {"es": "Es importante que el paciente [advierta] al médico de sus alergias.", "ru": "Важно, чтобы пациент предупредил врача о своей аллергии.", "t": "subj", "p": 2}
+  ],
+  "sugerir": [
+    {"es": "No [estoy sugiriendo] nada, solo digo que llegas tarde.", "ru": "Я ни на что не намекаю, просто говорю, что ты опаздываешь.", "t": "prog", "p": 0},
+    {"es": "El camarero nos [ha sugerido] probar el pulpo.", "ru": "Официант посоветовал нам попробовать осьминога.", "t": "perf", "p": 2},
+    {"es": "Ayer mis compañeros [sugirieron] hacer una cena de empresa.", "ru": "Вчера коллеги предложили устроить корпоративный ужин.", "t": "indef", "p": 5},
+    {"es": "Cada verano nosotros [sugeríamos] ir a la montaña, pero siempre ganaba la playa.", "ru": "Каждое лето мы предлагали поехать в горы, но всегда побеждало море.", "t": "imperf", "p": 3},
+    {"es": "Pues [sugiere] tú algo mejor, si no te gusta mi idea.", "ru": "Тогда сам предложи что-нибудь получше, раз тебе не нравится моя идея.", "t": "imp", "p": 1},
+    {"es": "¿Qué plato me [sugeriría] usted?", "ru": "Какое блюдо вы бы мне посоветовали?", "t": "cond", "p": 2},
+    {"es": "Prefiero que los niños [sugieran] la película de esta noche.", "ru": "Пусть лучше фильм на вечер предложат дети.", "t": "subj", "p": 5},
+    {"es": "Me pidieron que [sugiriera] un buen libro para el club de lectura.", "ru": "Меня попросили посоветовать хорошую книгу для читательского клуба.", "t": "subjimp", "p": 0}
+  ],
+  "hervir": [
+    {"es": "Cuando ve una injusticia, a Javier le [hierve] la sangre.", "ru": "Когда Хавьер видит несправедливость, у него кровь закипает.", "t": "pres", "p": 2},
+    {"es": "¿Ya [has hervido] las patatas para la ensalada?", "ru": "Ты уже отварил картошку для салата?", "t": "perf", "p": 1},
+    {"es": "En el campamento, nosotros [hervíamos] el agua del río para beber.", "ru": "В лагере мы кипятили речную воду для питья.", "t": "imperf", "p": 3},
+    {"es": "Sube el fuego, que así la sopa [hervirá] antes.", "ru": "Сделай огонь посильнее, так суп быстрее закипит.", "t": "fut", "p": 2},
+    {"es": "Señora, [hierva] el biberón antes de cada toma.", "ru": "Сеньора, кипятите бутылочку перед каждым кормлением.", "t": "imp", "p": 2},
+    {"es": "Yo que tú [herviría] la leche, que lleva dos días abierta.", "ru": "Я бы на твоём месте прокипятил молоко: оно открыто уже два дня.", "t": "cond", "p": 0},
+    {"es": "Si [hirvieras] las verduras menos tiempo, estarían más ricas.", "ru": "Если бы ты варил овощи поменьше, они были бы вкуснее.", "t": "subjimp", "p": 1}
+  ],
+  "medir": [
+    {"es": "Espera, [estoy midiendo] la ventana para las cortinas.", "ru": "Подожди, я измеряю окно для штор.", "t": "prog", "p": 0},
+    {"es": "¿[Has medido] bien el hueco para la lavadora?", "ru": "Ты точно измерил нишу под стиральную машину?", "t": "perf", "p": 1},
+    {"es": "Ayer la enfermera me [midió] la tensión.", "ru": "Вчера медсестра измерила мне давление.", "t": "indef", "p": 2},
+    {"es": "Mañana vienen los obreros y [medirán] la cocina.", "ru": "Завтра придут рабочие и измерят кухню.", "t": "fut", "p": 5},
+    {"es": "Si te pusieras derecho, [medirías] dos centímetros más.", "ru": "Если бы ты стоял прямо, ты был бы на два сантиметра выше.", "t": "cond", "p": 1},
+    {"es": "Es necesario que un técnico [mida] la casa antes de venderla.", "ru": "Нужно, чтобы специалист измерил площадь дома перед продажей.", "t": "subj", "p": 2},
+    {"es": "La profesora nos pidió que [midiéramos] la clase con una cinta métrica.", "ru": "Учительница попросила нас измерить класс рулеткой.", "t": "subjimp", "p": 3}
+  ],
+  "competir": [
+    {"es": "Mi hija [compite] en natación todos los fines de semana.", "ru": "Моя дочь каждые выходные выступает на соревнованиях по плаванию.", "t": "pres", "p": 2},
+    {"es": "El año pasado mis primos [compitieron] en una carrera de bicicletas.", "ru": "В прошлом году мои двоюродные братья участвовали в велогонке.", "t": "indef", "p": 5},
+    {"es": "Cuando era joven, yo [competía] en torneos de ajedrez.", "ru": "В молодости я участвовал в шахматных турнирах.", "t": "imperf", "p": 0},
+    {"es": "El sábado [competirás] contra los mejores del país.", "ru": "В субботу ты будешь соревноваться с лучшими в стране.", "t": "fut", "p": 1},
+    {"es": "[Compitamos], pero sin perder la amistad.", "ru": "Давайте соревноваться, но не теряя дружбы.", "t": "imp", "p": 3},
+    {"es": "No quiero que mis hijos [compitan] entre ellos por todo.", "ru": "Не хочу, чтобы мои дети во всём соперничали друг с другом.", "t": "subj", "p": 5},
+    {"es": "Mi padre no quería que mi hermana [compitiera] tan joven.", "ru": "Отец не хотел, чтобы моя сестра выступала на соревнованиях в таком юном возрасте.", "t": "subjimp", "p": 2}
+  ],
+  "impedir": [
+    {"es": "Mira, ese camión [está impidiendo] el paso a la ambulancia.", "ru": "Смотри, этот грузовик мешает проехать скорой.", "t": "prog", "p": 2},
+    {"es": "Hoy [he impedido] que el perro se comiera la tarta.", "ru": "Сегодня я не дал собаке съесть торт.", "t": "perf", "p": 0},
+    {"es": "La niebla [impedía] ver la carretera.", "ru": "Туман мешал видеть дорогу.", "t": "imperf", "p": 2},
+    {"es": "Mis padres no me [impedirán] estudiar en el extranjero.", "ru": "Родители не помешают мне учиться за границей.", "t": "fut", "p": 5},
+    {"es": "Lucía, [impide] que el gato salga al balcón, por favor.", "ru": "Лусия, проследи, пожалуйста, чтобы кот не вышел на балкон.", "t": "imp", "p": 1},
+    {"es": "Si quisieras irte, nosotros no te lo [impediríamos].", "ru": "Если бы ты захотел уехать, мы бы тебе не помешали.", "t": "cond", "p": 3},
+    {"es": "No dejes que los nervios te [impidan] dormir antes del examen.", "ru": "Не позволяй нервам помешать тебе выспаться перед экзаменом.", "t": "subj", "p": 5},
+    {"es": "Mi madre temía que el trabajo le [impidiera] ver crecer a sus hijos.", "ru": "Мама боялась, что из-за работы не увидит, как растут её дети.", "t": "subjimp", "p": 2}
+  ]
+}

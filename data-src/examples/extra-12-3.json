@@ -1,0 +1,143 @@
+{
+  "distribuir": [
+    {"es": "En la entrada [están distribuyendo] folletos del festival.", "ru": "На входе раздают буклеты фестиваля.", "t": "prog", "p": 5},
+    {"es": "Hoy el cartero todavía no [ha distribuido] el correo.", "ru": "Сегодня почтальон ещё не разнёс почту.", "t": "perf", "p": 2},
+    {"es": "El sábado mi hermano y yo [distribuimos] los regalos entre los primos.", "ru": "В субботу мы с братом раздали подарки двоюродным братьям и сёстрам.", "t": "indef", "p": 3},
+    {"es": "De joven, mi padre [distribuía] periódicos en bicicleta.", "ru": "В молодости мой отец развозил газеты на велосипеде.", "t": "imperf", "p": 2},
+    {"es": "Mañana yo [distribuiré] los carteles del concierto por el barrio.", "ru": "Завтра я разнесу афиши концерта по району.", "t": "fut", "p": 0},
+    {"es": "Iván, [distribuye] bien el peso en la mochila.", "ru": "Иван, правильно распредели вес в рюкзаке.", "t": "imp", "p": 1},
+    {"es": "Mi médico quiere que yo [distribuya] las comidas en cinco tomas al día.", "ru": "Мой врач хочет, чтобы я разделил питание на пять приёмов в день.", "t": "subj", "p": 0},
+    {"es": "La autora quería que la editorial [distribuyera] el libro en toda Latinoamérica.", "ru": "Автор хотела, чтобы издательство распространило книгу по всей Латинской Америке.", "t": "subjimp", "p": 2}
+  ],
+  "sustituir": [
+    {"es": "Esta semana Marta [está sustituyendo] a la profesora de inglés.", "ru": "На этой неделе Марта замещает учительницу английского.", "t": "prog", "p": 2},
+    {"es": "En mi barrio [han sustituido] las farolas viejas por luces LED.", "ru": "В моём районе заменили старые фонари на светодиодные.", "t": "perf", "p": 5},
+    {"es": "Cuando mi padre estaba de viaje, yo lo [sustituía] en la tienda.", "ru": "Когда отец был в отъезде, я подменял его в магазине.", "t": "imperf", "p": 0},
+    {"es": "Tranquila, tú [sustituirás] a Elena mientras esté de vacaciones.", "ru": "Не волнуйся, ты будешь замещать Елену, пока она в отпуске.", "t": "fut", "p": 1},
+    {"es": "Señor, [sustituya] las pilas del mando cada seis meses.", "ru": "Сеньор, меняйте батарейки в пульте каждые полгода.", "t": "imp", "p": 2},
+    {"es": "Si tuviéramos dinero, [sustituiríamos] las ventanas viejas.", "ru": "Будь у нас деньги, мы бы заменили старые окна.", "t": "cond", "p": 3},
+    {"es": "El director quiere que los ordenadores nuevos [sustituyan] a los viejos.", "ru": "Директор хочет, чтобы новые компьютеры заменили старые.", "t": "subj", "p": 5}
+  ],
+  "concluir": [
+    {"es": "El director [está concluyendo] su discurso, así que prepárate para aplaudir.", "ru": "Директор заканчивает речь, так что готовься аплодировать.", "t": "prog", "p": 2},
+    {"es": "Esta mañana mi equipo y yo [hemos concluido] las negociaciones con el nuevo cliente.", "ru": "Сегодня утром мы с командой завершили переговоры с новым клиентом.", "t": "perf", "p": 3},
+    {"es": "Después de leer todas las opiniones, [concluí] que el hotel no valía la pena.", "ru": "Прочитав все отзывы, я пришёл к выводу, что отель того не стоит.", "t": "indef", "p": 0},
+    {"es": "Señor Pérez, [concluya] su intervención, por favor; no queda tiempo.", "ru": "Сеньор Перес, завершайте своё выступление, пожалуйста: время вышло.", "t": "imp", "p": 2},
+    {"es": "Con estos datos, ¿qué [concluirías] tú?", "ru": "Какой вывод ты бы сделал из этих данных?", "t": "cond", "p": 1},
+    {"es": "Esperamos que la reunión [concluya] antes de las dos.", "ru": "Надеемся, что совещание закончится до двух.", "t": "subj", "p": 2},
+    {"es": "Los vecinos querían que las obras de la calle [concluyeran] antes del verano.", "ru": "Жители хотели, чтобы ремонт улицы закончился до лета.", "t": "subjimp", "p": 5}
+  ],
+  "disminuir": [
+    {"es": "En invierno las horas de luz [disminuyen] mucho.", "ru": "Зимой световой день сильно сокращается.", "t": "pres", "p": 5},
+    {"es": "El año pasado el número de turistas [disminuyó] en la isla.", "ru": "В прошлом году число туристов на острове уменьшилось.", "t": "indef", "p": 2},
+    {"es": "Con cada sesión de fisioterapia, el dolor [disminuía] un poco más.", "ru": "С каждым сеансом физиотерапии боль понемногу утихала.", "t": "imperf", "p": 2},
+    {"es": "Si apagamos las luces, [disminuiremos] el gasto de electricidad.", "ru": "Если будем выключать свет, мы сократим расходы на электричество.", "t": "fut", "p": 3},
+    {"es": "Raúl, [disminuye] la velocidad, que hay niños cerca.", "ru": "Рауль, сбавь скорость, рядом дети.", "t": "imp", "p": 1},
+    {"es": "Con más carriles bici, los atascos [disminuirían] mucho.", "ru": "Если бы было больше велодорожек, пробок стало бы гораздо меньше.", "t": "cond", "p": 5},
+    {"es": "El entrenador nos pidió que [disminuyéramos] el ritmo en la última vuelta.", "ru": "Тренер попросил нас сбавить темп на последнем круге.", "t": "subjimp", "p": 3}
+  ],
+  "distraer": [
+    {"es": "Esos chicos de atrás [están distrayendo] a toda la clase.", "ru": "Те ребята сзади отвлекают весь класс.", "t": "prog", "p": 5},
+    {"es": "¿Me [has distraído] tú a propósito para ganar la partida?", "ru": "Ты отвлёк меня нарочно, чтобы выиграть партию?", "t": "perf", "p": 1},
+    {"es": "De pequeño, mi abuela me [distraía] con canciones cuando me dolía algo.", "ru": "В детстве бабушка отвлекала меня песенками, когда у меня что-то болело.", "t": "imperf", "p": 2},
+    {"es": "Mientras el médico vacune al niño, nosotros lo [distraeremos] con un juguete.", "ru": "Пока врач будет делать ребёнку прививку, мы отвлечём его игрушкой.", "t": "fut", "p": 3},
+    {"es": "Señora, [distraiga] al perro mientras le cortamos las uñas.", "ru": "Сеньора, отвлеките собаку, пока мы стрижём ей когти.", "t": "imp", "p": 2},
+    {"es": "Yo no [distraería] a Marta ahora; está muy concentrada.", "ru": "Я бы не стал сейчас отвлекать Марту: она очень сосредоточена.", "t": "cond", "p": 0},
+    {"es": "Pon el móvil en silencio para que no te [distraiga].", "ru": "Поставь телефон на беззвучный режим, чтобы он тебя не отвлекал.", "t": "subj", "p": 2},
+    {"es": "Te pedí que no me [distrajeras] durante el partido.", "ru": "Я же просил тебя не отвлекать меня во время матча.", "t": "subjimp", "p": 1}
+  ],
+  "disponer": [
+    {"es": "Los camareros [están disponiendo] las mesas para el banquete.", "ru": "Официанты расставляют столы для банкета.", "t": "prog", "p": 5},
+    {"es": "Este año la empresa [ha dispuesto] un autobús gratuito para los empleados.", "ru": "В этом году компания выделила для сотрудников бесплатный автобус.", "t": "perf", "p": 2},
+    {"es": "En su testamento, mi abuelo [dispuso] que la casa fuera para los nietos.", "ru": "В завещании дедушка распорядился, чтобы дом достался внукам.", "t": "indef", "p": 2},
+    {"es": "En el nuevo piso [dispondrás] de una habitación solo para ti.", "ru": "В новой квартире у тебя будет отдельная комната.", "t": "fut", "p": 1},
+    {"es": "Señora, [disponga] de la casa como si fuera suya.", "ru": "Сеньора, распоряжайтесь домом, как своим.", "t": "imp", "p": 2},
+    {"es": "Cuando yo [disponga] de un coche, iré a verte más a menudo.", "ru": "Когда у меня будет машина, я буду чаще к тебе приезжать.", "t": "subj", "p": 0},
+    {"es": "El profesor quería que todos los alumnos [dispusieran] de un ordenador.", "ru": "Учитель хотел, чтобы у всех учеников был компьютер.", "t": "subjimp", "p": 5}
+  ],
+  "exponer": [
+    {"es": "Ahora mismo [están exponiendo] fotos de mi prima en una galería del centro.", "ru": "Сейчас в одной из галерей в центре выставляются фотографии моей двоюродной сестры.", "t": "prog", "p": 5},
+    {"es": "El año pasado, mi tío [expuso] sus cuadros en el ayuntamiento.", "ru": "В прошлом году мой дядя выставлял свои картины в мэрии.", "t": "indef", "p": 2},
+    {"es": "Antes, mis padres [exponían] la piel al sol sin ninguna crema.", "ru": "Раньше мои родители загорали без всякого крема.", "t": "imperf", "p": 5},
+    {"es": "En la feria [expondremos] nuestros productos artesanales.", "ru": "На ярмарке мы представим нашу ремесленную продукцию.", "t": "fut", "p": 3},
+    {"es": "Daniel, [expón] tus razones con calma.", "ru": "Даниэль, спокойно изложи свои доводы.", "t": "imp", "p": 1},
+    {"es": "Yo no [expondría] las plantas al sol del mediodía.", "ru": "Я бы не выставлял растения на полуденное солнце.", "t": "cond", "p": 0},
+    {"es": "El museo quiere que los artistas jóvenes [expongan] allí gratis.", "ru": "Музей хочет, чтобы молодые художники выставлялись там бесплатно.", "t": "subj", "p": 5},
+    {"es": "El jefe nos pidió que cada uno [expusiera] su opinión.", "ru": "Начальник попросил каждого из нас высказать своё мнение.", "t": "subjimp", "p": 2}
+  ],
+  "imponer": [
+    {"es": "El equipo local [está imponiendo] su ritmo en el partido.", "ru": "Местная команда навязывает сопернику свой темп игры.", "t": "prog", "p": 2},
+    {"es": "Mi marido y yo [hemos impuesto] una regla: nada de móviles en la mesa.", "ru": "Мы с мужем ввели правило: никаких телефонов за столом.", "t": "perf", "p": 3},
+    {"es": "El mes pasado el ayuntamiento [impuso] multas altísimas por tirar basura en la calle.", "ru": "В прошлом месяце мэрия ввела огромные штрафы за мусор на улице.", "t": "indef", "p": 2},
+    {"es": "De pequeños, mis padres nos [imponían] una hora para volver a casa.", "ru": "В детстве родители устанавливали нам время, к которому нужно было вернуться домой.", "t": "imperf", "p": 5},
+    {"es": "Cuando yo sea capitana, [impondré] entrenamientos más cortos.", "ru": "Когда я стану капитаном, я введу более короткие тренировки.", "t": "fut", "p": 0},
+    {"es": "Lucía, [impón] tus condiciones antes de firmar el contrato.", "ru": "Лусия, выдвини свои условия до того, как подпишешь контракт.", "t": "imp", "p": 1},
+    {"es": "Nosotros no [impondríamos] a nuestros hijos una carrera concreta.", "ru": "Мы бы не стали навязывать своим детям определённую профессию.", "t": "cond", "p": 3},
+    {"es": "No me gusta que los demás me [impongan] sus planes.", "ru": "Мне не нравится, когда другие навязывают мне свои планы.", "t": "subj", "p": 5},
+    {"es": "Mi madre no permitía que nadie [impusiera] su opinión en la mesa.", "ru": "Мама не позволяла никому навязывать своё мнение за столом.", "t": "subjimp", "p": 2}
+  ],
+  "convenir": [
+    {"es": "Al final, este cambio de horario me [ha convenido] mucho.", "ru": "В итоге смена графика пошла мне на пользу.", "t": "perf", "p": 2},
+    {"es": "Ese trabajo no me [convenía]: estaba muy lejos de casa.", "ru": "Та работа мне не подходила: она была очень далеко от дома.", "t": "imperf", "p": 2},
+    {"es": "Estos zapatos te [convendrán] más para caminar por la montaña.", "ru": "Эти ботинки больше подойдут тебе для походов в горы.", "t": "fut", "p": 5},
+    {"es": "Vale, [convengamos] en algo: tú cocinas y yo friego.", "ru": "Ладно, давай договоримся: ты готовишь, а я мою посуду.", "t": "imp", "p": 3},
+    {"es": "A tu hermano le [convendría] cambiar de trabajo.", "ru": "Твоему брату стоило бы сменить работу.", "t": "cond", "p": 2},
+    {"es": "Busca unas clases con horarios que te [convengan].", "ru": "Найди занятия с удобным для тебя расписанием.", "t": "subj", "p": 5}
+  ],
+  "intervenir": [
+    {"es": "Ahora [está interviniendo] la directora, así que escucha.", "ru": "Сейчас выступает директор, так что слушай.", "t": "prog", "p": 2},
+    {"es": "Hoy yo no [he intervenido] en la reunión porque estaba muy cansada.", "ru": "Сегодня я не выступала на собрании, потому что очень устала.", "t": "perf", "p": 0},
+    {"es": "Ayer [intervinieron] a mi padre de la rodilla y todo salió bien.", "ru": "Вчера моему отцу сделали операцию на колене, и всё прошло хорошо.", "t": "indef", "p": 5},
+    {"es": "En la boda, el padre de la novia [intervendrá] después de la cena.", "ru": "На свадьбе отец невесты выступит после ужина.", "t": "fut", "p": 2},
+    {"es": "Señor López, [intervenga] ahora, por favor; tiene dos minutos.", "ru": "Сеньор Лопес, выступайте, пожалуйста: у вас две минуты.", "t": "imp", "p": 2},
+    {"es": "Yo no [intervendría] en una discusión entre ellos dos.", "ru": "Я бы не стал вмешиваться в их спор.", "t": "cond", "p": 0},
+    {"es": "No quiero que mis padres [intervengan] en mis decisiones.", "ru": "Я не хочу, чтобы родители вмешивались в мои решения.", "t": "subj", "p": 5},
+    {"es": "Me habría gustado que [intervinieras] en la reunión para apoyarme.", "ru": "Мне бы хотелось, чтобы ты выступил на собрании и поддержал меня.", "t": "subjimp", "p": 1}
+  ],
+  "entretener": [
+    {"es": "¿Te [estoy entreteniendo]? Si tienes prisa, hablamos luego.", "ru": "Я тебя задерживаю? Если торопишься, поговорим потом.", "t": "prog", "p": 0},
+    {"es": "En el viaje en tren, unos músicos [entretuvieron] a todos los pasajeros.", "ru": "В поезде музыканты развлекали всех пассажиров.", "t": "indef", "p": 5},
+    {"es": "En los viajes largos, mi madre nos [entretenía] con juegos de palabras.", "ru": "В долгих поездках мама развлекала нас играми в слова.", "t": "imperf", "p": 2},
+    {"es": "Tranquila, nosotros [entretendremos] a tus invitados hasta que llegues.", "ru": "Не волнуйся, мы займём твоих гостей, пока ты не придёшь.", "t": "fut", "p": 3},
+    {"es": "Lucía, [entretén] a la abuela un rato mientras preparo la sorpresa.", "ru": "Лусия, займи бабушку ненадолго, пока я готовлю сюрприз.", "t": "imp", "p": 1},
+    {"es": "Un buen libro te [entretendría] durante el vuelo.", "ru": "Хорошая книга скрасила бы тебе перелёт.", "t": "cond", "p": 2},
+    {"es": "Ojalá los cómicos [entretengan] al público tanto como el año pasado.", "ru": "Надеюсь, комики развлекут публику так же, как в прошлом году.", "t": "subj", "p": 5},
+    {"es": "Mi jefe me pidió que [entretuviera] a los clientes hasta que él llegara.", "ru": "Начальник попросил меня занять клиентов, пока он не придёт.", "t": "subjimp", "p": 0}
+  ],
+  "satisfacer": [
+    {"es": "Con la nueva fábrica, la empresa por fin [está satisfaciendo] la demanda.", "ru": "Благодаря новому заводу компания наконец справляется со спросом.", "t": "prog", "p": 2},
+    {"es": "¿Qué, ya [has satisfecho] tu curiosidad?", "ru": "Ну что, удовлетворил своё любопытство?", "t": "perf", "p": 1},
+    {"es": "Antes, un simple bocadillo me [satisfacía]; ahora siempre quiero más.", "ru": "Раньше мне хватало простого бутерброда, а теперь всегда хочется большего.", "t": "imperf", "p": 2},
+    {"es": "Estos cambios no [satisfarán] a todos los vecinos.", "ru": "Эти изменения устроят не всех соседей.", "t": "fut", "p": 5},
+    {"es": "¿Tienes hambre? [Satisface] tu apetito con nuestras hamburguesas caseras.", "ru": "Проголодался? Утоли голод нашими домашними бургерами.", "t": "imp", "p": 1},
+    {"es": "Con un local más grande, nosotros [satisfaríamos] a más clientes.", "ru": "Будь у нас помещение побольше, мы бы обслуживали больше клиентов.", "t": "cond", "p": 3},
+    {"es": "Es difícil que este plan [satisfaga] a todo el mundo.", "ru": "Вряд ли этот план устроит всех.", "t": "subj", "p": 2},
+    {"es": "Mis padres querían que yo [satisficiera] todas sus expectativas.", "ru": "Родители хотели, чтобы я оправдал все их ожидания.", "t": "subjimp", "p": 0}
+  ],
+  "deducir": [
+    {"es": "Por las huellas, mi hijo [ha deducido] que el gato estuvo en la cocina.", "ru": "По следам мой сын догадался, что кот побывал на кухне.", "t": "perf", "p": 2},
+    {"es": "Al ver las maletas en la puerta, [deduje] que te ibas de viaje.", "ru": "Увидев чемоданы у двери, я догадался, что ты уезжаешь.", "t": "indef", "p": 0},
+    {"es": "Lee el texto y [deduce] el significado de las palabras nuevas.", "ru": "Прочитай текст и догадайся, что значат новые слова.", "t": "imp", "p": 1},
+    {"es": "Con un tráiler tan largo, todos [deducirían] el final de la película.", "ru": "С таким длинным трейлером все догадались бы, чем закончится фильм.", "t": "cond", "p": 5},
+    {"es": "No digas nada, para que tu hermano no [deduzca] lo de la fiesta sorpresa.", "ru": "Ничего не говори, чтобы брат не догадался про вечеринку-сюрприз.", "t": "subj", "p": 2},
+    {"es": "Hablaba en voz baja para que tú no [dedujeras] nada.", "ru": "Я говорил тихо, чтобы ты ни о чём не догадался.", "t": "subjimp", "p": 1}
+  ],
+  "permanecer": [
+    {"es": "Durante la tormenta, [permanecimos] en el refugio toda la noche.", "ru": "Во время бури мы всю ночь пробыли в укрытии.", "t": "indef", "p": 3},
+    {"es": "Mi abuelo [permanecía] en silencio durante horas mirando el mar.", "ru": "Мой дедушка часами молча смотрел на море.", "t": "imperf", "p": 2},
+    {"es": "Los niños [permanecerán] en el colegio hasta que lleguen sus padres.", "ru": "Дети останутся в школе, пока за ними не придут родители.", "t": "fut", "p": 5},
+    {"es": "Señora, [permanezca] tumbada unos minutos después de la vacuna.", "ru": "Сеньора, полежите несколько минут после прививки.", "t": "imp", "p": 2},
+    {"es": "Yo, en tu lugar, [permanecería] callado y escucharía primero.", "ru": "На твоём месте я бы промолчал и сначала послушал.", "t": "cond", "p": 0},
+    {"es": "El médico te pidió que [permanecieras] en cama dos días, ¿no?", "ru": "Врач же велел тебе два дня полежать в постели, да?", "t": "subjimp", "p": 1}
+  ],
+  "enfriar": [
+    {"es": "Los ventiladores [están enfriando] la sala, pero sigue haciendo calor.", "ru": "Вентиляторы охлаждают зал, но всё равно жарко.", "t": "prog", "p": 5},
+    {"es": "Raúl, ¿[has enfriado] ya la sopa del bebé?", "ru": "Рауль, ты уже остудил суп для малыша?", "t": "perf", "p": 1},
+    {"es": "Aquella discusión [enfrió] mucho nuestra amistad.", "ru": "Та ссора сильно охладила нашу дружбу.", "t": "indef", "p": 2},
+    {"es": "Mi abuela [enfriaba] el agua en un botijo de barro.", "ru": "Моя бабушка охлаждала воду в глиняном кувшине.", "t": "imperf", "p": 2},
+    {"es": "Si abrimos las ventanas por la noche, [enfriaremos] la casa.", "ru": "Если откроем окна на ночь, в доме станет прохладнее.", "t": "fut", "p": 3},
+    {"es": "Yo [enfriaría] el vino un poco más antes de servirlo.", "ru": "Я бы ещё немного охладил вино перед подачей.", "t": "cond", "p": 0},
+    {"es": "Marta, es mejor que [enfríes] la tarta antes de cortarla.", "ru": "Марта, лучше охлади торт, прежде чем его резать.", "t": "subj", "p": 1},
+    {"es": "Mamá nos dijo que [enfriáramos] la leche antes de dársela al bebé.", "ru": "Мама сказала нам остудить молоко, прежде чем давать его малышу.", "t": "subjimp", "p": 3}
+  ]
+}
