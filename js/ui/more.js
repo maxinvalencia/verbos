@@ -1,0 +1,287 @@
+// «Ещё»: статистика, настройки, экспорт/импорт, о методике.
+import { h, icon, pl, toast, dialog, confirmDialog } from './dom.js';
+import { bar, say } from './common.js';
+import { BY_INF } from '../engine/conjugate.js';
+import { TENSES } from '../data/tenses.js';
+import {
+  state, save, streak, dayKey, exportData, markExported, parseImport, importData, resetAll, DEFAULT_SETTINGS,
+} from '../store.js';
+import { forecast, tenseMastery, hardestVerbs, counts } from '../scheduler.js';
+import { spanishVoices, onVoices, canSpeak, canRecognize } from '../speech.js';
+import { applyTheme } from '../theme.js';
+
+export function renderMore(root) {
+  root.append(h('div.page',
+    h('h1', 'Ещё'),
+    statsSection(),
+    dataSection(),
+    settingsSection(),
+    aboutSection()));
+}
+
+// ---------- статистика ----------
+function statsSection() {
+  const sk = streak();
+  const c = counts();
+  let n30 = 0;
+  let ok30 = 0;
+  let ms30 = 0;
+  let total = 0;
+  const d = new Date();
+  for (const [k, v] of Object.entries(state.days)) {
+    total += v.n;
+    const age = (d - new Date(k)) / 86400000;
+    if (age <= 30) {
+      n30 += v.n;
+      ok30 += v.ok;
+      ms30 += v.ms;
+    }
+  }
+  const acc = n30 ? Math.round((ok30 / n30) * 100) : 0;
+
+  const fc = forecast(14);
+  const maxF = Math.max(1, ...fc);
+  const days = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+  const fcBars = h('div.fc', fc.map((n, i) => {
+    const dd = new Date();
+    dd.setDate(dd.getDate() + i);
+    return h('div.fc-col', { title: `${n}` },
+      h('small', n ? String(n) : ''),
+      h('div.fc-bar', { style: { height: Math.round((n / maxF) * 70) + 'px' } }),
+      h('small.muted', i === 0 ? 'сег' : days[dd.getDay()]));
+  }));
+
+  const mastery = tenseMastery();
+  const tm = TENSES.filter((t) => state.unlocked.includes(t.id) || mastery[t.id].started).map((t) => {
+    const m = mastery[t.id];
+    return h('div.prog-row', h('span.pr-label', t.es), bar(m.total ? m.mastered / m.total : 0, 'ok'), h('small.muted', `${m.mastered}/${m.total}`));
+  });
+
+  const hard = hardestVerbs(10);
+
+  return h('section',
+    h('h2', 'Статистика'),
+    h('div.stats-grid',
+      stat(sk.days, 'дней подряд', 'flame'),
+      stat(c.introduced, 'глаголов в изучении'),
+      stat(c.known, 'выучено (≥ 21 дня)'),
+      stat(acc + '%', 'точность за 30 дней'),
+      stat(total, 'всего ответов'),
+      stat(Math.round(ms30 / 60000), 'минут за 30 дней')),
+    h('section.card', h('div.card-title', 'Активность'), heatmap()),
+    h('section.card', h('div.card-title', 'Прогноз повторений на 14 дней'), fcBars),
+    tm.length ? h('section.card', h('div.card-title', 'Освоение времён'), tm) : null,
+    hard.length ? h('section.card', h('div.card-title', 'Самые трудные глаголы'),
+      h('div.chips', hard.map((inf) => h('a.chip', { href: '#/verb/' + encodeURIComponent(inf) }, h('b', inf), h('small', ' ' + BY_INF[inf].ru.split(/[;,]/)[0]))))) : null);
+}
+
+function stat(v, label, ic) {
+  return h('div.stat-box', h('b', ic ? [icon(ic, 18), ' '] : null, String(v)), h('small', label));
+}
+
+function heatmap() {
+  const weeks = 17;
+  const end = new Date();
+  end.setHours(0, 0, 0, 0);
+  const start = new Date(end);
+  start.setDate(start.getDate() - (weeks * 7 - 1));
+  // Начинаем с понедельника
+  while ((start.getDay() + 6) % 7 !== 0) start.setDate(start.getDate() - 1);
+  const goal = state.settings.dailyGoal;
+  const cols = [];
+  const dt = new Date(start);
+  while (dt <= end) {
+    const col = [];
+    for (let i = 0; i < 7; i++) {
+      const n = state.days[dayKey(dt)]?.n || 0;
+      const lvl = dt > end ? -1 : n === 0 ? 0 : n < goal / 2 ? 1 : n < goal ? 2 : n < goal * 2 ? 3 : 4;
+      col.push(h('div.hm-cell.l' + lvl, { title: `${dayKey(dt)}: ${n}` }));
+      dt.setDate(dt.getDate() + 1);
+    }
+    cols.push(h('div.hm-col', col));
+  }
+  return h('div.heatmap', cols);
+}
+
+// ---------- данные ----------
+function dataSection() {
+  const fileIn = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: onFile });
+  const last = state.lastExport ? new Date(state.lastExport).toLocaleDateString('ru-RU') : 'ещё не делали';
+  return h('section.card',
+    h('div.card-title', 'Прогресс: экспорт и импорт'),
+    h('p.small.muted', `Прогресс хранится только на этом устройстве. Последний экспорт: ${last}.`),
+    h('div.btn-row.wrap',
+      h('button.btn.primary', { type: 'button', onclick: doExport }, icon('download', 18), ' Экспорт'),
+      h('button.btn.ghost', { type: 'button', onclick: () => fileIn.click() }, icon('upload', 18), ' Импорт'),
+      fileIn));
+
+  async function onFile(e) {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    let data;
+    try {
+      data = parseImport(await f.text());
+    } catch (err) {
+      toast(err.message, { ms: 5000 });
+      return;
+    }
+    const n = Object.keys(data.cards).length;
+    const mode = await dialog({
+      title: 'Импорт прогресса',
+      text: `В файле ${pl(n, 'карточка', 'карточки', 'карточек')} и ${pl(Object.keys(data.verbs).length, 'глагол', 'глагола', 'глаголов')}. Как импортировать?`,
+      buttons: [
+        { label: 'Отмена', value: null },
+        { label: 'Заменить всё', value: 'replace', danger: true },
+        { label: 'Объединить', value: 'merge', primary: true },
+      ],
+    });
+    if (!mode) return;
+    importData(data, mode);
+    toast('Прогресс импортирован.');
+    setTimeout(() => location.reload(), 600);
+  }
+}
+
+async function doExport() {
+  const json = exportData();
+  const name = `verbos-progress-${dayKey()}.json`;
+  const file = new File([json], name, { type: 'application/json' });
+  if (navigator.canShare && navigator.canShare({ files: [file] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
+    try {
+      await navigator.share({ files: [file], title: 'Прогресс Verbos' });
+      markExported();
+      toast('Готово.');
+      return;
+    } catch (e) {
+      if (e.name === 'AbortError') return;
+    }
+  }
+  const url = URL.createObjectURL(file);
+  const a = h('a', { href: url, download: name });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  markExported();
+  toast('Файл сохранён: ' + name);
+}
+
+// ---------- настройки ----------
+function settingsSection() {
+  const s = state.settings;
+  const set = (k, v) => {
+    s[k] = v;
+    save();
+  };
+
+  const stepper = (k, label, min, max, step = 1, hint = '') => {
+    const val = h('b.st-val', String(s[k]));
+    const ch = (d) => {
+      s[k] = Math.min(max, Math.max(min, s[k] + d));
+      val.textContent = String(s[k]);
+      save();
+    };
+    return h('div.set-row', h('div', h('div', label), hint ? h('small.muted', hint) : null),
+      h('div.stepper', h('button', { type: 'button', 'aria-label': 'Меньше', onclick: () => ch(-step) }, '−'), val, h('button', { type: 'button', 'aria-label': 'Больше', onclick: () => ch(step) }, '+')));
+  };
+  const toggle = (get, put, label, hint = '', disabled = false) => h('label.set-row' + (disabled ? '.disabled' : ''),
+    h('div', h('div', label), hint ? h('small.muted', hint) : null),
+    h('input.switch', { type: 'checkbox', checked: get(), disabled, onchange: (e) => { put(e.target.checked); save(); } }));
+  const select = (k, label, opts, onchange, hint) => h('div.set-row', h('div', label, hint ? h('small.muted', hint) : null),
+    h('select.select.sm', {
+      onchange: (e) => {
+        const v = typeof s[k] === 'number' ? Number(e.target.value) : e.target.value;
+        set(k, v);
+        if (onchange) onchange(v);
+      },
+    }, opts.map(([v, l]) => h('option', { value: v, selected: String(s[k]) === String(v) }, l))));
+
+  const voiceSel = h('select.select.sm', { onchange: (e) => { set('voiceURI', e.target.value); say('Hola, ¿qué tal?'); } });
+  const fillVoices = () => {
+    const vs = spanishVoices();
+    voiceSel.replaceChildren(h('option', { value: '' }, 'Автоматически'), ...vs.map((v) => h('option', { value: v.voiceURI, selected: s.voiceURI === v.voiceURI }, `${v.name} (${v.lang})`)));
+  };
+  fillVoices();
+  onVoices(fillVoices);
+
+  const rate = h('input.range', {
+    type: 'range', min: '0.5', max: '1.2', step: '0.05', value: String(s.ttsRate),
+    onchange: (e) => { set('ttsRate', Number(e.target.value)); say('Estoy aprendiendo español'); },
+  });
+
+  const EXL = [['choice', 'Выбор из вариантов'], ['type', 'Ввод формы'], ['context', 'Контекстные фразы'], ['cloze', 'Примеры с пропуском'], ['listen', 'Диктант и аудирование'], ['speak', 'Речь (микрофон)'], ['analyze', 'Узнать время и лицо']];
+
+  return h('section',
+    h('h2', 'Настройки'),
+    h('section.card',
+      h('div.card-title', 'Темп обучения'),
+      stepper('newVerbsPerDay', 'Новых глаголов в день', 0, 30, 1, 'Новые слова в словаре'),
+      stepper('newCardsPerDay', 'Новых карточек в день', 0, 80, 5, 'Включая новые времена для знакомых глаголов'),
+      stepper('sessionSize', 'Карточек в одном занятии', 5, 60, 5),
+      stepper('dailyGoal', 'Цель на день (ответов)', 10, 200, 10),
+      select('retention', 'Целевая вероятность вспомнить', [[0.8, '80%'], [0.85, '85%'], [0.9, '90% ★'], [0.95, '95%']], null, 'Выше — надёжнее, но больше повторений. 90% — оптимум')),
+    h('section.card',
+      h('div.card-title', 'Упражнения'),
+      EXL.map(([k, l]) => toggle(() => s.ex[k] !== false, (v) => { s.ex[k] = v; }, l, '', (k === 'speak' && !canRecognize()) || (k === 'listen' && !canSpeak()))),
+      toggle(() => s.vosotros, (v) => { s.vosotros = v; }, 'Спрашивать vosotros', 'Выключите, если учите латиноамериканский вариант'),
+      select('accentMode', 'Ударения (á, é…)', [['lenient', 'Мягко'], ['strict', 'Строго']], null, 'Мягко: забытое ударение — «почти верно». Строго: ошибка'),
+      toggle(() => s.autoAdvance, (v) => { s.autoAdvance = v; }, 'Автопереход после верного ответа')),
+    h('section.card',
+      h('div.card-title', 'Звук и речь'),
+      canSpeak() ? [
+        toggle(() => s.autoplay, (v) => { s.autoplay = v; }, 'Озвучивать ответы автоматически'),
+        toggle(() => s.pronounAudio, (v) => { s.pronounAudio = v; }, 'Озвучивать с местоимением', '«nosotros hablamos» вместо «hablamos»'),
+        h('div.set-row', h('div', 'Голос'), voiceSel),
+        h('div.set-row', h('div', 'Скорость речи'), rate),
+        spanishVoices().length ? null : h('p.small.muted', 'Испанские голоса не найдены. На iPhone: Настройки → Универсальный доступ → Устный контент → Голоса → Испанский. На Android: настройки синтеза речи Google.'),
+      ] : h('p.small.muted', 'Браузер не поддерживает синтез речи.'),
+      canRecognize()
+        ? select('recogLang', 'Распознавание речи', [['es-ES', 'Испания (es-ES)'], ['es-MX', 'Мексика (es-MX)'], ['es-US', 'США (es-US)'], ['es-AR', 'Аргентина (es-AR)']])
+        : h('p.small.muted', 'Этот браузер не умеет распознавать речь. Используйте Chrome (Android/ПК) или Safari (iOS 14.5+).')),
+    h('section.card',
+      h('div.card-title', 'Оформление'),
+      select('theme', 'Тема', [['auto', 'Как в системе'], ['light', 'Светлая'], ['dark', 'Тёмная']], applyTheme)),
+    h('section.card',
+      h('div.card-title', 'Сброс'),
+      h('div.btn-row.wrap',
+        h('button.btn.ghost', {
+          type: 'button',
+          onclick: async () => {
+            if (await confirmDialog('Сбросить настройки?', 'Прогресс останется.', 'Сбросить')) {
+              state.settings = structuredClone(DEFAULT_SETTINGS);
+              save(true);
+              location.reload();
+            }
+          },
+        }, 'Сбросить настройки'),
+        h('button.btn.danger', {
+          type: 'button',
+          onclick: async () => {
+            if (!(await confirmDialog('Удалить весь прогресс?', 'Все карточки, история и настройки будут удалены без возможности восстановления. Сначала сделайте экспорт.', 'Удалить', true))) return;
+            if (!(await confirmDialog('Точно удалить?', 'Это действие необратимо.', 'Да, удалить всё', true))) return;
+            resetAll();
+            location.hash = '#/';
+            location.reload();
+          },
+        }, 'Удалить прогресс'))));
+}
+
+// ---------- о методике ----------
+function aboutSection() {
+  const items = [
+    ['Интервальные повторения (FSRS)', 'Каждая карточка повторяется ровно тогда, когда вы вот-вот её забудете. Алгоритм FSRS моделирует вашу память (стабильность и сложность каждой карточки) и экономит до 30% времени по сравнению с классическими схемами.'],
+    ['Активное извлечение', 'Вы не перечитываете таблицы, а вспоминаете и пишете формы сами. Именно усилие при вспоминании закрепляет память (testing effect).'],
+    ['Перемешивание (interleaving)', 'Глаголы, времена и лица перемешаны. Мозг учится выбирать нужную форму, а не механически повторять одну модель.'],
+    ['Контекст', 'Формы тренируются в предложениях с маркерами времени (ayer, mientras, ojalá…) — так вы учитесь понимать, когда какое время нужно.'],
+    ['Мультимодальность', 'Слушаете (озвучка), пишете (ввод), говорите (распознавание речи) и повторяете за диктором (shadowing). Разные каналы — более прочные связи.'],
+    ['Замечать неправильности', 'Отличия от правильного спряжения выделены цветом. Ошибки разбираются: не то лицо, не то время, «перерегуляризация», орфография.'],
+    ['Частотность', '392 глагола в порядке частотности и полезности — сначала самые нужные. Времена — от простых к сложным (A1 → B2).'],
+    ['Трудные карточки', 'Карточка, которую вы забыли 6 раз, помечается как трудная и показывается с таблицей для повторного запоминания.'],
+  ];
+  return h('section.card.about',
+    h('div.card-title', 'Как это работает'),
+    items.map(([t, d]) => h('details', h('summary', t), h('p.small', d))),
+    h('p.small.muted', 'Verbos · работает без интернета · данные только на вашем устройстве'));
+}
+

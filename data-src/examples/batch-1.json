@@ -1,0 +1,397 @@
+{
+  "ser": [
+    {"es": "Mi hermano [es] médico en un hospital de Madrid.", "ru": "Мой брат — врач в больнице в Мадриде.", "t": "pres", "p": 2},
+    {"es": "Las vacaciones del año pasado [fueron] maravillosas.", "ru": "Прошлогодний отпуск был чудесным.", "t": "indef", "p": 5},
+    {"es": "Algún día tú [serás] un gran futbolista.", "ru": "Когда-нибудь ты станешь великим футболистом.", "t": "fut", "p": 1}
+  ],
+  "estar": [
+    {"es": "Nosotros [estamos] en casa porque llueve mucho.", "ru": "Мы дома, потому что идёт сильный дождь.", "t": "pres", "p": 3},
+    {"es": "Cuando me llamaste, yo [estaba] en la ducha.", "ru": "Когда ты мне позвонил, я был в душе.", "t": "imperf", "p": 0},
+    {"es": "Chicos, espero que [estéis] todos bien.", "ru": "Ребята, надеюсь, у вас всё хорошо.", "t": "subj", "p": 4}
+  ],
+  "tener": [
+    {"es": "Mis padres [tienen] una casa en el pueblo.", "ru": "У моих родителей есть дом в деревне.", "t": "pres", "p": 5},
+    {"es": "Esta semana yo [he tenido] muchísimo trabajo.", "ru": "На этой неделе у меня было очень много работы.", "t": "perf", "p": 0},
+    {"es": "Pablo, [ten] cuidado con el perro.", "ru": "Пабло, осторожнее с собакой.", "t": "imp", "p": 1}
+  ],
+  "hacer": [
+    {"es": "¿Qué [haces] tú los fines de semana?", "ru": "Что ты делаешь по выходным?", "t": "pres", "p": 1},
+    {"es": "El sábado pasado nosotros [hicimos] una paella en la playa.", "ru": "В прошлую субботу мы приготовили паэлью на пляже.", "t": "indef", "p": 3},
+    {"es": "Yo en tu lugar no [haría] eso.", "ru": "Я бы на твоём месте этого не делал.", "t": "cond", "p": 0}
+  ],
+  "ir": [
+    {"es": "Todos los días yo [voy] al trabajo en metro.", "ru": "Каждый день я езжу на работу на метро.", "t": "pres", "p": 0},
+    {"es": "De pequeños, mis primos y yo [íbamos] a la playa cada verano.", "ru": "В детстве мы с двоюродными братьями каждое лето ездили на пляж.", "t": "imperf", "p": 3},
+    {"es": "Si vosotros [fuerais] en tren, llegaríais antes.", "ru": "Если бы вы поехали на поезде, вы бы приехали раньше.", "t": "subjimp", "p": 4}
+  ],
+  "poder": [
+    {"es": "Carlos, ¿[puedes] cerrar la ventana, por favor?", "ru": "Карлос, можешь закрыть окно, пожалуйста?", "t": "pres", "p": 1},
+    {"es": "Esta noche los niños no [han podido] dormir por la tormenta.", "ru": "Этой ночью дети не смогли уснуть из-за грозы.", "t": "perf", "p": 5},
+    {"es": "Mañana nosotros no [podremos] ir a la reunión.", "ru": "Завтра мы не сможем прийти на встречу.", "t": "fut", "p": 3}
+  ],
+  "decir": [
+    {"es": "Mi abuelo siempre [dice] que el tiempo es oro.", "ru": "Мой дедушка всегда говорит, что время — деньги.", "t": "pres", "p": 2},
+    {"es": "Tú nunca me [habías dicho] que tenías novia.", "ru": "Ты никогда не говорил мне, что у тебя есть девушка.", "t": "plusc", "p": 1},
+    {"es": "Chicos, es importante que [digáis] la verdad.", "ru": "Ребята, важно, чтобы вы говорили правду.", "t": "subj", "p": 4}
+  ],
+  "querer": [
+    {"es": "Yo [quiero] un café con leche, por favor.", "ru": "Мне кофе с молоком, пожалуйста.", "t": "pres", "p": 0},
+    {"es": "Ayer mi hijo no [quiso] comer verduras.", "ru": "Вчера мой сын не захотел есть овощи.", "t": "indef", "p": 2},
+    {"es": "Pablo, no [quieras] correr antes de saber andar.", "ru": "Пабло, не пытайся бегать, пока не научился ходить.", "t": "impneg", "p": 1}
+  ],
+  "saber": [
+    {"es": "Perdona, ¿[sabes] dónde está la estación?", "ru": "Извини, ты не знаешь, где вокзал?", "t": "pres", "p": 1},
+    {"es": "Mis padres no [sabían] nada de mi viaje.", "ru": "Мои родители ничего не знали о моей поездке.", "t": "imperf", "p": 5},
+    {"es": "Sin el mapa, nosotros no [sabríamos] volver al hotel.", "ru": "Без карты мы бы не знали, как вернуться в отель.", "t": "cond", "p": 3}
+  ],
+  "ver": [
+    {"es": "Por las noches mi marido [ve] la tele en el sofá.", "ru": "По вечерам мой муж смотрит телевизор на диване.", "t": "pres", "p": 2},
+    {"es": "¿Vosotros ya [habéis visto] la nueva película de Almodóvar?", "ru": "Вы уже видели новый фильм Альмодовара?", "t": "perf", "p": 4},
+    {"es": "No creo que Luis [haya visto] mi mensaje todavía.", "ru": "Не думаю, что Луис уже увидел моё сообщение.", "t": "subjperf", "p": 2}
+  ],
+  "dar": [
+    {"es": "Los domingos yo [doy] un paseo por el parque.", "ru": "По воскресеньям я гуляю в парке.", "t": "pres", "p": 0},
+    {"es": "Mis abuelos me [dieron] un reloj por mi cumpleaños.", "ru": "Бабушка с дедушкой подарили мне часы на день рождения.", "t": "indef", "p": 5},
+    {"es": "Señora, [dé] un paso atrás, por favor.", "ru": "Сеньора, сделайте шаг назад, пожалуйста.", "t": "imp", "p": 2}
+  ],
+  "hablar": [
+    {"es": "En casa nosotros [hablamos] español y ruso.", "ru": "Дома мы говорим по-испански и по-русски.", "t": "pres", "p": 3},
+    {"es": "Antes mis vecinos [hablaban] muy alto por las noches.", "ru": "Раньше мои соседи очень громко разговаривали по ночам.", "t": "imperf", "p": 5},
+    {"es": "Ojalá yo [hablara] inglés tan bien como tú.", "ru": "Вот бы мне говорить по-английски так же хорошо, как ты.", "t": "subjimp", "p": 0}
+  ],
+  "vivir": [
+    {"es": "Mi hermana [vive] en Barcelona con su novio.", "ru": "Моя сестра живёт в Барселоне со своим парнем.", "t": "pres", "p": 2},
+    {"es": "Nosotros siempre [hemos vivido] en este barrio.", "ru": "Мы всегда жили в этом районе.", "t": "perf", "p": 3},
+    {"es": "Para junio yo ya [habré vivido] diez años en España.", "ru": "К июню я проживу в Испании уже десять лет.", "t": "futperf", "p": 0}
+  ],
+  "comer": [
+    {"es": "No puedo hablar ahora, [estoy comiendo] con mis padres.", "ru": "Не могу сейчас говорить, я обедаю с родителями.", "t": "prog", "p": 0},
+    {"es": "Cuando llegamos, los niños ya [habían comido].", "ru": "Когда мы пришли, дети уже поели.", "t": "plusc", "p": 5},
+    {"es": "Si hubieras venido antes, [habrías comido] con nosotros.", "ru": "Если бы ты пришёл раньше, ты бы пообедал с нами.", "t": "condperf", "p": 1}
+  ],
+  "llamarse": [
+    {"es": "Hola, yo [me llamo] Lucía, ¿y tú?", "ru": "Привет, меня зовут Лусия, а тебя?", "t": "pres", "p": 0},
+    {"es": "Al final, la niña [se llamó] Sofía, como su abuela.", "ru": "В итоге девочку назвали Софией, как её бабушку.", "t": "indef", "p": 2},
+    {"es": "A mi abuela le habría encantado que la niña [se hubiera llamado] Carmen.", "ru": "Бабушке очень понравилось бы, если бы девочку назвали Кармен.", "t": "subjplusc", "p": 2}
+  ],
+  "gustar": [
+    {"es": "A mi hermana le [gusta] mucho el chocolate negro.", "ru": "Моей сестре очень нравится тёмный шоколад.", "t": "pres", "p": 2},
+    {"es": "De niño, a mí no me [gustaban] las verduras.", "ru": "В детстве я не любил овощи.", "t": "imperf", "p": 5},
+    {"es": "Estoy seguro de que te [gustará] Sevilla.", "ru": "Уверен, тебе понравится Севилья.", "t": "fut", "p": 2}
+  ],
+  "trabajar": [
+    {"es": "Ahora mismo mi padre [está trabajando] en el jardín.", "ru": "Сейчас мой отец работает в саду.", "t": "prog", "p": 2},
+    {"es": "Chicos, hoy [habéis trabajado] muchísimo.", "ru": "Ребята, сегодня вы очень много поработали.", "t": "perf", "p": 4},
+    {"es": "Mi jefe quiere que yo [trabaje] también los sábados.", "ru": "Мой начальник хочет, чтобы я работал и по субботам.", "t": "subj", "p": 0}
+  ],
+  "estudiar": [
+    {"es": "Baja la música, que tu hermana [está estudiando].", "ru": "Сделай музыку потише, твоя сестра занимается.", "t": "prog", "p": 2},
+    {"es": "Mis amigos [estudiaron] juntos toda la noche antes del examen.", "ru": "Мои друзья занимались вместе всю ночь перед экзаменом.", "t": "indef", "p": 5},
+    {"es": "Chicos, [estudiad] un poco más para el examen.", "ru": "Ребята, позанимайтесь ещё немного перед экзаменом.", "t": "imp", "p": 4}
+  ],
+  "beber": [
+    {"es": "Yo no [bebo] café por la tarde.", "ru": "Я не пью кофе во второй половине дня.", "t": "pres", "p": 0},
+    {"es": "Antes mi abuelo [bebía] un vaso de vino en cada comida.", "ru": "Раньше мой дедушка выпивал бокал вина за каждой едой.", "t": "imperf", "p": 2},
+    {"es": "Con este calor, nosotros [beberíamos] una limonada bien fría.", "ru": "В такую жару мы бы выпили холодного лимонада.", "t": "cond", "p": 3}
+  ],
+  "haber": [
+    {"es": "Nosotros ya [hemos] terminado los deberes.", "ru": "Мы уже сделали домашнее задание.", "t": "pres", "p": 3},
+    {"es": "Esta mañana [ha habido] un accidente en la autopista.", "ru": "Сегодня утром на шоссе произошла авария.", "t": "perf", "p": 2},
+    {"es": "Ojalá [hubiera] más parques en mi barrio.", "ru": "Вот бы в моём районе было больше парков.", "t": "subjimp", "p": 2}
+  ],
+  "venir": [
+    {"es": "Lucía, ¿[vienes] con nosotros al cine esta noche?", "ru": "Лусия, пойдёшь с нами в кино сегодня вечером?", "t": "pres", "p": 1},
+    {"es": "Hasta el año pasado, mis tíos nunca [habían venido] a Madrid.", "ru": "До прошлого года мои дядя и тётя ни разу не приезжали в Мадрид.", "t": "plusc", "p": 5},
+    {"es": "El fontanero [vendrá] mañana por la mañana.", "ru": "Сантехник придёт завтра утром.", "t": "fut", "p": 2}
+  ],
+  "salir": [
+    {"es": "El tren a Valencia [sale] a las ocho y media.", "ru": "Поезд в Валенсию отправляется в половине девятого.", "t": "pres", "p": 2},
+    {"es": "Anoche vosotros [salisteis] muy tarde de la discoteca.", "ru": "Вчера ночью вы очень поздно ушли из дискотеки.", "t": "indef", "p": 4},
+    {"es": "Hija, no quiero que [salgas] sola por la noche.", "ru": "Дочка, я не хочу, чтобы ты выходила одна ночью.", "t": "subj", "p": 1}
+  ],
+  "poner": [
+    {"es": "Yo siempre [pongo] las llaves en la mesa de la entrada.", "ru": "Я всегда кладу ключи на столик в прихожей.", "t": "pres", "p": 0},
+    {"es": "Mi madre siempre [ponía] música mientras cocinaba.", "ru": "Моя мама всегда включала музыку, пока готовила.", "t": "imperf", "p": 2},
+    {"es": "Niños, no [pongáis] los pies en el sofá.", "ru": "Дети, не кладите ноги на диван.", "t": "impneg", "p": 4}
+  ],
+  "pensar": [
+    {"es": "¿Qué [piensas] tú de mi nuevo corte de pelo?", "ru": "Что ты думаешь о моей новой стрижке?", "t": "pres", "p": 1},
+    {"es": "Últimamente mi mujer y yo [hemos pensado] en mudarnos al campo.", "ru": "В последнее время мы с женой подумывали о переезде за город.", "t": "perf", "p": 3},
+    {"es": "Mis padres [pensarían] que estoy loco si dejara la universidad.", "ru": "Мои родители подумали бы, что я сошёл с ума, если бы я бросил университет.", "t": "cond", "p": 5}
+  ],
+  "conocer": [
+    {"es": "¿Vosotros [conocéis] algún buen restaurante por aquí?", "ru": "Вы знаете какой-нибудь хороший ресторан поблизости?", "t": "pres", "p": 4},
+    {"es": "Yo [conocí] a mi mujer en un viaje a Italia.", "ru": "Я познакомился со своей женой во время поездки в Италию.", "t": "indef", "p": 0},
+    {"es": "Me alegro de que mis padres [hayan conocido] por fin a tu familia.", "ru": "Я рад, что мои родители наконец познакомились с твоей семьёй.", "t": "subjperf", "p": 5}
+  ],
+  "llegar": [
+    {"es": "El autobús siempre [llega] tarde por las mañanas.", "ru": "Автобус по утрам всегда опаздывает.", "t": "pres", "p": 2},
+    {"es": "Cuando yo [llegaba] a casa, empezó a llover.", "ru": "Когда я подходил к дому, начался дождь.", "t": "imperf", "p": 0},
+    {"es": "Señores, [lleguen] puntuales mañana, por favor.", "ru": "Господа, приходите завтра вовремя, пожалуйста.", "t": "imp", "p": 5}
+  ],
+  "pasar": [
+    {"es": "Cada verano nosotros [pasamos] un mes en el pueblo de mis abuelos.", "ru": "Каждое лето мы проводим месяц в деревне у бабушки с дедушкой.", "t": "pres", "p": 3},
+    {"es": "¿Qué [ha pasado] aquí? ¡Todo está roto!", "ru": "Что здесь случилось? Всё разбито!", "t": "perf", "p": 2},
+    {"es": "Si tú [pasaras] más tiempo en casa, verías más a tus hijos.", "ru": "Если бы ты проводил больше времени дома, ты бы чаще видел своих детей.", "t": "subjimp", "p": 1}
+  ],
+  "creer": [
+    {"es": "Yo [creo] que mañana va a llover.", "ru": "Я думаю, что завтра пойдёт дождь.", "t": "pres", "p": 0},
+    {"es": "Mis padres nunca [habían creído] en fantasmas hasta aquella noche.", "ru": "До той ночи мои родители никогда не верили в привидения.", "t": "plusc", "p": 5},
+    {"es": "¿Qué [habrá creído] tu madre al ver todo este desorden?", "ru": "Что же подумала твоя мама, увидев весь этот беспорядок?", "t": "futperf", "p": 2}
+  ],
+  "llamar": [
+    {"es": "Todos los domingos Carlos [llama] a su madre.", "ru": "Каждое воскресенье Карлос звонит своей маме.", "t": "pres", "p": 2},
+    {"es": "Ayer yo te [llamé] tres veces, pero no contestaste.", "ru": "Вчера я звонил тебе три раза, но ты не ответил.", "t": "indef", "p": 0},
+    {"es": "Si hubiéramos sabido tu número, te [habríamos llamado].", "ru": "Если бы мы знали твой номер, мы бы тебе позвонили.", "t": "condperf", "p": 3}
+  ],
+  "dejar": [
+    {"es": "Mis padres no me [dejan] salir entre semana.", "ru": "Родители не разрешают мне гулять по будням.", "t": "pres", "p": 5},
+    {"es": "Antes tú siempre [dejabas] las luces encendidas.", "ru": "Раньше ты всегда оставлял свет включённым.", "t": "imperf", "p": 1},
+    {"es": "Ojalá mi padre [hubiera dejado] de fumar hace años.", "ru": "Жаль, что мой отец не бросил курить много лет назад.", "t": "subjplusc", "p": 2}
+  ],
+  "llevar": [
+    {"es": "Mi hermano [lleva] gafas desde los seis años.", "ru": "Мой брат носит очки с шести лет.", "t": "pres", "p": 2},
+    {"es": "Hoy vosotros [habéis llevado] a los niños al colegio, ¿verdad?", "ru": "Сегодня вы отвели детей в школу, правда?", "t": "perf", "p": 4},
+    {"es": "Mañana yo te [llevaré] al aeropuerto en coche.", "ru": "Завтра я отвезу тебя в аэропорт на машине.", "t": "fut", "p": 0}
+  ],
+  "tomar": [
+    {"es": "Por las mañanas nosotros [tomamos] un café en el bar de la esquina.", "ru": "По утрам мы пьём кофе в баре на углу.", "t": "pres", "p": 3},
+    {"es": "Ayer tú [tomaste] demasiado sol y hoy estás rojo como un tomate.", "ru": "Вчера ты слишком долго загорал, и сегодня ты красный как рак.", "t": "indef", "p": 1},
+    {"es": "El médico quiere que mi padre [tome] estas pastillas dos veces al día.", "ru": "Врач хочет, чтобы мой отец принимал эти таблетки два раза в день.", "t": "subj", "p": 2}
+  ],
+  "volver": [
+    {"es": "¿A qué hora [vuelves] tú del trabajo?", "ru": "Во сколько ты возвращаешься с работы?", "t": "pres", "p": 1},
+    {"es": "Cuando éramos estudiantes, [volvíamos] a casa cada fin de semana.", "ru": "Когда мы были студентами, мы ездили домой каждые выходные.", "t": "imperf", "p": 3},
+    {"es": "Señora, [vuelva] mañana, por favor; hoy está cerrado.", "ru": "Сеньора, приходите завтра, пожалуйста: сегодня закрыто.", "t": "imp", "p": 2}
+  ],
+  "empezar": [
+    {"es": "La película [empieza] a las nueve en punto.", "ru": "Фильм начинается ровно в девять.", "t": "pres", "p": 2},
+    {"es": "Este año mis hijos [han empezado] a estudiar inglés.", "ru": "В этом году мои дети начали учить английский.", "t": "perf", "p": 5},
+    {"es": "Si tuviéramos dinero, [empezaríamos] la reforma de la cocina.", "ru": "Если бы у нас были деньги, мы бы начали ремонт кухни.", "t": "cond", "p": 3}
+  ],
+  "esperar": [
+    {"es": "Date prisa, tus amigos te [están esperando] abajo.", "ru": "Поторопись, твои друзья ждут тебя внизу.", "t": "prog", "p": 5},
+    {"es": "Cuando por fin llegó el autobús, yo ya [había esperado] una hora.", "ru": "Когда автобус наконец пришёл, я прождал уже целый час.", "t": "plusc", "p": 0},
+    {"es": "Le pedí a Marta que me [esperara] en la puerta.", "ru": "Я попросил Марту подождать меня у входа.", "t": "subjimp", "p": 2}
+  ],
+  "buscar": [
+    {"es": "Perdone, [estoy buscando] la calle Mayor.", "ru": "Простите, я ищу улицу Майор.", "t": "prog", "p": 0},
+    {"es": "Ayer vosotros [buscasteis] piso en el centro, ¿no?", "ru": "Вчера вы искали квартиру в центре, да?", "t": "indef", "p": 4},
+    {"es": "Mis hijos [buscarán] trabajo cuando terminen la carrera.", "ru": "Мои дети будут искать работу, когда окончат университет.", "t": "fut", "p": 5}
+  ],
+  "entrar": [
+    {"es": "Los alumnos [entran] en clase a las nueve.", "ru": "Ученики заходят в класс в девять.", "t": "pres", "p": 5},
+    {"es": "Cuando yo [entraba] en el metro, me llamó mi jefe.", "ru": "Когда я заходил в метро, мне позвонил начальник.", "t": "imperf", "p": 0},
+    {"es": "No dejes que el perro [entre] en la cocina.", "ru": "Не пускай собаку на кухню.", "t": "subj", "p": 2}
+  ],
+  "escribir": [
+    {"es": "Mi abuela todavía [escribe] cartas a mano.", "ru": "Моя бабушка до сих пор пишет письма от руки.", "t": "pres", "p": 2},
+    {"es": "Lucía, ¿ya [has escrito] el correo al profesor?", "ru": "Лусия, ты уже написала письмо преподавателю?", "t": "perf", "p": 1},
+    {"es": "Chicos, no [escribáis] en el libro con bolígrafo.", "ru": "Ребята, не пишите в книге ручкой.", "t": "impneg", "p": 4}
+  ],
+  "leer": [
+    {"es": "No hagas ruido, tu padre [está leyendo] el periódico.", "ru": "Не шуми, твой папа читает газету.", "t": "prog", "p": 2},
+    {"es": "El verano pasado yo [leí] cinco novelas.", "ru": "Прошлым летом я прочитал пять романов.", "t": "indef", "p": 0},
+    {"es": "Si tuvieran más tiempo, mis alumnos [leerían] más.", "ru": "Если бы у моих учеников было больше времени, они бы больше читали.", "t": "cond", "p": 5}
+  ],
+  "entender": [
+    {"es": "Perdona, no te [entiendo]; habla más despacio.", "ru": "Извини, я тебя не понимаю: говори медленнее.", "t": "pres", "p": 0},
+    {"es": "Al principio nosotros no [entendíamos] nada en clase.", "ru": "Поначалу мы ничего не понимали на занятиях.", "t": "imperf", "p": 3},
+    {"es": "Chicos, espero que [hayáis entendido] las instrucciones.", "ru": "Ребята, надеюсь, вы поняли инструкции.", "t": "subjperf", "p": 4}
+  ],
+  "pedir": [
+    {"es": "En este bar yo siempre [pido] una caña y unas bravas.", "ru": "В этом баре я всегда заказываю пиво и картошку брава.", "t": "pres", "p": 0},
+    {"es": "Esta semana mi hermana [ha pedido] dos días libres.", "ru": "На этой неделе моя сестра попросила два выходных.", "t": "perf", "p": 2},
+    {"es": "Pablo, [pide] la cuenta al camarero, por favor.", "ru": "Пабло, попроси у официанта счёт, пожалуйста.", "t": "imp", "p": 1}
+  ],
+  "necesitar": [
+    {"es": "Las plantas [necesitan] agua todos los días.", "ru": "Растениям нужна вода каждый день.", "t": "pres", "p": 5},
+    {"es": "Hasta entonces, mi abuelo nunca [había necesitado] gafas para leer.", "ru": "До того времени дедушке никогда не были нужны очки для чтения.", "t": "plusc", "p": 2},
+    {"es": "Si vosotros [necesitarais] dinero, yo os lo prestaría.", "ru": "Если бы вам понадобились деньги, я бы вам их одолжил.", "t": "subjimp", "p": 4}
+  ],
+  "comprar": [
+    {"es": "Los sábados mi mujer [compra] fruta en el mercado.", "ru": "По субботам моя жена покупает фрукты на рынке.", "t": "pres", "p": 2},
+    {"es": "La semana pasada mis padres [compraron] un coche nuevo.", "ru": "На прошлой неделе мои родители купили новую машину.", "t": "indef", "p": 5},
+    {"es": "Antes de Navidad, nosotros ya [habremos comprado] todos los regalos.", "ru": "До Рождества мы уже купим все подарки.", "t": "futperf", "p": 3}
+  ],
+  "abrir": [
+    {"es": "El supermercado [abre] a las nueve de la mañana.", "ru": "Супермаркет открывается в девять утра.", "t": "pres", "p": 2},
+    {"es": "Antes las tiendas no [abrían] los domingos.", "ru": "Раньше магазины не работали по воскресеньям.", "t": "imperf", "p": 5},
+    {"es": "Si hubieras llamado al timbre, yo te [habría abierto] la puerta.", "ru": "Если бы ты позвонил в дверь, я бы тебе открыл.", "t": "condperf", "p": 0}
+  ],
+  "cerrar": [
+    {"es": "Mamá, ¿[cierras] la ventana, por favor? Hace frío.", "ru": "Мама, закроешь окно, пожалуйста? Холодно.", "t": "pres", "p": 1},
+    {"es": "Hoy los bancos [han cerrado] antes por la fiesta.", "ru": "Сегодня банки закрылись раньше из-за праздника.", "t": "perf", "p": 5},
+    {"es": "Si yo [hubiera cerrado] la ventana, no habría entrado el gato.", "ru": "Если бы я закрыл окно, кот бы не залез.", "t": "subjplusc", "p": 0}
+  ],
+  "dormir": [
+    {"es": "Mi bebé [duerme] muy poco por las noches.", "ru": "Мой малыш очень мало спит по ночам.", "t": "pres", "p": 2},
+    {"es": "Anoche yo [dormí] fatal por el calor.", "ru": "Прошлой ночью я ужасно спал из-за жары.", "t": "indef", "p": 0},
+    {"es": "Esta noche vosotros [dormiréis] en el sofá cama.", "ru": "Сегодня ночью вы будете спать на диван-кровати.", "t": "fut", "p": 4}
+  ],
+  "jugar": [
+    {"es": "Los niños [están jugando] al fútbol en el parque.", "ru": "Дети играют в футбол в парке.", "t": "prog", "p": 5},
+    {"es": "De pequeño, yo [jugaba] con mis primos en la calle.", "ru": "В детстве я играл с двоюродными братьями на улице.", "t": "imperf", "p": 0},
+    {"es": "Niños, prefiero que [juguéis] en el jardín, no en casa.", "ru": "Дети, я хочу, чтобы вы играли в саду, а не дома.", "t": "subj", "p": 4}
+  ],
+  "escuchar": [
+    {"es": "Mi hijo [está escuchando] música en su habitación.", "ru": "Мой сын слушает музыку в своей комнате.", "t": "prog", "p": 2},
+    {"es": "Chicos, ¿ya [habéis escuchado] la canción que os mandé?", "ru": "Ребята, вы уже послушали песню, которую я вам отправил?", "t": "perf", "p": 4},
+    {"es": "Señores, [escuchen] con atención, por favor.", "ru": "Господа, слушайте внимательно, пожалуйста.", "t": "imp", "p": 5}
+  ],
+  "mirar": [
+    {"es": "Pablo, ¿por qué me [miras] así?", "ru": "Пабло, почему ты так на меня смотришь?", "t": "pres", "p": 1},
+    {"es": "Antes de comprar el coche, nosotros [habíamos mirado] muchas ofertas.", "ru": "Перед покупкой машины мы посмотрели много предложений.", "t": "plusc", "p": 3},
+    {"es": "Yo que tú, [miraría] bien el contrato antes de firmar.", "ru": "На твоём месте я бы внимательно посмотрел договор перед подписанием.", "t": "cond", "p": 0}
+  ],
+  "ayudar": [
+    {"es": "Mi hermano mayor me [ayuda] con los deberes.", "ru": "Мой старший брат помогает мне с домашним заданием.", "t": "pres", "p": 2},
+    {"es": "El año pasado vosotros nos [ayudasteis] con la mudanza.", "ru": "В прошлом году вы помогли нам с переездом.", "t": "indef", "p": 4},
+    {"es": "Mi madre me pidió que yo la [ayudara] en la cocina.", "ru": "Мама попросила меня помочь ей на кухне.", "t": "subjimp", "p": 0}
+  ],
+  "aprender": [
+    {"es": "Los niños [aprenden] muy rápido los idiomas.", "ru": "Дети очень быстро учат языки.", "t": "pres", "p": 5},
+    {"es": "En el colegio nosotros [aprendíamos] poemas de memoria.", "ru": "В школе мы учили стихи наизусть.", "t": "imperf", "p": 3},
+    {"es": "Con este curso tú [aprenderás] a cocinar platos sencillos.", "ru": "На этом курсе ты научишься готовить простые блюда.", "t": "fut", "p": 1}
+  ],
+  "viajar": [
+    {"es": "Mis padres [viajan] mucho desde que se jubilaron.", "ru": "Мои родители много путешествуют с тех пор, как вышли на пенсию.", "t": "pres", "p": 5},
+    {"es": "Marta, ¿alguna vez [has viajado] sola al extranjero?", "ru": "Марта, ты когда-нибудь ездила одна за границу?", "t": "perf", "p": 1},
+    {"es": "Es mejor que [viajemos] en tren; así vamos más cómodos.", "ru": "Лучше нам поехать на поезде — так будет удобнее.", "t": "subj", "p": 3}
+  ],
+  "levantarse": [
+    {"es": "Entre semana yo [me levanto] a las siete.", "ru": "По будням я встаю в семь.", "t": "pres", "p": 0},
+    {"es": "Ayer mi marido [se levantó] muy tarde.", "ru": "Вчера мой муж встал очень поздно.", "t": "indef", "p": 2},
+    {"es": "Señores, no [se levanten] hasta que el avión se detenga.", "ru": "Господа, не вставайте, пока самолёт не остановится.", "t": "impneg", "p": 5}
+  ],
+  "cocinar": [
+    {"es": "Papá, ¿qué [estás cocinando]? ¡Huele muy bien!", "ru": "Папа, что ты готовишь? Очень вкусно пахнет!", "t": "prog", "p": 1},
+    {"es": "Antes mi abuela [cocinaba] para toda la familia los domingos.", "ru": "Раньше бабушка по воскресеньям готовила для всей семьи.", "t": "imperf", "p": 2},
+    {"es": "Chicos, si tuvierais más tiempo, ¿[cocinaríais] más en casa?", "ru": "Ребята, если бы у вас было больше времени, вы бы чаще готовили дома?", "t": "cond", "p": 4}
+  ],
+  "encontrar": [
+    {"es": "No [encuentro] mis llaves por ninguna parte.", "ru": "Я нигде не могу найти свои ключи.", "t": "pres", "p": 0},
+    {"es": "Esta mañana mis vecinos [han encontrado] un gato en el portal.", "ru": "Сегодня утром мои соседи нашли кошку в подъезде.", "t": "perf", "p": 5},
+    {"es": "Ana, me alegro de que [hayas encontrado] trabajo tan pronto.", "ru": "Ана, я рад, что ты так быстро нашла работу.", "t": "subjperf", "p": 1}
+  ],
+  "seguir": [
+    {"es": "Mi abuela [sigue] trabajando a los setenta años.", "ru": "Моя бабушка продолжает работать в семьдесят лет.", "t": "pres", "p": 2},
+    {"es": "Los turistas se perdieron aunque [habían seguido] el mapa.", "ru": "Туристы заблудились, хотя шли по карте.", "t": "plusc", "p": 5},
+    {"es": "Señor, [siga] todo recto y luego gire a la derecha.", "ru": "Сеньор, идите прямо, а потом поверните направо.", "t": "imp", "p": 2}
+  ],
+  "sentir": [
+    {"es": "Lo [siento] mucho, pero no puedo ir a tu fiesta.", "ru": "Мне очень жаль, но я не смогу прийти на твою вечеринку.", "t": "pres", "p": 0},
+    {"es": "Al ver el accidente, Marta [sintió] mucho miedo.", "ru": "Увидев аварию, Марта очень испугалась.", "t": "indef", "p": 2},
+    {"es": "Si [sintieras] lo mismo que yo, me entenderías.", "ru": "Если бы ты чувствовал то же, что и я, ты бы меня понял.", "t": "subjimp", "p": 1}
+  ],
+  "contar": [
+    {"es": "Mi hijo ya [cuenta] hasta cien.", "ru": "Мой сын уже умеет считать до ста.", "t": "pres", "p": 2},
+    {"es": "Mamá, ¿te acuerdas? Cada noche me [contabas] un cuento.", "ru": "Мама, помнишь? Каждый вечер ты рассказывала мне сказку.", "t": "imperf", "p": 1},
+    {"es": "Seguro que tus hermanos ya se lo [habrán contado] a tus padres.", "ru": "Наверняка твои братья уже рассказали об этом твоим родителям.", "t": "futperf", "p": 5}
+  ],
+  "preferir": [
+    {"es": "¿Vosotros qué [preferís], playa o montaña?", "ru": "Что вы предпочитаете — пляж или горы?", "t": "pres", "p": 4},
+    {"es": "Este año mis padres [han preferido] quedarse en casa en verano.", "ru": "В этом году мои родители предпочли провести лето дома.", "t": "perf", "p": 5},
+    {"es": "Sinceramente, yo [habría preferido] quedarme en casa.", "ru": "Честно говоря, я бы предпочёл остаться дома.", "t": "condperf", "p": 0}
+  ],
+  "recordar": [
+    {"es": "Oye, ¿[recuerdas] el nombre de aquel restaurante?", "ru": "Слушай, ты помнишь название того ресторана?", "t": "pres", "p": 1},
+    {"es": "De repente, Juan [recordó] que había dejado el horno encendido.", "ru": "Вдруг Хуан вспомнил, что оставил духовку включённой.", "t": "indef", "p": 2},
+    {"es": "Ojalá yo [hubiera recordado] su cumpleaños.", "ru": "Жаль, что я не вспомнил про его день рождения.", "t": "subjplusc", "p": 0}
+  ],
+  "terminar": [
+    {"es": "Las clases [terminan] a las dos y media.", "ru": "Занятия заканчиваются в половине третьего.", "t": "pres", "p": 5},
+    {"es": "Cada día, cuando yo [terminaba] de trabajar, iba al gimnasio.", "ru": "Каждый день, закончив работу, я ходил в спортзал.", "t": "imperf", "p": 0},
+    {"es": "Hijo, ¿cuándo [terminarás] la carrera?", "ru": "Сынок, когда ты закончишь университет?", "t": "fut", "p": 1}
+  ],
+  "vender": [
+    {"es": "En esa tienda [venden] fruta muy buena.", "ru": "В том магазине продают очень хорошие фрукты.", "t": "pres", "p": 5},
+    {"es": "Este mes nosotros [hemos vendido] más que nunca.", "ru": "В этом месяце мы продали больше, чем когда-либо.", "t": "perf", "p": 3},
+    {"es": "Papá, no quiero que [vendas] el piso de la abuela.", "ru": "Папа, я не хочу, чтобы ты продавал бабушкину квартиру.", "t": "subj", "p": 1}
+  ],
+  "pagar": [
+    {"es": "Hoy [pago] yo, que es mi cumpleaños.", "ru": "Сегодня плачу я — у меня день рождения.", "t": "pres", "p": 0},
+    {"es": "Cuando pedimos la cuenta, mi padre ya [había pagado].", "ru": "Когда мы попросили счёт, мой отец уже заплатил.", "t": "plusc", "p": 2},
+    {"es": "Chicos, esta vez [pagad] vosotros, que yo invité la última vez.", "ru": "Ребята, в этот раз платите вы, я угощал в прошлый раз.", "t": "imp", "p": 4}
+  ],
+  "usar": [
+    {"es": "Mi abuelo no [usa] el móvil para nada.", "ru": "Мой дедушка совсем не пользуется мобильным.", "t": "pres", "p": 2},
+    {"es": "Perdona, ayer yo [usé] tu bici sin permiso.", "ru": "Извини, вчера я взял твой велосипед без спроса.", "t": "indef", "p": 0},
+    {"es": "Mis hijos [usarían] el ordenador todo el día si pudieran.", "ru": "Мои дети сидели бы за компьютером весь день, если бы могли.", "t": "cond", "p": 5}
+  ],
+  "cantar": [
+    {"es": "Mi madre [canta] en el coro del barrio.", "ru": "Моя мама поёт в хоре нашего района.", "t": "pres", "p": 2},
+    {"es": "De jóvenes, mis amigos y yo [cantábamos] en un grupo.", "ru": "В молодости мы с друзьями пели в группе.", "t": "imperf", "p": 3},
+    {"es": "Lucía, me encantaría que [cantaras] en mi boda.", "ru": "Лусия, мне бы очень хотелось, чтобы ты спела на моей свадьбе.", "t": "subjimp", "p": 1}
+  ],
+  "bailar": [
+    {"es": "Mi novia y yo [bailamos] salsa todos los viernes.", "ru": "Мы с моей девушкой танцуем сальсу каждую пятницу.", "t": "pres", "p": 3},
+    {"es": "Tú nunca [has bailado] flamenco, ¿verdad?", "ru": "Ты ведь никогда не танцевал фламенко?", "t": "perf", "p": 1},
+    {"es": "Seguro que mañana en la boda los invitados [bailarán] hasta la madrugada.", "ru": "Наверняка завтра на свадьбе гости будут танцевать до утра.", "t": "fut", "p": 5}
+  ],
+  "caminar": [
+    {"es": "Mi padre [camina] una hora cada mañana.", "ru": "Мой отец каждое утро час ходит пешком.", "t": "pres", "p": 2},
+    {"es": "El domingo pasado nosotros [caminamos] diez kilómetros por la sierra.", "ru": "В прошлое воскресенье мы прошли десять километров по горам.", "t": "indef", "p": 3},
+    {"es": "El médico recomienda que los mayores [caminen] todos los días.", "ru": "Врач рекомендует пожилым людям ходить пешком каждый день.", "t": "subj", "p": 5}
+  ],
+  "nadar": [
+    {"es": "Mira, los delfines [están nadando] junto al barco.", "ru": "Смотри, дельфины плывут рядом с лодкой.", "t": "prog", "p": 5},
+    {"es": "Antes mi abuela [nadaba] en el mar todos los días, incluso en invierno.", "ru": "Раньше моя бабушка плавала в море каждый день, даже зимой.", "t": "imperf", "p": 2},
+    {"es": "Niños, no [nadéis] lejos de la orilla.", "ru": "Дети, не заплывайте далеко от берега.", "t": "impneg", "p": 4}
+  ],
+  "correr": [
+    {"es": "Mira, ese señor [está corriendo] detrás del autobús.", "ru": "Смотри, этот мужчина бежит за автобусом.", "t": "prog", "p": 2},
+    {"es": "Esta mañana mis amigos [han corrido] una media maratón.", "ru": "Сегодня утром мои друзья пробежали полумарафон.", "t": "perf", "p": 5},
+    {"es": "Si tuvieras más tiempo, ¿[correrías] todos los días?", "ru": "Если бы у тебя было больше времени, ты бы бегал каждый день?", "t": "cond", "p": 1}
+  ],
+  "descansar": [
+    {"es": "Los domingos nosotros [descansamos] y no hacemos nada.", "ru": "По воскресеньям мы отдыхаем и ничего не делаем.", "t": "pres", "p": 3},
+    {"es": "Luis estaba agotado porque no [había descansado] en todo el día.", "ru": "Луис был измотан, потому что весь день не отдыхал.", "t": "plusc", "p": 2},
+    {"es": "Buenos días, cariño. Espero que [hayas descansado] bien.", "ru": "Доброе утро, милый. Надеюсь, ты хорошо отдохнул.", "t": "subjperf", "p": 1}
+  ],
+  "cenar": [
+    {"es": "Llámame más tarde, que ahora mi familia y yo [estamos cenando].", "ru": "Позвони мне позже, сейчас мы с семьёй ужинаем.", "t": "prog", "p": 3},
+    {"es": "Anoche mis padres [cenaron] en un restaurante japonés.", "ru": "Вчера вечером мои родители ужинали в японском ресторане.", "t": "indef", "p": 5},
+    {"es": "Niños, [cenad] rápido, que mañana hay cole.", "ru": "Дети, ужинайте быстрее, завтра в школу.", "t": "imp", "p": 4}
+  ],
+  "desayunar": [
+    {"es": "Yo siempre [desayuno] tostadas con tomate.", "ru": "Я всегда завтракаю тостами с помидором.", "t": "pres", "p": 0},
+    {"es": "De pequeños, vosotros [desayunabais] churros los domingos.", "ru": "В детстве вы по воскресеньям ели на завтрак чуррос.", "t": "imperf", "p": 4},
+    {"es": "El médico le dijo a mi padre que [desayunara] mejor.", "ru": "Врач сказал моему отцу, чтобы он завтракал получше.", "t": "subjimp", "p": 2}
+  ],
+  "almorzar": [
+    {"es": "Mi hija [almuerza] en el comedor del colegio.", "ru": "Моя дочь обедает в школьной столовой.", "t": "pres", "p": 2},
+    {"es": "Marta, ¿todavía no [has almorzado]? Son ya las cuatro.", "ru": "Марта, ты ещё не обедала? Уже четыре часа.", "t": "perf", "p": 1},
+    {"es": "A las tres nosotros ya [habremos almorzado]; ven después.", "ru": "К трём часам мы уже пообедаем — приходи после.", "t": "futperf", "p": 3}
+  ],
+  "limpiar": [
+    {"es": "Ahora mismo mis hijos [están limpiando] su habitación.", "ru": "Сейчас мои дети убирают свою комнату.", "t": "prog", "p": 5},
+    {"es": "El sábado pasado yo [limpié] toda la casa.", "ru": "В прошлую субботу я убрал весь дом.", "t": "indef", "p": 0},
+    {"es": "Si hubiéramos sabido que venías, [habríamos limpiado] la casa.", "ru": "Если бы мы знали, что ты придёшь, мы бы убрали в доме.", "t": "condperf", "p": 3}
+  ],
+  "lavar": [
+    {"es": "¿Quién [lava] los platos hoy?", "ru": "Кто сегодня моет посуду?", "t": "pres", "p": 2},
+    {"es": "Antes las mujeres [lavaban] la ropa a mano en el río.", "ru": "Раньше женщины стирали одежду вручную в реке.", "t": "imperf", "p": 5},
+    {"es": "Ojalá vosotros [hubierais lavado] los platos antes de iros.", "ru": "Жаль, что вы не помыли посуду перед уходом.", "t": "subjplusc", "p": 4}
+  ],
+  "ducharse": [
+    {"es": "Mi hijo [se ducha] siempre con agua fría.", "ru": "Мой сын всегда принимает душ холодной водой.", "t": "pres", "p": 2},
+    {"es": "Niños, ¿ya [os habéis duchado]?", "ru": "Дети, вы уже приняли душ?", "t": "perf", "p": 4},
+    {"es": "Después del partido yo [me ducharé] en casa.", "ru": "После матча я приму душ дома.", "t": "fut", "p": 0}
+  ],
+  "acostarse": [
+    {"es": "Los niños [se acuestan] a las nueve.", "ru": "Дети ложатся спать в девять.", "t": "pres", "p": 5},
+    {"es": "Cuando llegué a casa, mi marido ya [se había acostado].", "ru": "Когда я пришла домой, мой муж уже лёг спать.", "t": "plusc", "p": 2},
+    {"es": "Hijo, es tarde; quiero que [te acuestes] ya.", "ru": "Сынок, уже поздно, я хочу, чтобы ты лёг спать.", "t": "subj", "p": 1}
+  ],
+  "despertarse": [
+    {"es": "Normalmente yo [me despierto] antes que el despertador.", "ru": "Обычно я просыпаюсь раньше будильника.", "t": "pres", "p": 0},
+    {"es": "Ayer los niños [se despertaron] a las cinco por la tormenta.", "ru": "Вчера дети проснулись в пять из-за грозы.", "t": "indef", "p": 5},
+    {"es": "Pablo, [despiértate], que llegas tarde al colegio.", "ru": "Пабло, просыпайся, а то опоздаешь в школу.", "t": "imp", "p": 1}
+  ],
+  "vestirse": [
+    {"es": "Mi hija [se viste] sola desde los tres años.", "ru": "Моя дочь одевается сама с трёх лет.", "t": "pres", "p": 2},
+    {"es": "Antes vosotros [os vestíais] siempre de negro.", "ru": "Раньше вы всегда одевались в чёрное.", "t": "imperf", "p": 4},
+    {"es": "Yo no [me vestiría] así para una entrevista de trabajo.", "ru": "Я бы не стал так одеваться на собеседование.", "t": "cond", "p": 0}
+  ]
+}
