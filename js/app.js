@@ -1,5 +1,5 @@
 // Точка входа: роутинг, онбординг, service worker.
-import { route, startRouter, navigate } from './router.js';
+import { route, startRouter, navigate, render, currentRoute } from './router.js';
 import { h, icon, toast, pl, plural } from './ui/dom.js';
 import { state, save, loadError, startBackups } from './store.js';
 import { applyTheme } from './theme.js';
@@ -12,6 +12,7 @@ import { renderMore } from './ui/more.js';
 import { TENSES } from './data/tenses.js';
 import { canRecognize, canSpeak } from './speech.js';
 import { EXAMPLE_COUNT } from './data/examples.js';
+import { startSync, onSyncStatus } from './sync.js';
 
 applyTheme();
 
@@ -78,7 +79,8 @@ function renderWelcome(root) {
           h('li', h('b', 'Пишите, слушайте и говорите'), ' — озвучка и проверка произношения'),
           h('li', h('b', 'Работает офлайн'), ', прогресс на устройстве, экспорт и импорт')),
         h('button.btn.primary.big', { type: 'button', onclick: () => { step = 1; draw(); } }, 'Начать'),
-        h('button.link', { type: 'button', onclick: importFirst }, 'У меня есть файл прогресса'));
+        h('button.link', { type: 'button', onclick: () => importFirst('Вставьте токен в разделе «Синхронизация».') }, 'Синхронизация уже настроена на другом устройстве'),
+        h('button.link', { type: 'button', onclick: () => importFirst('Нажмите «Импорт» и выберите файл.') }, 'У меня есть файл прогресса'));
     } else if (step === 1) {
       page.append(
         h('h2', 'Ваш уровень'),
@@ -109,12 +111,12 @@ function renderWelcome(root) {
     startDaily();
   }
 
-  function importFirst() {
+  function importFirst(hint) {
     state.onboarded = true;
     save(true);
     document.body.classList.remove('in-session');
     navigate('#/more');
-    toast('Нажмите «Импорт» и выберите файл.');
+    toast(hint, { ms: 5000 });
   }
 
   draw();
@@ -137,12 +139,36 @@ startBackups().then((snap) => {
     sessionStorage.setItem(RESTORED, String(snap.at));
     history.replaceState(null, '', '#/');
     location.reload();
+    return;
   }
-}).catch((e) => console.warn('Резервные копии недоступны', e));
+  startSync();
+}).catch((e) => {
+  console.warn('Резервные копии недоступны', e);
+  startSync();
+});
 if (sessionStorage.getItem(RESTORED)) {
   const at = new Date(+sessionStorage.getItem(RESTORED));
   sessionStorage.removeItem(RESTORED);
   toast(`Прогресс восстановлен из резервной копии от ${at.toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}.`, { ms: 6000 });
+}
+
+// ---------- синхронизация ----------
+// Запускается после резервных копий (см. выше): копия «перед обновлением» успевает сохраниться раньше.
+const SYNCED = 'verbos.synced';
+const inSession = () => currentRoute()?.tab === 'session';
+onSyncStatus((info, out) => {
+  if (!out) return;
+  if (out.adopted) {
+    // Прогресс целиком взят из облака: экраны держат ссылки на старые данные
+    if (inSession()) return;
+    sessionStorage.setItem(SYNCED, '1');
+    history.replaceState(null, '', '#/');
+    location.reload();
+  } else if (out.merged && currentRoute()?.tab === 'today') render();
+});
+if (sessionStorage.getItem(SYNCED)) {
+  sessionStorage.removeItem(SYNCED);
+  toast('Прогресс загружен из облака.', { ms: 5000 });
 }
 
 // ---------- service worker и обновления ----------

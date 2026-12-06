@@ -12,12 +12,16 @@ import { avatarImg, pickAvatar } from './avatar.js';
 import { forecast, tenseMastery, hardestVerbs, counts } from '../scheduler.js';
 import { spanishVoices, onVoices, canSpeak, canRecognize } from '../speech.js';
 import { applyTheme } from '../theme.js';
+import {
+  syncInfo, onSyncStatus, syncNow, connect, disconnect, markReplaced, overwriteRemote, syncToken, syncErrorText, TOKEN_URL,
+} from '../sync.js';
 
 export function renderMore(root) {
   root.append(h('div.page',
     h('h1', 'Ещё'),
     profileSection(),
     statsSection(),
+    syncSection(),
     dataSection(),
     settingsSection(),
     aboutSection()));
@@ -33,6 +37,7 @@ function profileSection() {
     const code = await pickAvatar(p.avatar);
     if (code === null) return;
     p.avatar = code;
+    p.at = Date.now();
     save(true);
     drawAv(true);
   }
@@ -47,6 +52,7 @@ function profileSection() {
     'aria-label': 'Имя',
     oninput: (e) => {
       p.name = e.target.value.trim().slice(0, 30);
+      p.at = Date.now();
       save();
     },
     onkeydown: (e) => { if (e.key === 'Enter') e.target.blur(); },
@@ -140,6 +146,133 @@ function heatmap() {
   return h('div.heatmap', cols);
 }
 
+// ---------- синхронизация ----------
+function ago(ts) {
+  const m = Math.round((Date.now() - ts) / 60000);
+  if (m < 1) return 'только что';
+  if (m < 60) return `${pl(m, 'минуту', 'минуты', 'минут')} назад`;
+  return fmtWhen(ts);
+}
+
+function syncSection() {
+  const box = h('section.card.sync-card');
+  const title = () => h('div.card-title', icon('refresh', 18), ' Синхронизация между устройствами');
+  let connecting = false;
+  let replacing = false; // вводят новый токен взамен негодного
+  const off = onSyncStatus(() => {
+    if (!box.isConnected) off();
+    else if (!connecting) draw();
+  });
+
+  function draw() {
+    const info = syncInfo();
+    if (!info.connected || replacing) {
+      drawOff();
+      return;
+    }
+    const badToken = ['auth', 'forbidden'].includes(info.error) && !info.busy;
+    const failed = info.error && !info.busy;
+    const status = info.busy ? 'Синхронизация…'
+      : info.error ? 'Не синхронизировано'
+        : info.syncedAt ? `Синхронизировано ${ago(info.syncedAt)}` : 'Подключено';
+    // h() пропускает пустые значения, а replaceChildren написал бы «null» текстом
+    box.replaceChildren(...[
+      title(),
+      h('div.sync-state' + (failed ? '.err' : ''), failed ? null : icon('check', 18), ' ', status),
+      failed
+        ? h('p.small.warn-text', syncErrorText(info.error))
+        : h('p.small.muted', 'Ответы сами отправляются в ваш закрытый Gist на GitHub и объединяются с другими устройствами. Настройки у каждого устройства свои.'),
+      h('div.btn-row.wrap',
+        h('button.btn' + (badToken ? '.ghost' : '.primary'), { type: 'button', disabled: info.busy, onclick: () => syncNow({ manual: true }) }, 'Синхронизировать'),
+        h('button.btn.ghost', { type: 'button', onclick: copyToken }, 'Скопировать токен'),
+        h('button.btn.ghost', { type: 'button', onclick: turnOff }, 'Отключить')),
+      badToken ? h('button.btn.primary', { type: 'button', onclick: () => { replacing = true; draw(); } }, 'Ввести новый токен') : null,
+      info.error === 'bad-remote' && !info.busy ? h('button.btn.ghost', { type: 'button', onclick: overwrite }, 'Перезаписать копию в облаке') : null,
+      info.url ? h('a.link', { href: info.url, target: '_blank', rel: 'noopener' }, 'Копия и история версий на GitHub →') : null,
+    ].filter(Boolean));
+  }
+
+  function drawOff() {
+    const input = h('input.answer.token-input', {
+      type: 'password',
+      placeholder: 'Токен GitHub (ghp_…)',
+      autocomplete: 'off',
+      autocapitalize: 'off',
+      spellcheck: 'false',
+      'aria-label': 'Токен GitHub',
+      onkeydown: (e) => { if (e.key === 'Enter') go(); },
+    });
+    const btn = h('button.btn.primary', { type: 'button', onclick: go }, 'Подключить');
+    const cancel = replacing ? h('button.btn.ghost', { type: 'button', onclick: () => { replacing = false; draw(); } }, 'Отмена') : null;
+    const err = h('p.small.warn-text', { hidden: true });
+    box.replaceChildren(
+      title(),
+      h('p.small.muted', replacing ? 'Создайте новый токен и вставьте его сюда. Прогресс и копия в облаке останутся на месте.' : 'Прогресс будет сам сохраняться в ваш закрытый Gist на GitHub и объединяться между телефоном и компьютером. Это ещё и резервная копия вне устройства, с историей версий.'),
+      h('details.sync-how',
+        h('summary', 'Как подключить'),
+        h('ol.small',
+          h('li', 'Откройте ', h('a', { href: TOKEN_URL, target: '_blank', rel: 'noopener' }, 'создание токена на GitHub'), ': право ', h('b', 'gist'), ' уже отмечено, другие не нужны.'),
+          h('li', 'В поле Expiration выберите No expiration, нажмите Generate token и скопируйте токен.'),
+          h('li', 'Вставьте его сюда. На втором устройстве вставьте тот же токен — прогресс объединится.'))),
+      input,
+      err,
+      h('div.btn-row', cancel, btn),
+      h('p.small.muted', 'Токен хранится только на этом устройстве и не попадает в файл экспорта. Он даёт доступ только к вашим Gist.'));
+
+    async function go() {
+      const token = input.value.trim();
+      if (connecting) return;
+      if (!token) {
+        input.focus();
+        return;
+      }
+      connecting = true;
+      btn.disabled = true;
+      btn.textContent = 'Подключение…';
+      err.hidden = true;
+      try {
+        const out = await connect(token);
+        connecting = false;
+        replacing = false;
+        if (out.adopted) return; // прогресс взят из облака — страница перезагрузится
+        toast(out.created ? 'Синхронизация подключена: копия в облаке создана.' : 'Синхронизация подключена: прогресс объединён с копией из облака.', { ms: 5000 });
+        draw();
+      } catch (e) {
+        connecting = false;
+        btn.disabled = false;
+        btn.textContent = 'Подключить';
+        err.hidden = false;
+        err.textContent = e.code === 'auth' ? 'GitHub не принял токен. Проверьте, что он скопирован целиком и не отозван.' : syncErrorText(e.code);
+      }
+    }
+  }
+
+  async function copyToken() {
+    const token = syncToken();
+    try {
+      await navigator.clipboard.writeText(token);
+      toast('Токен скопирован. Вставьте его на другом устройстве: «Ещё» → «Синхронизация».', { ms: 5000 });
+    } catch {
+      const field = h('input.answer.token-input', { type: 'text', readonly: true, value: token, 'aria-label': 'Токен GitHub', onfocus: (e) => e.target.select() });
+      dialog({ title: 'Токен', text: 'Скопируйте и вставьте на другом устройстве: «Ещё» → «Синхронизация».', content: field, buttons: [{ label: 'Готово', value: true, primary: true }] });
+    }
+  }
+
+  async function turnOff() {
+    if (!(await confirmDialog('Отключить синхронизацию?', 'Прогресс на этом устройстве и копия в облаке останутся. Новые ответы перестанут отправляться.', 'Отключить'))) return;
+    disconnect();
+    draw();
+  }
+
+  async function overwrite() {
+    if (!(await confirmDialog('Перезаписать копию в облаке?', 'Копия в облаке будет заменена прогрессом этого устройства. Прежние версии останутся в истории Gist на GitHub.', 'Перезаписать', true))) return;
+    overwriteRemote();
+  }
+
+  draw();
+  return box;
+}
+
 // ---------- данные ----------
 function dataSection() {
   const fileIn = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: onFile });
@@ -153,7 +286,7 @@ function dataSection() {
     h('div.card-title', 'Прогресс и резервные копии'),
     h('p.small.muted', 'Прогресс хранится на этом устройстве и сохраняется при обновлениях приложения. ',
       'Каждый день и перед каждым обновлением делается резервная копия. ',
-      `Для переноса на другое устройство — экспорт в файл. Последний экспорт: ${last}.`),
+      `Для переноса на другое устройство — синхронизация или экспорт в файл. Последний экспорт: ${last}.`),
     ios && !installed ? h('p.small.warn-text', 'На iPhone установите приложение на экран «Домой» (Поделиться → «На экран Домой»): Safari может стереть данные сайта, если не открывать его неделю, а у установленного приложения такого ограничения нет. Если прогресс в приложение не перенёсся, сделайте экспорт здесь и импорт в приложении.') : null,
     h('div.btn-row.wrap',
       h('button.btn.primary', { type: 'button', onclick: doExport }, icon('download', 18), ' Экспорт'),
@@ -175,7 +308,8 @@ function dataSection() {
     const n = Object.keys(data.cards).length;
     const mode = await dialog({
       title: 'Импорт прогресса',
-      text: `В файле ${pl(n, 'карточка', 'карточки', 'карточек')} и ${pl(Object.keys(data.verbs).length, 'глагол', 'глагола', 'глаголов')}. Как импортировать?`,
+      text: `В файле ${pl(n, 'карточка', 'карточки', 'карточек')} и ${pl(Object.keys(data.verbs).length, 'глагол', 'глагола', 'глаголов')}. Как импортировать?`
+        + (syncInfo().connected ? ' «Заменить всё» заменит и копию в облаке, и прогресс на других устройствах.' : ''),
       buttons: [
         { label: 'Отмена', value: null },
         { label: 'Заменить всё', value: 'replace', danger: true },
@@ -185,6 +319,7 @@ function dataSection() {
     if (!mode) return;
     await snapshot('safety', 'Перед импортом');
     importData(data, mode);
+    if (mode === 'replace') markReplaced();
     toast('Прогресс импортирован.');
     setTimeout(() => location.reload(), 600);
   }
@@ -212,9 +347,10 @@ async function drawBackups(list) {
       h('button.btn.ghost.sm', {
         type: 'button',
         onclick: async () => {
-          if (!(await confirmDialog('Восстановить копию?', `Прогресс будет заменён копией от ${fmtWhen(snap.at)} (${pl(snap.cards, 'карточка', 'карточки', 'карточек')}). Текущий прогресс тоже сохранится в резервных копиях.`, 'Восстановить'))) return;
+          if (!(await confirmDialog('Восстановить копию?', `Прогресс будет заменён копией от ${fmtWhen(snap.at)} (${pl(snap.cards, 'карточка', 'карточки', 'карточек')}). Текущий прогресс тоже сохранится в резервных копиях.${syncInfo().connected ? ' Копия в облаке и прогресс на других устройствах тоже будут заменены.' : ''}`, 'Восстановить'))) return;
           try {
             await restoreSnapshot(snap);
+            markReplaced();
           } catch (e) {
             toast('Не удалось восстановить: ' + e.message, { ms: 5000 });
             return;
@@ -341,9 +477,11 @@ function settingsSection() {
         h('button.btn.danger', {
           type: 'button',
           onclick: async () => {
-            if (!(await confirmDialog('Удалить весь прогресс?', 'Все карточки, история и настройки будут удалены. Вернуть их можно будет только из резервной копии на этом устройстве или из файла экспорта.', 'Удалить', true))) return;
+            if (!(await confirmDialog('Удалить весь прогресс?', 'Все карточки, история и настройки будут удалены. Вернуть их можно будет только из резервной копии на этом устройстве или из файла экспорта.'
+              + (syncInfo().connected ? ' Синхронизация на этом устройстве отключится, копия в облаке останется.' : ''), 'Удалить', true))) return;
             if (!(await confirmDialog('Точно удалить?', 'Начнёте с чистого листа.', 'Да, удалить всё', true))) return;
             await snapshot('safety', 'Перед удалением прогресса');
+            disconnect();
             resetAll();
             location.hash = '#/';
             location.reload();
@@ -366,7 +504,7 @@ function aboutSection() {
   return h('section.card.about',
     h('div.card-title', 'Как это работает'),
     items.map(([t, d]) => h('details', h('summary', t), h('p.small', d))),
-    h('p.small.muted', `Verbos ${APP_VERSION} · работает без интернета · данные только на вашем устройстве`),
+    h('p.small.muted', `Verbos ${APP_VERSION} · работает без интернета · данные на вашем устройстве; в облако они уходят, только если вы включили синхронизацию`),
     h('p.small.muted', 'Аватары: Noto Emoji Animation © Google, лицензия CC BY 4.0, загружаются с fonts.gstatic.com.'));
 }
 

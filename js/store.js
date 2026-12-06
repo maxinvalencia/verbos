@@ -34,6 +34,7 @@ function fresh() {
     onboarded: false,
     settings: structuredClone(DEFAULT_SETTINGS),
     unlocked: ['pres'],
+    unlockedAt: {}, // когда время последний раз открывали или убирали — для объединения между устройствами
     cards: {},
     verbs: {},
     days: {},
@@ -50,7 +51,7 @@ function upgrade(s) {
   out.settings = { ...base.settings, ...(s.settings || {}) };
   out.settings.ex = { ...base.settings.ex, ...((s.settings && s.settings.ex) || {}) };
   out.profile = { ...base.profile, ...(s.profile || {}) };
-  for (const k of ['cards', 'verbs', 'days', 'seenTenses']) out[k] = s[k] || {};
+  for (const k of ['cards', 'verbs', 'days', 'seenTenses', 'unlockedAt']) out[k] = s[k] || {};
   if (!Array.isArray(out.unlocked) || !out.unlocked.length) out.unlocked = ['pres'];
   return out;
 }
@@ -84,6 +85,9 @@ let saveTimer = null;
 let frozen = false; // страница перезагружается с чужими данными — свои не записываем
 let dirty = false; // есть изменения после последней резервной копии
 let saveFailed = false;
+// Подписка на запись прогресса (синхронизация отправляет изменения в облако)
+const saveListeners = new Set();
+export const onSaved = (fn) => { saveListeners.add(fn); };
 export function save(immediate = false) {
   clearTimeout(saveTimer);
   const write = () => {
@@ -92,6 +96,7 @@ export function save(immediate = false) {
       localStorage.setItem(KEY, JSON.stringify(state));
       dirty = true;
       saveFailed = false;
+      for (const fn of saveListeners) fn();
     } catch (e) {
       console.error('Не удалось сохранить прогресс', e);
       // Прогресс останется в резервной копии IndexedDB; сообщаем один раз
@@ -186,27 +191,75 @@ export function parseImport(text) {
   return upgrade(data);
 }
 
-// Объединение двух копий прогресса: по каждой карточке берётся более свежая
-function mergeProgress(s, inc) {
+// При равных отметках времени выбор не должен зависеть от того, на каком устройстве идёт объединение:
+// иначе два устройства никогда не сойдутся к одному состоянию.
+const laterCard = (c, mine) => {
+  const a = mine.last || 0;
+  const b = c.last || 0;
+  if (a !== b) return b > a;
+  if ((c.reps || 0) !== (mine.reps || 0)) return (c.reps || 0) > (mine.reps || 0);
+  return JSON.stringify(c) > JSON.stringify(mine);
+};
+const pickText = (a, b) => (!a ? b || '' : !b ? a : a >= b ? a : b);
+
+// Объединение двух копий прогресса: по каждой карточке берётся более свежая.
+// Ничего не удаляет; s меняется на месте (объекты s.profile и s.settings остаются теми же).
+export function mergeProgress(s, inc) {
   for (const [id, c] of Object.entries(inc.cards)) {
     const mine = s.cards[id];
-    if (!mine || (c.last || 0) > (mine.last || 0)) s.cards[id] = c;
+    if (!mine || laterCard(c, mine)) s.cards[id] = c;
   }
   for (const [inf, v] of Object.entries(inc.verbs)) {
     const mine = s.verbs[inf];
-    s.verbs[inf] = mine ? { ...v, ...mine, intro: Math.min(mine.intro || Infinity, v.intro || Infinity) } : v;
+    if (!mine) {
+      s.verbs[inf] = v;
+      continue;
+    }
+    const m = { ...v, ...mine, intro: Math.min(mine.intro || Infinity, v.intro || Infinity) };
+    // Пауза: действует то устройство, где её переключили позже
+    if ((v.suspAt || 0) > (mine.suspAt || 0)) {
+      m.susp = !!v.susp;
+      m.suspAt = v.suspAt;
+    } else if ((v.suspAt || 0) === (mine.suspAt || 0) && v.susp && !mine.susp) m.susp = true;
+    s.verbs[inf] = m;
   }
+  const max = (a, b) => Math.max(a || 0, b || 0);
   for (const [k, d] of Object.entries(inc.days)) {
     const mine = s.days[k];
-    s.days[k] = mine
-      ? { n: Math.max(mine.n, d.n), ok: Math.max(mine.ok, d.ok), newC: Math.max(mine.newC, d.newC), newV: Math.max(mine.newV, d.newV), ms: Math.max(mine.ms, d.ms) }
-      : d;
+    if (!mine) {
+      s.days[k] = d;
+      continue;
+    }
+    const m = { ...d, ...mine, n: max(mine.n, d.n), ok: max(mine.ok, d.ok), newC: max(mine.newC, d.newC), newV: max(mine.newV, d.newV), ms: max(mine.ms, d.ms) };
+    for (const b of ['bonusV', 'bonusC']) if (mine[b] || d[b]) m[b] = max(mine[b], d[b]);
+    s.days[k] = m;
   }
-  s.unlocked = [...new Set([...s.unlocked, ...inc.unlocked])];
-  s.seenTenses = { ...inc.seenTenses, ...s.seenTenses };
+  // Времена: если время открывали или убирали на обоих устройствах — берётся более позднее действие,
+  // иначе открытым считается всё, что открыто хотя бы на одном
+  const at = s.unlockedAt || (s.unlockedAt = {});
+  const incAt = inc.unlockedAt || {};
+  const open = new Set(s.unlocked);
+  for (const t of new Set([...inc.unlocked, ...Object.keys(incAt)])) {
+    const a = at[t] || 0;
+    const b = incAt[t] || 0;
+    const on = inc.unlocked.includes(t);
+    if (b > a) {
+      if (on) open.add(t);
+      else open.delete(t);
+      at[t] = b;
+    } else if (a === b && on) open.add(t);
+  }
+  if (!open.size) open.add('pres');
+  s.unlocked = [...open];
+  for (const [t, ts] of Object.entries(inc.seenTenses || {})) {
+    if (!s.seenTenses[t] || ts < s.seenTenses[t]) s.seenTenses[t] = ts;
+  }
   s.lastExport = Math.max(s.lastExport || 0, inc.lastExport || 0);
-  if (!s.profile.name) s.profile.name = inc.profile.name;
-  if (!s.profile.avatar) s.profile.avatar = inc.profile.avatar;
+  if ((inc.profile.at || 0) > (s.profile.at || 0)) Object.assign(s.profile, inc.profile);
+  else if ((inc.profile.at || 0) === (s.profile.at || 0)) {
+    s.profile.name = pickText(s.profile.name, inc.profile.name);
+    s.profile.avatar = pickText(s.profile.avatar, inc.profile.avatar);
+  }
 }
 
 export function importData(incoming, mode = 'merge') {
@@ -217,6 +270,35 @@ export function importData(incoming, mode = 'merge') {
   }
   mergeProgress(state, incoming);
   state.onboarded = true;
+  save(true);
+}
+
+// Синхронизация: прогресс заменяется копией из облака (на другом устройстве восстановили копию
+// или это устройство подключается пустым). Настройки устройства остаются, кроме full = true.
+// Ответы, данные здесь после since (последняя удачная синхронизация), накладываются поверх.
+export function adoptRemote(incoming, { since = null, full = false } = {}) {
+  const mine = state;
+  const next = upgrade({ ...incoming, onboarded: true, appVersion: APP_VERSION });
+  delete next.sync;
+  delete next.exportedAt;
+  if (!full) {
+    next.settings = mine.settings;
+    next.speakOffUntil = mine.speakOffUntil;
+  }
+  if (since != null) {
+    const delta = { cards: {}, verbs: {}, days: {}, unlocked: [], unlockedAt: {}, seenTenses: {}, lastExport: mine.lastExport, profile: mine.profile };
+    for (const [id, c] of Object.entries(mine.cards)) if ((c.last || 0) > since) delta.cards[id] = c;
+    for (const [inf, v] of Object.entries(mine.verbs)) if ((v.intro || 0) > since || (v.suspAt || 0) > since) delta.verbs[inf] = v;
+    const from = dayKey(since);
+    for (const [k, d] of Object.entries(mine.days)) if (k >= from) delta.days[k] = d;
+    for (const [t, ts] of Object.entries(mine.unlockedAt || {})) {
+      if (ts <= since) continue;
+      delta.unlockedAt[t] = ts;
+      if (mine.unlocked.includes(t)) delta.unlocked.push(t);
+    }
+    mergeProgress(next, delta);
+  }
+  state = next;
   save(true);
 }
 

@@ -93,6 +93,7 @@ export function renderTense(root, { id }) {
         const ok = await confirmDialog('Убрать из занятий?', 'Карточки этого времени перестанут появляться. Прогресс сохранится.', 'Убрать');
         if (!ok) return;
         state.unlocked = state.unlocked.filter((x) => x !== id);
+        (state.unlockedAt ||= {})[id] = Date.now();
         save(true);
         root.replaceChildren();
         renderTense(root, { id });

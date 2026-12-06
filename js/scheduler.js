@@ -432,6 +432,7 @@ export function unlockSuggestion() {
 export function unlockTense(t) {
   if (!state.unlocked.includes(t)) {
     state.unlocked.push(t);
+    (state.unlockedAt ||= {})[t] = Date.now();
     state.unlocked.sort((a, b) => TENSE[a].order - TENSE[b].order);
     save(true);
   }

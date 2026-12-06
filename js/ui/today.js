@@ -2,11 +2,12 @@
 import { h, icon, pl, plural } from './dom.js';
 import { progressRing } from './common.js';
 import { state, today, streak, save } from '../store.js';
-import { sessionStats, nextNewVerbs, unlockSuggestion, counts } from '../scheduler.js';
+import { sessionStats, nextNewVerbs, unlockSuggestion, counts, unlockedTenses } from '../scheduler.js';
 import { startDaily } from './session.js';
 import { BY_INF } from '../engine/conjugate.js';
 import { TENSE } from '../data/tenses.js';
 import { avatarImg } from './avatar.js';
+import { syncInfo, syncErrorText, syncNeedsAttention } from '../sync.js';
 
 export function renderToday(root) {
   const d = today();
@@ -55,15 +56,24 @@ export function renderToday(root) {
       h('a.btn.primary', { href: '#/tense/' + sug.id }, 'Посмотреть и открыть')));
   }
 
-  const lastExp = state.lastExport || state.created;
+  const sync = syncInfo();
+  if (sync.connected && syncNeedsAttention(sync.error)) {
+    blocks.push(h('section.card.warn-card',
+      h('div.card-title', icon('refresh', 18), ' Синхронизация остановлена'),
+      h('p.small', syncErrorText(sync.error)),
+      h('a.btn.ghost', { href: '#/more' }, 'К синхронизации')));
+  }
+
+  // Удачная синхронизация — тоже копия вне устройства
+  const lastExp = Math.max(state.lastExport || state.created, sync.connected ? sync.syncedAt : 0);
   if (c.cards >= 30 && Date.now() - lastExp > 14 * 86400000) {
     blocks.push(h('section.card.warn-card',
       h('div.card-title', icon('download', 18), ' Сохраните резервную копию'),
-      h('p.small', 'Прогресс хранится только на этом устройстве. Сделайте экспорт — так его не потерять при очистке браузера.'),
-      h('a.btn.ghost', { href: '#/more' }, 'К экспорту')));
+      h('p.small', 'Прогресс хранится только на этом устройстве. Включите синхронизацию или сделайте экспорт — так его не потерять при очистке браузера.'),
+      h('a.btn.ghost', { href: '#/more' }, 'К синхронизации и экспорту')));
   }
 
-  const unlocked = state.unlocked.map((t) => TENSE[t].es);
+  const unlocked = unlockedTenses().map((t) => TENSE[t].es);
   blocks.push(h('section.card.small-card',
     h('div.card-title', 'Времена в занятиях'),
     h('div.chips', unlocked.map((t) => h('span.chip.small', t))),

@@ -128,6 +128,7 @@ export function renderVerb(root, { inf }) {
       onclick: (e) => {
         const s = state.verbs[inf];
         s.susp = !s.susp;
+        s.suspAt = Date.now();
         save(true);
         e.target.textContent = s.susp ? 'Вернуть в занятия' : 'Поставить на паузу';
         toast(s.susp ? 'Глагол не будет появляться в занятиях.' : 'Глагол снова в занятиях.');
