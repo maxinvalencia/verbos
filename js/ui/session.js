@@ -13,6 +13,7 @@ import {
   idM, examplesOf, exampleFor, sessionStats, buildSession, unlockedTenses,
 } from '../scheduler.js';
 import { checkForm, checkInfinitive, normalize, stripSubject, matchSpokenForm } from '../check.js';
+import { phraseBank, checkBuilt, checkPhrase, phraseWords } from '../phrase.js';
 import { listen, canRecognize, speechErrorText, stopSpeaking } from '../speech.js';
 import { recordCompare, recordIconBtn } from './voice.js';
 import { navigate } from '../router.js';
@@ -166,6 +167,7 @@ function commitPending() {
 // ---------- общая разметка упражнения ----------
 const EX_LABEL = {
   choice: 'Выберите форму', type: 'Напишите форму', context: 'Вставьте глагол', cloze: 'Восстановите пример',
+  build: 'Соберите фразу', translate: 'Переведите фразу',
   listen: 'Диктант', speak: 'Скажите вслух', analyze: 'Узнайте форму', table: 'Заполните таблицу',
   'm-choice-es': 'Что значит?', 'm-choice-ru': 'Как по-испански?', 'm-type': 'Как по-испански?',
   'm-listen': 'Что вы услышали?', 'm-speak': 'Скажите по-испански',
@@ -193,8 +195,11 @@ function conjPrompt(ctx, { showTense = true, showPerson = true } = {}) {
       showPerson ? h('span.chip.person', personText(inf, tense, ctx.p)) : null));
 }
 
-function inputRow(ctx, onSubmit, { placeholder = 'форма глагола', hintBtn } = {}) {
-  const input = textInput({ placeholder, 'aria-label': placeholder });
+function inputRow(ctx, onSubmit, { placeholder = 'форма глагола', hintBtn, multiline = false } = {}) {
+  // Целая фраза не помещается в одну строку на телефоне
+  const input = multiline
+    ? h('textarea.answer.phrase', { rows: '2', autocomplete: 'off', autocorrect: 'off', autocapitalize: 'off', spellcheck: 'false', lang: 'es', enterkeyhint: 'done', placeholder, 'aria-label': placeholder })
+    : textInput({ placeholder, 'aria-label': placeholder });
   const submit = () => {
     if (!input.value.trim()) {
       input.focus();
@@ -252,12 +257,12 @@ function showFeedback(ctx, ui, result) {
 
   if (it.kind === 'c' && result.expected) {
     const hl = cellOf(it.inf, tense, p) ? highlight(it.inf, tense, p, Math.max(0, cellOf(it.inf, tense, p).indexOf(result.expected))) : [[result.expected, null]];
-    if (!ok && result.input && !result.choice) lines.push(h('div.fb-yours', h('span.muted', 'Ваш ответ: '), diffInput(result.input, result.expected)));
+    if (!ok && result.input && !result.choice && !result.noDiff) lines.push(h('div.fb-yours', h('span.muted', 'Ваш ответ: '), diffInput(result.input, result.expected)));
     lines.push(h('div.fb-answer', segs(hl || [[result.expected, null]]), audioBtn(() => spokenForm(tense, p, result.expected)), recBtn));
     const all = cellOf(it.inf, tense, p);
     if (all && all.length > 1) lines.push(h('div.muted.small', 'Также верно: ' + all.filter((f) => f !== result.expected).join(', ')));
     if (hl && hl.some(([, c]) => c === 'irr')) lines.push(h('div.small.muted', h('span.irr', 'выделено'), ' — отличие от правильного спряжения'));
-    if (ctx.ex !== 'choice' && ctx.ex !== 'type' && ctx.ex !== 'speak') lines.push(h('div.fb-meta', tenseChip(tense), h('span.chip.person', personText(it.inf, tense, p))));
+    if (!['choice', 'type', 'speak', 'translate'].includes(ctx.ex)) lines.push(h('div.fb-meta', tenseChip(tense), h('span.chip.person', personText(it.inf, tense, p))));
   } else if (result.expected && result.showAnswer !== false) {
     lines.push(h('div.fb-answer', h('b', result.expected), audioBtn(result.expected), recBtn));
     if (it.kind === 'm') lines.push(h('div.muted', BY_INF[it.inf].ru));
@@ -304,10 +309,37 @@ function showFeedback(ctx, ui, result) {
     if (txt) setTimeout(() => say(txt), 150);
   }
   if (ok && state.settings.autoAdvance) {
-    const delay = speakEx && rcSlot.firstChild ? 4000 : ['cloze', 'context', 'listen', 'analyze'].includes(ctx.ex) ? 2600 : 1300;
+    const delay = speakEx && rcSlot.firstChild ? 4000
+      : PHRASE_EX.has(ctx.ex) ? 3500
+        : ['cloze', 'context', 'listen', 'analyze'].includes(ctx.ex) ? 2600 : 1300;
     S.timer = setTimeout(() => { if (S.pending && S.pending.it === it) next(); }, delay);
     ui.card.addEventListener('pointerdown', () => clearTimeout(S.timer), { once: true });
   }
+}
+
+// ---------- перевод фразы ----------
+const PHRASE_EX = new Set(['build', 'translate']);
+
+// Образец в обратной связи: фраза, озвучка, перевод.
+// words — слова образца с отметкой, нашлись ли они в ответе (см. checkPhrase)
+function phraseExtra(ex, { words = null, yours = '', partial = false } = {}) {
+  const tokens = plainExample(ex).split(/\s+/).filter(Boolean);
+  let body = exampleNode(ex);
+  let missed = false;
+  if (words && tokens.filter((t) => normalize(t)).length === words.length) {
+    let k = 0;
+    body = h('span', tokens.map((t, i) => {
+      const w = normalize(t) ? words[k++] : null;
+      if (w && !w.ok && !w.verb) missed = true;
+      return [i ? ' ' : '', w?.verb ? h('b.ex-form', t) : w && !w.ok ? h('span.miss', t) : t];
+    }));
+  }
+  return h('div.fb-phrase',
+    h('div.ex-es', body, ' ', audioBtn(() => plainExample(ex), { label: 'Прослушать фразу' })),
+    h('div.ex-ru', ex.ru),
+    yours ? h('div.fb-mine', h('span.muted', 'Ваш перевод: '), yours) : null,
+    yours && missed ? h('div.small.muted', h('span.miss', 'Подчёркнуты'), ' слова образца, которых нет в вашем переводе.',
+      partial ? '' : ' На оценку они не влияют: ту же мысль можно выразить иначе.') : null);
 }
 
 // ---------- варианты ответа ----------
@@ -462,6 +494,149 @@ const RENDER = {
       submitForm(ctx, ui, val, { ...o, hinted, tense: ex.t, p: ex.p, expected: exampleForm(ex), speakText: plainExample(ex) });
     }, { hintBtn });
     ui.add(node);
+  },
+
+  // Собрать перевод фразы из слов; среди плиток — неверные формы того же глагола
+  build(ctx) {
+    const ex = ctx.example;
+    const { inf } = ctx.it;
+    const bank = phraseBank(ex, inf, { vosotros: state.settings.vosotros });
+    const line = h('div.build-line', { 'aria-label': 'Ваша фраза' });
+    const pool = h('div.build-bank', { 'aria-label': 'Слова' });
+    const chosen = [];
+    let done = false;
+    const checkBtn = h('button.btn.primary', { type: 'button', disabled: true, onclick: () => finish(false) }, 'Проверить');
+    const giveUp = h('button.btn.ghost', { type: 'button', onclick: () => finish(true) }, 'Не знаю');
+    const refresh = () => {
+      line.replaceChildren(...chosen.map((t) => t.picked));
+      line.classList.toggle('empty', !chosen.length);
+      checkBtn.disabled = !chosen.length;
+    };
+    const put = (t) => {
+      if (done || chosen.includes(t)) return;
+      chosen.push(t);
+      t.btn.classList.add('used');
+      t.btn.disabled = true;
+      refresh();
+    };
+    const take = (t) => {
+      if (done) return;
+      chosen.splice(chosen.indexOf(t), 1);
+      t.btn.classList.remove('used');
+      t.btn.disabled = false;
+      refresh();
+    };
+    // У каждого слова две кнопки: в наборе (остаётся на месте) и в собранной фразе
+    const tiles = bank.tiles.map((w) => {
+      const t = { w };
+      t.btn = h('button.tile', { type: 'button', lang: 'es', onclick: () => put(t) }, w);
+      t.picked = h('button.tile.on', { type: 'button', lang: 'es', onclick: () => take(t) }, w);
+      return t;
+    });
+    pool.append(...tiles.map((t) => t.btn));
+    const ui = shell(ctx, h('div.prompt',
+      h('div.sentence.ru', ex.ru),
+      h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`), ' ', BY_INF[inf].ru)));
+    const box = h('div.answer-box', line, pool, h('div.btn-row', giveUp, checkBtn));
+    ui.add(box);
+    refresh();
+
+    function finish(gaveUp) {
+      if (done) return;
+      done = true;
+      const r = gaveUp ? { status: 'wrong', expected: bank.expected, note: '' } : checkBuilt(chosen.map((t) => t.w), bank, ex, inf);
+      for (const t of tiles) t.picked.disabled = true;
+      line.classList.add(r.status === 'correct' ? 'ok' : r.status === 'accent' ? 'almost' : 'bad');
+      // Набор слов больше не нужен — место под разбор ответа
+      pool.remove();
+      box.lastChild.remove();
+      showFeedback(ctx, ui, { ...r, choice: true, gaveUp, tense: ex.t, p: ex.p, speakText: plainExample(ex), extra: phraseExtra(ex) });
+    }
+    setKeys((e) => {
+      if (done) return;
+      if (e.key === 'Enter' && chosen.length) {
+        e.preventDefault();
+        finish(false);
+      } else if (e.key === 'Backspace' && chosen.length) {
+        e.preventDefault();
+        take(chosen[chosen.length - 1]);
+      }
+    });
+  },
+
+  // Перевести фразу целиком: оценивается форма глагола, остальное сравнивается с образцом как подсказка
+  translate(ctx) {
+    const ex = ctx.example;
+    const { inf } = ctx.it;
+    let hinted = false;
+    let warned = false; // про «вы» уже напомнили
+    const personChip = () => h('span.chip.person', personText(inf, ex.t, ex.p));
+    const chips = h('div.prompt-chips', tenseChip(ex.t));
+    const showPerson = () => {
+      if (chips.childElementCount < 2) chips.append(personChip());
+      hintBtn.disabled = true;
+    };
+    const hintBtn = h('button.btn.ghost', { type: 'button', onclick: () => { hinted = true; showPerson(); } }, 'Лицо?');
+    // Диктовка: распознанная фраза попадает в поле, её можно поправить перед проверкой
+    const mic = canRecognize() ? h('button.icon-btn', { type: 'button', 'aria-label': 'Продиктовать', title: 'Продиктовать' }, icon('mic', 20)) : null;
+    const ui = shell(ctx, h('div.prompt',
+      h('div.sentence.ru', ex.ru),
+      h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`), ' ', BY_INF[inf].ru),
+      chips));
+    const altNote = h('div.fb-note.alt-note', { hidden: true });
+    const { node, input, btns } = inputRow(ctx, (val, o = {}) => {
+      const r = o.gaveUp
+        ? { status: 'wrong', expected: checkPhrase('', ex, inf).expected, note: '', attempted: '', words: null, exact: false }
+        : checkPhrase(val, ex, inf, { accentMode: state.settings.accentMode });
+      // «Вы» по-русски — и usted, и vosotros, и ustedes: один раз просим нужное лицо, ошибкой не считаем
+      if (r.status === 'person' && !warned) {
+        warned = true;
+        altNote.hidden = false;
+        const YOU = { 2: 'usted', 4: 'vosotros', 5: 'ustedes' };
+        altNote.replaceChildren(`«${r.attempted}» — это форма для ${YOU[r.person]}. По-русски «вы» — и usted, и vosotros, и ustedes; здесь нужна форма для `, h('b', YOU[ex.p]), '.');
+        showPerson();
+        input.disabled = false;
+        input.focus();
+        return;
+      }
+      // Разбор фразы длинный — кнопки ввода больше не нужны; время и лицо остаются в задании
+      showPerson();
+      altNote.hidden = true;
+      node.querySelector('.accent-bar')?.remove();
+      btns.remove();
+      const typed = normalize(val);
+      showFeedback(ctx, ui, {
+        status: r.status === 'person' ? 'wrong' : r.status,
+        expected: r.expected,
+        note: r.note,
+        typo: r.typo,
+        input: r.attempted || typed,
+        noDiff: !r.attempted || r.formExact,
+        gaveUp: o.gaveUp,
+        hinted,
+        tense: ex.t,
+        p: ex.p,
+        slowMs: 20000 + 3500 * phraseWords(plainExample(ex)).length,
+        speakText: plainExample(ex),
+        extra: phraseExtra(ex, { words: r.words, yours: !o.gaveUp && !r.exact ? val.trim() : '', partial: r.partial }),
+      });
+    }, { placeholder: 'фраза по-испански', hintBtn: [mic, hintBtn], multiline: true });
+    if (mic) {
+      mic.addEventListener('click', async () => {
+        if (mic.classList.contains('rec') || input.disabled) return;
+        mic.classList.add('rec');
+        try {
+          const alts = await listen({ lang: state.settings.recogLang });
+          if (alts.length && !input.disabled) input.value = alts[0];
+          else if (!alts.length) toast('Ничего не услышал — попробуйте ещё раз.');
+        } catch (e) {
+          toast(speechErrorText(e), { ms: 5000 });
+        }
+        mic.classList.remove('rec');
+        if (!input.disabled) input.focus();
+      });
+    }
+    ui.add(altNote, node);
   },
 
   // Диктант: услышать форму и написать

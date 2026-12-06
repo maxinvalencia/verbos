@@ -148,6 +148,9 @@ a.chip.small { cursor: pointer; }
 .chip.person { background: var(--accent-soft); font-weight: 600; }
 .chip.tense-chip { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
 .chip.tense-chip small { font-weight: 400; color: var(--muted); }
+/* Длинное название времени на узком экране переносится, а не вылезает за карточку */
+.prompt-chips .tense-chip, .fb-meta .tense-chip { max-width: 100%; flex-wrap: wrap; justify-content: center; row-gap: 0; border-radius: 16px; }
+.prompt-chips .tense-chip small, .fb-meta .tense-chip small { white-space: normal; text-align: center; }
 .chip:disabled { opacity: .4; }
 
 .select, .search, .answer {
@@ -503,3 +506,27 @@ body.in-session #toast { bottom: calc(24px + var(--safe-b)); }
 .av-opt { display: flex; align-items: center; justify-content: center; padding: 4px; border-radius: 14px; border: 2px solid transparent; background: none; cursor: pointer; }
 .av-opt .avatar { background: transparent; }
 .av-opt.on { border-color: var(--brand); background: var(--brand-soft); }
+
+/* ---------- перевод фразы ---------- */
+.sentence.ru { font-size: 19px; }
+textarea.answer.phrase { display: block; width: 100%; font: inherit; font-size: 18px; line-height: 1.35; text-align: left; resize: none; }
+.build-line {
+  display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; min-height: 104px; padding: 10px;
+  border: 2px dashed var(--line); border-radius: 14px; margin: 6px 0 12px; text-align: left;
+}
+.build-line.empty::before { content: 'Нажимайте на слова по порядку'; color: var(--muted); font-size: 14px; margin: auto; }
+.build-line.ok { border-style: solid; border-color: var(--ok); background: var(--ok-soft); }
+.build-line.almost { border-style: solid; border-color: var(--almost); background: var(--almost-soft); }
+.build-line.bad { border-style: solid; border-color: var(--bad); background: var(--bad-soft); }
+.build-bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px; }
+.tile {
+  font: inherit; font-size: 17px; padding: 8px 12px; min-height: 40px; border-radius: 12px; cursor: pointer;
+  border: 1.5px solid var(--line); border-bottom-width: 3px; background: var(--surface); color: var(--text);
+}
+.tile:not(:disabled):active { background: var(--brand-soft); transform: translateY(1px); }
+.tile.used { color: transparent; background: var(--surface-2); border-color: transparent; cursor: default; }
+.tile.on:disabled { opacity: 1; cursor: default; }
+.fb-phrase { margin: 10px auto 0; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); text-align: left; max-width: 480px; }
+.fb-phrase .fb-mine { margin-top: 8px; font-size: 15px; }
+.fb-phrase .small { margin-top: 6px; }
+.miss { text-decoration: underline wavy var(--almost); text-underline-offset: 3px; }

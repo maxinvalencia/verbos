@@ -32,6 +32,7 @@ export function audioBtn(getText, { label = 'Прослушать', slow = false
 // Названия упражнений для статистики и истории ответов
 const EX_NAMES = {
   type: 'Ввод формы', choice: 'Выбор из вариантов', context: 'Контекстные фразы', cloze: 'Примеры с пропуском',
+  build: 'Сборка фразы', translate: 'Перевод фразы',
   listen: 'Диктант', speak: 'Речь', analyze: 'Узнать форму', table: 'Вся таблица',
   'm-choice-es': 'Значение: выбор', 'm-choice-ru': 'Значение: выбор', 'm-type': 'Значение: ввод',
   'm-listen': 'Значение: на слух', 'm-speak': 'Значение: вслух', known: 'Уже знаю',

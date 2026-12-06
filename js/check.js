@@ -12,7 +12,7 @@ export function normalize(s) {
 
 const SUBJ_RE = /^(yo|t[uú]|[eé]l|ella|usted|ud|nosotr[oa]s|vosotr[oa]s|ell[oa]s|ustedes|uds)\s+/;
 export const stripSubject = (s) => s.replace(SUBJ_RE, '');
-const fold = (s) => stripAccents(s).replace(/ü/g, 'u');
+export const fold = (s) => stripAccents(s).replace(/ü/g, 'u');
 
 function variants(cell, tense) {
   const out = new Set();
@@ -190,10 +190,10 @@ export function compareSpeech(alternatives, expected, strict = '') {
 }
 
 // ---------- произнесённая форма ----------
-const hasWords = (text, w) => (' ' + text + ' ').includes(' ' + w + ' ');
+export const hasWords = (text, w) => (' ' + text + ' ').includes(' ' + w + ' ');
 const formIdx = new Map();
 // Все формы глагола → время и лицо, длинные первыми (he hablado раньше he)
-function formIndex(inf) {
+export function formIndex(inf) {
   if (formIdx.has(inf)) return formIdx.get(inf);
   const T = conjugate(inf).T;
   const out = [];

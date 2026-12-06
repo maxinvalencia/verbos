@@ -11,6 +11,7 @@ import { state, save, today, endOfToday } from './store.js';
 import { review, currentR, DAY } from './fsrs.js';
 import { canRecognize, canSpeak } from './speech.js';
 import { logAnswer, F } from './log.js';
+import { canBuild } from './phrase.js';
 
 export const LEECH_LAPSES = 6;
 export const MASTERED_S = 21; // стабильность ≥ 21 дня — «выучено»
@@ -219,6 +220,9 @@ export function pickPerson(inf, tense, avoid = -1) {
  * Определяет упражнение для элемента очереди.
  * Возвращает { ex, p?, example? }
  */
+// Упражнения на примере из базы: лицо берётся из примера
+const EXAMPLE_EX = new Set(['cloze', 'build', 'translate']);
+
 export function chooseExercise(it) {
   const card = state.cards[it.id];
   if (it.kind === 'm') {
@@ -245,11 +249,14 @@ export function chooseExercise(it) {
   const opts = [['type', exOn('type') ? 3 : 0.2]];
   if (exOn('context') && contextOk(it.inf, it.tense)) opts.push(['context', 2]);
   if (exOn('cloze') && example) opts.push(['cloze', 3]);
+  // Перевод фразы целиком: то же воспроизведение формы, но внутри предложения
+  if (exOn('translate') && example) opts.push(['translate', 2]);
+  if (exOn('build') && example && canBuild(example)) opts.push(['build', 1.5]);
   if (listenOn()) opts.push(['listen', 1.5]);
   if (speakOn()) opts.push(['speak', 1]);
   if (exOn('analyze')) opts.push(['analyze', 0.7]);
   const ex = weighted(opts);
-  if (ex === 'cloze') return { ex, p: example.p, example };
+  if (EXAMPLE_EX.has(ex)) return { ex, p: example.p, example };
   return { ex, p };
 }
 
@@ -318,11 +325,12 @@ export function markTenseSeen(t) {
 // Оценка по ответу. «Легко» (4) автоматически не ставится: быстрый ответ ещё не значит,
 // что форма прочно запомнилась, а завышенная оценка отодвигает повтор на месяцы.
 // Узнавание (выбор из вариантов, «узнайте форму») — слабее воспроизведения, поэтому «с трудом» (2).
-export function gradeFor({ status, ms, choice = false, hinted = false, override = false }) {
+export function gradeFor({ status, ms, choice = false, hinted = false, override = false, slowMs = 20000 }) {
   if (status === 'wrong' && !override) return 1;
   if (override || hinted || status === 'accent') return 2;
   if (choice) return 2;
-  if (ms > 20000) return 2;
+  // slowMs — после какого времени ответ считается трудным (на целую фразу времени нужно больше)
+  if (ms > slowMs) return 2;
   return 3;
 }
 
@@ -355,8 +363,12 @@ export function buildPractice({ tenses, verbs, count = 20, exercises = ['type'] 
 export function choosePracticeExercise(it) {
   let ex = pick(it.exChoices);
   const p = pickPerson(it.inf, it.tense);
-  if (ex === 'cloze') {
-    const example = exampleFor(it.inf, it.tense);
+  if (EXAMPLE_EX.has(ex)) {
+    let example = exampleFor(it.inf, it.tense);
+    // Длинную фразу из плиток не собрать — ищем покороче
+    if (ex === 'build' && example && !canBuild(example)) {
+      example = pick((EXAMPLES[it.inf] || []).filter((e) => e.t === it.tense && (state.settings.vosotros || e.p !== 4) && canBuild(e))) || null;
+    }
     if (example) return { ex, p: example.p, example };
     ex = 'type';
   }

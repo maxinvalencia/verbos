@@ -292,7 +292,11 @@ test('Совместимость: старый прогресс читается
   assert.deepEqual(s.seenTenses, old.seenTenses);
   assert.equal(s.created, old.created);
   assert.equal(s.lastExport, old.lastExport);
-  for (const [k, v] of Object.entries(old.settings)) assert.deepEqual(s.settings[k], v, `настройка ${k} сохранена`);
+  for (const [k, v] of Object.entries(old.settings)) {
+    // Список упражнений пополняется: прежние выборы сохраняются, новые упражнения включены
+    if (k === 'ex') for (const [e, on] of Object.entries(v)) assert.equal(s.settings.ex[e], on, `упражнение ${e} сохранено`);
+    else assert.deepEqual(s.settings[k], v, `настройка ${k} сохранена`);
+  }
   for (const k of Object.keys(store.DEFAULT_SETTINGS)) assert.ok(k in s.settings, `новая настройка ${k} получила значение по умолчанию`);
   assert.deepEqual(s.profile, { name: '', avatar: '' });
 });

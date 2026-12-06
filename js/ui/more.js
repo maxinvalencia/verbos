@@ -478,7 +478,7 @@ function settingsSection() {
     onchange: (e) => { set('ttsRate', Number(e.target.value)); say('Estoy aprendiendo español'); },
   });
 
-  const EXL = [['choice', 'Выбор из вариантов'], ['type', 'Ввод формы'], ['context', 'Контекстные фразы'], ['cloze', 'Примеры с пропуском'], ['listen', 'Диктант и аудирование'], ['speak', 'Речь (микрофон)'], ['analyze', 'Узнать время и лицо']];
+  const EXL = [['choice', 'Выбор из вариантов'], ['type', 'Ввод формы'], ['context', 'Контекстные фразы'], ['cloze', 'Примеры с пропуском'], ['build', 'Сборка фразы из слов'], ['translate', 'Перевод фразы целиком'], ['listen', 'Диктант и аудирование'], ['speak', 'Речь (микрофон)'], ['analyze', 'Узнать время и лицо']];
 
   return h('section',
     h('h2', 'Настройки'),

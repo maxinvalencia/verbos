@@ -17,7 +17,7 @@ export const DEFAULT_SETTINGS = {
   vosotros: true,
   accentMode: 'lenient', // lenient — пропущенное ударение = «почти», strict — ошибка
   retention: 0.9,
-  ex: { choice: true, type: true, context: true, cloze: true, listen: true, speak: true, analyze: true },
+  ex: { choice: true, type: true, context: true, cloze: true, build: true, translate: true, listen: true, speak: true, analyze: true },
   autoplay: true,
   ttsRate: 0.9,
   voiceURI: '',
