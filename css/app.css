@@ -474,6 +474,15 @@ body.in-session #toast { bottom: calc(24px + var(--safe-b)); }
 .sync-how a { color: var(--brand); }
 .token-input { width: 100%; font-size: 16px; text-align: left; margin-top: 8px; }
 
+/* Журнал ответов */
+.acc-row { grid-template-columns: 150px 1fr 76px; }
+.acc-row small { text-align: right; white-space: nowrap; }
+.hist-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.hist-row small { display: block; }
+.hist-mark { flex: none; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+.hist-mark.ok { background: var(--ok-soft); color: var(--ok); }
+.hist-mark.bad { background: var(--bad-soft); color: var(--bad); }
+
 /* Аватар и профиль */
 .avatar { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--surface-2); overflow: hidden; flex: none; line-height: 1; }
 .avatar img { width: 82%; height: 82%; object-fit: contain; }

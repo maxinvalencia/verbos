@@ -10,6 +10,7 @@ import { EXAMPLES } from './data/examples.js';
 import { state, save, today, endOfToday } from './store.js';
 import { review, currentR, DAY } from './fsrs.js';
 import { canRecognize, canSpeak } from './speech.js';
+import { logAnswer, F } from './log.js';
 
 export const LEECH_LAPSES = 6;
 export const MASTERED_S = 21; // стабильность ≥ 21 дня — «выучено»
@@ -254,7 +255,7 @@ export function chooseExercise(it) {
 
 // ---------- запись результата ----------
 // grade: 1 — забыл, 2 — с трудом, 3 — хорошо, 4 — легко
-export function record(it, grade, ms = 0, { free = false } = {}) {
+export function record(it, grade, ms = 0, { free = false, hinted = false, override = false } = {}) {
   const now = Date.now();
   const d = today();
   d.n += 1;
@@ -264,6 +265,18 @@ export function record(it, grade, ms = 0, { free = false } = {}) {
   let card = state.cards[it.id];
   const wasNew = !card || !card.reps;
   const update = !it.retry && (!free || (card && card.due <= now));
+  // Журнал ответов: история рядом с итоговым состоянием карточки (расписание от него не зависит)
+  const row = {
+    t: now,
+    id: it.id,
+    g: grade,
+    ex: it.ex || undefined,
+    p: it.kind === 'c' && it.p != null ? it.p : undefined,
+    ms: Math.round(Math.min(ms, 60000)),
+    el: card?.last ? Math.round(((now - card.last) / DAY) * 100) / 100 : undefined,
+    f: (update ? F.SCHED : 0) | (it.retry ? F.RETRY : 0) | (wasNew ? F.NEW : 0) | (hinted ? F.HINT : 0) | (override ? F.OVERRIDE : 0) | (free ? F.FREE : 0),
+  };
+  logAnswer(row);
   if (update) {
     if (wasNew) d.newC += 1;
     card = review(card || {}, grade, now, state.settings.retention);

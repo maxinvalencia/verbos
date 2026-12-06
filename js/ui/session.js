@@ -137,6 +137,7 @@ function next() {
 function runExercise(it) {
   const choice = it.practice ? choosePracticeExercise(it) : chooseExercise(it);
   it.p = choice.p;
+  it.ex = choice.ex;
   const ctx = { it, ...choice, t0: performance.now() };
   const R = RENDER[choice.ex] || RENDER.type;
   S.view.stage.replaceChildren();
@@ -150,8 +151,9 @@ function commitPending() {
   if (!P) return;
   S.pending = null;
   const { it, result } = P;
-  const grade = result.override ? 2 : gradeFor({ ...result, hinted: result.hinted || (it.learned && !it.isNew) });
-  record(it, grade, result.ms, { free: it.practice });
+  const hinted = !!(result.hinted || (it.learned && !it.isNew));
+  const grade = result.override ? 2 : gradeFor({ ...result, hinted });
+  record(it, grade, result.ms, { free: it.practice, hinted, override: !!result.override });
   if (!it.retry && !it.step) {
     S.answered++;
     if (grade > 1) S.correct++;
@@ -778,6 +780,7 @@ function showIntro(it) {
         const mi = S.queue.findIndex((x) => x.id === idM(inf));
         if (mi >= 0) {
           const [m] = S.queue.splice(mi, 1);
+          m.ex = 'known';
           record(m, 4, 0);
         }
         S.newVerbs.push(inf);

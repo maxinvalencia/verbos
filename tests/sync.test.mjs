@@ -8,7 +8,7 @@ globalThis.window = globalThis;
 globalThis.addEventListener = () => {};
 globalThis.document = { visibilityState: 'visible' };
 const warn = console.warn;
-console.warn = (...a) => { if (!String(a[0]).includes('Резервная копия')) warn(...a); }; // IndexedDB в тестах нет
+console.warn = (...a) => { if (!/Резервная копия|Журнал за/.test(String(a[0]))) warn(...a); }; // IndexedDB в тестах нет; нечитаемый журнал проверяется нарочно
 
 // ---------- имитация GitHub ----------
 const TOKEN = 'ghp_test_token';
@@ -19,8 +19,8 @@ const view = (g, full) => ({
   html_url: 'https://gist.github.com/u/' + g.id,
   public: g.public,
   files: Object.fromEntries(Object.entries(g.files).map(([name, content]) => [name, full
-    ? { filename: name, raw_url: `https://gist.githubusercontent.com/raw/${g.id}/${name}`, truncated: gh.truncate, content: gh.truncate ? content.slice(0, 10) : content }
-    : { filename: name }])),
+    ? { filename: name, size: content.length, raw_url: `https://gist.githubusercontent.com/raw/${g.id}/${name}`, truncated: gh.truncate, content: gh.truncate ? content.slice(0, 10) : content }
+    : { filename: name, size: content.length }])),
   ...(full ? { history: [{ version: g.version }] } : {}),
 });
 globalThis.fetch = async (url, opts = {}) => {
@@ -62,18 +62,22 @@ const count = (what) => gh.calls.filter((c) => c.startsWith(what)).length;
 
 const store = await import('../js/store.js');
 const sync = await import('../js/sync.js');
+const log = await import('../js/log.js');
 const FILE = sync.SYNC_FILE;
 const remote = () => JSON.parse([...gh.gists.values()][0].files[FILE]);
 
 // ---------- устройства ----------
 // Устройство = прогресс + служебные данные синхронизации; on() «берёт устройство в руки»
-const device = () => ({ state: null, cfg: null });
+const device = () => ({ state: null, cfg: null, log: [] });
 async function on(dev, fn) {
   if (dev.state) store.importData(store.parseImport(dev.state), 'replace');
   else store.resetAll();
   if (dev.cfg) mem.set('verbos.sync', dev.cfg);
   else mem.delete('verbos.sync');
+  await log.logClear();
+  await log.logAdd(dev.log);
   const out = await fn(store.state);
+  dev.log = await log.logRange();
   dev.state = store.exportData();
   dev.cfg = mem.get('verbos.sync') ?? null;
   return out;
@@ -393,4 +397,72 @@ test('Отключение: токен удаляется, копия в обл�
     assert.equal(Object.keys(store.state.cards).length, n);
   });
   assert.equal(gh.gists.size, 1);
+});
+
+// ---------- журнал ответов ----------
+const LOG_FILES = () => Object.keys([...gh.gists.values()][0].files).filter((n) => n.startsWith('verbos-log-')).sort();
+const answer = (t, id, g = 3) => ({ t, id, g, ex: 'type', p: 1, ms: 2500, el: 3.2, f: log.F.SCHED });
+const keys = (dev) => dev.log.map((r) => r.k);
+
+test('Журнал ответов переносится между устройствами и объединяется по месяцам', async () => {
+  gh.gists.clear();
+  const P = device();
+  const Q = device();
+  const nov = Date.UTC(2026, 10, 30, 23, 59, 0);
+  const dec = Date.UTC(2026, 11, 1, 0, 0, 5);
+  await on(P, async (s) => {
+    learn(s, 'ser');
+    store.save(true);
+    await log.logAdd([answer(nov, 'm:ser'), answer(dec, 'c:ser:pres', 1)]);
+    const out = await sync.connect(TOKEN);
+    assert.ok(out.created);
+  });
+  assert.deepEqual(LOG_FILES(), ['verbos-log-2026-11.json', 'verbos-log-2026-12.json'], 'месяц считается по всемирному времени');
+  assert.ok(!remote().log, 'в файле прогресса журнала нет');
+
+  await on(Q, async () => {
+    const out = await sync.connect(TOKEN);
+    assert.ok(out.adopted);
+  });
+  assert.deepEqual(keys(Q), keys(P), 'новое устройство получило журнал');
+  assert.deepEqual(Q.log[1], P.log[1], 'запись дошла без потерь');
+
+  // Оба устройства отвечают, не зная друг о друге
+  await on(P, () => log.logAdd([answer(dec + 1000, 'm:ser')]));
+  await on(Q, () => log.logAdd([answer(dec + 2000, 'c:ser:pres')]));
+  gh.calls.length = 0;
+  await on(P, async () => {
+    const out = await syncOk();
+    assert.ok(out.pushed, 'новые записи журнала отправляются, даже если прогресс не менялся');
+  });
+  const body = [...gh.gists.values()][0];
+  assert.deepEqual(count('PATCH'), 1);
+  await on(Q, syncOk);
+  await on(P, syncOk);
+  assert.equal(P.log.length, 4);
+  assert.deepEqual(keys(P), keys(Q));
+  assert.ok(body.files['verbos-log-2026-12.json'].length < 2000, 'журнал лежит сжатым');
+
+  gh.calls.length = 0;
+  await on(P, syncOk);
+  await on(Q, syncOk);
+  assert.equal(count('PATCH'), 0, 'без новых ответов журнал не отправляется');
+});
+
+test('Нечитаемый файл журнала в облаке не мешает синхронизации прогресса', async () => {
+  const g = [...gh.gists.values()][0];
+  const P = device();
+  await on(P, async () => {
+    await sync.connect(TOKEN); // прогресс взят из облака: объект состояния теперь новый
+    const s = store.state;
+    g.files['verbos-log-2026-12.json'] = 'мусор';
+    g.files['verbos-log-2031-01.json'] = '{"kind":"log","enc":"gz","data":"!!!"}';
+    g.version = 'damaged';
+    learn(s, 'vivir');
+    store.save(true);
+    const out = await syncOk();
+    assert.ok(out.pushed);
+    assert.ok(remote().cards['m:vivir'], 'прогресс синхронизирован');
+    assert.ok((await log.logRange()).length >= 4, 'журнал устройства цел');
+  });
 });

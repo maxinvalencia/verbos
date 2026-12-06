@@ -14,10 +14,14 @@
 // резервные копии и в сам Gist токен не попадает.
 import { state, save, onSaved, parseImport, mergeProgress, adoptRemote, snapshot, DATA_VERSION } from './store.js';
 import { APP_VERSION } from './version.js';
+import { logAdd, logMonth, logMonths, monthOf, encodeLog, decodeLog } from './log.js';
 
 const CFG_KEY = 'verbos.sync';
 const API = 'https://api.github.com';
 export const SYNC_FILE = 'verbos-progress.json';
+// Журнал ответов лежит в том же Gist по месяцам: отправляется только изменившийся месяц
+const LOG_RE = /^verbos-log-(\d{4}-\d{2})\.json$/;
+const logFile = (month) => `verbos-log-${month}.json`;
 export const TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=Verbos';
 
 class SyncError extends Error {
@@ -40,7 +44,8 @@ export const syncErrorText = (code) => TEXT[code] || 'Не удалось син
 export const syncNeedsAttention = (code) => ['auth', 'forbidden', 'bad-remote', 'newer'].includes(code);
 
 // ---------- служебные данные ----------
-// { token, gistId, url, version, gen, sig, syncedAt, force, error: { code, at } }
+// { token, gistId, url, version, gen, sig, syncedAt, force, error: { code, at },
+//   log: { '2026-12': { size, n } } — размер файла месяца в облаке и число записей в нём }
 function loadCfg() {
   try {
     return JSON.parse(localStorage.getItem(CFG_KEY)) || {};
@@ -147,20 +152,22 @@ async function locate(cfg) {
   }
 }
 
+// Файлы больше 1 МБ GitHub отдаёт обрезанными — берём целиком по прямой ссылке
+async function fileText(f) {
+  if (!f.truncated && f.content != null) return f.content;
+  try {
+    const res = await fetch(f.raw_url, { cache: 'no-store' });
+    if (!res.ok) throw new Error(String(res.status));
+    return await res.text();
+  } catch {
+    throw new SyncError('network');
+  }
+}
+
 async function readRemote(gist) {
   const f = gist.files?.[SYNC_FILE];
   if (!f) return null;
-  let text = f.content;
-  // Файлы больше 1 МБ GitHub отдаёт обрезанными — берём целиком по прямой ссылке
-  if (f.truncated || text == null) {
-    try {
-      const res = await fetch(f.raw_url, { cache: 'no-store' });
-      if (!res.ok) throw new Error(String(res.status));
-      text = await res.text();
-    } catch {
-      throw new SyncError('network');
-    }
-  }
+  const text = await fileText(f);
   let data;
   try {
     data = parseImport(text);
@@ -175,6 +182,42 @@ async function readRemote(gist) {
 const newGen = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 const payload = (gen) => JSON.stringify({ ...state, exportedAt: new Date().toISOString(), sync: { gen, at: Date.now(), app: APP_VERSION } });
 const cardCount = (s) => Object.keys(s.cards || {}).length;
+
+// ---------- журнал ответов ----------
+// Записи журнала только добавляются, поэтому объединение — это объединение множеств:
+// всё из облака добавляем себе, а месяц, где у нас записей больше, чем в облаке, отправляем целиком.
+// Сбой здесь не должен мешать синхронизации прогресса.
+async function pullLog(cfg, gist) {
+  const seen = cfg.log || (cfg.log = {});
+  for (const [name, f] of Object.entries(gist.files || {})) {
+    const month = name.match(LOG_RE)?.[1];
+    if (!month || seen[month]?.size === f.size) continue;
+    try {
+      const rows = await decodeLog(await fileText(f));
+      await logAdd(rows);
+      seen[month] = { size: f.size, n: rows.filter((r) => monthOf(r.t) === month).length };
+    } catch (e) {
+      console.warn('Журнал за ' + month + ' не прочитан', e);
+    }
+  }
+}
+
+async function pendingLog(cfg) {
+  const files = {};
+  const counts = {};
+  try {
+    for (const [month, n] of Object.entries(await logMonths())) {
+      if (n <= (cfg.log?.[month]?.n || 0)) continue;
+      const rows = await logMonth(month);
+      files[logFile(month)] = { content: await encodeLog(rows, { month }) };
+      counts[month] = rows.length;
+    }
+  } catch (e) {
+    console.warn('Журнал не отправлен', e);
+    return { files: {}, counts: {} };
+  }
+  return { files, counts };
+}
 
 // ---------- цикл синхронизации ----------
 async function pull(cfg, out) {
@@ -212,6 +255,7 @@ async function pull(cfg, out) {
     if (gen) cfg.gen = gen;
     out.pulled = true;
   }
+  await pullLog(cfg, gist);
   cfg.version = gist.history?.[0]?.version || null;
   cfg.sig = remoteSig;
 }
@@ -220,21 +264,27 @@ async function push(cfg, out) {
   if (cfg.force || !cfg.gen) cfg.gen = newGen();
   const content = payload(cfg.gen);
   const sig = progressSig(state);
+  const progress = { [SYNC_FILE]: { content } };
+  let log = { files: {}, counts: {} };
   let gist;
   if (cfg.gistId) {
-    if (!cfg.force && sig === cfg.sig) return;
+    log = await pendingLog(cfg);
+    const changed = cfg.force || sig !== cfg.sig;
+    if (!changed && !Object.keys(log.files).length) return;
     try {
-      gist = await api(cfg.token, `/gists/${cfg.gistId}`, { method: 'PATCH', body: { files: { [SYNC_FILE]: { content } } } });
+      gist = await api(cfg.token, `/gists/${cfg.gistId}`, { method: 'PATCH', body: { files: { ...(changed ? progress : {}), ...log.files } } });
     } catch (e) {
       if (e.code !== 'gone') throw e;
       cfg.gistId = null; // копию удалили на GitHub — создаём заново
     }
   }
   if (!cfg.gistId) {
+    delete cfg.log; // в новой копии журнала ещё нет — отправляем весь
+    log = await pendingLog(cfg);
     try {
       gist = await api(cfg.token, '/gists', {
         method: 'POST',
-        body: { description: 'Verbos: прогресс (синхронизация между устройствами)', public: false, files: { [SYNC_FILE]: { content } } },
+        body: { description: 'Verbos: прогресс (синхронизация между устройствами)', public: false, files: { ...progress, ...log.files } },
       });
     } catch (e) {
       // Токену без права gist GitHub отвечает «не найдено»
@@ -246,6 +296,9 @@ async function push(cfg, out) {
   cfg.url = gist.html_url || cfg.url;
   cfg.version = gist.history?.[0]?.version || null;
   cfg.sig = sig;
+  for (const [month, n] of Object.entries(log.counts)) {
+    (cfg.log ||= {})[month] = { size: gist.files?.[logFile(month)]?.size ?? -1, n };
+  }
   delete cfg.force;
   out.pushed = true;
 }
@@ -260,6 +313,7 @@ async function cycle(cfg, out) {
     cfg.gistId = null;
     cfg.version = null;
     cfg.sig = '';
+    delete cfg.log;
     await locate(cfg);
     await pull(cfg, out);
   }
@@ -318,7 +372,7 @@ export async function connect(token) {
   // При замене негодного токена прежняя копия и поколение остаются
   const prev = loadCfg();
   const cfg = { token };
-  if (prev.token && prev.gistId) Object.assign(cfg, { gistId: prev.gistId, url: prev.url, gen: prev.gen, syncedAt: prev.syncedAt });
+  if (prev.token && prev.gistId) Object.assign(cfg, { gistId: prev.gistId, url: prev.url, gen: prev.gen, syncedAt: prev.syncedAt, log: prev.log });
   else await locate(cfg); // заодно проверяет токен
   storeCfg(cfg);
   const out = await syncNow({ manual: true });

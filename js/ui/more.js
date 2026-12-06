@@ -1,10 +1,11 @@
 // «Ещё»: статистика, настройки, экспорт/импорт, о методике.
 import { h, icon, pl, toast, dialog, confirmDialog } from './dom.js';
-import { bar, say } from './common.js';
+import { bar, say, exName } from './common.js';
+import { logRange, logInfo, logClear, summarize } from '../log.js';
 import { BY_INF } from '../engine/conjugate.js';
 import { TENSES } from '../data/tenses.js';
 import {
-  state, save, streak, dayKey, exportData, markExported, parseImport, importData, resetAll, DEFAULT_SETTINGS,
+  state, save, streak, dayKey, exportFile, importLog, markExported, parseImport, importData, resetAll, DEFAULT_SETTINGS,
   snapshot, listSnapshots, restoreSnapshot,
 } from '../store.js';
 import { APP_VERSION } from '../version.js';
@@ -114,8 +115,46 @@ function statsSection() {
     h('section.card', h('div.card-title', 'Активность'), heatmap()),
     h('section.card', h('div.card-title', 'Прогноз повторений на 14 дней'), fcBars),
     tm.length ? h('section.card', h('div.card-title', 'Освоение времён'), tm) : null,
+    logStatsSection(),
     hard.length ? h('section.card', h('div.card-title', 'Самые трудные глаголы'),
       h('div.chips', hard.map((inf) => h('a.chip', { href: '#/verb/' + encodeURIComponent(inf) }, h('b', inf), h('small', ' ' + BY_INF[inf].ru.split(/[;,]/)[0]))))) : null);
+}
+
+// Точность по журналу ответов: загружается отдельно, журнал лежит в IndexedDB
+function logStatsSection() {
+  const DAYS = 30;
+  const body = h('div', h('p.small.muted', 'Загрузка…'));
+  const row = (label, c) => h('div.prog-row.acc-row',
+    h('span.pr-label', label),
+    bar(c.ok / c.n, c.ok / c.n >= 0.85 ? 'ok' : ''),
+    h('small.muted', `${Math.round((c.ok / c.n) * 100)}% · ${c.n}`));
+  logRange(Date.now() - DAYS * 86400000).then((rows) => {
+    const sum = summarize(rows.filter((r) => r.ex !== 'known'), (id) => (id.startsWith('m:') ? 'm' : id.split(':')[2]));
+    if (!sum.all.n) {
+      body.replaceChildren(h('p.small.muted', 'Журнал ответов пока пуст. Он пополняется с каждым ответом и покажет, какие времена и упражнения даются труднее.'));
+      return;
+    }
+    const target = Math.round(state.settings.retention * 100);
+    const ret = sum.retention;
+    const tenses = [['m', 'Значение глагола'], ...TENSES.map((t) => [t.id, t.es])].filter(([id]) => sum.tenses[id]);
+    // Одно название может объединять несколько упражнений («Значение: выбор»)
+    const byName = new Map();
+    for (const [ex, c] of Object.entries(sum.exercises)) {
+      const cur = byName.get(exName(ex)) || { n: 0, ok: 0 };
+      byName.set(exName(ex), { n: cur.n + c.n, ok: cur.ok + c.ok });
+    }
+    body.replaceChildren(...[
+      ret.n >= 10
+        ? h('p', 'На плановых повторениях вы вспомнили ', h('b', Math.round((ret.ok / ret.n) * 100) + '%'), ` при цели ${target}% (${pl(ret.n, 'ответ', 'ответа', 'ответов')}).`)
+        : h('p.small.muted', `Плановых повторений пока мало, чтобы сравнить с целью ${target}%.`),
+      h('div.learn-sub', 'По временам'),
+      ...tenses.map(([id, label]) => row(label, sum.tenses[id])),
+      byName.size ? h('div.learn-sub', 'По упражнениям') : null,
+      ...[...byName].sort((a, b) => b[1].n - a[1].n).map(([label, c]) => row(label, c)),
+      h('p.small.muted', 'Доля верных ответов и число ответов. Повтор после ошибки в том же занятии не считается.'),
+    ].filter(Boolean));
+  }).catch(() => body.replaceChildren(h('p.small.muted', 'Журнал ответов недоступен в этом браузере.')));
+  return h('section.card', h('div.card-title', `Точность за ${DAYS} дней`), body);
 }
 
 function stat(v, label, ic) {
@@ -279,6 +318,14 @@ function dataSection() {
   const last = state.lastExport ? new Date(state.lastExport).toLocaleDateString('ru-RU') : 'ещё не делали';
   const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   const installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  // Журнал ответов: сколько записей и с какого дня
+  const journal = h('p.small.muted', { hidden: true });
+  logInfo().then(({ count, first }) => {
+    if (!count) return;
+    journal.hidden = false;
+    // Дата по-русски кончается на «г.» — она и завершает предложение
+    journal.textContent = `В журнале ответов ${pl(count, 'запись', 'записи', 'записей')}, первая от ${new Date(first).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })} Журнал входит в экспорт и синхронизацию.`;
+  }).catch(() => {});
   const list = h('div.backups', h('div.small.muted', 'Загрузка…'));
   const box = h('details.backups-box', { ontoggle: () => { if (box.open) drawBackups(list); } },
     h('summary', 'Резервные копии на устройстве'), list);
@@ -287,6 +334,7 @@ function dataSection() {
     h('p.small.muted', 'Прогресс хранится на этом устройстве и сохраняется при обновлениях приложения. ',
       'Каждый день и перед каждым обновлением делается резервная копия. ',
       `Для переноса на другое устройство — синхронизация или экспорт в файл. Последний экспорт: ${last}.`),
+    journal,
     ios && !installed ? h('p.small.warn-text', 'На iPhone установите приложение на экран «Домой» (Поделиться → «На экран Домой»): Safari может стереть данные сайта, если не открывать его неделю, а у установленного приложения такого ограничения нет. Если прогресс в приложение не перенёсся, сделайте экспорт здесь и импорт в приложении.') : null,
     h('div.btn-row.wrap',
       h('button.btn.primary', { type: 'button', onclick: doExport }, icon('download', 18), ' Экспорт'),
@@ -319,6 +367,7 @@ function dataSection() {
     if (!mode) return;
     await snapshot('safety', 'Перед импортом');
     importData(data, mode);
+    await importLog(data);
     if (mode === 'replace') markReplaced();
     toast('Прогресс импортирован.');
     setTimeout(() => location.reload(), 600);
@@ -363,7 +412,7 @@ async function drawBackups(list) {
 }
 
 async function doExport() {
-  const json = exportData();
+  const json = await exportFile();
   const name = `verbos-progress-${dayKey()}.json`;
   const file = new File([json], name, { type: 'application/json' });
   if (navigator.canShare && navigator.canShare({ files: [file] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
@@ -483,6 +532,7 @@ function settingsSection() {
             await snapshot('safety', 'Перед удалением прогресса');
             disconnect();
             resetAll();
+            await logClear().catch(() => {});
             location.hash = '#/';
             location.reload();
           },

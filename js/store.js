@@ -3,6 +3,7 @@
 // (upgrade), старые данные читаются тестом tests/fixtures/progress-v1.json.
 import { putSnapshot, listSnapshots } from './backup.js';
 import { APP_VERSION } from './version.js';
+import { logRange, logAdd, packRow, unpackRow } from './log.js';
 
 const KEY = 'verbos.v1';
 const APP_ID = 'verbos-es';
@@ -53,6 +54,7 @@ function upgrade(s) {
   out.profile = { ...base.profile, ...(s.profile || {}) };
   for (const k of ['cards', 'verbs', 'days', 'seenTenses', 'unlockedAt']) out[k] = s[k] || {};
   if (!Array.isArray(out.unlocked) || !out.unlocked.length) out.unlocked = ['pres'];
+  delete out.log; // журнал ответов из файла экспорта хранится отдельно (js/log.js), не в прогрессе
   return out;
 }
 
@@ -172,6 +174,24 @@ export function exportData() {
   return JSON.stringify({ ...state, exportedAt: new Date().toISOString() }, null, 1);
 }
 
+// Файл экспорта: прогресс и журнал ответов (журнал — одной строкой, чтобы файл не разрастался)
+export async function exportFile() {
+  const json = exportData();
+  const rows = await logRange().catch(() => []);
+  if (!rows.length) return json;
+  return json.replace(/\n\}$/, () => ',\n "log": ' + JSON.stringify(rows.map(packRow)) + '\n}');
+}
+
+// Журнал из импортированного файла добавляется к журналу устройства (записи не заменяются и не удаляются)
+export function importLog(data) {
+  if (!Array.isArray(data?.log)) return Promise.resolve(0);
+  const rows = data.log.map(unpackRow).filter(Boolean);
+  return logAdd(rows).then(() => rows.length, (e) => {
+    console.warn('Журнал не импортирован', e);
+    return 0;
+  });
+}
+
 // Вызывается только после того, как файл действительно сохранён или отправлен
 export function markExported() {
   state.lastExport = Date.now();
@@ -188,7 +208,10 @@ export function parseImport(text) {
   if (!data || data.app !== APP_ID || typeof data.cards !== 'object') {
     throw new Error('Это не файл прогресса Verbos.');
   }
-  return upgrade(data);
+  const out = upgrade(data);
+  // Журнал едет рядом, но в прогресс не попадает: свойство не копируется и не сохраняется
+  if (Array.isArray(data.log)) Object.defineProperty(out, 'log', { value: data.log, enumerable: false });
+  return out;
 }
 
 // При равных отметках времени выбор не должен зависеть от того, на каком устройстве идёт объединение:

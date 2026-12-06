@@ -1,6 +1,7 @@
 // Список глаголов и страница глагола.
 import { h, icon, pl, toast } from './dom.js';
-import { audioBtn, conjTable, exampleNode, plainExample, exampleForm, tenseChip, bar, say } from './common.js';
+import { audioBtn, conjTable, exampleNode, plainExample, exampleForm, tenseChip, bar, say, exName, personShort } from './common.js';
+import { logRange } from '../log.js';
 import { VERBS, BY_INF, conjugate, verbGroups, GROUPS, hasTense, isIrregularIn } from '../engine/conjugate.js';
 import { TENSES, TENSE } from '../data/tenses.js';
 import { state, save } from '../store.js';
@@ -172,8 +173,41 @@ export function renderVerb(root, { inf }) {
   root.append(h('div.page',
     head, chips, forms, actions,
     prog.length ? h('section.card', h('div.card-title', 'Прогресс'), prog) : null,
+    isIntroduced(inf) ? historyBlock(inf) : null,
     exs.length ? h('section', h('h2', 'Примеры'), h('p.muted.small', 'Слушайте и повторяйте вслух: 🎤 — проверка произношения, ⏺ — запишите себя и сравните с образцом.', allEx.length > exs.length ? ` Ещё ${allEx.length - exs.length} — в таблицах времён ниже.` : ''), exs) : null,
     h('section', h('h2', 'Спряжение'), h('p.muted.small', h('span.irr', 'Выделено'), ' — отличие от правильного спряжения, ', h('span.orth', 'жёлтым'), ' — орфография. Нажмите на форму, чтобы услышать.'), tables)));
+}
+
+// История ответов по глаголу из журнала (загружается при раскрытии)
+function historyBlock(inf) {
+  const list = h('div.history', h('p.small.muted', 'Загрузка…'));
+  const mine = (id) => id === idM(inf) || id.startsWith(`c:${inf}:`);
+  const when = (t) => new Date(t).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const draw = async () => {
+    let rows;
+    try {
+      rows = (await logRange()).filter((r) => mine(r.id)).reverse();
+    } catch {
+      list.replaceChildren(h('p.small.muted', 'Журнал ответов недоступен в этом браузере.'));
+      return;
+    }
+    if (!rows.length) {
+      list.replaceChildren(h('p.small.muted', 'Ответов по этому глаголу в журнале пока нет.'));
+      return;
+    }
+    list.replaceChildren(...[
+      ...rows.slice(0, 30).map((r) => {
+        const tense = r.id.split(':')[2];
+        const what = tense && TENSE[tense] ? TENSE[tense].es + (r.p != null ? ' · ' + personShort(tense, r.p) : '') : 'Значение';
+        return h('div.hist-row',
+          h('span.hist-mark' + (r.g > 1 ? '.ok' : '.bad'), { 'aria-label': r.g > 1 ? 'верно' : 'ошибка' }, r.g > 1 ? '✓' : '✗'),
+          h('div', h('div', what), h('small.muted', `${when(r.t)} · ${exName(r.ex)}`)));
+      }),
+      rows.length > 30 ? h('p.small.muted', `Показаны последние 30 из ${rows.length}.`) : null,
+    ].filter(Boolean));
+  };
+  const box = h('details.tense-block', { ontoggle: () => { if (box.open) draw(); } }, h('summary', 'История ответов'), list);
+  return box;
 }
 
 function progRow(label, c) {

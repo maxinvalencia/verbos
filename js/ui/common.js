@@ -29,6 +29,15 @@ export function audioBtn(getText, { label = 'Прослушать', slow = false
   }, icon(slow ? 'turtle' : 'play', 20));
 }
 
+// Названия упражнений для статистики и истории ответов
+const EX_NAMES = {
+  type: 'Ввод формы', choice: 'Выбор из вариантов', context: 'Контекстные фразы', cloze: 'Примеры с пропуском',
+  listen: 'Диктант', speak: 'Речь', analyze: 'Узнать форму', table: 'Вся таблица',
+  'm-choice-es': 'Значение: выбор', 'm-choice-ru': 'Значение: выбор', 'm-type': 'Значение: ввод',
+  'm-listen': 'Значение: на слух', 'm-speak': 'Значение: вслух', known: 'Уже знаю',
+};
+export const exName = (ex) => EX_NAMES[ex] || 'Другое';
+
 export const personLabel = (tense, p) => (IMPERATIVE.has(tense) ? ['—', 'tú', 'usted', 'nosotros', 'vosotros', 'ustedes'][p] : PERSONS[p]);
 export const personShort = (tense, p) => (IMPERATIVE.has(tense) ? ['—', 'tú', 'usted', 'nosotros', 'vosotros', 'ustedes'][p] : PERSONS_SHORT[p]);
 
