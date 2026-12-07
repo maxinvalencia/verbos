@@ -9,7 +9,7 @@
     "sync": "node ../tools/build-native.mjs && node scripts/apply-config.mjs && cap sync",
     "ios": "node ../tools/build-native.mjs && node scripts/apply-config.mjs && cap sync ios && cap open ios",
     "android": "node ../tools/build-native.mjs && node scripts/apply-config.mjs && cap sync android && cap open android",
-    "assets": "node scripts/asset-sources.mjs && capacitor-assets generate --ios --android --iconBackgroundColor '#E4572E' --iconBackgroundColorDark '#E4572E' --splashBackgroundColor '#FAF7F2' --splashBackgroundColorDark '#16171B'"
+    "assets": "node scripts/asset-sources.mjs && capacitor-assets generate --ios --android --iconBackgroundColor '#145F4D' --iconBackgroundColorDark '#145F4D' --splashBackgroundColor '#FAF7F2' --splashBackgroundColorDark '#16171B' && node scripts/icon-extras.mjs"
   },
   "dependencies": {
     "@capacitor-community/speech-recognition": "8.0.0",

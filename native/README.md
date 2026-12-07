@@ -27,12 +27,15 @@ cd native/ios/App && xcodebuild -workspace App.xcworkspace -scheme App -destinat
 cd native/android && JAVA_HOME=<JDK 21> ./gradlew installDebug
 ```
 
-Иконки и заставки: `npm run assets` (исходники — `native/assets/`, они собираются из `icons/icon-512.png`
-и `icons/icon-maskable-512.png`; новую иконку положите туда и запустите снова).
+Иконки и заставки: `npm run assets`. Источник — векторные мастера в `icons/src/` (иконка F2, разбор вариантов —
+`docs/design/icons-v2` в основной копии): из них собираются иконки PWA (`icons/*.png`), исходники `native/assets/`,
+иконки и заставки iOS и Android (`@capacitor/assets`), монохромный слой Android 13+ и тёмная и тонированная иконка
+iOS 18+ (`scripts/icon-extras.mjs`). Новая иконка: замените файлы в `icons/src/` и запустите снова.
 
 ## Одно место для настроек
 
-- **Идентификатор приложения** — `appId` в `native/capacitor.config.json` (сейчас заглушка `app.verbos.conjugation`).
+- **Идентификатор приложения** — `appId` в `native/capacitor.config.json`: `studio.relaxgames.verbos` (тот же Bundle ID
+  в App Store Connect и имя пакета в Google Play — менять нельзя).
   Android читает его сам (`android/app/build.gradle`), в Xcode-проект его переносит `npm run sync`
   (`scripts/apply-config.mjs`; тест `tests/native.test.mjs` следит, чтобы не разошлось).
 - **Версия** — `APP_VERSION` в `js/version.js`: 1.13.0 → версия 1.13.0, номер сборки 11300.
@@ -72,11 +75,15 @@ cd native/android && JAVA_HOME=<JDK 21> ./gradlew installDebug
 
 ## Что сделать владельцу
 
-1. **Идентификатор**: свой `appId` в `capacitor.config.json` → `npm run sync`.
+1. **Идентификатор**: `studio.relaxgames.verbos` (сделано).
 2. **Подпись iOS**: Xcode → App → Signing & Capabilities → Team; добавить capability *In-App Purchase*.
 3. **App Store Connect**: приложение с этим Bundle ID; In-App Purchase типа *Non-Consumable* с Product ID
    `verbos.pro.forever`, цена, описание, скриншот для проверки; соглашение *Paid Apps*.
-4. **Android**: ключ подписи (Android Studio → Generate Signed Bundle), `./gradlew bundleRelease`.
+4. **Android**: release-сборка подписывается ключом загрузки (upload key) для Play App Signing. Ключ и пароли
+   лежат вне репозитория: `~/secure/verbos-upload.jks` и `~/secure/verbos-upload.properties` (`storeFile`,
+   `storePassword`, `keyAlias`, `keyPassword`; другой путь — переменная `VERBOS_UPLOAD_PROPERTIES`). Сборка:
+   `cd native/android && JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home ./gradlew bundleRelease`
+   → `app/build/outputs/bundle/release/app-release.aab`. Ключ потерять нельзя: сохраните копию в надёжном месте.
 5. **Play Console**: приложение с этим `applicationId`, загрузить AAB во внутреннее тестирование (без загруженной
    сборки Billing не отдаёт товары); разовый товар (*In-app product*) `verbos.pro.forever`, активировать;
    тестировщики в *License testing* — тогда покупка проверяется без оплаты.

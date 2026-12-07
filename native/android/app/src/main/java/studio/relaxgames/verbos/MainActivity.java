@@ -1,4 +1,4 @@
-package app.verbos.conjugation;
+package studio.relaxgames.verbos;
 
 import android.os.Bundle;
 import android.webkit.WebView;

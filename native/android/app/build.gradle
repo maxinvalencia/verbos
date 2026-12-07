@@ -14,7 +14,7 @@ def appVersion = (file('../../../js/version.js').text =~ /APP_VERSION = '([\d.]+
 def appVersionCode = appVersion.tokenize('.').collect { it as int }.with { it[0] * 10000 + it[1] * 100 + it[2] }
 
 android {
-    namespace = "app.verbos.conjugation"
+    namespace = "studio.relaxgames.verbos"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId capConfig.appId
@@ -28,8 +28,26 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Ключ загрузки для Google Play (Play App Signing переподписывает сборку своим ключом).
+    // Ключ и пароли — вне репозитория: файл свойств из VERBOS_UPLOAD_PROPERTIES
+    // или ~/secure/verbos-upload.properties (storeFile, storePassword, keyAlias, keyPassword).
+    // Без файла release-сборка просто не подписывается.
+    def uploadProps = file(System.getenv('VERBOS_UPLOAD_PROPERTIES') ?: "${System.getProperty('user.home')}/secure/verbos-upload.properties")
+    signingConfigs {
+        if (uploadProps.exists()) {
+            upload {
+                def p = new Properties()
+                uploadProps.withInputStream { p.load(it) }
+                storeFile file(p.storeFile)
+                storePassword p.storePassword
+                keyAlias p.keyAlias
+                keyPassword p.keyPassword
+            }
+        }
+    }
     buildTypes {
         release {
+            if (uploadProps.exists()) signingConfig signingConfigs.upload
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
