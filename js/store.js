@@ -295,9 +295,17 @@ export function mergeProgress(s, inc) {
   }
 }
 
+// Язык интерфейса — настройка этого устройства: копия прогресса (файл, резервная копия, облако)
+// его не меняет, даже если в ней свой язык или она сделана до 1.7 (тогда upgrade() даёт 'ru').
+// Пустой язык тоже остаётся пустым: его выберет первый запуск.
+function keepDeviceLang(next, mine) {
+  next.settings.lang = mine.settings.lang;
+  return next;
+}
+
 export function importData(incoming, mode = 'merge') {
   if (mode === 'replace') {
-    state = upgrade({ ...incoming, onboarded: true, appVersion: APP_VERSION });
+    state = keepDeviceLang(upgrade({ ...incoming, onboarded: true, appVersion: APP_VERSION }), state);
     save(true);
     return;
   }
@@ -317,7 +325,7 @@ export function adoptRemote(incoming, { since = null, full = false } = {}) {
   if (!full) {
     next.settings = mine.settings;
     next.speakOffUntil = mine.speakOffUntil;
-  }
+  } else keepDeviceLang(next, mine);
   if (since != null) {
     const delta = { cards: {}, verbs: {}, days: {}, unlocked: [], unlockedAt: {}, seenTenses: {}, lastExport: mine.lastExport, profile: mine.profile };
     for (const [id, c] of Object.entries(mine.cards)) if ((c.last || 0) > since) delta.cards[id] = c;

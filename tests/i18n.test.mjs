@@ -213,6 +213,62 @@ test('Язык — настройка устройства: старый про�
   assert.equal(store.parseImport(JSON.stringify(withLang)).settings.lang, 'xx', 'выбранный язык не меняется');
 });
 
+test('Язык устройства не меняют импорт с заменой, резервная копия и полная копия из облака', async () => {
+  const store = await import('../js/store.js');
+  const raw = readFileSync(new URL('./fixtures/progress-v1.json', import.meta.url), 'utf8');
+  const v17 = JSON.parse(raw);
+  v17.settings.lang = 'de';
+  v17.settings.dailyGoal = 77;
+
+  // Файл до 1.7 (upgrade() даёт ему 'ru'): язык устройства остаётся, остальные настройки — из файла
+  store.state.settings.lang = 'en';
+  store.state.settings.theme = 'light';
+  store.importData(store.parseImport(raw), 'replace');
+  assert.equal(store.state.settings.lang, 'en');
+  assert.equal(store.state.settings.theme, 'dark', 'остальные настройки взяты из файла, как раньше');
+  assert.equal(store.state.settings.accentMode, 'strict');
+
+  // Файл 1.7 со своим языком
+  store.importData(store.parseImport(JSON.stringify(v17)), 'replace');
+  assert.equal(store.state.settings.lang, 'en');
+  assert.equal(store.state.settings.dailyGoal, 77);
+
+  // Язык ещё не выбран — остаётся невыбранным, чтобы его определил первый запуск
+  store.state.settings.lang = '';
+  store.importData(store.parseImport(raw), 'replace');
+  assert.equal(store.state.settings.lang, '');
+
+  // Полная копия из облака: настройки — из копии, кроме языка
+  store.state.settings.lang = 'en';
+  store.state.settings.dailyGoal = 10;
+  store.adoptRemote(store.parseImport(JSON.stringify(v17)), { full: true });
+  assert.equal(store.state.settings.lang, 'en');
+  assert.equal(store.state.settings.dailyGoal, 77);
+  store.adoptRemote(store.parseImport(raw), { full: true });
+  assert.equal(store.state.settings.lang, 'en', 'копия в облаке до 1.7');
+  assert.equal(store.state.settings.theme, 'dark');
+  // Обычная синхронизация оставляет настройки устройства целиком, как и раньше
+  store.state.settings.dailyGoal = 12;
+  store.adoptRemote(store.parseImport(JSON.stringify(v17)));
+  assert.equal(store.state.settings.lang, 'en');
+  assert.equal(store.state.settings.dailyGoal, 12);
+});
+
+test('Обычная загрузка прогресса до 1.7 с этого устройства даёт русский язык', async () => {
+  const raw = readFileSync(new URL('./fixtures/progress-v1.json', import.meta.url), 'utf8');
+  const saved = mem.get('verbos.v1');
+  mem.set('verbos.v1', raw);
+  try {
+    // Отдельный экземпляр модуля читает localStorage заново
+    const fresh = await import('../js/store.js?load-pre-1.7');
+    assert.equal(fresh.state.settings.lang, 'ru');
+    assert.equal(fresh.state.settings.theme, 'dark');
+  } finally {
+    if (saved == null) mem.delete('verbos.v1');
+    else mem.set('verbos.v1', saved);
+  }
+});
+
 test('index.html совпадает с русским словарём', () => {
   const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
   assert.match(html, /<html lang="ru">/);
