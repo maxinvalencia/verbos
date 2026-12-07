@@ -286,7 +286,7 @@ test('Список языков: по самоназванию, кириллиц
     fr: { name: 'Français', intl: 'fr-FR' },
     it: { name: 'Italiano', intl: 'it-IT' },
     pl: { name: 'Polski', intl: 'pl-PL' },
-    'pt-BR': { name: 'Português (Brasil)', intl: 'pt-BR' },
+    'pt-BR': { name: 'Português (Brasil)', intl: 'pt-BR', zeroOther: true },
   };
   assert.deepEqual(i18n.sortLocales(planned), ['de', 'en', 'fr', 'it', 'pl', 'pt-BR', 'ru', 'uk']);
   assert.deepEqual(i18n.localeCodes(), i18n.sortLocales(i18n.LOCALES), 'в списке выбора — тот же порядок');
