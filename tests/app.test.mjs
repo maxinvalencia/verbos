@@ -307,8 +307,14 @@ test('Версия приложения совпадает с версией ser
   const { APP_VERSION } = await import('../js/version.js');
   const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   assert.equal(sw.match(/const VERSION = '(.+?)'/)[1], 'v' + APP_VERSION);
-  const js = readdirSync(new URL('../js/', import.meta.url), { recursive: true }).filter((f) => f.endsWith('.js'));
-  for (const f of js) assert.ok(sw.includes(`'js/${f}'`), `js/${f} есть в sw.js`);
+  const js = readdirSync(new URL('../js/', import.meta.url), { recursive: true }).filter((f) => f.endsWith('.js')).map((f) => f.replace(/\\/g, '/'));
+  // Данные и словари языков кэшируются только для выбранного языка (LANG_FILES в sw.js), остальное — в FILES.
+  // Русский словарь общий: i18n.js берёт из него недостающие строки.
+  const langFile = (f) => f.startsWith('data/i18n/') || (/^locales\/[\w-]+\.js$/.test(f) && !['locales/index.js', 'locales/ru.js'].includes(f));
+  for (const f of js) {
+    if (langFile(f)) assert.ok(!sw.includes(`'js/${f}'`), `js/${f} кэшируется только для своего языка`);
+    else assert.ok(sw.includes(`'js/${f}'`), `js/${f} есть в sw.js`);
+  }
   // Если файла из списка нет, обновление не установится на телефонах
   const { existsSync } = await import('node:fs');
   for (const [, f] of sw.matchAll(/^ {2}'([^']+)',?$/gm)) if (f !== './') assert.ok(existsSync(new URL('../' + f, import.meta.url)), `${f} из sw.js существует`);

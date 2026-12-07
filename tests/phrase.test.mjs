@@ -14,6 +14,9 @@ const sch = await import('../js/scheduler.js');
 const { EXAMPLES } = await import('../js/data/examples.js');
 const { conjugate } = await import('../js/engine/conjugate.js');
 const ph = await import('../js/phrase.js');
+// Перевод фраз сверяется с переводом примера: нужны данные языка ученика
+const { setDataLang, exampleTr } = await import('../js/data/lang.js');
+await setDataLang('ru');
 const { tr } = await import('../js/i18n.js');
 
 const find = (inf, pred) => {
@@ -24,7 +27,7 @@ const find = (inf, pred) => {
 // «Mis padres [tienen] una casa en el pueblo.»
 const tienen = find('tener', (e) => e.t === 'pres' && e.p === 5);
 // «¿[Puede] usted repetir la pregunta, por favor?» — «Вы можете повторить вопрос, пожалуйста?»
-const puede = find('poder', (e) => e.t === 'pres' && e.p === 2 && /^Вы /.test(e.ru));
+const puede = find('poder', (e) => e.t === 'pres' && e.p === 2 && /^Вы /.test(exampleTr(e)));
 const lc = (a) => a.map((w) => w.toLowerCase());
 
 test('Каждый пример собирается из своих плиток и принимается при вводе целиком', () => {

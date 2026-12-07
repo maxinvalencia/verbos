@@ -18,7 +18,8 @@ globalThis.document = {
 
 const i18n = await import('../js/i18n.js');
 const { t, tn, tr } = i18n;
-const { default: ru, phrase: ruPhrase } = await import('../js/locales/ru.js');
+const { default: ru } = await import('../js/locales/ru.js');
+const { default: ruPhrase } = await import('../js/data/i18n/phrase.ru.js');
 
 // Код вне словарей и данных: здесь не должно быть текста интерфейса
 const CODE = jsFiles('js', ['js/locales', 'js/data']);
@@ -181,7 +182,7 @@ test('Смена языка: подписчики узнают о ней оди�
   assert.equal(i18n.fmtNumber(6153), (6153).toLocaleString('ru-RU'));
 });
 
-test('Данные перевода фраз: «вы» и лица в словаре, как было в phrase.js', () => {
+test('Правило перевода фраз: «вы» и лица — в данных русского языка, как было в phrase.js', () => {
   assert.deepEqual(ruPhrase.youPersons, [2, 4, 5]);
   assert.equal(String(ruPhrase.youRe), String(/(^|[^а-яё])(вы|вас|вам|вами|ваш[а-яё]*)(?![а-яё])/i));
 });
@@ -197,7 +198,7 @@ test('Движок, проверка, хранилище, журнал и син
     seen.add(f);
     for (const g of imports(f)) walk(g, [...path, f]);
   };
-  for (const f of ['js/check.js', 'js/phrase.js', 'js/engine/conjugate.js', 'js/scheduler.js', 'js/fsrs.js', 'js/store.js', 'js/log.js', 'js/sync.js', 'js/backup.js']) {
+  for (const f of ['js/check.js', 'js/phrase.js', 'js/engine/conjugate.js', 'js/scheduler.js', 'js/fsrs.js', 'js/store.js', 'js/log.js', 'js/sync.js', 'js/backup.js', 'js/data/lang.js']) {
     walk(f, []);
   }
 });

@@ -4,6 +4,7 @@ import { audioBtn, bar, conjTable, say, personShort, exampleNode, plainExample }
 import { recordIconBtn } from './voice.js';
 import { VERBS, conjugate, irregularPersons, highlight } from '../engine/conjugate.js';
 import { TENSES, TENSE, IMPERATIVE } from '../data/tenses.js';
+import { exampleTr, tenseText } from '../data/lang.js';
 import { state, save } from '../store.js';
 import { tenseMastery, unlockTense, buildPractice, isIntroduced, examplesOf, shuffle } from '../scheduler.js';
 import { startSession } from './session.js';
@@ -21,7 +22,7 @@ export function renderTenses(root) {
     return h('a.tense-row' + (on ? '.on' : ''), { href: '#/tense/' + tense.id },
       h('div.tr-main',
         h('div.tr-name', tense.es, ' ', h('span.chip.small', tense.lvl), on ? null : h('span.tr-lock', icon('lock', 14))),
-        h('div.tr-ru.muted.small', tense.ru),
+        h('div.tr-ru.muted.small', tenseText(tense.id).name),
         on && m.total ? h('div.tr-bar', bar(m.mastered / m.total, 'ok'), h('small.muted', t('tenses.progress', { mastered: m.mastered, total: m.total, started: m.started }))) : null),
       h('span.tr-model', tense.model));
   });
@@ -54,6 +55,7 @@ export function renderTense(root, { id }) {
     root.append(h('div.page', h('p', t('tense.notFound'))));
     return;
   }
+  const X = tenseText(id);
   const on = state.unlocked.includes(id);
   const m = tenseMastery()[id];
 
@@ -130,7 +132,7 @@ export function renderTense(root, { id }) {
     const rcSlot = h('div.rc-slot');
     return h('div.example',
       h('div.ex-es', exampleNode(ex), ' ', audioBtn(() => plainExample(ex)), recordIconBtn(() => plainExample(ex), rcSlot)),
-      h('div.ex-ru', ex.ru),
+      h('div.ex-ru', exampleTr(ex)),
       h('a.ex-meta', { href: '#/verb/' + encodeURIComponent(inf) }, inf),
       rcSlot);
   }));
@@ -144,19 +146,19 @@ export function renderTense(root, { id }) {
 
   root.append(h('div.page.tense-page',
     h('div.verb-head', h('a.icon-btn', { href: '#/tenses', 'aria-label': t('common.back') }, icon('back')),
-      h('div', h('h1', T.es), h('div.muted', T.ru))),
+      h('div', h('h1', T.es), h('div.muted', X.name))),
     h('div.chips', h('span.chip.small', T.lvl), h('span.chip.small', MOODS[T.mood] ? t(MOODS[T.mood]) : T.mood), h('span.chip.small' + (on ? '.ok' : ''), t(on ? 'tense.on' : 'tense.off'))),
     on && m.total ? h('div.tr-bar', bar(m.mastered / m.total, 'ok'), h('small.muted', t('tense.mastered', { mastered: m.mastered, total: m.total }))) : null,
     h('div.btn-row.wrap', unlockBtn, practiceBtn),
-    h('section.card', h('div.card-title', t('tense.what')), h('p', T.what)),
+    h('section.card', h('div.card-title', t('tense.what')), h('p', X.what)),
     h('section.card', h('div.card-title', t('tense.use')),
-      T.use.map((u) => h('div.example', h('div.small.muted', u.t), h('div.ex-es', u.es, ' ', audioBtn(u.es)), h('div.ex-ru', u.ru)))),
-    h('section.card', h('div.card-title', t('tense.form')), h('p', T.form), endTable,
+      X.use.map((u) => h('div.example', h('div.small.muted', u.t), h('div.ex-es', u.es, ' ', audioBtn(u.es)), h('div.ex-ru', u.tr)))),
+    h('section.card', h('div.card-title', t('tense.form')), h('p', X.form), endTable,
       h('p.muted.small', t('tense.tapToHear'))),
-    T.irr.length ? h('section.card', h('div.card-title', t('tense.irregular')), h('ul', T.irr.map((x) => h('li', x))), irrDetails) : h('section.card', irrDetails),
-    h('section.card', h('div.card-title', t('tense.markers')), h('div.chips', T.markers.map((x) => h('span.chip.small', x)))),
+    X.irr.length ? h('section.card', h('div.card-title', t('tense.irregular')), h('ul', X.irr.map((x) => h('li', x))), irrDetails) : h('section.card', irrDetails),
+    h('section.card', h('div.card-title', t('tense.markers')), h('div.chips', X.markers.map((x) => h('span.chip.small', x)))),
     examplesCard,
-    T.tips.length ? h('section.card', h('div.card-title', icon('bulb', 16), ' ' + t('tense.tips')), h('ul', T.tips.map((x) => h('li', x)))) : null,
+    X.tips.length ? h('section.card', h('div.card-title', icon('bulb', 16), ' ' + t('tense.tips')), h('ul', X.tips.map((x) => h('li', x)))) : null,
     h('section.card', h('div.card-title', t('tense.serTener')),
       h('div.two-col', conjTable('ser', id, { compact: true }), conjTable('tener', id, { compact: true }))),
     h('div.btn-row.nav-row',

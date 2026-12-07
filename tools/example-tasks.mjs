@@ -4,6 +4,9 @@
 //   node tools/example-tasks.mjs tener poner       — задание для конкретных глаголов
 import { conjugate, personsFor, irregularPersons, PERSONS_SHORT, getVerb, VERBS } from '../js/engine/conjugate.js';
 import { BATCH_RE, EXTRA_RE, TOP, listFiles, loadFiles, needs } from './examples-plan.mjs';
+import { setDataLang, meaning } from '../js/data/lang.js';
+
+await setDataLang('ru');
 
 const base = loadFiles(listFiles(BATCH_RE));
 const done = loadFiles(listFiles(EXTRA_RE));
@@ -32,7 +35,7 @@ function describe(inf) {
   const v = getVerb(inf);
   const c = conjugate(inf);
   const t = v.tags || {};
-  const lines = [`## ${inf} — ${v.ru} (${v.lvl}, частотность №${v.rank})`];
+  const lines = [`## ${inf} — ${meaning(inf)} (${v.lvl}, частотность №${v.rank})`];
   const notes = [];
   if (v.refl) notes.push('возвратный: местоимение входит в форму в скобках ([me levanto], [se ha levantado], [levántate])');
   if (t.p3) notes.push('только 3-е лицо (p2 и p5), как gustar: «A mí me [gusta]…»');

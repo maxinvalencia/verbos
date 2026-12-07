@@ -6,6 +6,7 @@ import {
 import { logRange } from '../log.js';
 import { VERBS, BY_INF, conjugate, verbGroups, GROUPS, hasTense, isIrregularIn } from '../engine/conjugate.js';
 import { TENSES, TENSE } from '../data/tenses.js';
+import { meaning, exampleTr, tenseText } from '../data/lang.js';
 import { state, save } from '../store.js';
 import {
   verbStatus, examplesOf, idM, idC, isIntroduced, learnVerbQueue, buildPractice, unlockedTenses, MASTERED_S,
@@ -68,7 +69,7 @@ export function renderVerbs(root) {
       if (filters.status !== 'all' && st !== filters.status) continue;
       if (q) {
         const inf = v.inf.normalize('NFD').replace(/[̀-ͯ]/g, '');
-        if (!inf.includes(qf) && !v.ru.toLowerCase().includes(q)) continue;
+        if (!inf.includes(qf) && !meaning(v.inf).toLowerCase().includes(q)) continue;
       }
       if (filters.group !== 'all' && !verbGroups(v.inf).includes(filters.group)) continue;
       n++;
@@ -77,7 +78,7 @@ export function renderVerbs(root) {
         rows.push(h('a.verb-row', { href: '#/verb/' + encodeURIComponent(v.inf) },
           h('span.dot.' + cls, { title: t(label) }),
           h('span.vr-inf', v.inf),
-          h('span.vr-ru', v.ru),
+          h('span.vr-ru', meaning(v.inf)),
           h('span.vr-lvl', v.lvl)));
       }
     }
@@ -102,7 +103,7 @@ export function renderVerb(root, { inf }) {
     h('a.icon-btn', { href: '#/verbs', 'aria-label': t('common.back') }, icon('back')),
     h('div',
       h('div.verb-title', h('span.verb-inf.xl', inf), audioBtn(inf), audioBtn(inf, { slow: true, label: t('common.slow') })),
-      h('div.verb-ru', v.ru)));
+      h('div.verb-ru', meaning(inf))));
 
   const chips = h('div.chips',
     h('span.chip.small', v.lvl),
@@ -149,7 +150,7 @@ export function renderVerb(root, { inf }) {
       h('div.ex-es', exampleNode(ex), ' ', audioBtn(() => plainExample(ex)), audioBtn(() => plainExample(ex), { slow: true, label: t('common.slow') }),
         canRecognize() ? h('button.icon-btn', { type: 'button', 'aria-label': t('verb.shadow.label'), title: t('verb.shadow.title'), onclick: (e) => shadow(ex, result, e.currentTarget) }, icon('mic', 20)) : null,
         recordIconBtn(() => plainExample(ex), rcSlot)),
-      h('div.ex-ru', ex.ru),
+      h('div.ex-ru', exampleTr(ex)),
       meta ? h('div.ex-meta', TENSE[ex.t].es) : null,
       result,
       rcSlot);
@@ -169,7 +170,7 @@ export function renderVerb(root, { inf }) {
     const irr = isIrregularIn(inf, tense.id);
     const tEx = allEx.filter((e) => e.t === tense.id);
     return h('details.tense-block', { open: unlocked.includes(tense.id) && unlocked.length <= 4 },
-      h('summary', h('span', tense.es), irr ? h('span.chip.small.warn', t('verb.irregular')) : null, h('small.muted', ' ' + tense.ru)),
+      h('summary', h('span', tense.es), irr ? h('span.chip.small.warn', t('verb.irregular')) : null, h('small.muted', ' ' + tenseText(tense.id).name)),
       conjTable(inf, tense.id),
       tEx.length ? h('div.tense-examples', tEx.map((ex) => exRow(ex, false))) : null);
   });

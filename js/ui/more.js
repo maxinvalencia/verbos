@@ -2,8 +2,8 @@
 import { h, icon, toast, dialog, confirmDialog } from './dom.js';
 import { bar, say, exName, syncErrorText } from './common.js';
 import { logRange, logInfo, logClear, summarize } from '../log.js';
-import { BY_INF } from '../engine/conjugate.js';
 import { TENSES } from '../data/tenses.js';
+import { meaning } from '../data/lang.js';
 import {
   state, save, streak, dayKey, exportFile, importLog, markExported, parseImport, importData, resetAll, DEFAULT_SETTINGS,
   snapshot, listSnapshots, restoreSnapshot,
@@ -17,7 +17,7 @@ import {
   syncInfo, onSyncStatus, syncNow, connect, disconnect, markReplaced, overwriteRemote, syncToken, TOKEN_URL,
 } from '../sync.js';
 import {
-  t, tn, setLang, localeCodes, LOCALES, fmtDate, fmtDateTime,
+  t, tn, setLang, getLang, localeCodes, LOCALES, fmtDate, fmtDateTime,
 } from '../i18n.js';
 
 // Дни недели в прогнозе, по Date.getDay() (0 — воскресенье)
@@ -125,7 +125,7 @@ function statsSection() {
     tm.length ? h('section.card', h('div.card-title', t('more.stats.mastery')), tm) : null,
     logStatsSection(),
     hard.length ? h('section.card', h('div.card-title', t('more.stats.hardest')),
-      h('div.chips', hard.map((inf) => h('a.chip', { href: '#/verb/' + encodeURIComponent(inf) }, h('b', inf), h('small', ' ' + BY_INF[inf].ru.split(/[;,]/)[0]))))) : null);
+      h('div.chips', hard.map((inf) => h('a.chip', { href: '#/verb/' + encodeURIComponent(inf) }, h('b', inf), h('small', ' ' + meaning(inf).split(/[;,]/)[0]))))) : null);
 }
 
 // Точность по журналу ответов: загружается отдельно, журнал лежит в IndexedDB
@@ -488,9 +488,10 @@ function settingsSection() {
   const select = (k, label, opts, onchange, hint) => h('div.set-row', h('div', label, hint ? h('small.muted', hint) : null),
     h('select.select.sm', {
       onchange: (e) => {
+        const prev = s[k];
         const v = typeof s[k] === 'number' ? Number(e.target.value) : e.target.value;
         set(k, v);
-        if (onchange) onchange(v);
+        if (onchange) onchange(v, prev, e.target);
       },
     }, opts.map(([v, l]) => h('option', { value: v, selected: String(s[k]) === String(v) }, l))));
 
@@ -538,7 +539,12 @@ function settingsSection() {
         : h('p.small.muted', t('more.settings.noRecog'))),
     h('section.card',
       h('div.card-title', t('more.settings.look')),
-      select('lang', t('more.settings.language'), localeCodes().map((c) => [c, LOCALES[c].name]), (v) => setLang(v)),
+      select('lang', t('more.settings.language'), localeCodes().map((c) => [c, LOCALES[c].name]), (v, prev, el) => setLang(v).catch(() => {
+        // Без сети файлов нового языка может не быть: остаётся прежний
+        set('lang', prev);
+        el.value = getLang();
+        toast(t('more.settings.language.error'));
+      })),
       select('theme', t('more.settings.theme'), [['auto', t('more.settings.theme.auto')], ['light', t('more.settings.theme.light')], ['dark', t('more.settings.theme.dark')]], applyTheme)),
     h('section.card',
       h('div.card-title', t('more.settings.reset')),

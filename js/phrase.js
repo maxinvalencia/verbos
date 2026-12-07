@@ -8,8 +8,8 @@ import { conjugate, conjugateRegular, conjugateNaive } from './engine/conjugate.
 import { EXAMPLES } from './data/examples.js';
 import { IMPERATIVE } from './data/tenses.js';
 import { normalize, checkForm, compareSpeech, levenshtein, fold, formIndex } from './check.js';
-// Правило про «вы» зависит от языка перевода примеров (пока он один — русский), а не от языка интерфейса
-import { phrase as TRANSLATION } from './locales/ru.js';
+// Перевод примера и правило про «вы» — из данных языка ученика (js/data/lang.js)
+import { exampleTr, phraseRule } from './data/lang.js';
 
 const PUNCT = /[¡!¿?.,;:"«»()…—–]/g;
 export const phraseText = (ex) => ex.es.replace(/[[\]]/g, '');
@@ -21,12 +21,12 @@ const lc = (w) => w.toLowerCase();
 export const BUILD_MAX_WORDS = 12;
 export const canBuild = (ex) => phraseWords(phraseText(ex)).length <= BUILD_MAX_WORDS;
 
-// По-русски «вы» — это и usted, и vosotros, и ustedes: по переводу их не различить.
+// По переводу не всегда видно, какое обращение в оригинале: по-русски «вы» — это и usted, и vosotros, и ustedes.
 // Касается только фраз-обращений («вы», «ваш», повелительное наклонение): «она» и «они» различаются и так.
-// Лица и признак обращения в переводе — данные языка перевода (js/locales/ru.js).
-const YOU = new Set(TRANSLATION.youPersons);
-const YOU_RE = TRANSLATION.youRe;
-const confusable = (ex, q) => q !== ex.p && YOU.has(ex.p) && YOU.has(q) && (IMPERATIVE.has(ex.t) || YOU_RE.test(ex.ru));
+// Лица и признак обращения в переводе — данные языка перевода (js/data/i18n/phrase.<язык>.js).
+const youPersons = () => phraseRule().youPersons;
+const isYou = (p) => youPersons().includes(p);
+const confusable = (ex, q) => q !== ex.p && isYou(ex.p) && isYou(q) && (IMPERATIVE.has(ex.t) || phraseRule().youRe.test(exampleTr(ex)));
 const msg = (key, params) => (params ? { key, params } : { key });
 // В отрицательном императиве «no» — часть формы в таблице, а в примере стоит перед скобками
 const core = (f) => f.replace(/^no /, '');
@@ -198,7 +198,7 @@ export function checkPhrase(input, ex, inf, { accentMode = 'lenient' } = {}) {
     note: fr.note || null,
   };
   if (!okForm) {
-    const q = [...YOU].find((x) => confusable(ex, x) && T[tense][x]?.some((f) => core(f) === att));
+    const q = youPersons().find((x) => confusable(ex, x) && T[tense][x]?.some((f) => core(f) === att));
     return { ...out, status: q != null ? 'person' : 'wrong', person: q };
   }
   if (fr.status === 'correct' && a.split(' ').length < PHRASE_MIN_LENGTH * target.split(' ').length) {

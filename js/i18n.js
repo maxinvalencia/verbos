@@ -15,6 +15,7 @@
 // они возвращают ключи словаря ({ key, params }), а текст получает интерфейс через tr().
 import { LOCALES } from './locales/index.js';
 import ru from './locales/ru.js';
+import { loadDataLang, setDataLang } from './data/lang.js';
 
 export { LOCALES };
 /** Эталонный язык: его словарь полный, недостающие в других словарях строки берутся из него. */
@@ -55,9 +56,14 @@ export async function loadLocale(code) {
   return dicts[code];
 }
 
-/** Сменить язык интерфейса. Подписчики onLangChange перерисовывают экран. */
+/**
+ * Сменить язык интерфейса. Данные на языке ученика (значения глаголов, переводы примеров, теория —
+ * js/data/lang.js) — на том же языке: они загружаются вместе со словарём, и язык меняется, только когда готово всё.
+ * Подписчики onLangChange перерисовывают экран.
+ */
 export async function setLang(code) {
-  const d = await loadLocale(code);
+  const [d] = await Promise.all([loadLocale(code), loadDataLang(code)]);
+  await setDataLang(code);
   const changed = code !== lang;
   lang = code;
   dict = d;

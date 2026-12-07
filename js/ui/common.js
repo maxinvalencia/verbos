@@ -1,7 +1,8 @@
 // Общие элементы интерфейса: озвучка форм, таблицы спряжения, примеры.
 import { h, icon, segs } from './dom.js';
-import { conjugate, highlight, PERSONS, PERSONS_SHORT, BY_INF, GROUPS } from '../engine/conjugate.js';
+import { conjugate, highlight, PERSONS, PERSONS_SHORT, GROUPS } from '../engine/conjugate.js';
 import { TENSE, IMPERATIVE } from '../data/tenses.js';
+import { meaning, exampleTr, tenseText } from '../data/lang.js';
 import { state } from '../store.js';
 import { speak, canSpeak } from '../speech.js';
 import { t } from '../i18n.js';
@@ -68,9 +69,10 @@ export const speechErrorText = (err) => t(SPEECH_ERRORS[err && err.message] || '
 export const personLabel = (tense, p) => (IMPERATIVE.has(tense) ? ['—', 'tú', 'usted', 'nosotros', 'vosotros', 'ustedes'][p] : PERSONS[p]);
 export const personShort = (tense, p) => (IMPERATIVE.has(tense) ? ['—', 'tú', 'usted', 'nosotros', 'vosotros', 'ustedes'][p] : PERSONS_SHORT[p]);
 
-export function tenseChip(t, { ru = true } = {}) {
+export function tenseChip(t, { name = true } = {}) {
   const T = TENSE[t];
-  return h('span.chip.tense-chip', { title: T.ru }, T.es, ru ? h('small', ' · ' + T.ru) : null);
+  const tr = tenseText(t).name;
+  return h('span.chip.tense-chip', { title: tr }, T.es, name ? h('small', ' · ' + tr) : null);
 }
 
 // Таблица одного времени: подсветка неправильных мест, тап — озвучка
@@ -109,16 +111,15 @@ export const exampleForm = (ex) => (ex.es.match(/\[(.+?)\]/) || [])[1] || '';
 export function exampleCard(ex, { shadow } = {}) {
   return h('div.example',
     h('div.ex-es', exampleNode(ex), ' ', audioBtn(() => plainExample(ex), { label: t('common.listen.example') }), shadow ? shadow(ex) : null),
-    h('div.ex-ru', ex.ru),
+    h('div.ex-ru', exampleTr(ex)),
     h('div.ex-meta', TENSE[ex.t]?.es || ''));
 }
 
 export function verbTitle(inf) {
-  const v = BY_INF[inf];
   return h('div.verb-title',
     h('span.verb-inf', inf),
     audioBtn(inf, { label: t('common.listen.infinitive') }),
-    h('div.verb-ru', v.ru));
+    h('div.verb-ru', meaning(inf)));
 }
 
 export function progressRing(value, max, size = 120, label) {

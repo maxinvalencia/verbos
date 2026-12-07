@@ -8,6 +8,7 @@ import {
   conjugate, conjugateRegular, conjugateNaive, highlight, BY_INF, VERBS, TENSE_IDS, personsFor, verbGroups,
 } from '../engine/conjugate.js';
 import { TENSE, TENSES, SUBJECTS, ADDRESSEE, IMPERATIVE } from '../data/tenses.js';
+import { meaning, exampleTr, tenseText } from '../data/lang.js';
 import { state, save } from '../store.js';
 import {
   chooseExercise, choosePracticeExercise, record, requeue, gradeFor, introduceVerb, markTenseSeen, pick, shuffle,
@@ -195,7 +196,7 @@ function conjPrompt(ctx, { showTense = true, showPerson = true } = {}) {
   const { inf, tense } = ctx.it;
   return h('div.prompt',
     h('div.prompt-verb', h('span.verb-inf', inf), audioBtn(inf)),
-    h('div.prompt-ru', BY_INF[inf].ru),
+    h('div.prompt-ru', meaning(inf)),
     h('div.prompt-chips',
       showTense ? tenseChip(tense) : null,
       showPerson ? h('span.chip.person', personText(inf, tense, ctx.p)) : null));
@@ -272,7 +273,7 @@ function showFeedback(ctx, ui, result) {
     if (!['choice', 'type', 'speak', 'translate'].includes(ctx.ex)) lines.push(h('div.fb-meta', tenseChip(tense), h('span.chip.person', personText(it.inf, tense, p))));
   } else if (result.expected && result.showAnswer !== false) {
     lines.push(h('div.fb-answer', h('b', result.expected), audioBtn(result.expected), recBtn));
-    if (it.kind === 'm') lines.push(h('div.muted', BY_INF[it.inf].ru));
+    if (it.kind === 'm') lines.push(h('div.muted', meaning(it.inf)));
   }
   lines.push(rcSlot);
   if (result.note) lines.push(h('div.fb-note', tr(result.note)));
@@ -343,7 +344,7 @@ function phraseExtra(ex, { words = null, yours = '', partial = false } = {}) {
   }
   return h('div.fb-phrase',
     h('div.ex-es', body, ' ', audioBtn(() => plainExample(ex), { label: t('session.phrase.listen') })),
-    h('div.ex-ru', ex.ru),
+    h('div.ex-ru', exampleTr(ex)),
     yours ? h('div.fb-mine', tn('session.phrase.yours', { muted: (c) => h('span.muted', c), text: yours })) : null,
     yours && missed ? h('div.small.muted', tn(partial ? 'session.phrase.missed.partial' : 'session.phrase.missed', { miss: (c) => h('span.miss', c) })) : null);
 }
@@ -394,7 +395,7 @@ function formDistractors(inf, tense, p) {
 
 function meaningDistractors(inf, n = 3) {
   const v = BY_INF[inf];
-  const pool = VERBS.filter((x) => x.inf !== inf && x.ru !== v.ru && Math.abs(x.rank - v.rank) < 120);
+  const pool = VERBS.filter((x) => x.inf !== inf && meaning(x.inf) !== meaning(inf) && Math.abs(x.rank - v.rank) < 120);
   const intro = pool.filter((x) => state.verbs[x.inf]);
   const src = intro.length >= n + 2 ? intro : pool;
   return shuffle(src).slice(0, n);
@@ -447,7 +448,7 @@ const RENDER = {
     }, t('session.context.hint'));
     const ui = shell(ctx, h('div.prompt',
       sentence,
-      h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`), ' ', BY_INF[inf].ru),
+      h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`), ' ', meaning(inf)),
       tenseBox));
     const altNote = h('div.fb-note.alt-note', { hidden: true });
     const { node, input } = inputRow(ctx, (val, o = {}) => {
@@ -467,7 +468,7 @@ const RENDER = {
       submitForm(ctx, ui, val, {
         ...o,
         hinted,
-        extra: h('div.fb-why', icon('bulb', 16), ' ', fr.why),
+        extra: h('div.fb-why', icon('bulb', 16), ' ', tenseText(tense).why[TENSE[tense].frames.indexOf(fr)]),
         speakText: fr.es.replace('{S}', subj).replace('___', cellOf(inf, tense, ctx.p)[0]).replace(/\s*\([^)]*\)/, ''),
       });
     }, { hintBtn });
@@ -492,7 +493,7 @@ const RENDER = {
     const sentence = h('div.sentence', exampleNode(ex, { blank: true }));
     const ui = shell(ctx, h('div.prompt',
       sentence,
-      h('div.prompt-ru.ex-ru', ex.ru),
+      h('div.prompt-ru.ex-ru', exampleTr(ex)),
       h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`)),
       tenseBox));
     const { node } = inputRow(ctx, (val, o = {}) => {
@@ -541,8 +542,8 @@ const RENDER = {
     });
     pool.append(...tiles.map((t) => t.btn));
     const ui = shell(ctx, h('div.prompt',
-      h('div.sentence.ru', ex.ru),
-      h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`), ' ', BY_INF[inf].ru)));
+      h('div.sentence.ru', exampleTr(ex)),
+      h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`), ' ', meaning(inf))));
     const box = h('div.answer-box', line, pool, h('div.btn-row', giveUp, checkBtn));
     ui.add(box);
     refresh();
@@ -586,8 +587,8 @@ const RENDER = {
     // Диктовка: распознанная фраза попадает в поле, её можно поправить перед проверкой
     const mic = canRecognize() ? h('button.icon-btn', { type: 'button', 'aria-label': t('session.translate.dictate'), title: t('session.translate.dictate') }, icon('mic', 20)) : null;
     const ui = shell(ctx, h('div.prompt',
-      h('div.sentence.ru', ex.ru),
-      h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`), ' ', BY_INF[inf].ru),
+      h('div.sentence.ru', exampleTr(ex)),
+      h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`), ' ', meaning(inf)),
       chips));
     const altNote = h('div.fb-note.alt-note', { hidden: true });
     const { node, input, btns } = inputRow(ctx, (val, o = {}) => {
@@ -654,7 +655,7 @@ const RENDER = {
       h('div.listen-row',
         h('button.big-audio', { type: 'button', onclick: () => say(txt), 'aria-label': t('common.listen') }, icon('play', 34)),
         h('button.icon-btn', { type: 'button', onclick: () => say(txt, true), 'aria-label': t('common.slow') }, icon('turtle'))),
-      h('div.prompt-ru', tn('session.listen.verb', { inf, gloss: BY_INF[inf].ru })),
+      h('div.prompt-ru', tn('session.listen.verb', { inf, gloss: meaning(inf) })),
       h('div.muted.small', t('session.listen.hint'))));
     const { node } = inputRow(ctx, (val, o = {}) => submitForm(ctx, ui, val, { ...o, speak: false }));
     ui.add(node);
@@ -713,7 +714,7 @@ const RENDER = {
     const list = shuffle(opts).map((o) => ({ ...o, label: label(o.t, o.q) }));
     const ui = shell(ctx, h('div.prompt',
       h('div.prompt-verb', h('span.verb-inf', f), audioBtn(() => spokenForm(tense, ctx.p, f))),
-      h('div.prompt-ru', h('b', inf), ' — ', BY_INF[inf].ru)));
+      h('div.prompt-ru', h('b', inf), ' — ', meaning(inf))));
     const { node, btns } = choiceList(list, (o) => {
       const ok = fits(o.t, o.q);
       markOptions(btns, list, (x) => fits(x.t, x.q), o);
@@ -725,12 +726,12 @@ const RENDER = {
   // ---- значение глагола ----
   'm-choice-es'(ctx) {
     const v = BY_INF[ctx.it.inf];
-    const opts = shuffle([v, ...meaningDistractors(v.inf)]).map((x) => ({ label: x.ru, v: x }));
+    const opts = shuffle([v, ...meaningDistractors(v.inf)]).map((x) => ({ label: meaning(x.inf), v: x }));
     const ui = shell(ctx, h('div.prompt', h('div.prompt-verb', h('span.verb-inf', v.inf), audioBtn(v.inf))));
     const { node, btns } = choiceList(opts, (o) => {
       const ok = o.v === v;
       markOptions(btns, opts, (x) => x.v === v, o);
-      showFeedback(ctx, ui, { status: ok ? 'correct' : 'wrong', choice: true, expected: v.inf, showAnswer: false, note: ok ? '' : `${v.inf} — ${v.ru}` });
+      showFeedback(ctx, ui, { status: ok ? 'correct' : 'wrong', choice: true, expected: v.inf, showAnswer: false, note: ok ? '' : `${v.inf} — ${meaning(v.inf)}` });
     });
     ui.add(node);
     if (state.settings.autoplay) setTimeout(() => say(v.inf), 200);
@@ -739,18 +740,18 @@ const RENDER = {
   'm-choice-ru'(ctx) {
     const v = BY_INF[ctx.it.inf];
     const opts = shuffle([v, ...meaningDistractors(v.inf)]).map((x) => ({ label: x.inf, v: x }));
-    const ui = shell(ctx, h('div.prompt', h('div.prompt-big', v.ru)));
+    const ui = shell(ctx, h('div.prompt', h('div.prompt-big', meaning(v.inf))));
     const { node, btns } = choiceList(opts, (o) => {
       const ok = o.v === v;
       markOptions(btns, opts, (x) => x.v === v, o);
-      showFeedback(ctx, ui, { status: ok ? 'correct' : 'wrong', choice: true, expected: v.inf, showAnswer: !ok, note: ok ? '' : t('session.meaning.picked', { inf: o.v.inf, gloss: o.v.ru }) });
+      showFeedback(ctx, ui, { status: ok ? 'correct' : 'wrong', choice: true, expected: v.inf, showAnswer: !ok, note: ok ? '' : t('session.meaning.picked', { inf: o.v.inf, gloss: meaning(o.v.inf) }) });
     });
     ui.add(node);
   },
 
   'm-type'(ctx) {
     const v = BY_INF[ctx.it.inf];
-    const ui = shell(ctx, h('div.prompt', h('div.prompt-big', v.ru), h('div.muted.small', t('session.meaning.typeHint'))));
+    const ui = shell(ctx, h('div.prompt', h('div.prompt-big', meaning(v.inf)), h('div.muted.small', t('session.meaning.typeHint'))));
     const { node } = inputRow(ctx, (val, o = {}) => {
       const r = o.gaveUp ? { status: 'wrong', expected: v.inf } : checkInfinitive(val, v.inf);
       showFeedback(ctx, ui, { ...r, input: val, gaveUp: o.gaveUp });
@@ -760,7 +761,7 @@ const RENDER = {
 
   'm-listen'(ctx) {
     const v = BY_INF[ctx.it.inf];
-    const opts = shuffle([v, ...meaningDistractors(v.inf)]).map((x) => ({ label: x.ru, v: x }));
+    const opts = shuffle([v, ...meaningDistractors(v.inf)]).map((x) => ({ label: meaning(x.inf), v: x }));
     const ui = shell(ctx, h('div.prompt', h('div.listen-row',
       h('button.big-audio', { type: 'button', onclick: () => say(v.inf), 'aria-label': t('common.listen') }, icon('play', 34)),
       h('button.icon-btn', { type: 'button', onclick: () => say(v.inf, true), 'aria-label': t('common.slow') }, icon('turtle')))));
@@ -776,7 +777,7 @@ const RENDER = {
   'm-speak'(ctx) {
     const v = BY_INF[ctx.it.inf];
     const heard = h('div.heard');
-    const ui = shell(ctx, h('div.prompt', h('div.prompt-big', v.ru)), heard);
+    const ui = shell(ctx, h('div.prompt', h('div.prompt-big', meaning(v.inf))), heard);
     let tries = 0;
     const accept = v.refl ? [v.inf, v.inf.slice(0, -2)] : [v.inf];
     const mic = micButton((alts) => {
@@ -820,7 +821,7 @@ const RENDER = {
     const rows = h('div.table-inputs', inputs.map(({ p, inp }) => h('label.ti-row', h('span.conj-p', personText(inf, tense, p, { short: true })), inp)));
     const ui = shell(ctx, h('div.prompt',
       h('div.prompt-verb', h('span.verb-inf', inf), audioBtn(inf)),
-      h('div.prompt-ru', BY_INF[inf].ru),
+      h('div.prompt-ru', meaning(inf)),
       h('div.prompt-chips', tenseChip(tense))), rows);
     const submit = () => {
       let good = 0;
@@ -953,7 +954,7 @@ function showIntro(it) {
     conjTable(inf, tense, { compact: true }),
     ex ? h('div.example',
       h('div.ex-es', exampleNode(ex), ' ', audioBtn(() => plainExample(ex))),
-      h('div.ex-ru', ex.ru)) : null,
+      h('div.ex-ru', exampleTr(ex))) : null,
     h('p.muted.small', t('session.intro.hint')));
   const actions = h('div.btn-row',
     h('button.btn.ghost', {
@@ -996,16 +997,17 @@ function showLearn(it, done) {
 
 function showTenseIntro(id, done) {
   const T = TENSE[id];
+  const X = tenseText(id);
   const card = h('div.ex-card.intro',
     h('div.ex-tag', t('session.tenseIntro.title'), h('span.chip.small', T.lvl)),
     h('h2.tense-name', T.es),
-    h('div.muted', T.ru),
-    h('p', T.what),
-    h('div.box', tn('session.tenseIntro.form', { form: T.form })),
+    h('div.muted', X.name),
+    h('p', X.what),
+    h('div.box', tn('session.tenseIntro.form', { form: X.form })),
     h('div.learn-sub', t('session.tenseIntro.examples')),
-    T.use.slice(0, 3).map((u) => h('div.example', h('div.small.muted', u.t), h('div.ex-es', u.es, ' ', audioBtn(u.es)), h('div.ex-ru', u.ru))),
+    X.use.slice(0, 3).map((u) => h('div.example', h('div.small.muted', u.t), h('div.ex-es', u.es, ' ', audioBtn(u.es)), h('div.ex-ru', u.tr))),
     h('div.learn-sub', t('session.tenseIntro.markers')),
-    h('div.chips', T.markers.slice(0, 6).map((m) => h('span.chip.small', m))),
+    h('div.chips', X.markers.slice(0, 6).map((m) => h('span.chip.small', m))),
     h('p.muted.small', t('session.tenseIntro.more')));
   const btn = h('button.btn.primary.wide', { type: 'button', onclick: done }, t('session.tenseIntro.ok'));
   S.view.stage.replaceChildren(card, h('div.actions', btn));
@@ -1041,7 +1043,7 @@ function showSummary() {
       mistakes.length ? h('div', h('div.learn-sub', t('session.summary.mistakes')),
         h('div.mistakes', mistakes.slice(0, 12).map((m) => h('a.mistake', { href: '#/verb/' + encodeURIComponent(m.inf) },
           h('b', m.inf),
-          m.meaning ? h('span.muted', ' — ' + BY_INF[m.inf].ru) : h('span', ' · ', TENSE[m.tense].es, ' · ', personLabel(m.tense, m.p), ' → ', h('b.irr-soft', m.expected || '')))))) : null),
+          m.meaning ? h('span.muted', ' — ' + meaning(m.inf)) : h('span', ' · ', TENSE[m.tense].es, ' · ', personLabel(m.tense, m.p), ' → ', h('b.irr-soft', m.expected || '')))))) : null),
     h('div.actions', h('div.btn-row',
       h('button.btn.ghost', { type: 'button', onclick: () => { S = null; navigate('#/'); } }, t('common.done')),
       more ? h('button.btn.primary', { type: 'button', onclick: () => startSession(buildSession(), { mode }) }, t('session.summary.more')) : null)),

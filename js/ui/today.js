@@ -4,8 +4,8 @@ import { progressRing, syncErrorText } from './common.js';
 import { state, today, streak, save } from '../store.js';
 import { sessionStats, nextNewVerbs, unlockSuggestion, counts, unlockedTenses } from '../scheduler.js';
 import { startDaily } from './session.js';
-import { BY_INF } from '../engine/conjugate.js';
 import { TENSE } from '../data/tenses.js';
+import { meaning, tenseText } from '../data/lang.js';
 import { avatarImg } from './avatar.js';
 import { syncInfo, syncNeedsAttention } from '../sync.js';
 import { t, tn } from '../i18n.js';
@@ -46,14 +46,14 @@ export function renderToday(root) {
   if (next.length) {
     blocks.push(h('section.card',
       h('div.card-title', t('today.next')),
-      h('div.chips', next.map((inf) => h('a.chip', { href: '#/verb/' + encodeURIComponent(inf) }, h('b', inf), h('small', ' ' + shortRu(BY_INF[inf].ru)))))));
+      h('div.chips', next.map((inf) => h('a.chip', { href: '#/verb/' + encodeURIComponent(inf) }, h('b', inf), h('small', ' ' + shortMeaning(meaning(inf))))))));
   }
 
   const sug = unlockSuggestion();
   if (sug) {
     blocks.push(h('section.card.suggest',
       h('div.card-title', icon('star', 18), ' ' + t('today.suggest')),
-      h('p', tn('today.suggest.text', { name: sug.es, gloss: sug.ru, what: sug.what })),
+      h('p', tn('today.suggest.text', { name: sug.es, gloss: tenseText(sug.id).name, what: tenseText(sug.id).what })),
       h('a.btn.primary', { href: '#/tense/' + sug.id }, t('today.suggest.open'))));
   }
 
@@ -102,4 +102,4 @@ function greeting(name = '') {
   return name ? `¡${g}, ${name}!` : `¡${g}!`;
 }
 
-const shortRu = (s) => s.split(/[;,(]/)[0].trim();
+const shortMeaning = (s) => s.split(/[;,(]/)[0].trim();

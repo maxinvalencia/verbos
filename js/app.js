@@ -21,8 +21,20 @@ import {
 // Записывается вместе с прогрессом при ближайшем сохранении.
 const browserLangs = () => (navigator.languages?.length ? navigator.languages : [navigator.language]);
 if (!state.settings.lang) state.settings.lang = detectLang(browserLangs());
-// Языка нет в этой версии (выбран в более новой) — показываем по браузеру, настройку не трогаем
-await setLang(LOCALES[state.settings.lang] ? state.settings.lang : detectLang(browserLangs()));
+// Языка нет в этой версии (выбран в более новой) — показываем по браузеру, настройку не трогаем.
+// Файлы языка не загрузились (без сети, а в офлайн-кэше другой язык) — первый язык, который загрузится;
+// настройка остаётся, и при следующем запуске с сетью язык будет выбранный.
+async function startLang(code) {
+  for (const c of [code, ...localeCodes().filter((x) => x !== code)]) {
+    try {
+      return await setLang(c);
+    } catch (e) {
+      console.warn(`Language ${c} not loaded`, e);
+    }
+  }
+  throw new Error('No language loaded');
+}
+await startLang(LOCALES[state.settings.lang] ? state.settings.lang : detectLang(browserLangs()));
 
 applyTheme();
 
@@ -93,8 +105,14 @@ function langPicker() {
   return h('select.select', {
     'aria-label': t('more.settings.language'),
     onchange: (e) => {
+      const prev = state.settings.lang;
       state.settings.lang = e.target.value;
-      setLang(e.target.value);
+      // Без сети файлов нового языка может не быть: остаётся прежний
+      setLang(e.target.value).catch(() => {
+        state.settings.lang = prev;
+        e.target.value = getLang();
+        toast(t('more.settings.language.error'));
+      });
     },
   }, localeCodes().map((c) => h('option', { value: c, selected: c === getLang() }, LOCALES[c].name)));
 }
@@ -237,6 +255,10 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:' && !devHost) {
     });
     setInterval(() => reg.update().catch(() => {}), 3600 * 1000);
   }).catch((e) => console.warn('Service worker not registered', e));
+  // Данные языка кэшируются только для выбранного языка: сообщаем его при запуске и после смены
+  const cacheLang = () => navigator.serviceWorker.ready.then((reg) => reg.active?.postMessage({ lang: getLang() }));
+  cacheLang();
+  onLangChange(cacheLang);
   const hadController = !!navigator.serviceWorker.controller;
   let reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
