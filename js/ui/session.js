@@ -496,7 +496,8 @@ const RENDER = {
       h('div.prompt-ru.ex-ru', exampleTr(ex)),
       h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`)),
       tenseBox));
-    // Обращение, которое по переводу не различить («вы», «you»), а в испанской фразе оно не названо:
+    // Обращение, которое по переводу не различить (группа youGroups языка ученика: «вы», «you», «Sie»…),
+    // а в испанской фразе оно не названо:
     // форма другого такого лица — не ошибка, один раз просим нужное лицо (как в переводе фразы)
     const altNote = h('div.fb-note.alt-note', { hidden: true });
     let warned = false;
@@ -595,7 +596,7 @@ const RENDER = {
     const ex = ctx.example;
     const { inf } = ctx.it;
     let hinted = false;
-    let warned = false; // про «вы» уже напомнили
+    let warned = false; // про обращение уже напомнили
     const personChip = () => h('span.chip.person', personText(inf, ex.t, ex.p));
     const chips = h('div.prompt-chips', tenseChip(ex.t));
     const showPerson = () => {
@@ -614,7 +615,8 @@ const RENDER = {
       const r = o.gaveUp
         ? { status: 'wrong', expected: checkPhrase('', ex, inf).expected, note: null, attempted: '', words: null, exact: false }
         : checkPhrase(val, ex, inf, { accentMode: state.settings.accentMode });
-      // «Вы» по-русски — и usted, и vosotros, и ustedes, «you» по-английски — ещё и tú:
+      // Обращение, которое по переводу не различить (группа youGroups: по-русски «вы» — usted, vosotros, ustedes;
+      // по-бразильски «você» — tú и usted), — подсказка с лицом примера (need) и лицом ответа (person):
       // один раз просим нужное лицо, ошибкой не считаем
       if (r.status === 'person' && !warned) {
         warned = true;

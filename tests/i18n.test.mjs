@@ -88,19 +88,60 @@ test('Другие словари: только ключи русского и �
   assert.ok(i18n.localeCodes().includes(i18n.REFERENCE));
 });
 
-test('Английский словарь: все ключи, формы one/other, без кириллицы и «ёлочек»', async () => {
+const { pluralCategories, scriptProblem } = await import('../tools/validate-i18n.mjs');
+// Языки интерфейса, кроме эталонного: у каждого — полный словарь
+const OTHERS = i18n.localeCodes().filter((c) => c !== i18n.REFERENCE);
+
+test('Словари всех языков: все ключи, формы множественного числа языка, свой алфавит', async () => {
+  assert.ok(OTHERS.length > 0);
+  for (const code of OTHERS) {
+    const d = await i18n.loadLocale(code);
+    assert.deepEqual(Object.keys(ru).filter((k) => !(k in d)), [], `${code}: переведены все строки`);
+    // Категории — те, что Intl.PluralRules сообщает для локали языка: en — one/other, fr/it/pt — one/many/other,
+    // uk/pl — one/few/many/other
+    const cats = [...new Intl.PluralRules(i18n.LOCALES[code].intl).resolvedOptions().pluralCategories].sort();
+    assert.deepEqual(pluralCategories(code), cats);
+    for (const [k, v] of Object.entries(d)) {
+      if (typeof v === 'object') assert.deepEqual(Object.keys(v).sort(), cats, `${code}: ${k} — формы языка`);
+      for (const s of typeof v === 'object' ? Object.values(v) : [v]) assert.equal(scriptProblem(code, s), null, `${code}: ${k}: ${s}`);
+    }
+  }
+});
+
+test('Множественное число: t() берёт форму категории языка, без неё — other', async () => {
+  try {
+    for (const code of OTHERS) {
+      await i18n.setLang(code);
+      const rules = new Intl.PluralRules(i18n.LOCALES[code].intl);
+      const d = await i18n.loadLocale(code);
+      for (const [k, v] of Object.entries(d)) {
+        if (typeof v !== 'object') continue;
+        for (const n of [0, 1, 2, 3, 5, 11, 21, 22, 25, 101, 1.5, 1000000]) {
+          assert.equal(i18n.pluralCategory(n), rules.select(n), `${code}, n = ${n}`);
+          const form = v[rules.select(n)] ?? v.other;
+          assert.equal(t(k, { n }), form.replace('{n}', String(n)), `${code}: ${k}, n = ${n}`);
+        }
+      }
+    }
+  } finally {
+    await i18n.setLang('ru');
+  }
+});
+
+test('Алфавит: в латинице нет кириллицы, в украинском — русских букв ы, э, ъ, ё', () => {
+  assert.equal(scriptProblem('de', 'Sprechen Sie Englisch?'), null);
+  assert.match(scriptProblem('fr', 'Bonjour, мир'), /кириллица/);
+  assert.equal(scriptProblem('ru', 'Съешь ещё этих мягких булок'), null);
+  assert.equal(scriptProblem('uk', 'Ви говорите англійською? Пʼять, з’їсти, ґанок'), null);
+  for (const s of ['Вы говорите', 'это', 'объём', 'ещё']) assert.match(scriptProblem('uk', s), /не из алфавита/, s);
+});
+
+test('Английский словарь: кавычки “” и апостроф ’, 0 и 1 по-английски', async () => {
   assert.deepEqual(i18n.LOCALES.en, { name: 'English', intl: 'en-US' });
   const en = await i18n.loadLocale('en');
-  assert.deepEqual(Object.keys(ru).filter((k) => !(k in en)), [], 'переведены все строки');
   const rules = new Intl.PluralRules('en-US');
   for (const [k, v] of Object.entries(en)) {
-    const forms = typeof v === 'object' ? Object.values(v) : [v];
-    if (typeof v === 'object') {
-      assert.deepEqual(Object.keys(v).sort(), ['one', 'other'], `${k}: формы для en`);
-      for (const n of [0, 1, 2, 21, 1.5]) assert.ok(v[rules.select(n)], `${k}, n = ${n}`);
-    }
-    for (const s of forms) {
-      assert.ok(!/[Ѐ-ӿ]/.test(s), `${k}: кириллица`);
+    for (const s of typeof v === 'object' ? Object.values(v) : [v]) {
       // Кавычки по-английски: “…”, апостроф ’
       assert.ok(!/[«»"]/.test(s) && !/\w'\w/.test(s), `${k}: кавычки и апостроф — “” и ’: ${s}`);
       const open = [...s.matchAll(/“/g)].length;
@@ -111,6 +152,21 @@ test('Английский словарь: все ключи, формы one/oth
   assert.equal(en['count.verbs'][rules.select(0)].replace('{n}', 0), '0 verbs');
   assert.equal(en['count.verbs'][rules.select(1)].replace('{n}', 1), '1 verb');
   assert.equal(en['practice.combos'][rules.select(1)], '{verbs} × {tenses} = {n} combination');
+});
+
+test('Французская типографика: неразрывные пробелы перед ? ! ; : и внутри « »', async () => {
+  const { typeset, typesetDeep, NNBSP, NBSP } = await import('../js/typography.js');
+  assert.equal(typeset('fr', 'Vous parlez anglais ?'), `Vous parlez anglais${NNBSP}?`);
+  assert.equal(typeset('fr', 'Quoi ?! Non !'), `Quoi${NNBSP}?! Non${NNBSP}!`);
+  assert.equal(typeset('fr', 'Il dit : « Bonjour ; ça va ? »'), `Il dit${NBSP}: «${NNBSP}Bonjour${NNBSP}; ça va${NNBSP}?${NNBSP}»`);
+  assert.equal(typeset('fr', `déjà${NBSP}?`), `déjà${NNBSP}?`, 'не тот неразрывный — исправляется');
+  assert.equal(typeset('fr', 'À 10:30, voir https://x.test?a=1'), 'À 10:30, voir https://x.test?a=1', 'без пробела — как есть');
+  assert.equal(typeset('fr', 'Votre réponse : <b>{answer}</b>'), `Votre réponse${NBSP}: <b>{answer}</b>`);
+  assert.equal(typeset('fr', typeset('fr', 'Oui ? « a »')), typeset('fr', 'Oui ? « a »'), 'повторно — без изменений');
+  for (const code of ['ru', 'en', 'de', 'it', 'pt-BR']) assert.equal(typeset(code, 'Hola ? « a » : b'), 'Hola ? « a » : b', code);
+  assert.deepEqual(typesetDeep('fr', { a: 'x ?', b: ['y !', { one: 'z :' }], n: 1 }), { a: `x${NNBSP}?`, b: [`y${NNBSP}!`, { one: `z${NBSP}:` }], n: 1 });
+  // Валидатор такие пробелы принимает: это не «лишние пробелы» (два пробельных символа подряд)
+  assert.ok(!/\s{2}/.test(typeset('fr', 'Il dit : « Bonjour ; ça va ? »')));
 });
 
 test('Число комбинаций по-русски склоняется', () => {
@@ -200,6 +256,37 @@ test('Выбор языка по navigator.languages', () => {
   assert.equal(detectLang(['pt-PT', 'en'], ['ru', 'en', 'pt-BR']), 'pt-BR', 'тот же язык без региона');
   assert.equal(detectLang(['en-GB', 'ru'], ['ru', 'en']), 'en', 'порядок предпочтений');
   assert.equal(detectLang(['zh_TW'], ['ru', 'zh-TW']), 'zh-TW');
+  // Восемь языков: код с регионом, тот же язык без региона, ua — код страны, а не языка
+  const all = ['ru', 'en', 'uk', 'de', 'fr', 'it', 'pl', 'pt-BR'];
+  for (const p of ['pt', 'pt-PT', 'pt-BR', 'pt_br', 'PT-br']) assert.equal(detectLang([p], all), 'pt-BR', p);
+  assert.equal(detectLang(['uk'], all), 'uk');
+  assert.equal(detectLang(['uk-UA', 'ru'], all), 'uk');
+  assert.equal(detectLang(['ua', 'de-AT'], all), 'de', 'ua пропускается');
+  assert.equal(detectLang(['ua'], all), 'en');
+  assert.equal(detectLang(['fr-CA'], all), 'fr');
+  assert.equal(detectLang(['it-CH'], all), 'it');
+  assert.equal(detectLang(['pl-PL'], all), 'pl');
+});
+
+test('Список языков: по самоназванию, кириллица после латиницы', () => {
+  const planned = {
+    ru: { name: 'Русский', intl: 'ru-RU' },
+    en: { name: 'English', intl: 'en-US' },
+    uk: { name: 'Українська', intl: 'uk-UA' },
+    de: { name: 'Deutsch', intl: 'de-DE' },
+    fr: { name: 'Français', intl: 'fr-FR' },
+    it: { name: 'Italiano', intl: 'it-IT' },
+    pl: { name: 'Polski', intl: 'pl-PL' },
+    'pt-BR': { name: 'Português (Brasil)', intl: 'pt-BR' },
+  };
+  assert.deepEqual(i18n.sortLocales(planned), ['de', 'en', 'fr', 'it', 'pl', 'pt-BR', 'ru', 'uk']);
+  assert.deepEqual(i18n.localeCodes(), i18n.sortLocales(i18n.LOCALES), 'в списке выбора — тот же порядок');
+  for (const [code, x] of Object.entries(i18n.LOCALES)) assert.deepEqual(x, planned[code], code);
+  // Коды и локали Intl — правильные теги BCP 47
+  for (const [code, x] of Object.entries(planned)) {
+    assert.equal(Intl.getCanonicalLocales(code)[0], code);
+    assert.equal(new Intl.PluralRules(x.intl).resolvedOptions().locale.split('-')[0], code.split('-')[0]);
+  }
 });
 
 test('Смена языка: подписчики узнают о ней один раз', async () => {
@@ -215,7 +302,7 @@ test('Смена языка: подписчики узнают о ней оди�
 });
 
 test('Правило перевода фраз: «вы» и лица — в данных русского языка, как было в phrase.js', () => {
-  assert.deepEqual(ruPhrase.youPersons, [2, 4, 5]);
+  assert.deepEqual(ruPhrase.youGroups, [[2, 4, 5]]);
   assert.equal(String(ruPhrase.youRe), String(/(^|[^а-яё])(вы|вас|вам|вами|ваш[а-яё]*)(?![а-яё])/i));
 });
 

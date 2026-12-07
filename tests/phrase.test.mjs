@@ -168,7 +168,7 @@ const { default: enRule } = await import('../js/data/i18n/phrase.en.js');
 const { default: ruRule } = await import('../js/data/i18n/phrase.ru.js');
 
 test('Правило для английского: you, your, yourself — обращение; young, youth и he, they — нет', () => {
-  assert.deepEqual(enRule.youPersons, [1, 2, 4, 5]);
+  assert.deepEqual(enRule.youGroups, [[1, 2, 4, 5]]);
   for (const s of ['Can you repeat the question, please?', 'You’re late again.', 'Is this your book?', 'Do it yourselves.',
     'That one is yours.', 'See y’all tomorrow!', 'I hope you slept well.', 'YOU did it.']) {
     assert.ok(enRule.youRe.test(s), s);
@@ -226,14 +226,14 @@ test('Русский: «вы» при глаголе третьего лица �
   assert.deepEqual([wrongP.status, wrongP.person], ['person', 5], 'настоящее обращение — как раньше');
 });
 
-// Все примеры: сколько фраз лица 2 и 5 (не повелительное наклонение) считаются обращением на каждом языке
+// Все примеры: сколько фраз лица 2 и 5 (не повелительное наклонение) считаются обращением на каждом языке интерфейса
 const { IMPERATIVE } = await import('../js/data/tenses.js');
 const { exampleIndex } = await import('../js/data/examples.js');
+const { LOCALES } = await import('../js/locales/index.js');
 const FORMAL = /(^|[^\p{L}])(usted|ustedes|uds?)(?![\p{L}])/iu;
-for (const [code, max] of [['ru', 25], ['en', 25]]) {
-  const file = new URL(`../js/data/i18n/examples.${code}.js`, import.meta.url);
-  test(`Все примеры (${code}): обращение в лицах 2 и 5 — только с usted / ustedes в испанской фразе`, { skip: !existsSync(file) && `examples.${code}.js ещё не собран` }, async () => {
-    const tr = (await import(file)).default.split('\n');
+for (const code of Object.keys(LOCALES)) {
+  test(`Все примеры (${code}): обращение в лицах 2 и 5 — только с usted / ustedes в испанской фразе`, async () => {
+    const tr = (await import(`../js/data/i18n/examples.${code}.js`)).default.split('\n');
     const { default: rule } = await import(`../js/data/i18n/phrase.${code}.js`);
     const found = [];
     for (const list of Object.values(EXAMPLES)) {
@@ -244,8 +244,74 @@ for (const [code, max] of [['ru', 25], ['en', 25]]) {
         assert.match(ex.es.replace(/\[.*?\]/g, ' '), FORMAL, `${ex.es} — ${tr[exampleIndex(ex)]}`);
       }
     }
-    assert.ok(found.length > 0 && found.length <= max, `${found.length} обращений`);
+    // Без youRe обращением считаются все такие фразы группы (их 21); с youRe — те, где обращение видно в переводе
+    assert.ok(found.length <= 25, `${found.length} обращений`);
+    if (rule.youGroups.flat().some((p) => [2, 5].includes(p))) assert.ok(found.length > 0, 'обращения есть');
   });
+}
+
+// Правило каждого языка (js/data/i18n/phrase.<язык>.js): какие «вы» перевод не различает.
+// Ожидания — таблица групп, а не переводы примеров: правило проверяется до того, как переведены примеры.
+// Без youRe перевод не читается, поэтому text здесь — нарочно пустой.
+const GROUPS = {
+  ru: [[2, 4, 5]],
+  en: [[1, 2, 4, 5]],
+  uk: [[2, 4, 5]],
+  de: [[2, 5]],
+  fr: [[2, 4, 5]],
+  it: [[4, 5]],
+  pl: [[2, 5]],
+  'pt-BR': [[1, 2], [4, 5]],
+};
+// Альтернативы лица p — остальные лица его группы
+const expectAlt = (groups, p) => (groups.find((g) => g.includes(p)) || []).filter((q) => q !== p);
+const sample = {
+  imp: [1, 2, 4, 5].map((p) => Object.values(EXAMPLES).flat().find((e) => e.t === 'imp' && e.p === p)),
+  impneg: [1, 2, 4, 5].map((p) => Object.values(EXAMPLES).flat().find((e) => e.t === 'impneg' && e.p === p)),
+  // Не повелительное: tú и vosotros — всегда обращение
+  tu: find('tener', (e) => e.t === 'subj' && e.p === 1),
+  vos: byEs('gastar', /^¿Cuánto \[gastáis\]/),
+  // usted / ustedes названы в испанской фразе
+  usted: coger,
+  ustedes: byEs('cantar', /^¿\[Cantarían\] ustedes/),
+};
+// Третье лицо: «Mis padres [tienen]…», «…tu hermana [está estudiando]», «Señor, su perro [está molestando]…»
+const third = () => [tienen, hermana, perro, find('hablar', (e) => e.t === 'pres' && e.p === 2 && !FORMAL.test(e.es))];
+
+for (const [code, groups] of Object.entries(GROUPS)) {
+  test(`Правило перевода фраз (${code}): группы обращений ${JSON.stringify(groups)}`, async () => {
+    const { default: rule } = await import(`../js/data/i18n/phrase.${code}.js`);
+    assert.deepEqual(rule.youGroups, groups);
+    if (!['ru', 'en'].includes(code)) assert.ok(!('youRe' in rule), 'перевод не читается: подлежащее часто опущено');
+    // Для ru и en перевод читается: подставляем текст с обращением, чтобы проверялась сама таблица
+    const text = { ru: 'Вы …', en: 'You …' }[code] ?? '';
+    const alt = (ex) => ph.youAlternatives(ex, { rule, text });
+    for (const ex of [...sample.imp, ...sample.impneg]) {
+      assert.ok(ex, 'пример повелительного наклонения есть');
+      assert.deepEqual(alt(ex), expectAlt(groups, ex.p), `повелительное, лицо ${ex.p}: ${ex.es}`);
+    }
+    for (const ex of [sample.tu, sample.vos, sample.usted, sample.ustedes]) {
+      assert.deepEqual(alt(ex), expectAlt(groups, ex.p), `лицо ${ex.p}: ${ex.es}`);
+    }
+    for (const ex of third()) assert.deepEqual(alt(ex), [], `третье лицо: ${ex.es}`);
+    // Лицо примера и альтернативы — одна группа: из каждой альтернативы видна та же группа
+    for (const g of groups) for (const p of g) for (const q of expectAlt(groups, p)) assert.ok(expectAlt(groups, q).includes(p));
+  });
+}
+
+test('Правило без youRe: перевод примера не читается, третье лицо без usted — не обращение', () => {
+  const rule = { youGroups: [[2, 5]] };
+  const text = { get length() { throw new Error('перевод прочитан'); } };
+  // text, который нельзя прочитать: правило не должно к нему обращаться
+  assert.deepEqual(ph.youAlternatives(sample.usted, { rule, text }), [5]);
+  assert.deepEqual(ph.youAlternatives(he(), { rule, text }), []);
+  // Перевод ученика не загружен как нужный язык — правило без youRe его и не спрашивает
+  assert.deepEqual(ph.youAlternatives(sample.ustedes, { rule }), [2]);
+  assert.deepEqual(ph.youGroup({ youGroups: [[1, 2], [4, 5]] }, 4), [4, 5]);
+  assert.deepEqual(ph.youGroup({ youGroups: [[1, 2], [4, 5]] }, 0), []);
+});
+function he() {
+  return find('hablar', (e) => e.t === 'pres' && e.p === 2 && !FORMAL.test(e.es));
 }
 
 // Полная проверка на английских переводах примеров — когда они собраны (node tools/build-examples.mjs)

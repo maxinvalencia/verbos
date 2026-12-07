@@ -16,11 +16,19 @@
 import { LOCALES } from './locales/index.js';
 import ru from './locales/ru.js';
 import { loadDataLang, setDataLang } from './data/lang.js';
+import { typesetDeep } from './typography.js';
 
 export { LOCALES };
 /** Эталонный язык: его словарь полный, недостающие в других словарях строки берутся из него. */
 export const REFERENCE = 'ru';
-export const localeCodes = () => Object.keys(LOCALES);
+/**
+ * Коды языков в порядке списка выбора (первый экран, настройки): по самоназванию, как в магазинах приложений —
+ * Deutsch, English, Français, Italiano, Polski, Português (Brasil), затем кириллица: Русский, Українська.
+ * Порядок записей в js/locales/index.js на список не влияет.
+ */
+const COLLATOR = new Intl.Collator('und');
+export const sortLocales = (locales) => Object.keys(locales).sort((a, b) => COLLATOR.compare(locales[a].name, locales[b].name) || (a < b ? -1 : 1));
+export const localeCodes = () => sortLocales(LOCALES);
 
 const dicts = { ru };
 let lang = REFERENCE;
@@ -34,7 +42,8 @@ export const intlLocale = () => LOCALES[lang].intl;
 
 /**
  * Язык по списку предпочтений браузера (navigator.languages): первый доступный —
- * точное совпадение кода или того же языка без региона (pt-PT → pt-BR). Иначе en, если он есть, иначе ru.
+ * точное совпадение кода или того же языка без региона (pt, pt-PT → pt-BR; uk-UA → uk). Иначе en, если он есть,
+ * иначе ru. Код страны вместо кода языка (ua) не угадывается: в navigator.languages его не бывает.
  */
 export function detectLang(prefs = [], available = localeCodes()) {
   const codes = available.map((c) => c.toLowerCase());
@@ -49,10 +58,13 @@ export function detectLang(prefs = [], available = localeCodes()) {
   return available.includes('en') ? 'en' : REFERENCE;
 }
 
-/** Загрузить словарь языка (из js/locales/<код>.js). */
+/**
+ * Загрузить словарь языка (из js/locales/<код>.js). Типографика языка (французские неразрывные пробелы
+ * перед ? ! : ; и внутри « », js/typography.js) добавляется здесь: в словаре достаточно обычных пробелов.
+ */
 export async function loadLocale(code) {
   if (!LOCALES[code]) throw new Error(`Unknown locale: ${code}`);
-  if (!dicts[code]) dicts[code] = (await import(`./locales/${code}.js`)).default;
+  if (!dicts[code]) dicts[code] = typesetDeep(code, (await import(`./locales/${code}.js`)).default);
   return dicts[code];
 }
 

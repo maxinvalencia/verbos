@@ -1,8 +1,11 @@
-// Проверка данных на языке ученика: js/data/i18n/<файл>.<язык>.js для каждого языка.
-//   node tools/validate-i18n.mjs          — все языки (из js/locales/index.js и найденные в js/data/i18n)
-//   node tools/validate-i18n.mjs en       — один язык
-// Язык можно предлагать, только если здесь нет ошибок: запасного языка для недостающих данных нет.
-// Эталон формы — русский: у теории те же времена и столько же объяснений, маркеров, советов и подсказок.
+// Проверка языка ученика: данные js/data/i18n/<файл>.<язык>.js и словарь интерфейса js/locales/<язык>.js.
+//   node tools/validate-i18n.mjs          — языки из js/locales/index.js (LOCALES): ошибка в них — код выхода 1;
+//                                           языки, которых там ещё нет, — сводка «в работе», на код выхода не влияет
+//   node tools/validate-i18n.mjs uk       — один язык (или несколько), полностью: ошибки — код выхода 1
+// Язык добавляется в LOCALES, только когда здесь нет ошибок: запасного языка для недостающих данных нет.
+// После этого его проверяют и тесты (npm test); недоделанный язык, которого нет в LOCALES, тестам не мешает.
+// Эталон формы — русский: у теории те же времена и столько же объяснений, маркеров, советов и подсказок,
+// у словаря — те же ключи и подстановки.
 import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { VERBS } from '../js/data/verbs.js';
@@ -10,23 +13,61 @@ import { TENSES } from '../js/data/tenses.js';
 import { EXAMPLES, EXAMPLE_COUNT, EXAMPLES_HASH } from '../js/data/examples.js';
 import { DATA_FILES } from '../js/data/lang.js';
 import { LOCALES } from '../js/locales/index.js';
+import { typeset } from '../js/typography.js';
 import { examplesHash } from './examples-plan.mjs';
 
-const DIR = new URL('../js/data/i18n/', import.meta.url);
+const ROOT = new URL('../', import.meta.url);
+const DIR = new URL('js/data/i18n/', ROOT);
+const LOCALE_DIR = new URL('js/locales/', ROOT);
+const SRC_DIR = new URL('data-src/i18n/', ROOT);
 export const REFERENCE = 'ru';
 // Языки на кириллице; остальные — на латинице, и кириллицы в них быть не должно
-const CYRILLIC = new Set(['ru', 'uk']);
+export const CYRILLIC = new Set(['ru', 'uk']);
 const CYR = /[Ѐ-ӿ]/;
+// Буквы, которых нет в алфавите языка на кириллице: в украинском тексте это след русского
+export const FOREIGN_LETTERS = { uk: /[ыэъёЫЭЪЁ]/ };
+/** Что не так с алфавитом строки на языке code; null — всё в порядке. */
+export function scriptProblem(code, s) {
+  if (!CYRILLIC.has(code)) return CYR.test(s) ? 'кириллица' : null;
+  const m = FOREIGN_LETTERS[code] && s.match(FOREIGN_LETTERS[code]);
+  return m ? `буква «${m[0]}» не из алфавита языка` : null;
+}
+/** Категории множественного числа языка (Intl.PluralRules для его локали). */
+export const pluralCategories = (code) => [...new Intl.PluralRules(LOCALES[code]?.intl || code).resolvedOptions().pluralCategories].sort();
 // Длина перевода примера относительно испанского предложения (в символах); у русского 0,46–1,85
 const RATIO = [0.25, 3];
+// Лица-обращения: 1 — tú, 2 — usted, 4 — vosotros, 5 — ustedes
+const YOU = [1, 2, 4, 5];
 
-/** Языки, для которых есть хотя бы один файл данных, и языки интерфейса. */
+const codeOf = (re) => (f) => f.match(re)?.[1];
+const list = (dir, fn) => (existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).map(fn).filter(Boolean) : []);
+/**
+ * Языки интерфейса (LOCALES) и все языки, у которых в дереве есть хоть что-то: файл данных, словарь
+ * или исходники переводов примеров (data-src/i18n/<язык>/).
+ */
 export function dataLangs() {
-  const found = existsSync(DIR) ? readdirSync(DIR).map((f) => f.match(/^\w+\.([\w-]+)\.js$/)?.[1]).filter(Boolean) : [];
+  const found = [
+    ...list(DIR, (d) => codeOf(/^\w+\.([\w-]+)\.js$/)(d.name)),
+    ...list(LOCALE_DIR, (d) => d.name !== 'index.js' && codeOf(/^([\w-]+)\.js$/)(d.name)),
+    ...list(SRC_DIR, (d) => d.isDirectory() && d.name),
+  ];
   return [...new Set([...Object.keys(LOCALES), ...found])].sort();
 }
+/** Языки, которые уже предлагаются: они обязаны быть полными. */
+export const registeredLangs = () => Object.keys(LOCALES).sort();
+/** Языки в работе: что-то в дереве есть, но в LOCALES их ещё нет. */
+export const pendingLangs = () => dataLangs().filter((c) => !LOCALES[c]);
 
-const load = async (name, code) => import(pathToFileURL(fileURLToPath(new URL(`${name}.${code}.js`, DIR))).href);
+// Модуль, который не читается (файл недописан, синтаксическая ошибка), — ошибка, а не падение проверки
+async function load(url, err) {
+  try {
+    return await import(pathToFileURL(fileURLToPath(url)).href);
+  } catch (e) {
+    err(`${fileURLToPath(url).slice(fileURLToPath(ROOT).length)}: не читается: ${e.message.split('\n')[0]}`);
+    return null;
+  }
+}
+const names = (v) => [...new Set([...JSON.stringify(v).matchAll(/\{(\w+)\}|<(\w+)>/g)].map((m) => m[0]))].sort();
 
 /** Ошибки в данных языка (пустой массив — всё в порядке). */
 export async function validateLang(code) {
@@ -35,16 +76,19 @@ export async function validateLang(code) {
   // Файла нет — ошибка, но остальные файлы языка всё равно проверяются
   const missingFiles = DATA_FILES.filter((f) => !existsSync(new URL(`${f}.${code}.js`, DIR)));
   if (missingFiles.length) err(`нет файлов ${missingFiles.map((f) => `js/data/i18n/${f}.${code}.js`).join(', ')}`);
-  const [verbs, tenses, examples, phrase] = await Promise.all(DATA_FILES.map((f) => (missingFiles.includes(f) ? null : load(f, code))));
-  const ref = (await load('tenses', REFERENCE)).default;
+  const [verbs, tenses, examples, phrase] = await Promise.all(DATA_FILES.map((f) => (missingFiles.includes(f) ? null : load(new URL(`${f}.${code}.js`, DIR), err))));
+  const ref = (await import(new URL(`tenses.${REFERENCE}.js`, DIR))).default;
+  const refVerbs = new Map((await import(new URL(`verbs.${REFERENCE}.js`, DIR))).default.trim().split('\n').map((l) => l.split('|')));
 
-  // Текст на языке ученика: не пустой, без лишних пробелов; в языке на латинице — без кириллицы.
+  // Текст на языке ученика: не пустой, без лишних пробелов; в языке на латинице — без кириллицы,
+  // в украинском — без русских букв (ы, э, ъ, ё). Неразрывные пробелы (французская типографика) — не лишние.
   // own — текст целиком на языке ученика (перевод примера, значение глагола): в языке на кириллице она в нём есть.
   // В теории строка может состоять из одних испанских слов («-ar → é, aste, ó…»).
   const text = (where, s, own = false) => {
     if (typeof s !== 'string' || !s.trim()) return err(`${where}: пустой текст`);
     if (s !== s.trim() || /\s{2}/.test(s)) err(`${where}: лишние пробелы: «${s}»`);
-    if (!CYRILLIC.has(code) && CYR.test(s)) err(`${where}: кириллица: «${s}»`);
+    const bad = scriptProblem(code, s);
+    if (bad) err(`${where}: ${bad}: «${s}»`);
     if (own && CYRILLIC.has(code) && !CYR.test(s)) err(`${where}: нет кириллицы: «${s}»`);
   };
 
@@ -63,6 +107,14 @@ export async function validateLang(code) {
     else text(`verbs: ${v.inf}`, meanings.get(v.inf), true);
   }
   for (const inf of meanings.keys()) if (!known.has(inf)) err(`verbs: лишний глагол ${inf}`);
+  if (verbs && [...meanings.keys()].join() !== [...refVerbs.keys()].join()) err('verbs: глаголы не в том порядке, что в verbs.ru.js');
+  // Упражнение «значение: выбор» считает одинаковые значения одним ответом: иначе вариант-ловушка неотличим от верного.
+  // Поэтому одно значение у разных глаголов — только там, где оно одно и в русском.
+  const byMeaning = new Map();
+  for (const [inf, m] of meanings) byMeaning.set(m, [...(byMeaning.get(m) || []), inf]);
+  for (const [m, infs] of byMeaning) {
+    if (infs.length > 1 && !infs.every((x) => refVerbs.get(x) === refVerbs.get(infs[0]))) err(`verbs: одно значение «${m}» у ${infs.join(', ')}, а по-русски они разные`);
+  }
 
   // ---------- переводы примеров ----------
   const all = Object.values(EXAMPLES).flat();
@@ -77,6 +129,7 @@ export async function validateLang(code) {
     if (s === undefined) return;
     text(where, s, true);
     if (/[[\]]/.test(s)) err(`${where}: квадратные скобки в переводе`);
+    if (typeset(code, s) !== s) err(`${where}: обычный пробел там, где нужен неразрывный (js/typography.js) — пересоберите: node tools/build-examples.mjs`);
     const r = s.length / ex.es.replace(/[[\]]/g, '').length;
     if (r < RATIO[0] || r > RATIO[1]) err(`${where}: длина перевода — ${r.toFixed(2)} от испанского: «${s}»`);
   });
@@ -118,29 +171,82 @@ export async function validateLang(code) {
   }
 
   // ---------- правило перевода фраз ----------
+  // { youGroups: [[лица], …], youRe?: /…/ } — см. js/phrase.js
   const rule = phrase?.default;
-  if (!phrase) return errors; // файла нет — ошибка уже есть
-  if (!rule || !Array.isArray(rule.youPersons) || !(rule.youRe instanceof RegExp)) err('phrase: нужен { youPersons: [лица], youRe: /…/ }');
-  else {
-    const ps = rule.youPersons;
-    if (!ps.every((p) => Number.isInteger(p) && p >= 0 && p <= 5) || new Set(ps).size !== ps.length) err(`phrase: youPersons — разные лица от 0 до 5: ${ps}`);
-    if (rule.youRe.global || rule.youRe.sticky) err('phrase: youRe без флагов g и y (test() не должен помнить позицию)');
+  if (phrase) {
+    const groups = rule?.youGroups;
+    const extraKeys = rule && typeof rule === 'object' ? Object.keys(rule).filter((k) => !['youGroups', 'youRe'].includes(k)) : [];
+    if (!rule || typeof rule !== 'object' || !Array.isArray(groups)) err('phrase: нужен { youGroups: [[лица], …], youRe?: /…/ }');
+    else {
+      if (extraKeys.length) err(`phrase: лишние поля ${extraKeys.join(', ')}`);
+      const all = groups.flat();
+      if (!groups.every((g) => Array.isArray(g) && g.length >= 2)) err(`phrase: youGroups — группы хотя бы из двух лиц: ${JSON.stringify(groups)}`);
+      else if (!all.every((p) => YOU.includes(p))) err(`phrase: youGroups — только лица-обращения ${YOU.join(', ')}: ${JSON.stringify(groups)}`);
+      else if (new Set(all).size !== all.length) err(`phrase: youGroups — лицо не больше чем в одной группе: ${JSON.stringify(groups)}`);
+      if ('youRe' in rule) {
+        if (!(rule.youRe instanceof RegExp)) err('phrase: youRe — регулярное выражение или нет поля');
+        else if (rule.youRe.global || rule.youRe.sticky) err('phrase: youRe без флагов g и y (test() не должен помнить позицию)');
+      }
+    }
+  }
+
+  // ---------- словарь интерфейса ----------
+  errors.push(...await validateLocale(code));
+  return errors;
+}
+
+/** Ошибки в словаре интерфейса js/locales/<язык>.js: ключи и подстановки русского, множественное число, алфавит. */
+export async function validateLocale(code) {
+  const errors = [];
+  const err = (m) => errors.push(`${code}: ${m}`);
+  const file = new URL(`${code}.js`, LOCALE_DIR);
+  if (!existsSync(file)) return [`${code}: нет словаря js/locales/${code}.js`];
+  const mod = await load(file, err);
+  if (!mod) return errors;
+  const dict = mod.default;
+  const ru = (await import(new URL(`${REFERENCE}.js`, LOCALE_DIR))).default;
+  if (!dict || typeof dict !== 'object') return [...errors, `${code}: словарь — export default { ключ: строка }`];
+  const missing = Object.keys(ru).filter((k) => !(k in dict));
+  if (missing.length) err(`словарь: нет ${missing.length} ключей: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}`);
+  const cats = pluralCategories(code);
+  for (const [k, v] of Object.entries(dict)) {
+    if (!(k in ru)) { err(`словарь: лишний ключ ${k}`); continue; }
+    if (JSON.stringify(names(v)) !== JSON.stringify(names(ru[k]))) err(`словарь: подстановки в ${k}: ${names(v).join(' ')} вместо ${names(ru[k]).join(' ')}`);
+    if (v && typeof v === 'object') {
+      if (Object.keys(v).sort().join() !== cats.join()) err(`словарь: ${k} — формы ${Object.keys(v).join(', ')}, а у языка ${cats.join(', ')}`);
+    } else if (typeof v !== 'string') err(`словарь: ${k} — строка или формы множественного числа`);
+    for (const s of v && typeof v === 'object' ? Object.values(v) : [v]) {
+      if (typeof s !== 'string' || !s.trim()) { err(`словарь: ${k} — пустой текст`); continue; }
+      const bad = scriptProblem(code, s);
+      if (bad) err(`словарь: ${k} — ${bad}: «${s}»`);
+    }
   }
   return errors;
 }
 
-export async function validateAll(codes = dataLangs()) {
+/** Ошибки во всех языках из codes; по умолчанию — в языках интерфейса (LOCALES). */
+export async function validateAll(codes = registeredLangs()) {
   const errors = [];
   for (const code of codes) errors.push(...await validateLang(code));
   return errors;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const codes = process.argv.length > 2 ? process.argv.slice(2) : dataLangs();
+  const asked = process.argv.slice(2);
+  const codes = asked.length ? asked : registeredLangs();
   const errors = await validateAll(codes);
   for (const e of errors.slice(0, 200)) console.log('ERROR', e);
   if (errors.length > 200) console.log(`… и ещё ${errors.length - 200}`);
   console.log(`\nЯзыков: ${codes.length} (${codes.join(', ')}), ошибок: ${errors.length}`);
-  for (const code of codes) if (!LOCALES[code]) console.log(`${code}: данных языка нет в js/locales/index.js — язык не предлагается`);
+  for (const code of codes) if (!LOCALES[code]) console.log(`${code}: языка нет в js/locales/index.js — он не предлагается`);
+  // Без аргументов: языки в работе — только сводка, на результат не влияют
+  if (!asked.length) {
+    for (const code of pendingLangs()) {
+      const left = await validateLang(code);
+      const missing = [...DATA_FILES.map((f) => `js/data/i18n/${f}.${code}.js`), `js/locales/${code}.js`].filter((f) => !existsSync(new URL(f, ROOT)));
+      console.log(`${code}: в работе — ${left.length ? `замечаний ${left.length}` : 'замечаний нет, можно добавлять в js/locales/index.js'}`
+        + `${missing.length ? `, нет файлов: ${missing.map((f) => f.replace(/^js\//, '')).join(', ')}` : ''} (подробно: node tools/validate-i18n.mjs ${code})`);
+    }
+  }
   process.exit(errors.length ? 1 : 0);
 }

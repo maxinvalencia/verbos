@@ -9,6 +9,9 @@
 // Модуль без DOM и без i18n.js: его используют phrase.js и планировщик, а в Node — тесты и tools/.
 import { TENSES } from './tenses.js';
 import { EXAMPLE_COUNT, EXAMPLES_HASH, exampleIndex } from './examples.js';
+// Типографика языка (французские неразрывные пробелы): переводы примеров её уже содержат (tools/build-examples.mjs),
+// значения глаголов и теория получают её при загрузке
+import { typeset, typesetDeep } from '../typography.js';
 
 /** Файлы данных одного языка: js/data/i18n/<имя>.<код>.js. Тот же список — в sw.js (LANG_FILES). */
 export const DATA_FILES = ['verbs', 'tenses', 'examples', 'phrase'];
@@ -24,7 +27,7 @@ function build(code, [verbs, tenses, examples, phrase]) {
   const meanings = {};
   for (const line of verbs.default.trim().split('\n')) {
     const i = line.indexOf('|');
-    meanings[line.slice(0, i)] = line.slice(i + 1);
+    meanings[line.slice(0, i)] = typeset(code, line.slice(i + 1));
   }
   // Переводы идут по порядку предложений: другой отпечаток — перевод сделан для другого набора примеров
   if (examples.HASH !== EXAMPLES_HASH) throw new Error(`examples.${code}.js: built for other examples (${examples.HASH} ≠ ${EXAMPLES_HASH})`);
@@ -32,7 +35,7 @@ function build(code, [verbs, tenses, examples, phrase]) {
   if (tr.length !== EXAMPLE_COUNT) throw new Error(`examples.${code}.js: ${tr.length} translations for ${EXAMPLE_COUNT} examples`);
   const text = {};
   for (const T of TENSES) {
-    const x = tenses.default[T.id];
+    const x = typesetDeep(code, tenses.default[T.id]);
     text[T.id] = {
       name: x.name,
       what: x.what,
@@ -78,5 +81,5 @@ export const meaning = (inf) => data().meanings[inf];
 export const exampleTr = (ex) => data().examples[exampleIndex(ex)];
 /** Теория по времени на языке ученика: { name, what, use: [{ t, es, tr }], form, irr, markers, tips, why }. */
 export const tenseText = (id) => data().tenses[id];
-/** Правило перевода фраз: { youPersons, youRe } — какие лица по переводу не различить (см. js/phrase.js). */
+/** Правило перевода фраз: { youGroups, youRe? } — какие лица по переводу не различить (см. js/phrase.js). */
 export const phraseRule = () => data().phrase;

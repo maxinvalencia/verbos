@@ -1,5 +1,5 @@
 // Service worker: офлайн-кэш. При изменении файлов увеличьте VERSION.
-const VERSION = 'v1.9.0';
+const VERSION = 'v1.10.0';
 const CACHE = 'verbos-' + VERSION;
 // Аватары (эмодзи Noto с fonts.gstatic.com): отдельный кэш, переживает обновления
 const MEDIA = 'verbos-media';
@@ -13,6 +13,7 @@ const FILES = [
   'js/app.js',
   'js/version.js',
   'js/i18n.js',
+  'js/typography.js',
   'js/locales/index.js',
   'js/locales/ru.js',
   'js/backup.js',
@@ -55,7 +56,7 @@ const LANG_FILES = (code) => [
   `js/locales/${code}.js`,
   ...['verbs', 'tenses', 'examples', 'phrase'].map((f) => `js/data/i18n/${f}.${code}.js`),
 ];
-// Код языка — как в js/data/lang.js; js/locales/index.js под него не подходит
+// Код языка — как в js/data/lang.js: uk, de, pt-BR; js/locales/index.js под него не подходит
 const LANG_RE = /\/js\/(?:locales\/|data\/i18n\/\w+\.)([a-z]{2,3}(?:-[A-Z]{2})?)\.js$/;
 const SHARED_DICT = '/js/locales/ru.js';
 const reload = (f) => new Request(f, { cache: 'reload' });
