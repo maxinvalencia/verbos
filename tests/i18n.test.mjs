@@ -164,6 +164,14 @@ test('Французская типографика: неразрывные пр
   assert.equal(typeset('fr', 'Votre réponse : <b>{answer}</b>'), `Votre réponse${NBSP}: <b>{answer}</b>`);
   assert.equal(typeset('fr', typeset('fr', 'Oui ? « a »')), typeset('fr', 'Oui ? « a »'), 'повторно — без изменений');
   for (const code of ['ru', 'en', 'de', 'it', 'pt-BR']) assert.equal(typeset(code, 'Hola ? « a » : b'), 'Hola ? « a » : b', code);
+  // Апостроф внутри слова — типографский; кавычки и атрибуты HTML не трогаем
+  assert.equal(typeset('en', "I don't know, it's Lucía's."), 'I don’t know, it’s Lucía’s.');
+  assert.equal(typeset('fr', "J'espère que l'hôtel est ouvert ?"), `J’espère que l’hôtel est ouvert${NNBSP}?`);
+  assert.equal(typeset('uk', "Я пам'ятаю"), 'Я пам’ятаю');
+  assert.equal(typeset('it', "L'acqua dell'hotel"), 'L’acqua dell’hotel');
+  assert.equal(typeset('en', "<a href='https://x.test'>the parents' house</a> 'quoted'"), "<a href='https://x.test'>the parents' house</a> 'quoted'");
+  assert.equal(typeset('ru', "д'Артаньян"), "д'Артаньян", 'у русского правил нет');
+  assert.equal(typeset('en', typeset('en', "don't")), 'don’t');
   assert.deepEqual(typesetDeep('fr', { a: 'x ?', b: ['y !', { one: 'z :' }], n: 1 }), { a: `x${NNBSP}?`, b: [`y${NNBSP}!`, { one: `z${NBSP}:` }], n: 1 });
   // Валидатор такие пробелы принимает: это не «лишние пробелы» (два пробельных символа подряд)
   assert.ok(!/\s{2}/.test(typeset('fr', 'Il dit : « Bonjour ; ça va ? »')));
