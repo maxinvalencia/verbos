@@ -88,6 +88,37 @@ test('Другие словари: только ключи русского и �
   assert.ok(i18n.localeCodes().includes(i18n.REFERENCE));
 });
 
+test('Английский словарь: все ключи, формы one/other, без кириллицы и «ёлочек»', async () => {
+  assert.deepEqual(i18n.LOCALES.en, { name: 'English', intl: 'en-US' });
+  const en = await i18n.loadLocale('en');
+  assert.deepEqual(Object.keys(ru).filter((k) => !(k in en)), [], 'переведены все строки');
+  const rules = new Intl.PluralRules('en-US');
+  for (const [k, v] of Object.entries(en)) {
+    const forms = typeof v === 'object' ? Object.values(v) : [v];
+    if (typeof v === 'object') {
+      assert.deepEqual(Object.keys(v).sort(), ['one', 'other'], `${k}: формы для en`);
+      for (const n of [0, 1, 2, 21, 1.5]) assert.ok(v[rules.select(n)], `${k}, n = ${n}`);
+    }
+    for (const s of forms) {
+      assert.ok(!/[Ѐ-ӿ]/.test(s), `${k}: кириллица`);
+      // Кавычки по-английски: “…”, апостроф ’
+      assert.ok(!/[«»"]/.test(s) && !/\w'\w/.test(s), `${k}: кавычки и апостроф — “” и ’: ${s}`);
+      const open = [...s.matchAll(/“/g)].length;
+      assert.equal(open, [...s.matchAll(/”/g)].length, `${k}: парные кавычки`);
+    }
+  }
+  // 0 и 1 по-английски: «0 verbs», «1 verb»
+  assert.equal(en['count.verbs'][rules.select(0)].replace('{n}', 0), '0 verbs');
+  assert.equal(en['count.verbs'][rules.select(1)].replace('{n}', 1), '1 verb');
+  assert.equal(en['practice.combos'][rules.select(1)], '{verbs} × {tenses} = {n} combination');
+});
+
+test('Число комбинаций по-русски склоняется', () => {
+  assert.deepEqual([1, 2, 5, 21].map((n) => t('practice.combos', { verbs: 'A', tenses: 'B', n })), [
+    'A × B = 1 комбинация', 'A × B = 2 комбинации', 'A × B = 5 комбинаций', 'A × B = 21 комбинация',
+  ]);
+});
+
 // Склонение, которое было в js/ui/dom.js до словаря: результат обязан совпасть
 function oldPlural(n, one, few, many) {
   const a = Math.abs(n) % 100;
@@ -112,7 +143,8 @@ test('Множественное число по-русски: 1, 2, 5, 11, 21, 
 test('Множественное число совпадает с прежним склонением для 0…1000', () => {
   for (const [k, v] of Object.entries(ru)) {
     if (typeof v !== 'object') continue;
-    const word = (form) => form.replace('{n}', '').trim();
+    // Слово после числа: «{n} день» → «день», «{verbs} × {tenses} = {n} комбинация» → «комбинация»
+    const word = (form) => form.replace(/^.*\{n\}/, '').trim();
     for (let n = 0; n <= 1000; n++) {
       const expected = v.one.replace(word(v.one), oldPlural(n, word(v.one), word(v.few), word(v.many))).replace('{n}', n);
       assert.equal(t(k, { n }), expected, `${k}, n = ${n}`);

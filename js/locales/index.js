@@ -4,4 +4,5 @@
 // sw.js кэширует файлы выбранного языка сам.
 export const LOCALES = {
   ru: { name: 'Русский', intl: 'ru-RU' },
+  en: { name: 'English', intl: 'en-US' },
 };

@@ -435,7 +435,7 @@ export default {
   'practice.verbs.group': 'Группа',
   'practice.verbs.custom': 'Свой список',
   'practice.verbs.all': 'Все 392',
-  'practice.combos': '{verbs} × {tenses} = {n} комбинаций',
+  'practice.combos': { one: '{verbs} × {tenses} = {n} комбинация', few: '{verbs} × {tenses} = {n} комбинации', many: '{verbs} × {tenses} = {n} комбинаций', other: '{verbs} × {tenses} = {n} комбинации' },
   'practice.exercises': 'Упражнения',
   'practice.ex.type': 'Ввод формы',
   'practice.ex.choice': 'Выбор из 4',

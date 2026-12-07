@@ -15,7 +15,7 @@ import {
   idM, examplesOf, exampleFor, sessionStats, buildSession, unlockedTenses,
 } from '../scheduler.js';
 import { checkForm, checkInfinitive, normalize, stripSubject, matchSpokenForm } from '../check.js';
-import { phraseBank, checkBuilt, checkPhrase, phraseWords } from '../phrase.js';
+import { phraseBank, checkBuilt, checkPhrase, phraseWords, clozeYouPerson } from '../phrase.js';
 import { listen, canRecognize, stopSpeaking } from '../speech.js';
 import { recordCompare, recordIconBtn } from './voice.js';
 import { navigate } from '../router.js';
@@ -496,11 +496,30 @@ const RENDER = {
       h('div.prompt-ru.ex-ru', exampleTr(ex)),
       h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`)),
       tenseBox));
-    const { node } = inputRow(ctx, (val, o = {}) => {
+    // Обращение, которое по переводу не различить («вы», «you»), а в испанской фразе оно не названо:
+    // форма другого такого лица — не ошибка, один раз просим нужное лицо (как в переводе фразы)
+    const altNote = h('div.fb-note.alt-note', { hidden: true });
+    let warned = false;
+    const { node, input } = inputRow(ctx, (val, o = {}) => {
+      const q = o.gaveUp || warned ? null : clozeYouPerson(val, ex, inf, { accentMode: state.settings.accentMode });
+      if (q != null) {
+        warned = true;
+        altNote.hidden = false;
+        altNote.replaceChildren(...tn('session.translate.formalYou', { form: stripSubject(normalize(val)), person: ADDRESSEE[q], need: ADDRESSEE[ex.p] }));
+        if (tenseBox.hidden) {
+          tenseBox.hidden = false;
+          tenseBox.replaceChildren(h('span.chip.person', personText(inf, ex.t, ex.p)));
+        }
+        input.disabled = false;
+        input.select();
+        input.focus();
+        return;
+      }
+      altNote.hidden = true;
       sentence.replaceChildren(exampleNode(ex));
       submitForm(ctx, ui, val, { ...o, hinted, tense: ex.t, p: ex.p, expected: exampleForm(ex), speakText: plainExample(ex) });
     }, { hintBtn });
-    ui.add(node);
+    ui.add(altNote, node);
   },
 
   // Собрать перевод фразы из слов; среди плиток — неверные формы того же глагола
@@ -595,12 +614,12 @@ const RENDER = {
       const r = o.gaveUp
         ? { status: 'wrong', expected: checkPhrase('', ex, inf).expected, note: null, attempted: '', words: null, exact: false }
         : checkPhrase(val, ex, inf, { accentMode: state.settings.accentMode });
-      // «Вы» по-русски — и usted, и vosotros, и ustedes: один раз просим нужное лицо, ошибкой не считаем
+      // «Вы» по-русски — и usted, и vosotros, и ustedes, «you» по-английски — ещё и tú:
+      // один раз просим нужное лицо, ошибкой не считаем
       if (r.status === 'person' && !warned) {
         warned = true;
         altNote.hidden = false;
-        const YOU = { 2: 'usted', 4: 'vosotros', 5: 'ustedes' };
-        altNote.replaceChildren(...tn('session.translate.formalYou', { form: r.attempted, person: YOU[r.person], need: YOU[ex.p] }));
+        altNote.replaceChildren(...tn('session.translate.formalYou', { form: r.attempted, person: ADDRESSEE[r.person], need: ADDRESSEE[ex.p] }));
         showPerson();
         input.disabled = false;
         input.focus();

@@ -21,12 +21,32 @@ const lc = (w) => w.toLowerCase();
 export const BUILD_MAX_WORDS = 12;
 export const canBuild = (ex) => phraseWords(phraseText(ex)).length <= BUILD_MAX_WORDS;
 
-// По переводу не всегда видно, какое обращение в оригинале: по-русски «вы» — это и usted, и vosotros, и ustedes.
-// Касается только фраз-обращений («вы», «ваш», повелительное наклонение): «она» и «они» различаются и так.
+// По переводу не всегда видно, какое обращение в оригинале: по-русски «вы» — это и usted, и vosotros, и ustedes,
+// по-английски «you» — ещё и tú. Касается только фраз-обращений («вы», «you», повелительное наклонение):
+// «она» и «они», she и they различаются и так.
 // Лица и признак обращения в переводе — данные языка перевода (js/data/i18n/phrase.<язык>.js).
-const youPersons = () => phraseRule().youPersons;
-const isYou = (p) => youPersons().includes(p);
-const confusable = (ex, q) => q !== ex.p && isYou(ex.p) && isYou(q) && (IMPERATIVE.has(ex.t) || phraseRule().youRe.test(exampleTr(ex)));
+//
+// Лица 2 и 5 — это и usted / ustedes, и él, ella / ellos, ellas. «You», «вы» в переводе ещё не значат, что глагол
+// в скобках — обращение: «Baja la música, que tu hermana [está estudiando]» — «…your sister is studying».
+// Поэтому вне повелительного наклонения пример лица 2 или 5 считается обращением, только если
+// испанское предложение само называет usted / ustedes (Ud., Uds.). Обращение «Señor, …» без usted сюда не входит:
+// вежливое обращение и его число видны и в переводе («Sir, …», «Сеньор, …»), а подлежащим может быть другое
+// («Señor, su perro [está molestando]…»).
+const THIRD = new Set([2, 5]);
+const FORMAL_RE = /(^|[^\p{L}])(usted|ustedes|uds?)(?![\p{L}])/iu;
+const outside = (ex) => ex.es.replace(/\[.*?\]/g, ' ');
+/**
+ * Лица, которые по переводу примера не отличить от лица самого примера; [] — перевод лицо различает.
+ * rule и text — правило и перевод (по умолчанию — из данных языка ученика), чтобы проверить правило любого языка.
+ */
+export function youAlternatives(ex, { rule = phraseRule(), text } = {}) {
+  if (!rule.youPersons.includes(ex.p)) return [];
+  if (!IMPERATIVE.has(ex.t)) {
+    if (!rule.youRe.test(text ?? exampleTr(ex))) return [];
+    if (THIRD.has(ex.p) && !FORMAL_RE.test(outside(ex))) return [];
+  }
+  return rule.youPersons.filter((q) => q !== ex.p);
+}
 const msg = (key, params) => (params ? { key, params } : { key });
 // В отрицательном императиве «no» — часть формы в таблице, а в примере стоит перед скобками
 const core = (f) => f.replace(/^no /, '');
@@ -77,7 +97,7 @@ function shownForm(ex, inf) {
 
 /**
  * Плитки для сборки фразы: слова образца и до трёх лишних — слова из неверных форм того же глагола.
- * Лишние формы подобраны так, чтобы по русскому переводу они были точно неверны:
+ * Лишние формы подобраны так, чтобы по переводу они были точно неверны:
  * форма «по правилу» у неправильного глагола, орфографическая ошибка, другое лицо.
  * Соседние времена не берём: «я поговорил» — это и hablé, и he hablado.
  */
@@ -90,15 +110,18 @@ export function phraseBank(ex, inf, { vosotros = true } = {}) {
   const answer = raw.map((w, i) => ((at >= 0 && i >= at && i < at + form.length) || known.has(lc(w)) ? lc(w) : w));
 
   const T = conjugate(inf).T;
-  const cell = T[ex.t][ex.p] || [];
+  // Обращения, которые по переводу не различить: их формы — тоже не ошибка, даже если совпадают с формой
+  // другого лица (tenga — и yo, и usted; по-английски «you» — ещё и tú)
+  const same = youAlternatives(ex);
+  const fits = new Set([ex.p, ...same].flatMap((q) => T[ex.t][q] || []));
   const wrong = [];
   const add = (f) => {
-    if (f && !cell.includes(f) && !wrong.includes(f)) wrong.push(f);
+    if (f && !fits.has(f) && !wrong.includes(f)) wrong.push(f);
   };
   add(conjugateRegular(inf).T[ex.t]?.[ex.p]?.[0]);
   add(conjugateNaive(inf).T[ex.t]?.[ex.p]?.[0]);
   for (const q of shuffle([0, 1, 2, 3, 4, 5])) {
-    if (q === ex.p || confusable(ex, q) || (q === 4 && !vosotros)) continue;
+    if (q === ex.p || same.includes(q) || (q === 4 && !vosotros)) continue;
     add(T[ex.t][q]?.[0]);
   }
   const have = new Set(answer.map(lc));
@@ -158,7 +181,8 @@ function findAttempt(words, inf, cell) {
 /**
  * Проверка перевода, набранного целиком.
  * status: correct | accent | wrong — как у checkForm, по форме глагола;
- *         person — фраза обращена к «вы», время верное, а лицо другое (usted / vosotros / ustedes): по-русски их не различить.
+ *         person — фраза-обращение, время верное, а лицо другое, которое по переводу не различить
+ *                  (по-русски «вы»: usted / vosotros / ustedes; по-английски «you» — ещё и tú), в поле person.
  * score — насколько фраза совпала с образцом (0…1), words — слова образца с отметкой, найдено ли слово;
  * formExact — форма глагола написана точно; partial — форма верная, но переведена только часть фразы.
  */
@@ -198,11 +222,26 @@ export function checkPhrase(input, ex, inf, { accentMode = 'lenient' } = {}) {
     note: fr.note || null,
   };
   if (!okForm) {
-    const q = youPersons().find((x) => confusable(ex, x) && T[tense][x]?.some((f) => core(f) === att));
+    const q = youAlternatives(ex).find((x) => T[tense][x]?.some((f) => core(f) === att));
     return { ...out, status: q != null ? 'person' : 'wrong', person: q };
   }
   if (fr.status === 'correct' && a.split(' ').length < PHRASE_MIN_LENGTH * target.split(' ').length) {
     return { ...out, status: 'accent', partial: true, note: msg('phrase.partial') };
   }
   return { ...out, status: fr.status };
+}
+
+// Обращение, названное в самом испанском предложении (tú, usted, vosotros, vuestro…): тогда лицо видно и без перевода
+const ADDRESS_RE = /(^|[^\p{L}])(tú|usted|ustedes|uds?|vosotr[oa]s|vuestr[oa]s?)(?![\p{L}])/iu;
+
+/**
+ * Пример с пропуском (испанская фраза видна, глагол — нет): ответ неверен для лица примера,
+ * но это верная форма другого обращения, которое по переводу не различить («вы», «you»), а в испанской фразе
+ * обращение не названо. Тогда это не ошибка: экран один раз просит нужное лицо. Возвращает это лицо или null.
+ */
+export function clozeYouPerson(input, ex, inf, { accentMode = 'lenient' } = {}) {
+  if (ADDRESS_RE.test(outside(ex))) return null;
+  const T = conjugate(inf).T;
+  if (checkForm(input, { inf, tense: ex.t, p: ex.p, accentMode }).status !== 'wrong') return null;
+  return youAlternatives(ex).find((q) => T[ex.t][q] && checkForm(input, { inf, tense: ex.t, p: q, accentMode }).status !== 'wrong') ?? null;
 }

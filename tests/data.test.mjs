@@ -84,10 +84,43 @@ test('Маркеры: «испанское слово — перевод», по
   assert.equal(lang.tenseText('subjplusc').markers[0], 'si (о прошлом) — если бы тогда');
 });
 
+test('Одинаковые значения у разных глаголов — только там, где они одинаковы и в русском', async () => {
+  // Упражнение «значение: выбор» считает одинаковые значения одним ответом: иначе вариант-ловушка неотличим от верного
+  const parse = async (code) => new Map((await import(`../js/data/i18n/verbs.${code}.js`)).default.trim().split('\n').map((l) => l.split('|')));
+  const ru = await parse('ru');
+  for (const code of dataLangs()) {
+    const m = await parse(code);
+    assert.deepEqual([...m.keys()], [...ru.keys()], `${code}: тот же порядок глаголов`);
+    const by = new Map();
+    for (const [inf, s] of m) by.set(s, [...(by.get(s) || []), inf]);
+    for (const [s, infs] of by) {
+      if (infs.length > 1) assert.ok(infs.every((x) => ru.get(x) === ru.get(infs[0])), `${code}: «${s}» — ${infs.join(', ')}`);
+    }
+  }
+});
+
+test('Английские данные: теория той же формы, значения в форме «to …», без кириллицы', async () => {
+  const { default: en } = await import('../js/data/i18n/tenses.en.js');
+  const { default: ru } = await import('../js/data/i18n/tenses.ru.js');
+  for (const T of TENSES) {
+    for (const k of ['use', 'irr', 'markers', 'tips', 'why']) assert.equal(en[T.id][k].length, ru[T.id][k].length, `${T.id}.${k}`);
+    assert.ok(!CYR.test(JSON.stringify(en[T.id])), T.id);
+  }
+  // Названия времён — как в английских учебниках испанского
+  assert.equal(en.indef.name, 'Preterite (simple past)');
+  assert.equal(en.imperf.name, 'Imperfect');
+  assert.equal(en.subj.name, 'Present subjunctive');
+  const verbs = (await import('../js/data/i18n/verbs.en.js')).default.trim().split('\n').map((l) => l.split('|'));
+  const noTo = verbs.filter(([, m]) => !m.startsWith('to ')).map(([inf]) => inf);
+  assert.deepEqual(noTo, ['poder', 'haber', 'deber'], 'модальные и вспомогательный — без «to»');
+  assert.ok(!CYR.test(verbs.flat().join(' ')));
+});
+
 test('Файлы примеров собраны из текущих исходников data-src/examples', () => {
   const { files, errors } = buildExamples();
   assert.deepEqual(errors, []);
-  assert.deepEqual(Object.keys(files).sort(), ['js/data/examples.js', 'js/data/i18n/examples.ru.js']);
+  // Переводы примеров — у каждого языка интерфейса (другие языки из data-src/i18n собираются, только когда переведено всё)
+  assert.deepEqual(Object.keys(files).sort(), ['js/data/examples.js', ...Object.keys(LOCALES).map((c) => `js/data/i18n/examples.${c}.js`)].sort());
   for (const [path, text] of Object.entries(files)) assert.ok(read(path) === text, `${path} устарел: node tools/build-examples.mjs`);
   assert.equal(examplesHash(EXAMPLES), EXAMPLES_HASH);
 });

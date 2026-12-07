@@ -1,7 +1,7 @@
 // Тесты перевода фраз: сборка из слов и ввод целиком (без браузера).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const mem = new Map();
 globalThis.localStorage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
@@ -147,6 +147,141 @@ test('Ввод фразы: оценивается форма глагола', ()
   assert.match(tr(none.note), /tener/);
   assert.equal(ph.checkPhrase('   ', tienen, 'tener').status, 'wrong');
   assert.equal(ph.checkPhrase('qwerty asdf', tienen, 'tener').status, 'wrong');
+});
+
+test('Пример с пропуском: «вы» без usted/vosotros/ustedes в испанской фразе — один раз просим лицо', () => {
+  // «¿Cuánto [gastáis] en comida al mes?» — «Сколько вы тратите на еду в месяц?»: по переводу не различить
+  const gast = find('gastar', (e) => e.t === 'pres' && e.p === 4 && /^¿Cuánto \[gastáis\]/.test(e.es));
+  assert.equal(ph.clozeYouPerson('gastan', gast, 'gastar'), 5);
+  assert.equal(ph.clozeYouPerson('gasta', gast, 'gastar'), 2);
+  assert.equal(ph.clozeYouPerson('gastais', gast, 'gastar'), null, 'верная форма без ударения — не про лицо');
+  assert.equal(ph.clozeYouPerson('gastáis', gast, 'gastar'), null);
+  assert.equal(ph.clozeYouPerson('gastas', gast, 'gastar'), null, '«ты» по-русски различается: это ошибка');
+  assert.equal(ph.clozeYouPerson('gastamos', gast, 'gastar'), null);
+  // Обращение названо в испанской фразе — лицо видно и без перевода
+  assert.match(puede.es, /usted/);
+  assert.equal(ph.clozeYouPerson('podéis', puede, 'poder'), null);
+});
+
+// Английское правило: «you» — это и tú, и usted, и vosotros, и ustedes
+const { default: enRule } = await import('../js/data/i18n/phrase.en.js');
+const { default: ruRule } = await import('../js/data/i18n/phrase.ru.js');
+
+test('Правило для английского: you, your, yourself — обращение; young, youth и he, they — нет', () => {
+  assert.deepEqual(enRule.youPersons, [1, 2, 4, 5]);
+  for (const s of ['Can you repeat the question, please?', 'You’re late again.', 'Is this your book?', 'Do it yourselves.',
+    'That one is yours.', 'See y’all tomorrow!', 'I hope you slept well.', 'YOU did it.']) {
+    assert.ok(enRule.youRe.test(s), s);
+  }
+  for (const s of ['My parents have a house in the village.', 'The young man is my brother.', 'In my youth I played soccer.',
+    'They said he would come.', 'Bayou country', 'We know what to do.']) {
+    assert.ok(!enRule.youRe.test(s), s);
+  }
+});
+
+test('Английский перевод: tú тоже не отличить от usted, vosotros, ustedes; «he» и «they» различаются', () => {
+  const tienes = find('tener', (e) => e.t === 'subj' && e.p === 1);
+  const rule = enRule;
+  assert.deepEqual(ph.youAlternatives(tienes, { rule, text: 'I hope you have a good trip, Sofía.' }), [2, 4, 5]);
+  assert.deepEqual(ph.youAlternatives(puede, { rule, text: 'Can you repeat the question, please?' }), [1, 4, 5]);
+  assert.deepEqual(ph.youAlternatives(tienen, { rule, text: 'My parents have a house in the village.' }), [], 'не обращение');
+  const he = find('hablar', (e) => e.t === 'pres' && e.p === 2);
+  assert.deepEqual(ph.youAlternatives(he, { rule, text: 'He speaks three languages.' }), []);
+  // Повелительное наклонение — обращение и без «you»
+  const imp = find('tener', (e) => e.t === 'imp' && e.p === 1);
+  assert.deepEqual(ph.youAlternatives(imp, { rule, text: 'Pablo, be careful with the dog.' }), [2, 4, 5]);
+  // Русское правило: «ты» различается, «вы» — нет
+  assert.deepEqual(ph.youAlternatives(tienes, { rule: ruRule, text: 'София, надеюсь, ты хорошо съездишь.' }), []);
+  assert.deepEqual(ph.youAlternatives(puede, { rule: ruRule, text: 'Вы можете повторить вопрос, пожалуйста?' }), [4, 5]);
+});
+
+// Лица 2 и 5 — это и usted / ustedes, и él / ellos: «you», «вы» в переводе бывают и при глаголе третьего лица
+const byEs = (inf, re) => find(inf, (e) => re.test(e.es));
+const hermana = byEs('estudiar', /^Baja la música, que tu hermana \[está estudiando\]/);
+const coger = byEs('coger', /^¿Usted \[cogería\] el tren/);
+const padres = byEs('estar', /^Mis padres \[estarían\] encantados de conoceros/);
+const perro = byEs('molestar', /^Señor, su perro \[está molestando\]/);
+
+test('Лица 2 и 5: обращение — только если испанская фраза называет usted / ustedes', () => {
+  const en = { rule: enRule };
+  assert.deepEqual(ph.youAlternatives(hermana, { ...en, text: 'Turn the music down, your sister is studying.' }), [], 'подлежащее — tu hermana');
+  assert.deepEqual(ph.youAlternatives(coger, { ...en, text: 'Would you take the train or the plane to Seville?' }), [1, 4, 5]);
+  assert.deepEqual(ph.youAlternatives(perro, { ...en, text: 'Sir, your dog is bothering the customers.' }), []);
+  const cat = byEs('robar', /el gato lo \[robará\]/);
+  assert.deepEqual(ph.youAlternatives(cat, { ...en, text: 'If you leave the ham on the table, the cat will steal it.' }), []);
+  // По-русски — то же для «вы»
+  const ru = { rule: ruRule };
+  assert.deepEqual(ph.youAlternatives(padres, { ...ru, text: 'Мои родители были бы рады с вами познакомиться.' }), []);
+  assert.deepEqual(ph.youAlternatives(perro, { ...ru, text: 'Сеньор, ваша собака мешает посетителям.' }), []);
+  assert.deepEqual(ph.youAlternatives(coger, { ...ru, text: 'Вы бы поехали в Севилью на поезде или полетели на самолёте?' }), [4, 5]);
+  // Повелительное наклонение и лица 1, 4 — как раньше
+  const imp = find('ser', (e) => e.t === 'imp' && e.p === 2 && !/usted/i.test(e.es));
+  assert.deepEqual(ph.youAlternatives(imp, { ...en, text: 'Sir, be patient, the doctor will be here soon.' }), [1, 4, 5]);
+});
+
+test('Русский: «вы» при глаголе третьего лица — ошибка, а не уточнение лица', () => {
+  assert.equal(ph.checkPhrase(ph.phraseText(padres).replace('estarían', 'estaríais'), padres, 'estar').status, 'wrong');
+  assert.equal(ph.clozeYouPerson('estaríais', padres, 'estar'), null);
+  const wrongP = ph.checkPhrase(ph.phraseText(coger).replace('cogería', 'cogerían'), coger, 'coger');
+  assert.deepEqual([wrongP.status, wrongP.person], ['person', 5], 'настоящее обращение — как раньше');
+});
+
+// Все примеры: сколько фраз лица 2 и 5 (не повелительное наклонение) считаются обращением на каждом языке
+const { IMPERATIVE } = await import('../js/data/tenses.js');
+const { exampleIndex } = await import('../js/data/examples.js');
+const FORMAL = /(^|[^\p{L}])(usted|ustedes|uds?)(?![\p{L}])/iu;
+for (const [code, max] of [['ru', 25], ['en', 25]]) {
+  const file = new URL(`../js/data/i18n/examples.${code}.js`, import.meta.url);
+  test(`Все примеры (${code}): обращение в лицах 2 и 5 — только с usted / ustedes в испанской фразе`, { skip: !existsSync(file) && `examples.${code}.js ещё не собран` }, async () => {
+    const tr = (await import(file)).default.split('\n');
+    const { default: rule } = await import(`../js/data/i18n/phrase.${code}.js`);
+    const found = [];
+    for (const list of Object.values(EXAMPLES)) {
+      for (const ex of list) {
+        if (![2, 5].includes(ex.p) || IMPERATIVE.has(ex.t)) continue;
+        if (!ph.youAlternatives(ex, { rule, text: tr[exampleIndex(ex)] }).length) continue;
+        found.push(ex.es);
+        assert.match(ex.es.replace(/\[.*?\]/g, ' '), FORMAL, `${ex.es} — ${tr[exampleIndex(ex)]}`);
+      }
+    }
+    assert.ok(found.length > 0 && found.length <= max, `${found.length} обращений`);
+  });
+}
+
+// Полная проверка на английских переводах примеров — когда они собраны (node tools/build-examples.mjs)
+const EN_BUILT = existsSync(new URL('../js/data/i18n/examples.en.js', import.meta.url));
+test('Перевод фраз с английского: обращение «you» — уточнение лица, а не ошибка', { skip: !EN_BUILT && 'js/data/i18n/examples.en.js ещё не собран' }, async () => {
+  await setDataLang('en');
+  try {
+    // Каждый пример с tú, usted, vosotros, ustedes в английском переводе — обращение «you» или повелительное наклонение
+    for (const [inf, list] of Object.entries(EXAMPLES)) {
+      for (const ex of list) if (ex.p === 1) assert.deepEqual(ph.youAlternatives(ex), [2, 4, 5], `${inf}: ${ex.es} — ${exampleTr(ex)}`);
+    }
+    const tienes = find('tener', (e) => e.t === 'subj' && e.p === 1 && !/\btú\b/.test(e.es));
+    const text = ph.phraseText(tienes);
+    const ud = ph.checkPhrase(text.replace(/tengas/i, 'tenga'), tienes, 'tener');
+    assert.deepEqual([ud.status, ud.person], ['person', 2]);
+    assert.equal(ph.checkPhrase(text.replace(/tengas/i, 'tengamos'), tienes, 'tener').status, 'wrong', 'nosotros — не «you»');
+    assert.equal(ph.clozeYouPerson('tengáis', tienes, 'tener'), 4);
+    const all = new Set();
+    for (let i = 0; i < 60; i++) ph.phraseBank(tienes, 'tener').extra.forEach((w) => all.add(w));
+    assert.ok(!all.has('tenga') && !all.has('tengáis') && !all.has('tengan'), [...all].join(' '));
+    // «My parents» — не обращение и по-английски
+    assert.equal(ph.checkPhrase('Mis padres tiene una casa en el pueblo', tienen, 'tener').status, 'wrong');
+    // Usted по-английски не видно: tú вместо usted — уточнение лица
+    const cog = ph.checkPhrase(ph.phraseText(coger).replace('cogería', 'cogerías'), coger, 'coger');
+    assert.deepEqual([cog.status, cog.person], ['person', 1]);
+    // «…your sister is studying»: подлежащее — tu hermana, tú-форма — ошибка и годится в лишние плитки
+    assert.match(exampleTr(hermana), /\byour sister\b/);
+    assert.equal(ph.checkPhrase(ph.phraseText(hermana).replace('está estudiando', 'estás estudiando'), hermana, 'estudiar').status, 'wrong');
+    assert.equal(ph.clozeYouPerson('estás estudiando', hermana, 'estudiar'), null);
+    assert.equal(ph.clozeYouPerson('cogerías', coger, 'coger'), null, 'usted названо в испанской фразе');
+    const tiles = new Set();
+    for (let i = 0; i < 200; i++) ph.phraseBank(hermana, 'estudiar').extra.forEach((w) => tiles.add(w));
+    assert.ok(tiles.has('estás'), [...tiles].join(' '));
+  } finally {
+    await setDataLang('ru');
+  }
 });
 
 test('Ввод фразы: ударения, составные формы, отрицательный императив, две формы subjuntivo', () => {

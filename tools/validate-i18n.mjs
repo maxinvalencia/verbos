@@ -32,13 +32,11 @@ const load = async (name, code) => import(pathToFileURL(fileURLToPath(new URL(`$
 export async function validateLang(code) {
   const errors = [];
   const err = (m) => errors.push(`${code}: ${m}`);
+  // Файла нет — ошибка, но остальные файлы языка всё равно проверяются
   const missingFiles = DATA_FILES.filter((f) => !existsSync(new URL(`${f}.${code}.js`, DIR)));
-  if (missingFiles.length) {
-    err(`нет файлов ${missingFiles.map((f) => `js/data/i18n/${f}.${code}.js`).join(', ')}`);
-    return errors;
-  }
-  const [verbs, tenses, examples, phrase] = await Promise.all(DATA_FILES.map((f) => load(f, code)));
-  const ref = code === REFERENCE ? tenses.default : (await load('tenses', REFERENCE)).default;
+  if (missingFiles.length) err(`нет файлов ${missingFiles.map((f) => `js/data/i18n/${f}.${code}.js`).join(', ')}`);
+  const [verbs, tenses, examples, phrase] = await Promise.all(DATA_FILES.map((f) => (missingFiles.includes(f) ? null : load(f, code))));
+  const ref = (await load('tenses', REFERENCE)).default;
 
   // Текст на языке ученика: не пустой, без лишних пробелов; в языке на латинице — без кириллицы.
   // own — текст целиком на языке ученика (перевод примера, значение глагола): в языке на кириллице она в нём есть.
@@ -52,7 +50,7 @@ export async function validateLang(code) {
 
   // ---------- значения глаголов ----------
   const meanings = new Map();
-  for (const line of String(verbs.default).trim().split('\n')) {
+  for (const line of verbs ? String(verbs.default).trim().split('\n') : []) {
     const parts = line.split('|');
     if (parts.length !== 2) { err(`verbs: строка должна быть «инфинитив|значение»: ${line}`); continue; }
     const [inf, m] = parts;
@@ -60,7 +58,7 @@ export async function validateLang(code) {
     meanings.set(inf, m);
   }
   const known = new Set(VERBS.map((v) => v.inf));
-  for (const v of VERBS) {
+  for (const v of verbs ? VERBS : []) {
     if (!meanings.has(v.inf)) err(`verbs: нет значения у ${v.inf}`);
     else text(`verbs: ${v.inf}`, meanings.get(v.inf), true);
   }
@@ -70,10 +68,10 @@ export async function validateLang(code) {
   const all = Object.values(EXAMPLES).flat();
   if (all.length !== EXAMPLE_COUNT) err(`examples: в js/data/examples.js ${all.length} примеров, а EXAMPLE_COUNT = ${EXAMPLE_COUNT}`);
   if (examplesHash(EXAMPLES) !== EXAMPLES_HASH) err('examples: EXAMPLES_HASH не совпадает с предложениями js/data/examples.js — пересоберите: node tools/build-examples.mjs');
-  if (examples.HASH !== EXAMPLES_HASH) err(`examples: переводы сделаны для другого набора примеров (HASH ${examples.HASH} ≠ ${EXAMPLES_HASH}) — пересоберите: node tools/build-examples.mjs`);
-  const tr = String(examples.default).split('\n');
-  if (tr.length !== all.length) err(`examples: переводов ${tr.length}, примеров ${all.length}`);
-  all.forEach((ex, i) => {
+  if (examples && examples.HASH !== EXAMPLES_HASH) err(`examples: переводы сделаны для другого набора примеров (HASH ${examples.HASH} ≠ ${EXAMPLES_HASH}) — пересоберите: node tools/build-examples.mjs`);
+  const tr = examples ? String(examples.default).split('\n') : [];
+  if (examples && tr.length !== all.length) err(`examples: переводов ${tr.length}, примеров ${all.length}`);
+  (examples ? all : []).forEach((ex, i) => {
     const s = tr[i];
     const where = `examples: «${ex.es}»`;
     if (s === undefined) return;
@@ -84,10 +82,10 @@ export async function validateLang(code) {
   });
 
   // ---------- теория ----------
-  const T = tenses.default || {};
+  const T = tenses?.default || {};
   const ids = TENSES.map((x) => x.id);
   for (const id of Object.keys(T)) if (!ids.includes(id)) err(`tenses: лишнее время ${id}`);
-  for (const S of TENSES) {
+  for (const S of tenses ? TENSES : []) {
     const x = T[S.id];
     const R = ref[S.id];
     const at = `tenses: ${S.id}`;
@@ -120,7 +118,8 @@ export async function validateLang(code) {
   }
 
   // ---------- правило перевода фраз ----------
-  const rule = phrase.default;
+  const rule = phrase?.default;
+  if (!phrase) return errors; // файла нет — ошибка уже есть
   if (!rule || !Array.isArray(rule.youPersons) || !(rule.youRe instanceof RegExp)) err('phrase: нужен { youPersons: [лица], youRe: /…/ }');
   else {
     const ps = rule.youPersons;
