@@ -117,8 +117,9 @@ test('Множественное число: t() берёт форму кате�
       for (const [k, v] of Object.entries(d)) {
         if (typeof v !== 'object') continue;
         for (const n of [0, 1, 2, 3, 5, 11, 21, 22, 25, 101, 1.5, 1000000]) {
-          assert.equal(i18n.pluralCategory(n), rules.select(n), `${code}, n = ${n}`);
-          const form = v[rules.select(n)] ?? v.other;
+          const cat = n === 0 && i18n.LOCALES[code].zeroOther ? 'other' : rules.select(n);
+          assert.equal(i18n.pluralCategory(n), cat, `${code}, n = ${n}`);
+          const form = v[cat] ?? v.other;
           assert.equal(t(k, { n }), form.replace('{n}', String(n)), `${code}: ${k}, n = ${n}`);
         }
       }

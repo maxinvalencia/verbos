@@ -88,8 +88,12 @@ export function onLangChange(fn) {
   return () => listeners.delete(fn);
 }
 
-/** Категория множественного числа для n в текущем языке: one, few, many, other… */
+/**
+ * Категория множественного числа для n в текущем языке: one, few, many, other…
+ * Для языков с zeroOther в LOCALES ноль — other: по-бразильски «0 verbos», хотя CLDR относит 0 к one.
+ */
 export function pluralCategory(n) {
+  if (n === 0 && LOCALES[lang]?.zeroOther) return 'other';
   rules ||= new Intl.PluralRules(intlLocale());
   return rules.select(n);
 }
