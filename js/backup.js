@@ -11,13 +11,13 @@ const KEEP_OTHER = 8;
 function run(mode, fn) {
   return new Promise((resolve, reject) => {
     if (typeof indexedDB === 'undefined') {
-      reject(new Error('IndexedDB недоступна'));
+      reject(new Error('IndexedDB unavailable'));
       return;
     }
     const req = indexedDB.open(DB_NAME, 1);
     req.onupgradeneeded = () => req.result.createObjectStore(STORE, { keyPath: 'id' });
     req.onerror = () => reject(req.error);
-    req.onblocked = () => reject(new Error('IndexedDB занята'));
+    req.onblocked = () => reject(new Error('IndexedDB blocked'));
     req.onsuccess = () => {
       const conn = req.result;
       try {
@@ -29,7 +29,7 @@ function run(mode, fn) {
         };
         tx.onerror = tx.onabort = () => {
           conn.close();
-          reject(tx.error || new Error('Транзакция прервана'));
+          reject(tx.error || new Error('Transaction aborted'));
         };
       } catch (e) {
         conn.close();
@@ -41,7 +41,7 @@ function run(mode, fn) {
 
 const byDate = (a, b) => b.at - a.at;
 
-// snap: { id, kind: 'day' | 'update' | 'safety', at, label, app, cards, verbs, data: JSON-строка }
+// snap: { id, kind: 'day' | 'update' | 'safety', at, label (код повода, см. snapshot в store.js), app, by, cards, verbs, data: JSON-строка }
 export function putSnapshot(snap) {
   return run('readwrite', (st) => {
     st.put(snap);

@@ -91,13 +91,4 @@ export function listen({ lang = 'es-ES', timeout = 8000 } = {}) {
 export function stopListening() {
   if (active) try { active.stop(); } catch { /* ignore */ }
 }
-
-export function speechErrorText(err) {
-  const code = err && err.message;
-  if (code === 'not-allowed' || code === 'service-not-allowed') return 'Нет доступа к микрофону. Разрешите его в настройках браузера.';
-  if (code === 'unsupported') return 'Этот браузер не умеет распознавать речь. Попробуйте Chrome или Safari.';
-  if (code === 'network') return 'Распознаванию речи нужен интернет.';
-  if (code === 'no-speech') return 'Ничего не слышно. Попробуйте ещё раз, ближе к микрофону.';
-  if (code === 'audio-capture') return 'Микрофон не найден.';
-  return 'Не удалось распознать речь.';
-}
+// Текст ошибки для человека — speechErrorText в js/ui/common.js (по коду в err.message)

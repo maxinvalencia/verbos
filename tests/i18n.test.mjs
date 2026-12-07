@@ -1,0 +1,222 @@
+// Тесты локализации: словарь, множественное число, подстановки, выбор языка и то,
+// что в коде не осталось текста интерфейса мимо словаря.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join, normalize } from 'node:path';
+import { ROOT, jsFiles, read, scan } from './lib/source.mjs';
+
+const mem = new Map();
+globalThis.localStorage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+globalThis.window = globalThis;
+globalThis.addEventListener = () => {};
+// Минимальный document: tn() создаёт элементы для <b>, <i> и т. п.
+globalThis.document = {
+  visibilityState: 'visible',
+  createElement: (tag) => ({ tag, children: [], append(...a) { this.children.push(...a); } }),
+};
+
+const i18n = await import('../js/i18n.js');
+const { t, tn, tr } = i18n;
+const { default: ru, phrase: ruPhrase } = await import('../js/locales/ru.js');
+
+// Код вне словарей и данных: здесь не должно быть текста интерфейса
+const CODE = jsFiles('js', ['js/locales', 'js/data']);
+
+test('Кириллица в js/ только в комментариях (кроме js/locales и js/data)', () => {
+  const found = [];
+  for (const f of CODE) {
+    const lines = scan(read(f)).code.split('\n');
+    lines.forEach((l, i) => {
+      if (/[Ѐ-ӿ]/.test(l)) found.push(`${f}:${i + 1}: ${l.trim().slice(0, 80)}`);
+    });
+  }
+  assert.deepEqual(found, [], 'строки интерфейса — в js/locales');
+});
+
+// Ключ словаря в коде — строковый литерал вида «раздел.имя», раздел — один из разделов словаря
+const KEY = /^[a-z][\w-]*(\.[\w-]+)+$/i;
+const keys = Object.keys(ru);
+const sections = new Set(keys.map((k) => k.split('.')[0]));
+const usedKeys = () => {
+  const used = new Map();
+  for (const f of CODE) {
+    for (const s of scan(read(f)).strings) {
+      if (!s.template && KEY.test(s.value) && sections.has(s.value.split('.')[0]) && !used.has(s.value)) used.set(s.value, `${f}:${s.line}`);
+    }
+  }
+  return used;
+};
+
+test('Каждый ключ из кода есть в русском словаре', () => {
+  const missing = [...usedKeys()].filter(([k]) => !(k in ru)).map(([k, at]) => `${k} (${at})`);
+  assert.deepEqual(missing, []);
+});
+
+test('В русском словаре нет неиспользуемых ключей', () => {
+  const used = usedKeys();
+  assert.deepEqual(keys.filter((k) => !used.has(k)), []);
+});
+
+test('Словарь: значения — строки или формы множественного числа; разметка только знакомая', () => {
+  for (const [k, v] of Object.entries(ru)) {
+    if (typeof v === 'object') {
+      assert.deepEqual(Object.keys(v).sort(), ['few', 'many', 'one', 'other'], `${k}: формы для ru`);
+      for (const form of Object.values(v)) assert.match(form, /\{n(um)?\}/, `${k}: в каждой форме есть число`);
+    } else assert.equal(typeof v, 'string', k);
+    for (const form of typeof v === 'object' ? Object.values(v) : [v]) {
+      // Теги парные и не вложены сами в себя: <x>…</x>
+      const open = [...form.matchAll(/<(\w+)>/g)].map((m) => m[1]);
+      const close = [...form.matchAll(/<\/(\w+)>/g)].map((m) => m[1]);
+      assert.deepEqual(open, close, `${k}: теги закрыты`);
+    }
+  }
+});
+
+test('Другие словари: только ключи русского и те же подстановки', async () => {
+  for (const code of i18n.localeCodes()) {
+    assert.ok(existsSync(join(ROOT, `js/locales/${code}.js`)), `файл словаря ${code}`);
+    assert.doesNotThrow(() => new Intl.PluralRules(i18n.LOCALES[code].intl), code);
+    const d = await i18n.loadLocale(code);
+    const names = (v) => [...new Set([...JSON.stringify(v).matchAll(/\{(\w+)\}|<(\w+)>/g)].map((m) => m[0]))].sort();
+    for (const [k, v] of Object.entries(d)) {
+      assert.ok(k in ru, `${code}: лишний ключ ${k}`);
+      assert.deepEqual(names(v), names(ru[k]), `${code}: подстановки в ${k}`);
+    }
+  }
+  assert.ok(i18n.localeCodes().includes(i18n.REFERENCE));
+});
+
+// Склонение, которое было в js/ui/dom.js до словаря: результат обязан совпасть
+function oldPlural(n, one, few, many) {
+  const a = Math.abs(n) % 100;
+  const b = a % 10;
+  if (a > 10 && a < 20) return many;
+  if (b > 1 && b < 5) return few;
+  if (b === 1) return one;
+  return many;
+}
+
+test('Множественное число по-русски: 1, 2, 5, 11, 21, 22, 25, 101', () => {
+  const cases = { 1: 'one', 2: 'few', 5: 'many', 11: 'many', 21: 'one', 22: 'few', 25: 'many', 101: 'one' };
+  for (const [n, cat] of Object.entries(cases)) assert.equal(i18n.pluralCategory(Number(n)), cat, `n = ${n}`);
+  assert.deepEqual([1, 2, 5, 11, 21, 22, 25, 101].map((n) => t('count.verbs', { n })), [
+    '1 глагол', '2 глагола', '5 глаголов', '11 глаголов', '21 глагол', '22 глагола', '25 глаголов', '101 глагол',
+  ]);
+  assert.equal(t('count.days', { n: 12 }), '12 дней');
+  assert.equal(t('count.years', { n: 3 }), '3 года');
+  assert.equal(t('count.cards', { n: 0 }), '0 карточек');
+});
+
+test('Множественное число совпадает с прежним склонением для 0…1000', () => {
+  for (const [k, v] of Object.entries(ru)) {
+    if (typeof v !== 'object') continue;
+    const word = (form) => form.replace('{n}', '').trim();
+    for (let n = 0; n <= 1000; n++) {
+      const expected = v.one.replace(word(v.one), oldPlural(n, word(v.one), word(v.few), word(v.many))).replace('{n}', n);
+      assert.equal(t(k, { n }), expected, `${k}, n = ${n}`);
+    }
+  }
+});
+
+test('Подстановки: по имени, в любом порядке; неизвестная остаётся как есть', () => {
+  assert.equal(t('practice.combos', { tenses: 'B', verbs: 'A', n: 7 }), 'A × B = 7 комбинаций');
+  assert.equal(t('time.minutesShort', { n: 5 }), '5 мин');
+  assert.equal(t('time.minutesShort'), '{n} мин');
+  assert.equal(t('time.minutesShort', {}), '{n} мин');
+  // Подставленное значение не разбирается повторно
+  assert.equal(t('time.minutesShort', { n: '{n}' }), '{n} мин');
+  const warn = console.warn;
+  console.warn = () => {};
+  try {
+    assert.equal(t('no.such.key'), 'no.such.key');
+  } finally {
+    console.warn = warn;
+  }
+});
+
+test('tn: узлы и обёртки встают на свои места, текст рядом склеивается', () => {
+  const node = { node: 'answer' };
+  const out = tn('session.fb.yours', { muted: (c) => ({ muted: c }), answer: node });
+  assert.deepEqual(out, [{ muted: ['Ваш ответ: '] }, node]);
+  // Стандартный тег — элементом; подстановка внутри него
+  const plain = (a) => a.map((x) => (x?.tag ? { tag: x.tag, children: plain(x.children) } : x));
+  const tip = tn('session.listen.verb', { inf: 'hablar', gloss: 'говорить' });
+  assert.deepEqual(plain(tip), ['Глагол: ', { tag: 'b', children: ['hablar'] }, ' — говорить']);
+  // Строки-подстановки — текст, а не разметка
+  const yours = tn('session.phrase.yours', { muted: (c) => c.join(''), text: '<b>x</b>' });
+  assert.deepEqual(yours, ['Ваш перевод: <b>x</b>']);
+  // Пустые подстановки пропадают, массивы разворачиваются
+  assert.deepEqual(plain(tn('session.tenseIntro.form', { form: ['a', null, node] })), [{ tag: 'b', children: ['Как образуется. '] }, 'a', node]);
+});
+
+test('tr: сообщения модулей без DOM', () => {
+  assert.equal(tr(null), '');
+  assert.equal(tr(undefined), '');
+  assert.equal(tr('как есть'), 'как есть');
+  assert.equal(tr({ key: 'count.verbs', params: { n: 3 } }), '3 глагола');
+});
+
+test('Выбор языка по navigator.languages', () => {
+  const { detectLang } = i18n;
+  assert.equal(detectLang(['es-ES', 'ru-RU'], ['ru']), 'ru', 'первый доступный');
+  assert.equal(detectLang(['de-DE'], ['ru']), 'ru', 'нет ни подходящего, ни en — ru');
+  assert.equal(detectLang(['de-DE'], ['ru', 'en']), 'en', 'нет подходящего — en');
+  assert.equal(detectLang([], ['ru', 'en']), 'en');
+  assert.equal(detectLang(['RU'], ['ru', 'en']), 'ru', 'регистр не важен');
+  assert.equal(detectLang(['pt-PT', 'en'], ['ru', 'en', 'pt-BR']), 'pt-BR', 'тот же язык без региона');
+  assert.equal(detectLang(['en-GB', 'ru'], ['ru', 'en']), 'en', 'порядок предпочтений');
+  assert.equal(detectLang(['zh_TW'], ['ru', 'zh-TW']), 'zh-TW');
+});
+
+test('Смена языка: подписчики узнают о ней один раз', async () => {
+  const seen = [];
+  const off = i18n.onLangChange((c) => seen.push(c));
+  await i18n.setLang('ru');
+  assert.deepEqual(seen, [], 'тот же язык — без перерисовки');
+  off();
+  await assert.rejects(i18n.setLang('xx'));
+  assert.equal(i18n.getLang(), 'ru');
+  assert.equal(i18n.intlLocale(), 'ru-RU');
+  assert.equal(i18n.fmtNumber(6153), (6153).toLocaleString('ru-RU'));
+});
+
+test('Данные перевода фраз: «вы» и лица в словаре, как было в phrase.js', () => {
+  assert.deepEqual(ruPhrase.youPersons, [2, 4, 5]);
+  assert.equal(String(ruPhrase.youRe), String(/(^|[^а-яё])(вы|вас|вам|вами|ваш[а-яё]*)(?![а-яё])/i));
+});
+
+// Модули без DOM должны работать в Node и не зависеть от языка интерфейса
+test('Движок, проверка, хранилище, журнал и синхронизация не импортируют i18n.js', () => {
+  const imports = (f) => [...scan(read(f)).code.matchAll(/(?:from|import)\s*\(?\s*'(\.[^']+)'/g)]
+    .map((m) => normalize(join(dirname(f), m[1])).replace(/\\/g, '/'));
+  const seen = new Set();
+  const walk = (f, path) => {
+    assert.notEqual(f, 'js/i18n.js', `${path.join(' → ')} → js/i18n.js`);
+    if (seen.has(f)) return;
+    seen.add(f);
+    for (const g of imports(f)) walk(g, [...path, f]);
+  };
+  for (const f of ['js/check.js', 'js/phrase.js', 'js/engine/conjugate.js', 'js/scheduler.js', 'js/fsrs.js', 'js/store.js', 'js/log.js', 'js/sync.js', 'js/backup.js']) {
+    walk(f, []);
+  }
+});
+
+test('Язык — настройка устройства: старый прогресс остаётся русским, новый выбирается при запуске', async () => {
+  const store = await import('../js/store.js');
+  assert.equal(store.DEFAULT_SETTINGS.lang, '');
+  assert.equal(store.state.settings.lang, '', 'первый запуск: язык ещё не выбран');
+  const raw = readFileSync(new URL('./fixtures/progress-v1.json', import.meta.url), 'utf8');
+  assert.equal(store.parseImport(raw).settings.lang, 'ru', 'прогресс до 1.7 — русский');
+  const withLang = JSON.parse(raw);
+  withLang.settings.lang = 'xx';
+  assert.equal(store.parseImport(JSON.stringify(withLang)).settings.lang, 'xx', 'выбранный язык не меняется');
+});
+
+test('index.html совпадает с русским словарём', () => {
+  const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  assert.match(html, /<html lang="ru">/);
+  assert.ok(html.includes(`<title>${ru['app.title']}</title>`));
+  assert.ok(html.includes(`<meta name="description" content="${ru['app.description']}">`));
+  assert.ok(html.includes(`aria-label="${ru['app.sections']}"`));
+});

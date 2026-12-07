@@ -1,4 +1,5 @@
 // Мини-помощники для DOM.
+import { t } from '../i18n.js';
 
 export function h(tag, attrs, ...children) {
   const [name, ...cls] = tag.split('.');
@@ -38,17 +39,6 @@ export function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
-// Русское склонение: plural(5, 'глагол', 'глагола', 'глаголов')
-export function plural(n, one, few, many) {
-  const a = Math.abs(n) % 100;
-  const b = a % 10;
-  if (a > 10 && a < 20) return many;
-  if (b > 1 && b < 5) return few;
-  if (b === 1) return one;
-  return many;
-}
-export const pl = (n, one, few, many) => `${n} ${plural(n, one, few, many)}`;
-
 let toastTimer;
 export function toast(msg, { action, onAction, ms = 3500 } = {}) {
   const t = $('#toast');
@@ -62,7 +52,7 @@ export function toast(msg, { action, onAction, ms = 3500 } = {}) {
 }
 
 // Модальное окно-подтверждение. Возвращает Promise<value | null>
-export function dialog({ title, text, buttons = [{ label: 'OK', value: true, primary: true }], content }) {
+export function dialog({ title, text, buttons = [{ label: t('common.ok'), value: true, primary: true }], content }) {
   return new Promise((resolve) => {
     const close = (v) => {
       back.classList.remove('show');
@@ -81,8 +71,8 @@ export function dialog({ title, text, buttons = [{ label: 'OK', value: true, pri
   });
 }
 
-export const confirmDialog = (title, text, ok = 'Да', danger = false) =>
-  dialog({ title, text, buttons: [{ label: 'Отмена', value: false }, { label: ok, value: true, primary: !danger, danger }] });
+export const confirmDialog = (title, text, ok = t('common.yes'), danger = false) =>
+  dialog({ title, text, buttons: [{ label: t('common.cancel'), value: false }, { label: ok, value: true, primary: !danger, danger }] });
 
 // Иконки (inline SVG, stroke = currentColor)
 const P = {
@@ -189,9 +179,9 @@ export function diffInput(input, expected) {
 export function fmtDays(d) {
   if (d < 1) {
     const m = Math.round(d * 1440);
-    return m < 60 ? `${m} мин` : `${Math.round(m / 60)} ч`;
+    return m < 60 ? t('time.minutesShort', { n: m }) : t('time.hoursShort', { n: Math.round(m / 60) });
   }
-  if (d < 31) return pl(Math.round(d), 'день', 'дня', 'дней');
-  if (d < 365) return pl(Math.round(d / 30), 'месяц', 'месяца', 'месяцев');
-  return pl(Math.round(d / 365), 'год', 'года', 'лет');
+  if (d < 31) return t('count.days', { n: Math.round(d) });
+  if (d < 365) return t('count.months', { n: Math.round(d / 30) });
+  return t('count.years', { n: Math.round(d / 365) });
 }

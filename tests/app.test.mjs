@@ -9,6 +9,7 @@ globalThis.addEventListener = () => {};
 globalThis.document = { visibilityState: 'visible' };
 
 const { checkForm, checkInfinitive, compareSpeech, matchSpokenForm } = await import('../js/check.js');
+const { tr } = await import('../js/i18n.js');
 const fsrs = await import('../js/fsrs.js');
 const store = await import('../js/store.js');
 const sch = await import('../js/scheduler.js');
@@ -26,17 +27,17 @@ test('checkForm: верные ответы и варианты', () => {
 test('checkForm: ударения и диагностика', () => {
   const a = checkForm('hablo', { inf: 'hablar', tense: 'indef', p: 2 });
   assert.equal(a.status, 'wrong'); // hablo — другая форма (presente yo)
-  assert.match(a.note, /Presente/);
+  assert.match(tr(a.note), /Presente/);
   assert.equal(checkForm('comi', { inf: 'comer', tense: 'indef', p: 0 }).status, 'accent');
   assert.equal(checkForm('comi', { inf: 'comer', tense: 'indef', p: 0, accentMode: 'strict' }).status, 'wrong');
   const reg = checkForm('teno', { inf: 'tener', tense: 'pres', p: 0 });
-  assert.match(reg.note, /общему правилу/);
+  assert.match(tr(reg.note), /общему правилу/);
   const orth = checkForm('buscé', { inf: 'buscar', tense: 'indef', p: 0 });
-  assert.match(orth.note, /qu/);
+  assert.match(tr(orth.note), /qu/);
   const pers = checkForm('hablas', { inf: 'hablar', tense: 'pres', p: 0 });
-  assert.match(pers.note, /tú/);
+  assert.match(tr(pers.note), /tú/);
   assert.equal(checkForm('hablamoss', { inf: 'hablar', tense: 'pres', p: 3 }).typo, true);
-  assert.match(checkForm('levanto', { inf: 'levantarse', tense: 'pres', p: 0 }).note, /местоимение/);
+  assert.match(tr(checkForm('levanto', { inf: 'levantarse', tense: 'pres', p: 0 }).note), /местоимение/);
 });
 
 test('checkInfinitive', () => {

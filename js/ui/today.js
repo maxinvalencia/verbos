@@ -1,13 +1,14 @@
 // Главная: «Сегодня».
-import { h, icon, pl, plural } from './dom.js';
-import { progressRing } from './common.js';
+import { h, icon } from './dom.js';
+import { progressRing, syncErrorText } from './common.js';
 import { state, today, streak, save } from '../store.js';
 import { sessionStats, nextNewVerbs, unlockSuggestion, counts, unlockedTenses } from '../scheduler.js';
 import { startDaily } from './session.js';
 import { BY_INF } from '../engine/conjugate.js';
 import { TENSE } from '../data/tenses.js';
 import { avatarImg } from './avatar.js';
-import { syncInfo, syncErrorText, syncNeedsAttention } from '../sync.js';
+import { syncInfo, syncNeedsAttention } from '../sync.js';
+import { t, tn } from '../i18n.js';
 
 export function renderToday(root) {
   const d = today();
@@ -20,23 +21,23 @@ export function renderToday(root) {
 
   const av = avatarImg(state.profile.avatar, 52, { animate: true, stopAfter: 8000 });
   const hello = h('div.hello',
-    h('a.hello-av', { href: '#/more', 'aria-label': state.profile.avatar ? 'Профиль' : 'Выбрать аватар и имя' }, av),
-    h('div.hello-main', h('h1', greeting(state.profile.name)), h('div.muted', `${pl(c.introduced, 'глагол', 'глагола', 'глаголов')} в изучении · ${c.known} ${plural(c.known, 'выучен', 'выучено', 'выучено')}`)),
-    h('div.streak' + (sk.todayDone ? '.on' : ''), { title: 'Дней подряд' }, icon('flame', 22), h('b', String(sk.days))));
+    h('a.hello-av', { href: '#/more', 'aria-label': t(state.profile.avatar ? 'today.profile' : 'today.profile.empty') }, av),
+    h('div.hello-main', h('h1', greeting(state.profile.name)), h('div.muted', t('today.summary', { learning: t('count.verbs', { n: c.introduced }), known: t('today.known', { n: c.known }) }))),
+    h('div.streak' + (sk.todayDone ? '.on' : ''), { title: t('today.streak') }, icon('flame', 22), h('b', String(sk.days))));
 
-  const ring = progressRing(d.n, goal, 132, `из ${goal} сегодня`);
+  const ring = progressRing(d.n, goal, 132, t('today.goal', { goal }));
   const lines = h('div.today-lines',
-    line('Повторить', st.due, 'по расписанию FSRS'),
-    line('Новые глаголы', st.newVerbs, `лимит ${state.settings.newVerbsPerDay} в день`),
-    line('Новые формы', st.gaps, 'новые времена для знакомых глаголов'));
+    line(t('today.due'), st.due, t('today.due.hint')),
+    line(t('today.newVerbs'), st.newVerbs, t('today.newVerbs.hint', { n: state.settings.newVerbsPerDay })),
+    line(t('today.newForms'), st.gaps, t('today.newForms.hint')));
 
   const startBtn = hasWork
-    ? h('button.btn.primary.big', { type: 'button', onclick: startDaily }, d.n ? 'Продолжить занятие' : 'Начать занятие')
+    ? h('button.btn.primary.big', { type: 'button', onclick: startDaily }, t(d.n ? 'today.continue' : 'today.start'))
     : h('div.done-box',
-      h('div', h('b', '¡Todo listo! '), 'На сегодня всё повторено.'),
+      h('div', tn('today.allDone')),
       h('div.btn-row',
-        h('button.btn.ghost', { type: 'button', onclick: () => { addBonus(); } }, '+5 новых глаголов'),
-        h('a.btn.primary', { href: '#/practice' }, 'Свободная тренировка')));
+        h('button.btn.ghost', { type: 'button', onclick: () => { addBonus(); } }, t('today.bonus')),
+        h('a.btn.primary', { href: '#/practice' }, t('today.practice'))));
 
   const main = h('section.card.today-main', h('div.today-top', ring, lines), startBtn);
 
@@ -44,40 +45,40 @@ export function renderToday(root) {
 
   if (next.length) {
     blocks.push(h('section.card',
-      h('div.card-title', 'Сегодня познакомитесь'),
+      h('div.card-title', t('today.next')),
       h('div.chips', next.map((inf) => h('a.chip', { href: '#/verb/' + encodeURIComponent(inf) }, h('b', inf), h('small', ' ' + shortRu(BY_INF[inf].ru)))))));
   }
 
   const sug = unlockSuggestion();
   if (sug) {
     blocks.push(h('section.card.suggest',
-      h('div.card-title', icon('star', 18), ' Готовы к новому времени'),
-      h('p', h('b', sug.es), ' — ', sug.ru, '. ', sug.what),
-      h('a.btn.primary', { href: '#/tense/' + sug.id }, 'Посмотреть и открыть')));
+      h('div.card-title', icon('star', 18), ' ' + t('today.suggest')),
+      h('p', tn('today.suggest.text', { name: sug.es, gloss: sug.ru, what: sug.what })),
+      h('a.btn.primary', { href: '#/tense/' + sug.id }, t('today.suggest.open'))));
   }
 
   const sync = syncInfo();
   if (sync.connected && syncNeedsAttention(sync.error)) {
     blocks.push(h('section.card.warn-card',
-      h('div.card-title', icon('refresh', 18), ' Синхронизация остановлена'),
+      h('div.card-title', icon('refresh', 18), ' ' + t('today.syncStopped')),
       h('p.small', syncErrorText(sync.error)),
-      h('a.btn.ghost', { href: '#/more' }, 'К синхронизации')));
+      h('a.btn.ghost', { href: '#/more' }, t('today.syncStopped.open'))));
   }
 
   // Удачная синхронизация — тоже копия вне устройства
   const lastExp = Math.max(state.lastExport || state.created, sync.connected ? sync.syncedAt : 0);
   if (c.cards >= 30 && Date.now() - lastExp > 14 * 86400000) {
     blocks.push(h('section.card.warn-card',
-      h('div.card-title', icon('download', 18), ' Сохраните резервную копию'),
-      h('p.small', 'Прогресс хранится только на этом устройстве. Включите синхронизацию или сделайте экспорт — так его не потерять при очистке браузера.'),
-      h('a.btn.ghost', { href: '#/more' }, 'К синхронизации и экспорту')));
+      h('div.card-title', icon('download', 18), ' ' + t('today.backup')),
+      h('p.small', t('today.backup.text')),
+      h('a.btn.ghost', { href: '#/more' }, t('today.backup.open'))));
   }
 
   const unlocked = unlockedTenses().map((t) => TENSE[t].es);
   blocks.push(h('section.card.small-card',
-    h('div.card-title', 'Времена в занятиях'),
-    h('div.chips', unlocked.map((t) => h('span.chip.small', t))),
-    h('a.link', { href: '#/tenses' }, 'Все времена →')));
+    h('div.card-title', t('today.tenses')),
+    h('div.chips', unlocked.map((name) => h('span.chip.small', name))),
+    h('a.link', { href: '#/tenses' }, t('today.tenses.all'))));
 
   root.append(h('div.page', blocks));
 

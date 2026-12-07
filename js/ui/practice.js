@@ -1,11 +1,13 @@
 // Свободная тренировка: выбор времён, глаголов, упражнений.
-import { h, pl, toast } from './dom.js';
+import { h, toast } from './dom.js';
+import { groupName } from './common.js';
 import { VERBS, GROUPS, verbGroups, BY_INF, hasTense } from '../engine/conjugate.js';
 import { TENSES } from '../data/tenses.js';
 import { state } from '../store.js';
 import { buildPractice, isIntroduced, hardestVerbs, unlockedTenses } from '../scheduler.js';
 import { canRecognize, canSpeak } from '../speech.js';
 import { startSession } from './session.js';
+import { t } from '../i18n.js';
 
 const cfg = {
   tenses: null,
@@ -16,17 +18,18 @@ const cfg = {
   count: 20,
 };
 
+// Упражнение → ключ подписи
 const EX = [
-  ['type', 'Ввод формы'],
-  ['choice', 'Выбор из 4'],
-  ['context', 'Контекст'],
-  ['cloze', 'Примеры'],
-  ['build', 'Сборка фразы'],
-  ['translate', 'Перевод фразы'],
-  ['listen', 'Диктант'],
-  ['speak', 'Речь'],
-  ['analyze', 'Узнать форму'],
-  ['table', 'Вся таблица'],
+  ['type', 'practice.ex.type'],
+  ['choice', 'practice.ex.choice'],
+  ['context', 'practice.ex.context'],
+  ['cloze', 'practice.ex.cloze'],
+  ['build', 'practice.ex.build'],
+  ['translate', 'practice.ex.translate'],
+  ['listen', 'practice.ex.listen'],
+  ['speak', 'practice.ex.speak'],
+  ['analyze', 'practice.ex.analyze'],
+  ['table', 'practice.ex.table'],
 ];
 
 function verbPool() {
@@ -46,7 +49,7 @@ export function renderPractice(root) {
   const update = () => {
     const vs = verbPool();
     const n = vs.reduce((s, inf) => s + cfg.tenses.filter((t) => hasTense(inf, t)).length, 0);
-    info.textContent = `${pl(vs.length, 'глагол', 'глагола', 'глаголов')} × ${pl(cfg.tenses.length, 'время', 'времени', 'времён')} = ${n} комбинаций`;
+    info.textContent = t('practice.combos', { verbs: t('count.verbs', { n: vs.length }), tenses: t('count.tenses', { n: cfg.tenses.length }), n });
   };
 
   const toggleChip = (arr, v, label, disabled = false) => h('button.chip' + (arr.includes(v) ? '.on' : ''), {
@@ -63,14 +66,14 @@ export function renderPractice(root) {
 
   const tenseChips = h('div.chips', TENSES.map((t) => toggleChip(cfg.tenses, t.id, t.es)));
   const quick = h('div.btn-row.wrap.small-btns',
-    h('button.btn.ghost.sm', { type: 'button', onclick: () => { cfg.tenses = unlockedTenses(); redraw(); } }, 'Изучаемые'),
-    h('button.btn.ghost.sm', { type: 'button', onclick: () => { cfg.tenses = TENSES.map((t) => t.id); redraw(); } }, 'Все'),
+    h('button.btn.ghost.sm', { type: 'button', onclick: () => { cfg.tenses = unlockedTenses(); redraw(); } }, t('practice.tenses.learning')),
+    h('button.btn.ghost.sm', { type: 'button', onclick: () => { cfg.tenses = TENSES.map((x) => x.id); redraw(); } }, t('practice.tenses.all')),
     h('button.btn.ghost.sm', { type: 'button', onclick: () => { cfg.tenses = ['indef', 'imperf']; redraw(); } }, 'Indefinido vs Imperfecto'),
-    h('button.btn.ghost.sm', { type: 'button', onclick: () => { cfg.tenses = ['subj', 'subjimp']; redraw(); } }, 'Субхунтив'));
+    h('button.btn.ghost.sm', { type: 'button', onclick: () => { cfg.tenses = ['subj', 'subjimp']; redraw(); } }, t('practice.tenses.subj')));
 
-  const verbOpts = [['learning', 'Изучаемые'], ['hard', 'Трудные'], ['top50', 'Топ-50'], ['group', 'Группа'], ['custom', 'Свой список'], ['all', 'Все 392']];
+  const verbOpts = [['learning', 'practice.verbs.learning'], ['hard', 'practice.verbs.hard'], ['top50', 'practice.verbs.top50'], ['group', 'practice.verbs.group'], ['custom', 'practice.verbs.custom'], ['all', 'practice.verbs.all']];
   const groupSel = h('select.select', { hidden: cfg.verbs !== 'group', onchange: (e) => { cfg.group = e.target.value; update(); } },
-    Object.entries(GROUPS).map(([k, v]) => h('option', { value: k, selected: cfg.group === k }, v)));
+    Object.keys(GROUPS).map((k) => h('option', { value: k, selected: cfg.group === k }, groupName(k))));
   const customIn = h('input.search', {
     hidden: cfg.verbs !== 'custom', value: cfg.custom, placeholder: 'tener, hacer, ir', autocapitalize: 'off', spellcheck: 'false',
     oninput: (e) => { cfg.custom = e.target.value; update(); },
@@ -85,9 +88,9 @@ export function renderPractice(root) {
       customIn.hidden = v !== 'custom';
       update();
     },
-  }, label)));
+  }, t(label))));
 
-  const exChips = h('div.chips', EX.map(([v, label]) => toggleChip(cfg.ex, v, label, (v === 'speak' && !canRecognize()) || (v === 'listen' && !canSpeak()))));
+  const exChips = h('div.chips', EX.map(([v, label]) => toggleChip(cfg.ex, v, t(label), (v === 'speak' && !canRecognize()) || (v === 'listen' && !canSpeak()))));
   const countChips = h('div.chips', [10, 20, 40].map((n) => h('button.chip' + (cfg.count === n ? '.on' : ''), {
     type: 'button',
     onclick: (e) => {
@@ -99,8 +102,8 @@ export function renderPractice(root) {
 
   const start = () => {
     const verbs = verbPool();
-    if (!cfg.tenses.length) return toast('Выберите хотя бы одно время.');
-    if (!verbs.length) return toast(cfg.verbs === 'learning' ? 'Пока нет изучаемых глаголов — начните с занятия на главной.' : 'Нет подходящих глаголов.');
+    if (!cfg.tenses.length) return toast(t('practice.noTenses'));
+    if (!verbs.length) return toast(t(cfg.verbs === 'learning' ? 'practice.noLearning' : 'practice.noVerbs'));
     const ex = cfg.ex.filter((x) => !(x === 'speak' && !canRecognize()) && !(x === 'listen' && !canSpeak()));
     const q = buildPractice({ tenses: cfg.tenses, verbs, count: cfg.count, exercises: ex.length ? ex : ['type'] });
     startSession(q, { mode: 'practice' });
@@ -112,13 +115,13 @@ export function renderPractice(root) {
   }
 
   root.append(h('div.page',
-    h('h1', 'Тренировка'),
-    h('p.muted.small', 'Свободная практика без ограничений. Расписание повторений меняется только для карточек, которым уже пора на повторение.'),
-    h('section.card', h('div.card-title', 'Времена'), quick, tenseChips),
-    h('section.card', h('div.card-title', 'Глаголы'), verbChips, groupSel, customIn, info),
-    h('section.card', h('div.card-title', 'Упражнения'), exChips),
-    h('section.card', h('div.card-title', 'Сколько заданий'), countChips),
-    h('button.btn.primary.big', { type: 'button', onclick: start }, 'Начать тренировку')));
+    h('h1', t('practice.title')),
+    h('p.muted.small', t('practice.text')),
+    h('section.card', h('div.card-title', t('practice.tenses')), quick, tenseChips),
+    h('section.card', h('div.card-title', t('practice.verbs')), verbChips, groupSel, customIn, info),
+    h('section.card', h('div.card-title', t('practice.exercises')), exChips),
+    h('section.card', h('div.card-title', t('practice.count')), countChips),
+    h('button.btn.primary.big', { type: 'button', onclick: start }, t('practice.start'))));
   update();
 }
 

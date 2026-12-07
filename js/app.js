@@ -1,6 +1,6 @@
-// Точка входа: роутинг, онбординг, service worker.
+// Точка входа: язык, роутинг, онбординг, service worker.
 import { route, startRouter, navigate, render, currentRoute } from './router.js';
-import { h, icon, toast, pl, plural } from './ui/dom.js';
+import { h, icon, toast } from './ui/dom.js';
 import { state, save, loadError, startBackups } from './store.js';
 import { applyTheme } from './theme.js';
 import { renderToday } from './ui/today.js';
@@ -13,6 +13,16 @@ import { TENSES } from './data/tenses.js';
 import { canRecognize, canSpeak } from './speech.js';
 import { EXAMPLE_COUNT } from './data/examples.js';
 import { startSync, onSyncStatus } from './sync.js';
+import {
+  t, tn, setLang, getLang, detectLang, onLangChange, localeCodes, LOCALES, fmtNumber, fmtDateTime,
+} from './i18n.js';
+
+// Язык интерфейса свой у каждого устройства; при первом запуске — по языкам браузера.
+// Записывается вместе с прогрессом при ближайшем сохранении.
+const browserLangs = () => (navigator.languages?.length ? navigator.languages : [navigator.language]);
+if (!state.settings.lang) state.settings.lang = detectLang(browserLangs());
+// Языка нет в этой версии (выбран в более новой) — показываем по браузеру, настройку не трогаем
+await setLang(LOCALES[state.settings.lang] ? state.settings.lang : detectLang(browserLangs()));
 
 applyTheme();
 
@@ -39,22 +49,55 @@ route('/welcome', renderWelcome, { tab: 'welcome' });
 
 // Нижняя панель вкладок
 const TABS = [
-  ['today', '#/', 'home', 'Сегодня'],
-  ['practice', '#/practice', 'dumbbell', 'Тренировка'],
-  ['verbs', '#/verbs', 'book', 'Глаголы'],
-  ['tenses', '#/tenses', 'clock', 'Времена'],
-  ['more', '#/more', 'more', 'Ещё'],
+  ['today', '#/', 'home', 'tabs.today'],
+  ['practice', '#/practice', 'dumbbell', 'tabs.practice'],
+  ['verbs', '#/verbs', 'book', 'tabs.verbs'],
+  ['tenses', '#/tenses', 'clock', 'tabs.tenses'],
+  ['more', '#/more', 'more', 'tabs.more'],
 ];
-document.getElementById('tabs').replaceChildren(...TABS.map(([id, href, ic, label]) =>
-  h('a', { href, dataset: { tab: id } }, icon(ic, 22), h('span', label))));
+
+// Всё, что вне экранов: язык документа, заголовок, панель вкладок
+function applyLanguage() {
+  document.documentElement.lang = getLang();
+  document.title = t('app.title');
+  document.querySelector('meta[name="description"]')?.setAttribute('content', t('app.description'));
+  const tabs = document.getElementById('tabs');
+  tabs.setAttribute('aria-label', t('app.sections'));
+  tabs.replaceChildren(...TABS.map(([id, href, ic, key]) =>
+    h('a', { href, dataset: { tab: id } }, icon(ic, 22), h('span', t(key)))));
+}
+applyLanguage();
+// Язык сменили: экран перерисовывается на месте
+onLangChange(() => {
+  applyLanguage();
+  render();
+});
 
 // ---------- онбординг ----------
 const LEVELS = [
-  ['zero', 'Начинаю с нуля', 'Начнём с настоящего времени', ['pres']],
-  ['a1', 'Знаю основы (A1)', 'Настоящее, estar + gerundio, прошедшие perfecto и indefinido', ['pres', 'prog', 'perf', 'indef']],
-  ['a2', 'Продолжающий (A2–B1)', 'Все времена изъявительного наклонения и императив', ['pres', 'prog', 'perf', 'indef', 'imperf', 'fut', 'imp', 'cond', 'plusc']],
-  ['b1', 'Уверенный (B1–B2)', 'Плюс субхунтив', ['pres', 'prog', 'perf', 'indef', 'imperf', 'fut', 'imp', 'cond', 'plusc', 'subj', 'impneg', 'subjperf', 'subjimp']],
+  ['zero', 'welcome.level.zero', 'welcome.level.zero.hint', ['pres']],
+  ['a1', 'welcome.level.a1', 'welcome.level.a1.hint', ['pres', 'prog', 'perf', 'indef']],
+  ['a2', 'welcome.level.a2', 'welcome.level.a2.hint', ['pres', 'prog', 'perf', 'indef', 'imperf', 'fut', 'imp', 'cond', 'plusc']],
+  ['b1', 'welcome.level.b1', 'welcome.level.b1.hint', ['pres', 'prog', 'perf', 'indef', 'imperf', 'fut', 'imp', 'cond', 'plusc', 'subj', 'impneg', 'subjperf', 'subjimp']],
 ];
+const PACES = [
+  [3, 'welcome.pace.calm', 'welcome.pace.calm.hint'],
+  [5, 'welcome.pace.standard', 'welcome.pace.standard.hint'],
+  [8, 'welcome.pace.intense', 'welcome.pace.intense.hint'],
+  [12, 'welcome.pace.marathon', 'welcome.pace.marathon.hint'],
+];
+
+// Выбор языка на первом экране — только если есть из чего выбирать
+function langPicker() {
+  if (localeCodes().length < 2) return null;
+  return h('select.select', {
+    'aria-label': t('more.settings.language'),
+    onchange: (e) => {
+      state.settings.lang = e.target.value;
+      setLang(e.target.value);
+    },
+  }, localeCodes().map((c) => h('option', { value: c, selected: c === getLang() }, LOCALES[c].name)));
+}
 
 function renderWelcome(root) {
   if (state.onboarded) {
@@ -70,31 +113,35 @@ function renderWelcome(root) {
     const page = h('div.page.welcome');
     if (step === 0) {
       page.append(
+        ...[langPicker()].filter(Boolean),
         h('div.logo', 'V'),
         h('h1', 'Verbos'),
-        h('p.lead', 'Испанские глаголы — все времена и формы — с помощью интервальных повторений.'),
+        h('p.lead', t('welcome.lead')),
         h('ul.features',
-          h('li', h('b', '392 глагола'), ` по частотности, 16 времён, ${EXAMPLE_COUNT.toLocaleString('ru-RU')} ${plural(EXAMPLE_COUNT, 'пример', 'примера', 'примеров')}`),
-          h('li', h('b', 'Алгоритм FSRS'), ' — повторение именно тогда, когда пора'),
-          h('li', h('b', 'Пишите, слушайте и говорите'), ' — озвучка и проверка произношения'),
-          h('li', h('b', 'Работает офлайн'), ', прогресс на устройстве, экспорт и импорт')),
-        h('button.btn.primary.big', { type: 'button', onclick: () => { step = 1; draw(); } }, 'Начать'),
-        h('button.link', { type: 'button', onclick: () => importFirst('Вставьте токен в разделе «Синхронизация».') }, 'Синхронизация уже настроена на другом устройстве'),
-        h('button.link', { type: 'button', onclick: () => importFirst('Нажмите «Импорт» и выберите файл.') }, 'У меня есть файл прогресса'));
+          h('li', tn('welcome.feature.verbs', { examples: t('welcome.examples', { n: EXAMPLE_COUNT, num: fmtNumber(EXAMPLE_COUNT) }) })),
+          h('li', tn('welcome.feature.fsrs')),
+          h('li', tn('welcome.feature.modes')),
+          h('li', tn('welcome.feature.offline'))),
+        h('button.btn.primary.big', { type: 'button', onclick: () => { step = 1; draw(); } }, t('welcome.start')),
+        h('button.link', { type: 'button', onclick: () => importFirst(t('welcome.haveSync.hint')) }, t('welcome.haveSync')),
+        h('button.link', { type: 'button', onclick: () => importFirst(t('welcome.haveFile.hint')) }, t('welcome.haveFile')));
     } else if (step === 1) {
       page.append(
-        h('h2', 'Ваш уровень'),
-        h('p.muted', 'Определяет, какие времена будут в занятиях сразу. Остальные откроются по мере прогресса.'),
-        h('div.choices', LEVELS.map(([id, t, d]) => h('button.choice' + (level === id ? '.on' : ''), { type: 'button', onclick: () => { level = id; draw(); } }, h('b', t), h('small', d)))),
-        h('button.btn.primary.big', { type: 'button', onclick: () => { step = 2; draw(); } }, 'Далее'));
+        h('h2', t('welcome.level.title')),
+        h('p.muted', t('welcome.level.text')),
+        h('div.choices', LEVELS.map(([id, name, hint]) => h('button.choice' + (level === id ? '.on' : ''), { type: 'button', onclick: () => { level = id; draw(); } }, h('b', t(name)), h('small', t(hint))))),
+        h('button.btn.primary.big', { type: 'button', onclick: () => { step = 2; draw(); } }, t('common.next')));
     } else if (step === 2) {
       page.append(
-        h('h2', 'Темп'),
-        h('p.muted', 'Сколько новых глаголов в день? Можно изменить в настройках.'),
-        h('div.choices', [[3, 'Спокойно', '~10 минут в день'], [5, 'Стандарт', '~15 минут в день'], [8, 'Интенсивно', '~25 минут в день'], [12, 'Марафон', '40+ минут в день']].map(([n, t, d]) =>
-          h('button.choice' + (pace === n ? '.on' : ''), { type: 'button', onclick: () => { pace = n; draw(); } }, h('b', `${pl(n, 'глагол', 'глагола', 'глаголов')} — ${t}`), h('small', d)))),
-        h('div.small.muted', canSpeak() ? '🔊 Озвучка доступна. ' : '🔇 Озвучка недоступна в этом браузере. ', canRecognize() ? '🎤 Распознавание речи доступно.' : '🎤 Распознавание речи недоступно — задания на речь будут пропущены.'),
-        h('button.btn.primary.big', { type: 'button', onclick: finish }, 'Первое занятие'));
+        h('h2', t('welcome.pace.title')),
+        h('p.muted', t('welcome.pace.text')),
+        h('div.choices', PACES.map(([n, name, hint]) =>
+          h('button.choice' + (pace === n ? '.on' : ''), { type: 'button', onclick: () => { pace = n; draw(); } }, h('b', t('welcome.pace.option', { verbs: t('count.verbs', { n }), name: t(name) })), h('small', t(hint))))),
+        h('div.small.muted', t('welcome.speech', {
+          tts: t(canSpeak() ? 'welcome.speech.tts' : 'welcome.speech.noTts'),
+          recog: t(canRecognize() ? 'welcome.speech.recog' : 'welcome.speech.noRecog'),
+        })),
+        h('button.btn.primary.big', { type: 'button', onclick: finish }, t('welcome.firstSession')));
     }
     root.replaceChildren(page);
   };
@@ -126,10 +173,10 @@ function renderWelcome(root) {
 startRouter();
 
 if (loadError) {
-  toast('Сохранённый прогресс не удалось прочитать. Его можно восстановить: «Ещё» → «Резервные копии».', { ms: 0, action: 'Открыть', onAction: () => navigate('#/more') });
+  toast(t('app.loadError'), { ms: 0, action: t('app.loadError.open'), onAction: () => navigate('#/more') });
 }
 addEventListener('verbos:save-error', () => {
-  toast('Не удалось сохранить прогресс: браузеру не хватает места. Сделайте экспорт («Ещё» → «Экспорт»).', { ms: 0, action: 'Понятно', onAction: () => {} });
+  toast(t('app.saveError'), { ms: 0, action: t('app.saveError.ok'), onAction: () => {} });
 });
 
 // Резервные копии; если хранилище оказалось пустым — восстановление из копии
@@ -143,13 +190,13 @@ startBackups().then((snap) => {
   }
   startSync();
 }).catch((e) => {
-  console.warn('Резервные копии недоступны', e);
+  console.warn('Backups unavailable', e);
   startSync();
 });
 if (sessionStorage.getItem(RESTORED)) {
   const at = new Date(+sessionStorage.getItem(RESTORED));
   sessionStorage.removeItem(RESTORED);
-  toast(`Прогресс восстановлен из резервной копии от ${at.toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}.`, { ms: 6000 });
+  toast(t('app.restored', { date: fmtDateTime(at, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) }), { ms: 6000 });
 }
 
 // ---------- синхронизация ----------
@@ -168,7 +215,7 @@ onSyncStatus((info, out) => {
 });
 if (sessionStorage.getItem(SYNCED)) {
   sessionStorage.removeItem(SYNCED);
-  toast('Прогресс загружен из облака.', { ms: 5000 });
+  toast(t('app.synced'), { ms: 5000 });
 }
 
 // ---------- service worker и обновления ----------
@@ -176,8 +223,8 @@ if (sessionStorage.getItem(SYNCED)) {
 const devHost = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !location.search.includes('sw');
 if ('serviceWorker' in navigator && location.protocol !== 'file:' && !devHost) {
   navigator.serviceWorker.register('sw.js').then((reg) => {
-    const promptUpdate = (w) => toast('Доступна новая версия', {
-      action: 'Обновить',
+    const promptUpdate = (w) => toast(t('app.update'), {
+      action: t('app.update.action'),
       ms: 0,
       onAction: () => w.postMessage('skipWaiting'),
     });
@@ -189,7 +236,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:' && !devHost) {
       });
     });
     setInterval(() => reg.update().catch(() => {}), 3600 * 1000);
-  }).catch((e) => console.warn('SW не зарегистрирован', e));
+  }).catch((e) => console.warn('Service worker not registered', e));
   const hadController = !!navigator.serviceWorker.controller;
   let reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {

@@ -1,5 +1,5 @@
 // Service worker: офлайн-кэш. При изменении файлов увеличьте VERSION.
-const VERSION = 'v1.6.0';
+const VERSION = 'v1.7.0';
 const CACHE = 'verbos-' + VERSION;
 // Аватары (эмодзи Noto с fonts.gstatic.com): отдельный кэш, переживает обновления
 const MEDIA = 'verbos-media';
@@ -11,6 +11,9 @@ const FILES = [
   'css/app.css',
   'js/app.js',
   'js/version.js',
+  'js/i18n.js',
+  'js/locales/index.js',
+  'js/locales/ru.js',
   'js/backup.js',
   'js/recorder.js',
   'js/router.js',

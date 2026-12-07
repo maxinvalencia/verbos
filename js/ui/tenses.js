@@ -8,24 +8,26 @@ import { state, save } from '../store.js';
 import { tenseMastery, unlockTense, buildPractice, isIntroduced, examplesOf, shuffle } from '../scheduler.js';
 import { startSession } from './session.js';
 import { segs } from './dom.js';
+import { t } from '../i18n.js';
 
-const MOODS = { Indicativo: 'Изъявительное', Subjuntivo: 'Сослагательное (субхунтив)', Imperativo: 'Повелительное', Perífrasis: 'Описательная конструкция' };
+// Наклонение (поле mood в data/tenses.js) → ключ названия
+const MOODS = { Indicativo: 'tense.mood.indicativo', Subjuntivo: 'tense.mood.subjuntivo', Imperativo: 'tense.mood.imperativo', Perífrasis: 'tense.mood.perifrasis' };
 
 export function renderTenses(root) {
   const mastery = tenseMastery();
-  const items = TENSES.map((t) => {
-    const on = state.unlocked.includes(t.id);
-    const m = mastery[t.id];
-    return h('a.tense-row' + (on ? '.on' : ''), { href: '#/tense/' + t.id },
+  const items = TENSES.map((tense) => {
+    const on = state.unlocked.includes(tense.id);
+    const m = mastery[tense.id];
+    return h('a.tense-row' + (on ? '.on' : ''), { href: '#/tense/' + tense.id },
       h('div.tr-main',
-        h('div.tr-name', t.es, ' ', h('span.chip.small', t.lvl), on ? null : h('span.tr-lock', icon('lock', 14))),
-        h('div.tr-ru.muted.small', t.ru),
-        on && m.total ? h('div.tr-bar', bar(m.mastered / m.total, 'ok'), h('small.muted', `${m.mastered}/${m.total} выучено · ${m.started} начато`)) : null),
-      h('span.tr-model', t.model));
+        h('div.tr-name', tense.es, ' ', h('span.chip.small', tense.lvl), on ? null : h('span.tr-lock', icon('lock', 14))),
+        h('div.tr-ru.muted.small', tense.ru),
+        on && m.total ? h('div.tr-bar', bar(m.mastered / m.total, 'ok'), h('small.muted', t('tenses.progress', { mastered: m.mastered, total: m.total, started: m.started }))) : null),
+      h('span.tr-model', tense.model));
   });
   root.append(h('div.page',
-    h('h1', 'Времена'),
-    h('p.muted.small', 'Порядок — от простого к сложному, как в программах Instituto Cervantes. Открывайте новое время, когда предыдущее уже уверенно получается.'),
+    h('h1', t('tenses.title')),
+    h('p.muted.small', t('tenses.text')),
     h('div.tense-list', items)));
 }
 
@@ -49,7 +51,7 @@ function endingNode(inf, t, f) {
 export function renderTense(root, { id }) {
   const T = TENSE[id];
   if (!T) {
-    root.append(h('div.page', h('p', 'Время не найдено.')));
+    root.append(h('div.page', h('p', t('tense.notFound'))));
     return;
   }
   const on = state.unlocked.includes(id);
@@ -83,14 +85,14 @@ export function renderTense(root, { id }) {
     },
   });
   const irrCount = h('span');
-  irrDetails.append(h('summary', 'Все неправильные глаголы этого времени', irrCount), h('p.muted.small', 'Выделено отличие от правильного спряжения. Нажмите, чтобы открыть глагол.'), irrBox);
+  irrDetails.append(h('summary', t('tense.irregular.all'), irrCount), h('p.muted.small', t('tense.irregular.hint')), irrBox);
 
   const unlockBtn = on
     ? h('button.btn.ghost', {
       type: 'button',
       onclick: async () => {
-        if (state.unlocked.length <= 1) return toast('Должно остаться хотя бы одно время.');
-        const ok = await confirmDialog('Убрать из занятий?', 'Карточки этого времени перестанут появляться. Прогресс сохранится.', 'Убрать');
+        if (state.unlocked.length <= 1) return toast(t('tense.remove.last'));
+        const ok = await confirmDialog(t('tense.remove.title'), t('tense.remove.text'), t('tense.remove.ok'));
         if (!ok) return;
         state.unlocked = state.unlocked.filter((x) => x !== id);
         (state.unlockedAt ||= {})[id] = Date.now();
@@ -98,16 +100,16 @@ export function renderTense(root, { id }) {
         root.replaceChildren();
         renderTense(root, { id });
       },
-    }, 'Убрать из занятий')
+    }, t('tense.remove'))
     : h('button.btn.primary', {
       type: 'button',
       onclick: () => {
         unlockTense(id);
-        toast(`${T.es} добавлено в ежедневные занятия.`);
+        toast(t('tense.added', { name: T.es }));
         root.replaceChildren();
         renderTense(root, { id });
       },
-    }, 'Добавить в занятия');
+    }, t('tense.add'));
 
   const practiceVerbs = () => {
     const intro = VERBS.filter((v) => isIntroduced(v.inf)).map((v) => v.inf);
@@ -116,7 +118,7 @@ export function renderTense(root, { id }) {
   const practiceBtn = h('button.btn.ghost', {
     type: 'button',
     onclick: () => startSession(buildPractice({ tenses: [id], verbs: practiceVerbs(), count: 20, exercises: ['type', 'choice', 'context', 'cloze', 'type'] }), { mode: 'practice' }),
-  }, 'Потренировать');
+  }, t('tense.practice'));
 
   // Примеры из разных глаголов: из уже изученных, а если их мало — из самых частотных
   const exPool = (verbs) => verbs.flatMap((inf) => examplesOf(inf)
@@ -133,29 +135,29 @@ export function renderTense(root, { id }) {
       rcSlot);
   }));
   drawExamples();
-  const examplesCard = pool.length ? h('section.card', h('div.card-title', 'Примеры с разными глаголами'), exBox,
-    pool.length > 5 ? h('button.link', { type: 'button', onclick: drawExamples }, 'Другие примеры') : null) : null;
+  const examplesCard = pool.length ? h('section.card', h('div.card-title', t('tense.examples')), exBox,
+    pool.length > 5 ? h('button.link', { type: 'button', onclick: drawExamples }, t('tense.examples.more')) : null) : null;
 
   const idx = TENSES.findIndex((t) => t.id === id);
   const prev = TENSES[idx - 1];
   const next = TENSES[idx + 1];
 
   root.append(h('div.page.tense-page',
-    h('div.verb-head', h('a.icon-btn', { href: '#/tenses', 'aria-label': 'Назад' }, icon('back')),
+    h('div.verb-head', h('a.icon-btn', { href: '#/tenses', 'aria-label': t('common.back') }, icon('back')),
       h('div', h('h1', T.es), h('div.muted', T.ru))),
-    h('div.chips', h('span.chip.small', T.lvl), h('span.chip.small', MOODS[T.mood] || T.mood), h('span.chip.small' + (on ? '.ok' : ''), on ? 'В занятиях' : 'Не изучается')),
-    on && m.total ? h('div.tr-bar', bar(m.mastered / m.total, 'ok'), h('small.muted', `${m.mastered} из ${m.total} глаголов выучено`)) : null,
+    h('div.chips', h('span.chip.small', T.lvl), h('span.chip.small', MOODS[T.mood] ? t(MOODS[T.mood]) : T.mood), h('span.chip.small' + (on ? '.ok' : ''), t(on ? 'tense.on' : 'tense.off'))),
+    on && m.total ? h('div.tr-bar', bar(m.mastered / m.total, 'ok'), h('small.muted', t('tense.mastered', { mastered: m.mastered, total: m.total }))) : null,
     h('div.btn-row.wrap', unlockBtn, practiceBtn),
-    h('section.card', h('div.card-title', 'Что выражает'), h('p', T.what)),
-    h('section.card', h('div.card-title', 'Когда употребляется'),
+    h('section.card', h('div.card-title', t('tense.what')), h('p', T.what)),
+    h('section.card', h('div.card-title', t('tense.use')),
       T.use.map((u) => h('div.example', h('div.small.muted', u.t), h('div.ex-es', u.es, ' ', audioBtn(u.es)), h('div.ex-ru', u.ru)))),
-    h('section.card', h('div.card-title', 'Как образуется'), h('p', T.form), endTable,
-      h('p.muted.small', 'Нажмите на форму, чтобы услышать.')),
-    T.irr.length ? h('section.card', h('div.card-title', 'Неправильные формы'), h('ul', T.irr.map((x) => h('li', x))), irrDetails) : h('section.card', irrDetails),
-    h('section.card', h('div.card-title', 'Слова-маркеры'), h('div.chips', T.markers.map((x) => h('span.chip.small', x)))),
+    h('section.card', h('div.card-title', t('tense.form')), h('p', T.form), endTable,
+      h('p.muted.small', t('tense.tapToHear'))),
+    T.irr.length ? h('section.card', h('div.card-title', t('tense.irregular')), h('ul', T.irr.map((x) => h('li', x))), irrDetails) : h('section.card', irrDetails),
+    h('section.card', h('div.card-title', t('tense.markers')), h('div.chips', T.markers.map((x) => h('span.chip.small', x)))),
     examplesCard,
-    T.tips.length ? h('section.card', h('div.card-title', icon('bulb', 16), ' Советы'), h('ul', T.tips.map((x) => h('li', x)))) : null,
-    h('section.card', h('div.card-title', 'Пример: ser и tener'),
+    T.tips.length ? h('section.card', h('div.card-title', icon('bulb', 16), ' ' + t('tense.tips')), h('ul', T.tips.map((x) => h('li', x)))) : null,
+    h('section.card', h('div.card-title', t('tense.serTener')),
       h('div.two-col', conjTable('ser', id, { compact: true }), conjTable('tener', id, { compact: true }))),
     h('div.btn-row.nav-row',
       prev ? h('a.btn.ghost', { href: '#/tense/' + prev.id }, '← ' + prev.es) : h('span'),

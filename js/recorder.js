@@ -142,12 +142,5 @@ export function stopPlayback() {
   }
 }
 
-export function recordErrorText(err) {
-  // Ошибки браузера различаются по name (NotAllowedError…), наши — по message (no-speech)
-  const name = err?.name && err.name !== 'Error' ? err.name : err?.message;
-  if (name === 'NotAllowedError' || name === 'SecurityError') return 'Нет доступа к микрофону. Разрешите его в настройках браузера.';
-  if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'Микрофон не найден.';
-  if (name === 'no-speech') return 'Ничего не слышно — попробуйте ещё раз, ближе к микрофону.';
-  if (name === 'NotReadableError') return 'Микрофон занят другим приложением.';
-  return 'Не удалось записать звук.';
-}
+/** Код ошибки записи: у ошибок браузера — name (NotAllowedError…), у наших — message (no-speech). Текст — в js/ui/voice.js. */
+export const recordErrorCode = (err) => (err?.name && err.name !== 'Error' ? err.name : err?.message);

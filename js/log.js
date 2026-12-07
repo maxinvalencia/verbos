@@ -47,7 +47,7 @@ function run(mode, fn) {
     const req = indexedDB.open(DB_NAME, 1);
     req.onupgradeneeded = () => req.result.createObjectStore(STORE, { keyPath: 'k' });
     req.onerror = () => reject(req.error);
-    req.onblocked = () => reject(new Error('IndexedDB занята'));
+    req.onblocked = () => reject(new Error('IndexedDB blocked'));
     req.onsuccess = () => {
       const conn = req.result;
       try {
@@ -59,7 +59,7 @@ function run(mode, fn) {
         };
         tx.onerror = tx.onabort = () => {
           conn.close();
-          reject(tx.error || new Error('Транзакция прервана'));
+          reject(tx.error || new Error('Transaction aborted'));
         };
       } catch (e) {
         conn.close();
@@ -98,7 +98,7 @@ export function logAdd(rows) {
 
 /** Записать ответ. Ошибки не мешают занятию. */
 export function logAnswer(row) {
-  return logAdd([row]).catch((e) => console.warn('Ответ не попал в журнал', e));
+  return logAdd([row]).catch((e) => console.warn('Answer not logged', e));
 }
 
 /** Записи за период [from, to), по порядку времени. */
@@ -195,12 +195,12 @@ export async function encodeLog(rows, meta = {}) {
 /** Текст файла → записи. Бросает ошибку, если файл не читается на этом устройстве. */
 export async function decodeLog(text) {
   const file = typeof text === 'string' ? JSON.parse(text) : text;
-  if (!file || file.kind !== 'log') throw new Error('Это не журнал Verbos');
+  if (!file || file.kind !== 'log') throw new Error('Not a Verbos answer log');
   let packed = file.data;
   if (file.enc === 'gz') {
-    if (!canGzip()) throw new Error('Браузер не умеет распаковывать журнал');
+    if (!canGzip()) throw new Error('This browser cannot decompress the log');
     packed = JSON.parse(await pipe(b64ToBytes(file.data), new DecompressionStream('gzip')).text());
   }
-  if (!Array.isArray(packed)) throw new Error('Журнал повреждён');
+  if (!Array.isArray(packed)) throw new Error('Answer log is damaged');
   return packed.map(unpackRow).filter(valid);
 }

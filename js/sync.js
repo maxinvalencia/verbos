@@ -12,6 +12,8 @@
 //
 // Токен и служебные данные хранятся отдельно от прогресса (verbos.sync): в экспорт,
 // резервные копии и в сам Gist токен не попадает.
+//
+// Ошибки — коды (SyncError.code, syncInfo().error); текст на языке интерфейса — syncErrorText в js/ui/common.js.
 import { state, save, onSaved, parseImport, mergeProgress, adoptRemote, snapshot, DATA_VERSION } from './store.js';
 import { APP_VERSION } from './version.js';
 import { logAdd, logMonth, logMonths, monthOf, encodeLog, decodeLog } from './log.js';
@@ -23,6 +25,8 @@ export const SYNC_FILE = 'verbos-progress.json';
 const LOG_RE = /^verbos-log-(\d{4}-\d{2})\.json$/;
 const logFile = (month) => `verbos-log-${month}.json`;
 export const TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=Verbos';
+// Описание Gist на GitHub. Одно на всех: не зависит от языка интерфейса устройства, создавшего копию
+const GIST_DESCRIPTION = 'Verbos: progress (sync between devices)';
 
 class SyncError extends Error {
   constructor(code) {
@@ -31,15 +35,6 @@ class SyncError extends Error {
   }
 }
 
-const TEXT = {
-  auth: 'GitHub не принял токен: он отозван или истёк. Создайте новый и введите его в разделе «Синхронизация».',
-  forbidden: 'Токену не хватает права gist. Создайте токен с отметкой «gist».',
-  network: 'Нет связи с GitHub. Синхронизация повторится, когда появится интернет.',
-  rate: 'GitHub временно ограничил запросы. Синхронизация повторится позже.',
-  'bad-remote': 'Копия в облаке не читается. Её можно перезаписать прогрессом этого устройства.',
-  newer: 'Копия в облаке сделана более новой версией приложения. Обновите приложение на этом устройстве.',
-};
-export const syncErrorText = (code) => TEXT[code] || 'Не удалось синхронизировать. Попытка повторится позже.';
 // Ошибки, которые не пройдут сами: о них стоит сказать на главном экране
 export const syncNeedsAttention = (code) => ['auth', 'forbidden', 'bad-remote', 'newer'].includes(code);
 
@@ -197,7 +192,7 @@ async function pullLog(cfg, gist) {
       await logAdd(rows);
       seen[month] = { size: f.size, n: rows.filter((r) => monthOf(r.t) === month).length };
     } catch (e) {
-      console.warn('Журнал за ' + month + ' не прочитан', e);
+      console.warn('Answer log for ' + month + ' not read', e);
     }
   }
 }
@@ -213,7 +208,7 @@ async function pendingLog(cfg) {
       counts[month] = rows.length;
     }
   } catch (e) {
-    console.warn('Журнал не отправлен', e);
+    console.warn('Answer log not sent', e);
     return { files: {}, counts: {} };
   }
   return { files, counts };
@@ -240,11 +235,11 @@ async function pull(cfg, out) {
       out.adopted = true;
     } else if (cfg.gen && gen && gen !== cfg.gen) {
       // На другом устройстве прогресс заменили целиком
-      await snapshot('safety', 'Перед заменой копией из облака');
+      await snapshot('safety', 'cloud-replace');
       adoptRemote(remote, { since: cfg.syncedAt || 0 });
       out.adopted = true;
     } else {
-      if (!cfg.gen) await snapshot('safety', 'Перед первой синхронизацией');
+      if (!cfg.gen) await snapshot('safety', 'first-sync');
       const before = progressSig(state);
       mergeProgress(state, remote);
       if (progressSig(state) !== before) {
@@ -284,7 +279,7 @@ async function push(cfg, out) {
     try {
       gist = await api(cfg.token, '/gists', {
         method: 'POST',
-        body: { description: 'Verbos: прогресс (синхронизация между устройствами)', public: false, files: { ...progress, ...log.files } },
+        body: { description: GIST_DESCRIPTION, public: false, files: { ...progress, ...log.files } },
       });
     } catch (e) {
       // Токену без права gist GitHub отвечает «не найдено»
@@ -335,7 +330,7 @@ async function run({ manual = false } = {}) {
     cfg.syncedAt = Date.now();
     delete cfg.error;
   } catch (e) {
-    if (!(e instanceof SyncError)) console.error('Синхронизация не удалась', e);
+    if (!(e instanceof SyncError)) console.error('Sync failed', e);
     out.error = e instanceof SyncError ? e.code : 'unknown';
     cfg.error = { code: out.error, at: Date.now() };
   }
@@ -417,7 +412,7 @@ function auto() {
   clearTimeout(timer);
   timer = null;
   return syncNow().catch((e) => {
-    console.warn('Синхронизация не удалась', e);
+    console.warn('Sync failed', e);
     return null;
   });
 }

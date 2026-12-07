@@ -3,10 +3,13 @@
 // Карточка по-прежнему про форму глагола, поэтому оценка зависит от неё:
 // остальная часть фразы сравнивается с образцом и показывается как подсказка, но ошибкой не считается —
 // один и тот же смысл можно выразить другими словами и в другом порядке.
+// Пояснения (note), как и в js/check.js, — ключ словаря интерфейса с подстановками: { key, params } или null.
 import { conjugate, conjugateRegular, conjugateNaive } from './engine/conjugate.js';
 import { EXAMPLES } from './data/examples.js';
 import { IMPERATIVE } from './data/tenses.js';
 import { normalize, checkForm, compareSpeech, levenshtein, fold, formIndex } from './check.js';
+// Правило про «вы» зависит от языка перевода примеров (пока он один — русский), а не от языка интерфейса
+import { phrase as TRANSLATION } from './locales/ru.js';
 
 const PUNCT = /[¡!¿?.,;:"«»()…—–]/g;
 export const phraseText = (ex) => ex.es.replace(/[[\]]/g, '');
@@ -20,9 +23,11 @@ export const canBuild = (ex) => phraseWords(phraseText(ex)).length <= BUILD_MAX_
 
 // По-русски «вы» — это и usted, и vosotros, и ustedes: по переводу их не различить.
 // Касается только фраз-обращений («вы», «ваш», повелительное наклонение): «она» и «они» различаются и так.
-const YOU = new Set([2, 4, 5]);
-const RU_YOU = /(^|[^а-яё])(вы|вас|вам|вами|ваш[а-яё]*)(?![а-яё])/i;
-const confusable = (ex, q) => q !== ex.p && YOU.has(ex.p) && YOU.has(q) && (IMPERATIVE.has(ex.t) || RU_YOU.test(ex.ru));
+// Лица и признак обращения в переводе — данные языка перевода (js/locales/ru.js).
+const YOU = new Set(TRANSLATION.youPersons);
+const YOU_RE = TRANSLATION.youRe;
+const confusable = (ex, q) => q !== ex.p && YOU.has(ex.p) && YOU.has(q) && (IMPERATIVE.has(ex.t) || YOU_RE.test(ex.ru));
+const msg = (key, params) => (params ? { key, params } : { key });
 // В отрицательном императиве «no» — часть формы в таблице, а в примере стоит перед скобками
 const core = (f) => f.replace(/^no /, '');
 /**
@@ -110,18 +115,18 @@ export function phraseBank(ex, inf, { vosotros = true } = {}) {
 export function checkBuilt(chosen, bank, ex, inf) {
   const got = chosen.map(lc);
   const ref = bank.answer.map(lc);
-  const base = { expected: bank.expected, note: '' };
+  const base = { expected: bank.expected, note: null };
   if (got.join(' ') === ref.join(' ')) return { ...base, status: 'correct' };
   const formOk = indexOfSeq(got, bank.form) >= 0 && !got.some((w) => bank.extra.includes(w));
   if (formOk) {
     const sameWords = [...got].sort().join(' ') === [...ref].sort().join(' ');
-    return { ...base, status: 'accent', note: sameWords ? 'Форма глагола верная, а порядок слов в образце другой.' : 'Форма глагола верная, но фраза собрана не полностью.' };
+    return { ...base, status: 'accent', note: msg(sameWords ? 'phrase.order' : 'phrase.incomplete') };
   }
   // Какую форму глагола собрали вместо нужной
   const verbWords = new Set([...bank.form, ...bank.extra]);
   const tried = got.filter((w) => verbWords.has(w)).join(' ');
   const r = tried ? checkForm(tried, { inf, tense: ex.t, p: ex.p }) : null;
-  return { ...base, status: 'wrong', note: r?.note || (tried ? '' : 'Во фразе нет глагола.') };
+  return { ...base, status: 'wrong', note: r?.note || (tried ? null : msg('phrase.noVerb')) };
 }
 
 // Какую форму глагола человек написал во фразе: точное совпадение с нужной, затем любая
@@ -165,12 +170,12 @@ export function checkPhrase(input, ex, inf, { accentMode = 'lenient' } = {}) {
   const a = normalize(input);
   const ref = normalize(phraseText(ex));
   const none = { expected: shown, attempted: '', typo: false, score: 0, exact: false, formExact: false, partial: false };
-  if (!a) return { ...none, status: 'wrong', note: 'Пустой ответ.', words: compareSpeech([''], ref, shown).words };
+  if (!a) return { ...none, status: 'wrong', note: msg('check.empty'), words: compareSpeech([''], ref, shown).words };
 
   const attempted = findAttempt(a.split(' '), inf, cell);
   if (!attempted) {
     const cmp = compareSpeech([a], ref, shown);
-    return { ...none, status: 'wrong', note: `Во фразе не нашлось формы глагола ${inf}.`, score: cmp.score, words: cmp.words };
+    return { ...none, status: 'wrong', note: msg('phrase.noForm', { inf }), score: cmp.score, words: cmp.words };
   }
   const fr = checkForm(attempted, { inf, tense, p, accentMode });
   const okForm = fr.status !== 'wrong';
@@ -190,14 +195,14 @@ export function checkPhrase(input, ex, inf, { accentMode = 'lenient' } = {}) {
     exact: cmp.score === 1,
     formExact: fr.status === 'correct',
     partial: false,
-    note: fr.note || '',
+    note: fr.note || null,
   };
   if (!okForm) {
     const q = [...YOU].find((x) => confusable(ex, x) && T[tense][x]?.some((f) => core(f) === att));
     return { ...out, status: q != null ? 'person' : 'wrong', person: q };
   }
   if (fr.status === 'correct' && a.split(' ').length < PHRASE_MIN_LENGTH * target.split(' ').length) {
-    return { ...out, status: 'accent', partial: true, note: 'Форма глагола верная, но фраза переведена не полностью.' };
+    return { ...out, status: 'accent', partial: true, note: msg('phrase.partial') };
   }
   return { ...out, status: fr.status };
 }

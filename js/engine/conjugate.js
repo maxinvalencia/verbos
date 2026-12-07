@@ -499,22 +499,23 @@ export function diffSegs(f, ref, cls) {
 
 // ---------- группы глаголов ----------
 
+// Группа → ключ названия в словаре интерфейса (js/locales); порядок — порядок в списках
 export const GROUPS = {
-  regular: 'Правильные',
-  special: 'Особые (ser, ir, estar…)',
-  'e-ie': 'e → ie (pienso)',
-  'o-ue': 'o → ue (puedo)',
-  'e-i': 'e → i (pido)',
-  'u-ue': 'u → ue (juego)',
-  'yo-g': 'yo на -go (tengo)',
-  zc: 'yo на -zco (conozco)',
-  pret: 'Сильный претерит (tuve)',
-  fut: 'Особая основа будущего (tendré)',
-  pp: 'Неправильное причастие (hecho)',
-  uir: '-uir → y (construyo)',
-  acc: 'Ударение í / ú (envío)',
-  orth: 'Орфографические (busqué, elijo)',
-  refl: 'Возвратные (-se)',
+  regular: 'group.regular',
+  special: 'group.special',
+  'e-ie': 'group.e-ie',
+  'o-ue': 'group.o-ue',
+  'e-i': 'group.e-i',
+  'u-ue': 'group.u-ue',
+  'yo-g': 'group.yo-g',
+  zc: 'group.zc',
+  pret: 'group.pret',
+  fut: 'group.fut',
+  pp: 'group.pp',
+  uir: 'group.uir',
+  acc: 'group.acc',
+  orth: 'group.orth',
+  refl: 'group.refl',
 };
 
 export function verbGroups(inf) {

@@ -8,7 +8,7 @@ globalThis.window = globalThis;
 globalThis.addEventListener = () => {};
 globalThis.document = { visibilityState: 'visible' };
 const warn = console.warn;
-console.warn = (...a) => { if (!/Резервная копия|Журнал за/.test(String(a[0]))) warn(...a); }; // IndexedDB в тестах нет; нечитаемый журнал проверяется нарочно
+console.warn = (...a) => { if (!/Backup not saved|Answer log for/.test(String(a[0]))) warn(...a); }; // IndexedDB в тестах нет; нечитаемый журнал проверяется нарочно
 
 // ---------- имитация GitHub ----------
 const TOKEN = 'ghp_test_token';
