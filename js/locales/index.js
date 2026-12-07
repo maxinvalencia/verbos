@@ -6,4 +6,5 @@ export const LOCALES = {
   ru: { name: 'Русский', intl: 'ru-RU' },
   en: { name: 'English', intl: 'en-US' },
   uk: { name: 'Українська', intl: 'uk-UA' },
+  de: { name: 'Deutsch', intl: 'de-DE' },
 };
