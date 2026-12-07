@@ -366,6 +366,7 @@ a.ex-meta { display: inline-block; text-decoration: none; font-weight: 600; }
 .end-table th, .end-table td { padding: 7px 6px; text-align: left; border-bottom: 1px solid var(--line); }
 .end-table th { color: var(--muted); font-weight: 500; font-size: 13px; }
 .end-table td { cursor: pointer; }
+@media (max-width: 400px) { .end-table th, .end-table td { padding: 7px 3px; } }
 .end { color: var(--brand); }
 .irr-details summary { cursor: pointer; color: var(--brand); font-weight: 500; padding: 6px 0; }
 .irr-details .chips { max-height: 360px; overflow: auto; }
