@@ -117,6 +117,9 @@ export default {
   'today.backup.open': 'Go to sync and export',
   'today.tenses': 'Tenses in your sessions',
   'today.tenses.all': 'All tenses →',
+  'today.suggest.pro': 'This tense is part of Pro.',
+  'today.proVerbs': 'You’ve started all the free verbs',
+  'today.proVerbs.text': 'Your reviews carry on as usual. Pro adds {verbs} at levels A2–B2.',
 
   // ---------- shared screen elements (js/ui/common.js) ----------
   'common.listen.example': 'Listen to the example',
@@ -422,6 +425,29 @@ export default {
   'tense.tips': 'Tips',
   'tense.serTener': 'Example: ser and tener',
 
+  // ---------- Pro (js/ui/pro.js) ----------
+  'pro.title': 'Verbos Pro',
+  'pro.lead': 'One purchase, yours forever. No subscription.',
+  'pro.feature.verbs': '+{verbs} at levels A2–B2',
+  'pro.feature.tenses': '+{tenses} at levels B1–B2',
+  'pro.feature.stats': 'Detailed stats and the answer log',
+  'pro.feature.hard': 'Practice for tricky verbs',
+  'pro.price': 'Price: {price}',
+  'pro.buy': 'Buy',
+  'pro.restore': 'Restore purchases',
+  'pro.close': 'Close',
+  'pro.more': 'About Pro',
+  'pro.locked': 'Available with Pro',
+  'pro.verb': 'See the conjugation of {inf}',
+  'pro.unavailable': 'Purchases aren’t available right now. Please try again later.',
+  'pro.done': 'Pro is on. Thank you!',
+  'pro.restore.none': 'No purchases found.',
+  'pro.error': 'The purchase didn’t go through. Please try again.',
+  'pro.stub.title': 'Test purchase',
+  'pro.stub.purchase': 'This is a test version, so you won’t be charged. Turn on Pro?',
+  'pro.stub.restore': 'This is a test version with no store purchases. Turn on Pro?',
+  'pro.stub.ok': 'Turn on Pro',
+
   // ---------- free practice (js/ui/practice.js) ----------
   'practice.title': 'Practice',
   'practice.text': 'Free practice with no limits. Review dates change only for cards that are already due.',
@@ -481,6 +507,10 @@ export default {
   'more.stats.forecast.sat': 'Sa',
   'more.stats.mastery': 'Tense mastery',
   'more.stats.hardest': 'Hardest verbs',
+  'more.stats.pro': 'Detailed stats',
+  'more.stats.pro.text': 'Tense mastery, accuracy by tense and exercise, and your hardest verbs come with Pro. Your answer log is already being kept, so after purchase you’ll see your full history.',
+  'more.pro.active': 'Pro is active: all verbs, tenses and stats are unlocked.',
+  'more.pro.free': 'Free: {verbs} at level A1 and {tenses} at levels A1–A2, plus every exercise and all the theory. Pro unlocks the rest with a single purchase.',
 
   'more.log.title': 'Accuracy, last {days} days',
   'more.log.empty': 'The answer log is empty for now. It grows with every answer and will show which tenses and exercises are harder for you.',

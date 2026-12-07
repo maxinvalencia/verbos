@@ -117,6 +117,9 @@ export default {
   'today.backup.open': 'Zu Synchronisierung und Export',
   'today.tenses': 'Zeitformen in deinen Lerneinheiten',
   'today.tenses.all': 'Alle Zeitformen →',
+  'today.suggest.pro': 'Diese Zeitform gehört zu Pro.',
+  'today.proVerbs': 'Alle kostenlosen Verben sind schon dabei',
+  'today.proVerbs.text': 'Deine Wiederholungen laufen ganz normal weiter. Weitere {verbs} der Niveaus A2–B2 gibt es mit Pro.',
 
   // ---------- shared screen elements (js/ui/common.js) ----------
   'common.listen.example': 'Beispiel anhören',
@@ -422,6 +425,29 @@ export default {
   'tense.tips': 'Tipps',
   'tense.serTener': 'Beispiel: ser und tener',
 
+  // ---------- Pro (js/ui/pro.js) ----------
+  'pro.title': 'Verbos Pro',
+  'pro.lead': 'Einmal kaufen, für immer nutzen. Kein Abo.',
+  'pro.feature.verbs': '+{verbs} der Niveaus A2–B2',
+  'pro.feature.tenses': '+{tenses} der Niveaus B1–B2',
+  'pro.feature.stats': 'Ausführliche Statistik und Antwortprotokoll',
+  'pro.feature.hard': 'Training für knifflige Verben',
+  'pro.price': 'Preis: {price}',
+  'pro.buy': 'Kaufen',
+  'pro.restore': 'Käufe wiederherstellen',
+  'pro.close': 'Schließen',
+  'pro.more': 'Mehr über Pro',
+  'pro.locked': 'Mit Pro verfügbar',
+  'pro.verb': 'Konjugation von {inf} ansehen',
+  'pro.unavailable': 'Käufe sind gerade nicht möglich. Versuch es später noch einmal.',
+  'pro.done': 'Pro ist aktiviert. Danke!',
+  'pro.restore.none': 'Keine Käufe gefunden.',
+  'pro.error': 'Der Kauf hat nicht geklappt. Versuch es noch einmal.',
+  'pro.stub.title': 'Testkauf',
+  'pro.stub.purchase': 'Das ist eine Testversion, es wird nichts berechnet. Pro aktivieren?',
+  'pro.stub.restore': 'Das ist eine Testversion ohne Käufe im Store. Pro aktivieren?',
+  'pro.stub.ok': 'Pro aktivieren',
+
   // ---------- free practice (js/ui/practice.js) ----------
   'practice.title': 'Üben',
   'practice.text': 'Freies Üben ohne Limit. Wiederholungstermine ändern sich nur bei Karten, die schon fällig sind.',
@@ -481,6 +507,10 @@ export default {
   'more.stats.forecast.sat': 'Sa',
   'more.stats.mastery': 'Zeitformen im Griff',
   'more.stats.hardest': 'Schwierigste Verben',
+  'more.stats.pro': 'Ausführliche Statistik',
+  'more.stats.pro.text': '„Zeitformen im Griff“, die Trefferquote nach Zeitform und Übung und die schwierigsten Verben gibt es mit Pro. Das Antwortprotokoll wird schon jetzt geführt: Nach dem Kauf siehst du den ganzen Verlauf.',
+  'more.pro.active': 'Pro ist aktiv: Alle Verben, Zeitformen und Statistiken sind freigeschaltet.',
+  'more.pro.free': 'Kostenlos: {verbs} auf Niveau A1 und {tenses} der Niveaus A1–A2, dazu alle Übungen und die ganze Theorie. Pro schaltet den Rest mit einem einzigen Kauf frei.',
 
   'more.log.title': 'Trefferquote, letzte {days} Tage',
   'more.log.empty': 'Das Antwortprotokoll ist noch leer. Es wächst mit jeder Antwort und zeigt dir, welche Zeitformen und Übungen dir schwerer fallen.',

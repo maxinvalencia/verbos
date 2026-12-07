@@ -17,6 +17,8 @@ import { listen, canRecognize } from '../speech.js';
 import { recordIconBtn } from './voice.js';
 import { fmtDays } from './dom.js';
 import { t, tn, fmtDateTime } from '../i18n.js';
+import { isLockedVerb, isPro } from '../pro.js';
+import { openPro, proBadge } from './pro.js';
 
 // Статус глагола → ключ названия, класс точки
 const STATUS = {
@@ -75,11 +77,16 @@ export function renderVerbs(root) {
       n++;
       if (rows.length < 400) {
         const [label, cls] = STATUS[st];
-        rows.push(h('a.verb-row', { href: '#/verb/' + encodeURIComponent(v.inf) },
-          h('span.dot.' + cls, { title: t(label) }),
-          h('span.vr-inf', v.inf),
-          h('span.vr-ru', meaning(v.inf)),
-          h('span.vr-lvl', v.lvl)));
+        // Закрытый без Pro и ещё не начатый глагол: замок, нажатие — лист Pro (из него — на страницу спряжения)
+        const locked = st === 'new' && isLockedVerb(v.inf);
+        rows.push(h('a.verb-row', {
+          href: '#/verb/' + encodeURIComponent(v.inf),
+          onclick: locked ? (e) => { e.preventDefault(); openPro({ verb: v.inf }); } : null,
+        },
+        h('span.dot.' + cls, { title: t(label) }),
+        h('span.vr-inf', v.inf),
+        h('span.vr-ru', meaning(v.inf)),
+        h('span.vr-lvl', locked ? [h('span.tr-lock', { title: t('pro.locked') }, icon('lock', 12)), ' '] : null, v.lvl)));
       }
     }
     summary.textContent = t('verbs.found', { verbs: t('count.verbs', { n }) });
@@ -125,8 +132,12 @@ export function renderVerb(root, { inf }) {
     }
   }
 
+  // Без Pro страница закрытого глагола открыта для чтения (спряжение, примеры), а учить и тренировать — Pro
+  const locked = isLockedVerb(inf);
   const actions = h('div.btn-row.wrap',
-    !isIntroduced(inf)
+    locked
+      ? h('button.btn.primary', { type: 'button', onclick: () => openPro() }, t(isIntroduced(inf) ? 'verb.practice' : 'verb.learn'), proBadge())
+      : !isIntroduced(inf)
       ? h('button.btn.primary', { type: 'button', onclick: () => startSession(learnVerbQueue(inf), { mode: 'learn' }) }, t('verb.learn'))
       : h('button.btn.primary', { type: 'button', onclick: () => startSession(buildPractice({ tenses: unlocked, verbs: [inf], count: 12, exercises: ['type', 'type', 'choice', 'cloze'] }), { mode: 'practice' }) }, t('verb.practice')),
     isIntroduced(inf) ? h('button.btn.ghost', {
@@ -178,9 +189,14 @@ export function renderVerb(root, { inf }) {
   root.append(h('div.page',
     head, chips, forms, actions,
     prog.length ? h('section.card', h('div.card-title', t('verb.progress')), prog) : null,
-    isIntroduced(inf) ? historyBlock(inf) : null,
+    isIntroduced(inf) ? (isPro() ? historyBlock(inf) : lockedHistory()) : null,
     exs.length ? h('section', h('h2', t('verb.examples')), h('p.muted.small', allEx.length > exs.length ? t('verb.examples.hint.more', { n: allEx.length - exs.length }) : t('verb.examples.hint')), exs) : null,
     h('section', h('h2', t('verb.conjugation')), h('p.muted.small', tn('verb.conjugation.legend', { irr: (c) => h('span.irr', c), orth: (c) => h('span.orth', c) })), tables)));
+}
+
+// Без Pro: журнал ведётся, а история по глаголу — в Pro
+function lockedHistory() {
+  return h('button.tense-block.locked-block', { type: 'button', onclick: () => openPro() }, h('span', t('verb.history')), proBadge());
 }
 
 // История ответов по глаголу из журнала (загружается при раскрытии)

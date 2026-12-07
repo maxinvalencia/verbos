@@ -119,6 +119,9 @@ export default {
   'today.backup.open': 'Synchronizacja i eksport',
   'today.tenses': 'Czasy w lekcjach',
   'today.tenses.all': 'Wszystkie czasy →',
+  'today.suggest.pro': 'Ten czas jest w Pro.',
+  'today.proVerbs': 'Wszystkie darmowe czasowniki są już w nauce',
+  'today.proVerbs.text': 'Powtórki idą jak zwykle. Kolejne {verbs} z poziomów A2–B2 są w Pro.',
 
   // ---------- wspólne elementy ekranów (js/ui/common.js) ----------
   'common.listen.example': 'Odsłuchaj przykład',
@@ -424,6 +427,29 @@ export default {
   'tense.tips': 'Wskazówki',
   'tense.serTener': 'Przykład: ser i tener',
 
+  // ---------- Pro (js/ui/pro.js) ----------
+  'pro.title': 'Verbos Pro',
+  'pro.lead': 'Jeden zakup na zawsze, bez subskrypcji.',
+  'pro.feature.verbs': '+{verbs} z poziomów A2–B2',
+  'pro.feature.tenses': '+{tenses} z poziomów B1–B2',
+  'pro.feature.stats': 'Szczegółowe statystyki i dziennik odpowiedzi',
+  'pro.feature.hard': 'Trening trudnych czasowników',
+  'pro.price': 'Cena: {price}',
+  'pro.buy': 'Kup',
+  'pro.restore': 'Przywróć zakupy',
+  'pro.close': 'Zamknij',
+  'pro.more': 'Więcej o Pro',
+  'pro.locked': 'Dostępne w Pro',
+  'pro.verb': 'Zobacz odmianę {inf}',
+  'pro.unavailable': 'Zakupy są teraz niedostępne. Spróbuj później.',
+  'pro.done': 'Pro włączone. Dziękujemy!',
+  'pro.restore.none': 'Nie znaleziono zakupów.',
+  'pro.error': 'Zakup się nie udał. Spróbuj jeszcze raz.',
+  'pro.stub.title': 'Zakup testowy',
+  'pro.stub.purchase': 'To wersja testowa: nic nie zapłacisz. Włączyć Pro?',
+  'pro.stub.restore': 'To wersja testowa bez zakupów w sklepie. Włączyć Pro?',
+  'pro.stub.ok': 'Włącz Pro',
+
   // ---------- trening swobodny (js/ui/practice.js) ----------
   'practice.title': 'Trening',
   'practice.text': 'Swobodna praktyka bez ograniczeń. Harmonogram powtórek zmienia się tylko dla fiszek, na które i tak przyszła już pora.',
@@ -483,6 +509,10 @@ export default {
   'more.stats.forecast.sat': 'sb',
   'more.stats.mastery': 'Opanowanie czasów',
   'more.stats.hardest': 'Najtrudniejsze czasowniki',
+  'more.stats.pro': 'Szczegółowe statystyki',
+  'more.stats.pro.text': 'Opanowanie czasów, skuteczność według czasów i ćwiczeń oraz najtrudniejsze czasowniki są w Pro. Dziennik odpowiedzi prowadzimy już teraz: po zakupie zobaczysz całą historię.',
+  'more.pro.active': 'Pro jest aktywne: wszystkie czasowniki, czasy i statystyki są odblokowane.',
+  'more.pro.free': 'Za darmo: {verbs} z poziomu A1 i {tenses} z poziomów A1–A2, wszystkie ćwiczenia i cała teoria. Pro odblokowuje resztę jednym zakupem.',
 
   'more.log.title': 'Skuteczność z ostatnich {days} dni',
   'more.log.empty': 'Dziennik odpowiedzi jest jeszcze pusty. Wypełnia się z każdą odpowiedzią i pokaże, które czasy i ćwiczenia sprawiają ci więcej trudności.',

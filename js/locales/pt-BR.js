@@ -119,6 +119,9 @@ export default {
   'today.backup.open': 'Sincronização e exportação',
   'today.tenses': 'Tempos nas sessões',
   'today.tenses.all': 'Todos os tempos →',
+  'today.suggest.pro': 'Este tempo faz parte do Pro.',
+  'today.proVerbs': 'Todos os verbos gratuitos já estão em estudo',
+  'today.proVerbs.text': 'As revisões continuam normalmente. O Pro traz mais {verbs} dos níveis A2–B2.',
 
   // ---------- elementos comuns (js/ui/common.js) ----------
   'common.listen.example': 'Ouvir o exemplo',
@@ -424,6 +427,29 @@ export default {
   'tense.tips': 'Dicas',
   'tense.serTener': 'Exemplo: ser e tener',
 
+  // ---------- Pro (js/ui/pro.js) ----------
+  'pro.title': 'Verbos Pro',
+  'pro.lead': 'Uma compra só, para sempre. Sem assinatura.',
+  'pro.feature.verbs': '+{verbs} dos níveis A2–B2',
+  'pro.feature.tenses': '+{tenses} dos níveis B1–B2',
+  'pro.feature.stats': 'Estatísticas detalhadas e histórico de respostas',
+  'pro.feature.hard': 'Treino dos verbos difíceis',
+  'pro.price': 'Preço: {price}',
+  'pro.buy': 'Comprar',
+  'pro.restore': 'Restaurar compras',
+  'pro.close': 'Fechar',
+  'pro.more': 'Conhecer o Pro',
+  'pro.locked': 'Disponível no Pro',
+  'pro.verb': 'Ver a conjugação de {inf}',
+  'pro.unavailable': 'As compras estão indisponíveis no momento. Tente mais tarde.',
+  'pro.done': 'Pro ativado. Obrigado!',
+  'pro.restore.none': 'Nenhuma compra encontrada.',
+  'pro.error': 'A compra não foi concluída. Tente de novo.',
+  'pro.stub.title': 'Compra de teste',
+  'pro.stub.purchase': 'Esta é uma versão de teste: nada será cobrado. Ativar o Pro?',
+  'pro.stub.restore': 'Esta é uma versão de teste, sem compras na loja. Ativar o Pro?',
+  'pro.stub.ok': 'Ativar o Pro',
+
   // ---------- treino livre (js/ui/practice.js) ----------
   'practice.title': 'Treino',
   'practice.text': 'Treino livre, sem limites. O cronograma de revisões só muda para os cartões que já estão na hora de revisar.',
@@ -483,6 +509,10 @@ export default {
   'more.stats.forecast.sat': 'S',
   'more.stats.mastery': 'Domínio dos tempos',
   'more.stats.hardest': 'Verbos mais difíceis',
+  'more.stats.pro': 'Estatísticas detalhadas',
+  'more.stats.pro.text': 'Domínio dos tempos, acertos por tempo e por exercício e os verbos mais difíceis vêm com o Pro. O histórico de respostas já está sendo registrado: depois da compra, você vê tudo desde o começo.',
+  'more.pro.active': 'O Pro está ativo: todos os verbos, tempos e estatísticas estão liberados.',
+  'more.pro.free': 'Grátis: {verbs} do nível A1 e {tenses} dos níveis A1–A2, todos os exercícios e toda a teoria. O Pro libera o resto com uma única compra.',
 
   'more.log.title': 'Acertos em {days} dias',
   'more.log.empty': 'O histórico de respostas ainda está vazio. Ele cresce a cada resposta e vai mostrar quais tempos e exercícios são mais difíceis para você.',

@@ -13,6 +13,8 @@ import { TENSES } from './data/tenses.js';
 import { canRecognize, canSpeak } from './speech.js';
 import { EXAMPLE_COUNT } from './data/examples.js';
 import { startSync, onSyncStatus } from './sync.js';
+import { applyTestSwitch, onProChange, isLockedTense } from './pro.js';
+import { proBadge } from './ui/pro.js';
 import {
   t, tn, setLang, getLang, detectLang, onLangChange, localeCodes, LOCALES, fmtNumber, fmtDateTime,
 } from './i18n.js';
@@ -37,6 +39,8 @@ async function startLang(code) {
 await startLang(LOCALES[state.settings.lang] ? state.settings.lang : detectLang(browserLangs()));
 
 applyTheme();
+// Тестовый переключатель Pro в веб-версии: ?pro=0 | ?pro=1 | ?pro=default (js/pro.js)
+applyTestSwitch();
 
 const guard = (fn) => (root, params) => {
   if (!state.onboarded) {
@@ -83,6 +87,12 @@ applyLanguage();
 onLangChange(() => {
   applyLanguage();
   render();
+});
+
+// Pro куплен или восстановлен: экран перерисовывается, всё открывается без перезагрузки.
+// Занятие не трогаем — оно перестроится само при следующем запуске.
+onProChange(() => {
+  if (currentRoute()?.tab !== 'session') render();
 });
 
 // ---------- онбординг ----------
@@ -147,7 +157,9 @@ function renderWelcome(root) {
       page.append(
         h('h2', t('welcome.level.title')),
         h('p.muted', t('welcome.level.text')),
-        h('div.choices', LEVELS.map(([id, name, hint]) => h('button.choice' + (level === id ? '.on' : ''), { type: 'button', onclick: () => { level = id; draw(); } }, h('b', t(name)), h('small', t(hint))))),
+        // Уровень с временами из Pro без покупки: метка Pro (откроются только бесплатные времена)
+        h('div.choices', LEVELS.map(([id, name, hint, tenses]) => h('button.choice' + (level === id ? '.on' : ''), { type: 'button', onclick: () => { level = id; draw(); } },
+          h('b', t(name), tenses.some(isLockedTense) ? [' ', proBadge()] : null), h('small', t(hint))))),
         h('button.btn.primary.big', { type: 'button', onclick: () => { step = 2; draw(); } }, t('common.next')));
     } else if (step === 2) {
       page.append(
@@ -166,7 +178,8 @@ function renderWelcome(root) {
 
   function finish() {
     const lv = LEVELS.find((l) => l[0] === level);
-    state.unlocked = TENSES.filter((t) => lv[3].includes(t.id)).map((t) => t.id);
+    // Без Pro — только бесплатные времена выбранного уровня
+    state.unlocked = TENSES.filter((t) => lv[3].includes(t.id) && !isLockedTense(t.id)).map((t) => t.id);
     state.settings.newVerbsPerDay = pace;
     state.settings.newCardsPerDay = Math.max(20, pace * 4);
     if (level !== 'zero') for (const t of state.unlocked) if (t !== state.unlocked[0]) state.seenTenses[t] = Date.now();

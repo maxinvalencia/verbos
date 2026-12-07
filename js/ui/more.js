@@ -19,6 +19,8 @@ import {
 import {
   t, tn, setLang, getLang, localeCodes, LOCALES, fmtDate, fmtDateTime,
 } from '../i18n.js';
+import { isPro } from '../pro.js';
+import { proSection, proCard } from './pro.js';
 
 // Дни недели в прогнозе, по Date.getDay() (0 — воскресенье)
 const WEEKDAYS = [
@@ -30,6 +32,7 @@ export function renderMore(root) {
   root.append(h('div.page',
     h('h1', t('more.title')),
     profileSection(),
+    proSection(),
     statsSection(),
     syncSection(),
     dataSection(),
@@ -103,13 +106,16 @@ function statsSection() {
       h('small.muted', t(i === 0 ? 'more.stats.forecast.today' : WEEKDAYS[dd.getDay()])));
   }));
 
+  // Основные цифры, активность и прогноз — всем; подробности (освоение времён, точность по журналу,
+  // трудные глаголы) — Pro. Журнал ведётся и без Pro: после покупки видна вся история.
+  const pro = isPro();
   const mastery = tenseMastery();
-  const tm = TENSES.filter((t) => state.unlocked.includes(t.id) || mastery[t.id].started).map((t) => {
+  const tm = !pro ? [] : TENSES.filter((t) => state.unlocked.includes(t.id) || mastery[t.id].started).map((t) => {
     const m = mastery[t.id];
     return h('div.prog-row', h('span.pr-label', t.es), bar(m.total ? m.mastered / m.total : 0, 'ok'), h('small.muted', `${m.mastered}/${m.total}`));
   });
 
-  const hard = hardestVerbs(10);
+  const hard = pro ? hardestVerbs(10) : [];
 
   return h('section',
     h('h2', t('more.stats.title')),
@@ -123,7 +129,7 @@ function statsSection() {
     h('section.card', h('div.card-title', t('more.stats.activity')), heatmap()),
     h('section.card', h('div.card-title', t('more.stats.forecast')), fcBars),
     tm.length ? h('section.card', h('div.card-title', t('more.stats.mastery')), tm) : null,
-    logStatsSection(),
+    pro ? logStatsSection() : proCard(t('more.stats.pro'), t('more.stats.pro.text')),
     hard.length ? h('section.card', h('div.card-title', t('more.stats.hardest')),
       h('div.chips', hard.map((inf) => h('a.chip', { href: '#/verb/' + encodeURIComponent(inf) }, h('b', inf), h('small', ' ' + meaning(inf).split(/[;,]/)[0]))))) : null);
 }

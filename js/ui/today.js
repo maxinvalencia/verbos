@@ -2,13 +2,15 @@
 import { h, icon } from './dom.js';
 import { progressRing, syncErrorText } from './common.js';
 import { state, today, streak, save } from '../store.js';
-import { sessionStats, nextNewVerbs, unlockSuggestion, counts, unlockedTenses } from '../scheduler.js';
+import { sessionStats, nextNewVerbs, unlockSuggestion, counts, unlockedTenses, freeVerbsDone, gapCards } from '../scheduler.js';
 import { startDaily } from './session.js';
 import { TENSE } from '../data/tenses.js';
 import { meaning, tenseText } from '../data/lang.js';
 import { avatarImg } from './avatar.js';
 import { syncInfo, syncNeedsAttention } from '../sync.js';
 import { t, tn } from '../i18n.js';
+import { isLockedTense, PRO_VERB_COUNT } from '../pro.js';
+import { openPro, proCard, proBadge } from './pro.js';
 
 export function renderToday(root) {
   const d = today();
@@ -18,6 +20,8 @@ export function renderToday(root) {
   const goal = state.settings.dailyGoal;
   const hasWork = st.due > 0 || st.newVerbs > 0 || st.gaps > 0;
   const next = nextNewVerbs(Math.max(st.newVerbs, 0));
+  // Без Pro бесплатные глаголы кончились: вместо новых глаголов — предложение Pro
+  const verbsDone = freeVerbsDone();
 
   const av = avatarImg(state.profile.avatar, 52, { animate: true, stopAfter: 8000 });
   const hello = h('div.hello',
@@ -36,7 +40,9 @@ export function renderToday(root) {
     : h('div.done-box',
       h('div', tn('today.allDone')),
       h('div.btn-row',
-        h('button.btn.ghost', { type: 'button', onclick: () => { addBonus(); } }, t('today.bonus')),
+        verbsDone && !gapCards(1).length
+          ? h('button.btn.ghost', { type: 'button', onclick: () => openPro() }, t('pro.more'))
+          : h('button.btn.ghost', { type: 'button', onclick: () => { addBonus(); } }, t('today.bonus')),
         h('a.btn.primary', { href: '#/practice' }, t('today.practice'))));
 
   const main = h('section.card.today-main', h('div.today-top', ring, lines), startBtn);
@@ -47,14 +53,21 @@ export function renderToday(root) {
     blocks.push(h('section.card',
       h('div.card-title', t('today.next')),
       h('div.chips', next.map((inf) => h('a.chip', { href: '#/verb/' + encodeURIComponent(inf) }, h('b', inf), h('small', ' ' + shortMeaning(meaning(inf))))))));
+  } else if (verbsDone) {
+    blocks.push(proCard(t('today.proVerbs'), t('today.proVerbs.text', { verbs: t('count.verbs', { n: PRO_VERB_COUNT }) })));
   }
 
+  // Следующее время закрыто (без Pro): вместо «Посмотреть и открыть» — лист покупки
   const sug = unlockSuggestion();
   if (sug) {
+    const locked = isLockedTense(sug.id);
     blocks.push(h('section.card.suggest',
-      h('div.card-title', icon('star', 18), ' ' + t('today.suggest')),
+      h('div.card-title', icon('star', 18), ' ' + t('today.suggest'), locked ? proBadge() : null),
       h('p', tn('today.suggest.text', { name: sug.es, gloss: tenseText(sug.id).name, what: tenseText(sug.id).what })),
-      h('a.btn.primary', { href: '#/tense/' + sug.id }, t('today.suggest.open'))));
+      locked ? h('p.small.muted', t('today.suggest.pro')) : null,
+      locked
+        ? h('button.btn.primary', { type: 'button', onclick: () => openPro() }, t('pro.more'))
+        : h('a.btn.primary', { href: '#/tense/' + sug.id }, t('today.suggest.open'))));
   }
 
   const sync = syncInfo();

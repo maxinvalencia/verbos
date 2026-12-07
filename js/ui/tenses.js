@@ -10,6 +10,8 @@ import { tenseMastery, unlockTense, buildPractice, isIntroduced, examplesOf, shu
 import { startSession } from './session.js';
 import { segs } from './dom.js';
 import { t } from '../i18n.js';
+import { isLockedTense } from '../pro.js';
+import { openPro, proBadge } from './pro.js';
 
 // Наклонение (поле mood в data/tenses.js) → ключ названия
 const MOODS = { Indicativo: 'tense.mood.indicativo', Subjuntivo: 'tense.mood.subjuntivo', Imperativo: 'tense.mood.imperativo', Perífrasis: 'tense.mood.perifrasis' };
@@ -19,9 +21,11 @@ export function renderTenses(root) {
   const items = TENSES.map((tense) => {
     const on = state.unlocked.includes(tense.id);
     const m = mastery[tense.id];
+    // Теория открыта всем; метка Pro — у времени, которое без Pro не добавить в занятия
+    const pro = !on && isLockedTense(tense.id);
     return h('a.tense-row' + (on ? '.on' : ''), { href: '#/tense/' + tense.id },
       h('div.tr-main',
-        h('div.tr-name', tense.es, ' ', h('span.chip.small', tense.lvl), on ? null : h('span.tr-lock', icon('lock', 14))),
+        h('div.tr-name', tense.es, ' ', h('span.chip.small', tense.lvl), pro ? proBadge() : on ? null : h('span.tr-lock', icon('lock', 14))),
         h('div.tr-ru.muted.small', tenseText(tense.id).name),
         on && m.total ? h('div.tr-bar', bar(m.mastered / m.total, 'ok'), h('small.muted', t('tenses.progress', { mastered: m.mastered, total: m.total, started: m.started }))) : null),
       h('span.tr-model', tense.model));
@@ -57,6 +61,7 @@ export function renderTense(root, { id }) {
   }
   const X = tenseText(id);
   const on = state.unlocked.includes(id);
+  const locked = isLockedTense(id);
   const m = tenseMastery()[id];
 
   // Таблица окончаний на трёх моделях
@@ -103,6 +108,7 @@ export function renderTense(root, { id }) {
         renderTense(root, { id });
       },
     }, t('tense.remove'))
+    : locked ? h('button.btn.primary', { type: 'button', onclick: () => openPro() }, t('tense.add'), proBadge())
     : h('button.btn.primary', {
       type: 'button',
       onclick: () => {
@@ -117,7 +123,7 @@ export function renderTense(root, { id }) {
     const intro = VERBS.filter((v) => isIntroduced(v.inf)).map((v) => v.inf);
     return intro.length >= 8 ? intro : VERBS.slice(0, 30).map((v) => v.inf);
   };
-  const practiceBtn = h('button.btn.ghost', {
+  const practiceBtn = locked ? h('button.btn.ghost', { type: 'button', onclick: () => openPro() }, t('tense.practice'), proBadge()) : h('button.btn.ghost', {
     type: 'button',
     onclick: () => startSession(buildPractice({ tenses: [id], verbs: practiceVerbs(), count: 20, exercises: ['type', 'choice', 'context', 'cloze', 'type'] }), { mode: 'practice' }),
   }, t('tense.practice'));

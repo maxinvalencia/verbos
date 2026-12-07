@@ -466,3 +466,22 @@ test('Нечитаемый файл журнала в облаке не меша
     assert.ok((await log.logRange()).length >= 4, 'журнал устройства цел');
   });
 });
+
+test('Статус Pro не синхронизируется: его нет в облаке, и облако его не меняет', async () => {
+  const pro = await import('../js/pro.js');
+  const P = device();
+  await on(P, async () => {
+    await sync.connect(TOKEN);
+    pro.setPro(false);
+    learn(store.state, 'comer');
+    store.save(true);
+    await syncOk();
+    assert.equal(pro.isPro(), false, 'синхронизация статус не трогает');
+  });
+  for (const content of Object.values([...gh.gists.values()][0].files)) {
+    assert.ok(!/verbos\.pro|"pro"/i.test(content), 'в облаке статуса Pro нет');
+  }
+  assert.ok(!P.state.includes('verbos.pro'), 'и в прогрессе устройства тоже');
+  assert.equal(mem.get('verbos.pro'), '0', 'статус лежит отдельно от прогресса');
+  pro.setPro(null);
+});

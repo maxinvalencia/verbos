@@ -120,6 +120,9 @@ export default {
   'today.backup.open': 'Sincronizzazione ed esportazione',
   'today.tenses': 'Tempi nelle tue sessioni',
   'today.tenses.all': 'Tutti i tempi →',
+  'today.suggest.pro': 'Questo tempo fa parte di Pro.',
+  'today.proVerbs': 'Stai già studiando tutti i verbi gratuiti',
+  'today.proVerbs.text': 'I ripassi continuano come sempre. Con Pro hai altri {verbs} dei livelli A2–B2.',
 
   // ---------- elementi comuni (js/ui/common.js) ----------
   'common.listen.example': 'Ascolta l’esempio',
@@ -425,6 +428,29 @@ export default {
   'tense.tips': 'Consigli',
   'tense.serTener': 'Esempio: ser e tener',
 
+  // ---------- Pro (js/ui/pro.js) ----------
+  'pro.title': 'Verbos Pro',
+  'pro.lead': 'Un solo acquisto, per sempre. Nessun abbonamento.',
+  'pro.feature.verbs': '+{verbs} dei livelli A2–B2',
+  'pro.feature.tenses': '+{tenses} dei livelli B1–B2',
+  'pro.feature.stats': 'Statistiche dettagliate e registro delle risposte',
+  'pro.feature.hard': 'Allenamento sui verbi difficili',
+  'pro.price': 'Prezzo: {price}',
+  'pro.buy': 'Acquista',
+  'pro.restore': 'Ripristina acquisti',
+  'pro.close': 'Chiudi',
+  'pro.more': 'Scopri Pro',
+  'pro.locked': 'Disponibile con Pro',
+  'pro.verb': 'Vedi la coniugazione di {inf}',
+  'pro.unavailable': 'Gli acquisti non sono disponibili al momento. Riprova più tardi.',
+  'pro.done': 'Pro attivato. Grazie!',
+  'pro.restore.none': 'Nessun acquisto trovato.',
+  'pro.error': 'L’acquisto non è andato a buon fine. Riprova.',
+  'pro.stub.title': 'Acquisto di prova',
+  'pro.stub.purchase': 'Questa è una versione di prova: non paghi nulla. Attivare Pro?',
+  'pro.stub.restore': 'Questa è una versione di prova, senza acquisti nello store. Attivare Pro?',
+  'pro.stub.ok': 'Attiva Pro',
+
   // ---------- pratica libera (js/ui/practice.js) ----------
   'practice.title': 'Pratica',
   'practice.text': 'Pratica libera, senza limiti. Le date di ripasso cambiano solo per le schede che erano già da ripassare.',
@@ -484,6 +510,10 @@ export default {
   'more.stats.forecast.sat': 'sa',
   'more.stats.mastery': 'Padronanza dei tempi',
   'more.stats.hardest': 'I verbi più difficili',
+  'more.stats.pro': 'Statistiche dettagliate',
+  'more.stats.pro.text': 'Padronanza dei tempi, precisione per tempo ed esercizio e i verbi più difficili sono in Pro. Il registro delle risposte viene già tenuto: dopo l’acquisto vedrai tutta la cronologia.',
+  'more.pro.active': 'Pro è attivo: tutti i verbi, i tempi e le statistiche sono sbloccati.',
+  'more.pro.free': 'Gratis: {verbs} del livello A1 e {tenses} dei livelli A1–A2, tutti gli esercizi e tutta la teoria. Pro sblocca il resto con un solo acquisto.',
 
   'more.log.title': 'Precisione in {days} giorni',
   'more.log.empty': 'Il registro delle risposte è ancora vuoto. Si riempie a ogni risposta e ti mostrerà quali tempi ed esercizi ti danno più filo da torcere.',
