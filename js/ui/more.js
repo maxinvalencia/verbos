@@ -615,6 +615,18 @@ function aboutSection() {
     h('div.card-title', t('more.about.title')),
     items.map(([title, text]) => h('details', h('summary', t(title)), h('p.small', t(text)))),
     h('p.small.muted', t('more.about.footer', { version: APP_VERSION })),
-    h('p.small.muted', t('more.about.avatars')));
+    h('p.small.muted', t('more.about.avatars')),
+    h('p.small.muted.legal', LEGAL_LINKS.map(([key, url], i) => [
+      i ? ' · ' : null,
+      h('a', { href: url, target: '_blank', rel: 'noopener' }, t(key)),
+    ])));
 }
+
+// Правовые документы и поддержка — на сайте студии
+const LEGAL_BASE = 'https://relaxgames.studio/verbos/';
+const LEGAL_LINKS = [
+  ['more.about.privacy', `${LEGAL_BASE}privacy-policy`],
+  ['more.about.terms', `${LEGAL_BASE}terms-of-service`],
+  ['more.about.support', `${LEGAL_BASE}support`],
+];
 

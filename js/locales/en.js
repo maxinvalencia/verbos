@@ -751,4 +751,7 @@ export default {
   'more.about.leeches.text': 'A card you’ve forgotten 6 times is marked as tricky and shown with its table so you can learn it again.',
   'more.about.footer': 'Verbos {version} · works offline · your data stays on your device and goes to the cloud only if you turn on sync',
   'more.about.avatars': 'Avatars: Noto Emoji Animation © Google, CC BY 4.0 license, loaded from fonts.gstatic.com.',
+  'more.about.privacy': 'Privacy Policy',
+  'more.about.terms': 'Terms of Service',
+  'more.about.support': 'Support',
 };

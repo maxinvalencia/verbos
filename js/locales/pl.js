@@ -753,4 +753,7 @@ export default {
   'more.about.leeches.text': 'Fiszka zapomniana 6 razy zostaje oznaczona jako trudna i pojawia się z tabelą, żeby można ją było zapamiętać od nowa.',
   'more.about.footer': 'Verbos {version} · działa bez internetu · dane na twoim urządzeniu; do chmury trafiają tylko wtedy, gdy włączysz synchronizację',
   'more.about.avatars': 'Awatary: Noto Emoji Animation © Google, licencja CC BY 4.0, pobierane z fonts.gstatic.com.',
+  'more.about.privacy': 'Polityka prywatności',
+  'more.about.terms': 'Warunki korzystania',
+  'more.about.support': 'Pomoc',
 };

@@ -753,4 +753,7 @@ export default {
   'more.about.leeches.text': 'Une carte oubliée 6 fois est marquée comme difficile et s’affiche avec son tableau pour que vous la réappreniez.',
   'more.about.footer': 'Verbos {version} · fonctionne hors ligne · vos données restent sur votre appareil et ne vont dans le cloud que si vous activez la synchronisation',
   'more.about.avatars': 'Avatars : Noto Emoji Animation © Google, licence CC BY 4.0, chargés depuis fonts.gstatic.com.',
+  'more.about.privacy': 'Politique de confidentialité',
+  'more.about.terms': 'Conditions d’utilisation',
+  'more.about.support': 'Assistance',
 };

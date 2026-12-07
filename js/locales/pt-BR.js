@@ -753,4 +753,7 @@ export default {
   'more.about.leeches.text': 'Um cartão esquecido 6 vezes é marcado como difícil e aparece com a tabela, para você aprender de novo.',
   'more.about.footer': 'Verbos {version} · funciona sem internet · os dados ficam no seu dispositivo e só vão para a nuvem se você ativar a sincronização',
   'more.about.avatars': 'Avatares: Noto Emoji Animation © Google, licença CC BY 4.0, carregados de fonts.gstatic.com.',
+  'more.about.privacy': 'Política de Privacidade',
+  'more.about.terms': 'Termos de Uso',
+  'more.about.support': 'Suporte',
 };

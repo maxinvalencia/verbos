@@ -754,4 +754,7 @@ export default {
   'more.about.leeches.text': 'Una scheda dimenticata 6 volte viene segnata come difficile e compare con la sua tabella, così la reimpari.',
   'more.about.footer': 'Verbos {version} · funziona offline · i tuoi dati restano sul tuo dispositivo e vanno nel cloud solo se attivi la sincronizzazione',
   'more.about.avatars': 'Avatar: Noto Emoji Animation © Google, licenza CC BY 4.0, caricati da fonts.gstatic.com.',
+  'more.about.privacy': 'Informativa sulla privacy',
+  'more.about.terms': 'Termini di servizio',
+  'more.about.support': 'Assistenza',
 };

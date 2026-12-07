@@ -751,4 +751,7 @@ export default {
   'more.about.leeches.text': 'Картка, яку ви забули 6 разів, позначається як складна й показується з таблицею, щоб ви запам’ятали її заново.',
   'more.about.footer': 'Verbos {version} · працює без інтернету · дані на вашому пристрої; у хмару вони потрапляють, лише якщо ви ввімкнули синхронізацію',
   'more.about.avatars': 'Аватари: Noto Emoji Animation © Google, ліцензія CC BY 4.0, завантажуються з fonts.gstatic.com.',
+  'more.about.privacy': 'Політика конфіденційності',
+  'more.about.terms': 'Умови використання',
+  'more.about.support': 'Підтримка',
 };

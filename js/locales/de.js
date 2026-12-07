@@ -751,4 +751,7 @@ export default {
   'more.about.leeches.text': 'Eine Karte, die du 6-mal vergessen hast, wird als knifflig markiert und mit ihrer Tabelle gezeigt, damit du sie neu lernen kannst.',
   'more.about.footer': 'Verbos {version} · funktioniert offline · deine Daten bleiben auf deinem Gerät und gehen nur in die Cloud, wenn du die Synchronisierung einschaltest',
   'more.about.avatars': 'Avatare: Noto Emoji Animation © Google, Lizenz CC BY 4.0, geladen von fonts.gstatic.com.',
+  'more.about.privacy': 'Datenschutzerklärung',
+  'more.about.terms': 'Nutzungsbedingungen',
+  'more.about.support': 'Support',
 };

@@ -749,4 +749,7 @@ export default {
   'more.about.leeches.text': 'Карточка, которую вы забыли 6 раз, помечается как трудная и показывается с таблицей для повторного запоминания.',
   'more.about.footer': 'Verbos {version} · работает без интернета · данные на вашем устройстве; в облако они уходят, только если вы включили синхронизацию',
   'more.about.avatars': 'Аватары: Noto Emoji Animation © Google, лицензия CC BY 4.0, загружаются с fonts.gstatic.com.',
+  'more.about.privacy': 'Политика конфиденциальности',
+  'more.about.terms': 'Условия использования',
+  'more.about.support': 'Поддержка',
 };
