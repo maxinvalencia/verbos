@@ -86,6 +86,13 @@ iOS 18+ (`scripts/icon-extras.mjs`). Новая иконка: замените �
   приложения будильники могут пропасть до следующего запуска. «Открыть настройки» — свой модуль
   `NotificationSettingsPlugin.java` (экран уведомлений приложения).
 
+## Альтернативные иконки (A/B-тест в App Store)
+
+В `ios/App/App/Assets.xcassets` кроме `AppIcon` лежат `AppIcon-Terracotta` (персонаж на терракоте) и `AppIcon-Letter`
+(буква ñ на зелёном); `ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES` кладёт их в сборку. Приложение их не
+переключает — они нужны только для Product Page Optimization в App Store Connect. `npm run assets` трогает только
+`AppIcon.appiconset`, эти наборы не перезаписываются.
+
 ## Покупка без App Store Connect (iOS-симулятор)
 
 В схеме App (`App.xcodeproj/xcshareddata/xcschemes/App.xcscheme`) подключён `ios/App/Verbos.storekit` с товаром
