@@ -22,7 +22,7 @@ export default {
     markers: ['always', 'usually', 'every day', 'often', 'on Mondays', 'never', 'now'],
     tips: [
       'hablo (I speak) ≠ habló (he spoke): the accent changes both the tense and the person.',
-      'English “you” is four persons: tú (one person, informal), usted (one, formal; verb like él), vosotros (several, informal; Spain only) and ustedes (several; verb like ellos). vosotros always has an accent: habláis, coméis, vivís.',
+      'English “you” is four persons: tú (one person, informal), usted (one, formal; verb like él), vosotros (several, informal; Spain only) and ustedes (several; verb like ellos). vosotros takes a written accent (habláis, coméis, vivís), except in one-syllable forms: vais, dais, sois, veis.',
     ],
     why: [
       'normalmente → habit → Presente',

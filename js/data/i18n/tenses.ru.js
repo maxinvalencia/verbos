@@ -21,7 +21,7 @@ export default {
     markers: ['всегда', 'обычно', 'каждый день', 'часто', 'по понедельникам', 'никогда', 'сейчас'],
     tips: [
       'hablo (я говорю) ≠ habló (он сказал): ударение меняет время и лицо!',
-      'У vosotros ударение пишется всегда: habláis, coméis, vivís.',
+      'У vosotros пишется ударение (habláis, coméis, vivís), кроме односложных форм: vais, dais, sois, veis.',
     ],
     why: [
       'normalmente → привычка → Presente',

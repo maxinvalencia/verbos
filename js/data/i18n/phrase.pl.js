@@ -6,4 +6,8 @@
 export default {
   // Группы лиц, которые перевод на этот язык не различает (1 — tú, 2 — usted, 4 — vosotros, 5 — ustedes)
   youGroups: [[2, 5]],
+  // Вежливая просьба по-польски — «Proszę…» или «Niech pan / pani / państwo…». Без этих слов просьба к нескольким
+  // людям — это «wy»: так переведено ustedes, сказанное детям и друзьям («Dzieci, nie wychodźcie…»),
+  // и тогда годится и форма vosotros.
+  formalRe: /(^|[^\p{L}])(proszę|niech|pan|pani|panie|panowie|państwo|państwa|państwu)(?![\p{L}])/iu,
 };

@@ -284,8 +284,9 @@ for (const [code, groups] of Object.entries(GROUPS)) {
     assert.deepEqual(rule.youGroups, groups);
     if (!['ru', 'en'].includes(code)) assert.ok(!('youRe' in rule), 'перевод не читается: подлежащее часто опущено');
     // Для ru и en перевод читается: подставляем текст с обращением, чтобы проверялась сама таблица
-    // (и вежливое «Sie» для немецкого: без него повелительное ustedes читается как «ihr» — проверяется отдельно)
-    const text = { ru: 'Вы …', en: 'You …', de: '… Sie …' }[code] ?? '';
+    // (и вежливое «Sie», «Proszę» для немецкого и польского: без него повелительное ustedes читается как «ihr», «wy» —
+    // проверяется отдельно)
+    const text = { ru: 'Вы …', en: 'You …', de: '… Sie …', pl: 'Proszę …' }[code] ?? '';
     const alt = (ex) => ph.youAlternatives(ex, { rule, text });
     for (const ex of [...sample.imp, ...sample.impneg]) {
       assert.ok(ex, 'пример повелительного наклонения есть');
@@ -460,4 +461,15 @@ test('Немецкий перевод: просьба с «Sie» — usted / ust
   assert.deepEqual(ph.youAlternatives(tienen, { rule, text: 'Meine Eltern haben ein Haus im Dorf.' }), []);
   // У языков без formalRe ничего не меняется
   assert.deepEqual(ph.youAlternatives(ninos, { rule: ruRule, text: 'Дети, не играйте у дороги, это опасно.' }), [2, 4]);
+});
+
+test('Польский перевод: «Proszę», «Niech państwo» — usted / ustedes, без них к нескольким людям — ещё и vosotros', async () => {
+  const { default: rule } = await import('../js/data/i18n/phrase.pl.js');
+  const ninos = byEs('jugar', /^Niños, no \[jueguen\] cerca de la carretera/);
+  assert.deepEqual(ph.youAlternatives(ninos, { rule, text: 'Dzieci, nie bawcie się przy drodze, to niebezpieczne.' }), [4]);
+  assert.deepEqual(ph.youAlternatives(ninos, { rule, text: 'Proszę nie bawić się przy drodze.' }), [2]);
+  assert.deepEqual(ph.youAlternatives(ninos, { rule, text: 'Niech państwo nie stoją przy drodze.' }), [2]);
+  // «panie» и «pani» — слова целиком: «panienki», «kompanie» вежливым обращением не считаются
+  assert.ok(!rule.formalRe.test('Dziewczyny, nie rozmawiajcie tak głośno w kompanii.'));
+  assert.ok(rule.formalRe.test('Panie Kowalski, niech pan wejdzie.'));
 });
