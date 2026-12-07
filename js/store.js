@@ -7,7 +7,8 @@ import { putSnapshot, listSnapshots } from './backup.js';
 import { APP_VERSION } from './version.js';
 import { logRange, logAdd, packRow, unpackRow } from './log.js';
 
-const KEY = 'verbos.v1';
+export const PROGRESS_KEY = 'verbos.v1';
+const KEY = PROGRESS_KEY;
 const APP_ID = 'verbos-es';
 export const DATA_VERSION = 1;
 

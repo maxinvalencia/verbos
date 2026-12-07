@@ -23,7 +23,8 @@ import { TENSES, TENSE } from './data/tenses.js';
 export const WEB_PRO_DEFAULT = true;
 
 export const PRODUCT_ID = 'verbos.pro.forever';
-const KEY = 'verbos.pro';
+export const PRO_KEY = 'verbos.pro';
+const KEY = PRO_KEY;
 
 // Граница бесплатной части — по уровням из данных (js/data/verbs.js, js/data/tenses.js)
 const FREE_VERB_LEVELS = new Set(['A1']);

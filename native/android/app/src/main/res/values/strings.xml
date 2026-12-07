@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Verbos</string>
+    <string name="title_activity_main">Verbos</string>
+    <string name="package_name">app.verbos.conjugation</string>
+    <string name="custom_url_scheme">app.verbos.conjugation</string>
+</resources>

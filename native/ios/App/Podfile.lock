@@ -1,0 +1,65 @@
+PODS:
+  - Capacitor (9.1.0)
+  - CapacitorApp (9.0.2):
+    - Capacitor
+  - CapacitorCommunitySpeechRecognition (8.0.0):
+    - Capacitor
+  - CapacitorCommunityTextToSpeech (8.0.2):
+    - Capacitor
+  - CapacitorFilesystem (9.0.0):
+    - Capacitor
+    - IONFilesystemLib (= 2.0.1)
+  - CapacitorShare (9.0.2):
+    - Capacitor
+  - CapacitorSplashScreen (9.0.2):
+    - Capacitor
+  - CapgoNativePurchases (9.0.0):
+    - Capacitor
+  - IONFilesystemLib (2.0.1)
+
+DEPENDENCIES:
+  - "Capacitor (from `../../node_modules/@capacitor/ios`)"
+  - "CapacitorApp (from `../../node_modules/@capacitor/app`)"
+  - "CapacitorCommunitySpeechRecognition (from `../../node_modules/@capacitor-community/speech-recognition`)"
+  - "CapacitorCommunityTextToSpeech (from `../../node_modules/@capacitor-community/text-to-speech`)"
+  - "CapacitorFilesystem (from `../../node_modules/@capacitor/filesystem`)"
+  - "CapacitorShare (from `../../node_modules/@capacitor/share`)"
+  - "CapacitorSplashScreen (from `../../node_modules/@capacitor/splash-screen`)"
+  - "CapgoNativePurchases (from `../../node_modules/@capgo/native-purchases`)"
+
+SPEC REPOS:
+  trunk:
+    - IONFilesystemLib
+
+EXTERNAL SOURCES:
+  Capacitor:
+    :path: "../../node_modules/@capacitor/ios"
+  CapacitorApp:
+    :path: "../../node_modules/@capacitor/app"
+  CapacitorCommunitySpeechRecognition:
+    :path: "../../node_modules/@capacitor-community/speech-recognition"
+  CapacitorCommunityTextToSpeech:
+    :path: "../../node_modules/@capacitor-community/text-to-speech"
+  CapacitorFilesystem:
+    :path: "../../node_modules/@capacitor/filesystem"
+  CapacitorShare:
+    :path: "../../node_modules/@capacitor/share"
+  CapacitorSplashScreen:
+    :path: "../../node_modules/@capacitor/splash-screen"
+  CapgoNativePurchases:
+    :path: "../../node_modules/@capgo/native-purchases"
+
+SPEC CHECKSUMS:
+  Capacitor: 8452a7a15cf2fedc0c3788745e1136e9b87bce42
+  CapacitorApp: 7a7b06d9bb54e629b82bc00257dc4ff129c6763e
+  CapacitorCommunitySpeechRecognition: 412bc53b7cc39a733b7c260d49b985385540d518
+  CapacitorCommunityTextToSpeech: a9f7c5bcdc424197d11bb7ae3e9010b415e931b0
+  CapacitorFilesystem: a8855b604ae1228e6a2239a7e362e9327d58e51f
+  CapacitorShare: acfea262a5272b101b13a8ab1d69582a1d9237bb
+  CapacitorSplashScreen: 06c674d3b438fae76790ad6fcf10b3bb673fbde3
+  CapgoNativePurchases: f0dd836bc1967aed3338fbb21a5bbb53e2512d4d
+  IONFilesystemLib: 306469e4c563f61de82d7bca2bbfed9e64d1b2d2
+
+PODFILE CHECKSUM: 401e5fd8b8ac0edc123c7b5d319ae28e449d1b26
+
+COCOAPODS: 1.16.2

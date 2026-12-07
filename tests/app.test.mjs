@@ -311,8 +311,11 @@ test('Версия приложения совпадает с версией ser
   // Данные и словари языков кэшируются только для выбранного языка (LANG_FILES в sw.js), остальное — в FILES.
   // Русский словарь общий: i18n.js берёт из него недостающие строки.
   const langFile = (f) => f.startsWith('data/i18n/') || (/^locales\/[\w-]+\.js$/.test(f) && !['locales/index.js', 'locales/ru.js'].includes(f));
+  // js/native/ — только магазинная сборка (Capacitor, native/www): веб-версия эти файлы не загружает, service worker там не работает
+  const nativeFile = (f) => f.startsWith('native/');
   for (const f of js) {
-    if (langFile(f)) assert.ok(!sw.includes(`'js/${f}'`), `js/${f} кэшируется только для своего языка`);
+    if (nativeFile(f)) assert.ok(!sw.includes(`'js/${f}'`), `js/${f} — только для магазинной сборки`);
+    else if (langFile(f)) assert.ok(!sw.includes(`'js/${f}'`), `js/${f} кэшируется только для своего языка`);
     else assert.ok(sw.includes(`'js/${f}'`), `js/${f} есть в sw.js`);
   }
   // Если файла из списка нет, обновление не установится на телефонах

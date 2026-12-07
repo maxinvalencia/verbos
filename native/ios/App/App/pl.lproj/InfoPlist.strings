@@ -1,0 +1,4 @@
+/* Тексты запросов разрешений (Info.plist). Русский — эталон. */
+"CFBundleDisplayName" = "Verbos";
+"NSMicrophoneUsageDescription" = "Mikrofon jest potrzebny, aby sprawdzać twoją wymowę i nagrywać twój głos do porównania ze wzorem.";
+"NSSpeechRecognitionUsageDescription" = "Rozpoznawanie mowy sprawdza, czy hiszpańska forma została wymówiona poprawnie.";

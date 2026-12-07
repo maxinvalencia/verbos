@@ -20,6 +20,7 @@ import {
   t, tn, setLang, getLang, localeCodes, LOCALES, fmtDate, fmtDateTime,
 } from '../i18n.js';
 import { isPro } from '../pro.js';
+import { isNative } from '../platform.js';
 import { proSection, proCard } from './pro.js';
 
 // Дни недели в прогнозе, по Date.getDay() (0 — воскресенье)
@@ -349,7 +350,7 @@ function dataSection() {
     h('div.card-title', t('more.data.title')),
     h('p.small.muted', t('more.data.text', { last })),
     journal,
-    ios && !installed ? h('p.small.warn-text', t('more.data.ios')) : null,
+    ios && !installed && !isNative() ? h('p.small.warn-text', t('more.data.ios')) : null,
     h('div.btn-row.wrap',
       h('button.btn.primary', { type: 'button', onclick: doExport }, icon('download', 18), ' ' + t('more.data.export')),
       h('button.btn.ghost', { type: 'button', onclick: () => fileIn.click() }, icon('upload', 18), ' ' + t('more.data.import')),
@@ -449,6 +450,20 @@ async function drawBackups(list) {
 async function doExport() {
   const json = await exportFile();
   const name = `verbos-progress-${dayKey()}.json`;
+  // Магазинная сборка: файл во временной папке приложения и системное меню «Поделиться» (js/native/share.js)
+  if (isNative()) {
+    try {
+      const { shareFile } = await import('../native/share.js');
+      if (await shareFile(name, json, t('more.export.share'))) {
+        markExported();
+        toast(t('more.export.done'));
+      }
+    } catch (e) {
+      console.warn('Export failed', e);
+      toast(e?.message || String(e), { ms: 5000 });
+    }
+    return;
+  }
   const file = new File([json], name, { type: 'application/json' });
   if (navigator.canShare && navigator.canShare({ files: [file] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
     try {

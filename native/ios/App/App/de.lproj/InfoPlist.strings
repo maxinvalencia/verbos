@@ -1,0 +1,4 @@
+/* Тексты запросов разрешений (Info.plist). Русский — эталон. */
+"CFBundleDisplayName" = "Verbos";
+"NSMicrophoneUsageDescription" = "Das Mikrofon wird gebraucht, um deine Aussprache zu prüfen und deine Stimme zum Vergleich mit dem Original aufzunehmen.";
+"NSSpeechRecognitionUsageDescription" = "Die Spracherkennung prüft, ob du die spanische Form richtig ausgesprochen hast.";

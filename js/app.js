@@ -15,6 +15,7 @@ import { EXAMPLE_COUNT } from './data/examples.js';
 import { startSync, onSyncStatus } from './sync.js';
 import { applyTestSwitch, onProChange, isLockedTense } from './pro.js';
 import { proBadge } from './ui/pro.js';
+import { isNative } from './platform.js';
 import {
   t, tn, setLang, getLang, detectLang, onLangChange, localeCodes, LOCALES, fmtNumber, fmtDateTime,
 } from './i18n.js';
@@ -250,9 +251,10 @@ if (sessionStorage.getItem(SYNCED)) {
 }
 
 // ---------- service worker и обновления ----------
-// На localhost SW не регистрируем, чтобы правки были видны сразу (включить: ?sw)
+// На localhost SW не регистрируем, чтобы правки были видны сразу (включить: ?sw).
+// В магазинной сборке тоже: файлы приложения уже лежат в нём, а обновления приходят через магазин.
 const devHost = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !location.search.includes('sw');
-if ('serviceWorker' in navigator && location.protocol !== 'file:' && !devHost) {
+if ('serviceWorker' in navigator && location.protocol !== 'file:' && !devHost && !isNative()) {
   navigator.serviceWorker.register('sw.js').then((reg) => {
     const promptUpdate = (w) => toast(t('app.update'), {
       action: t('app.update.action'),
