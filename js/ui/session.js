@@ -1071,6 +1071,8 @@ function showSummary() {
   );
   S.queue = [];
   S.view.updateProgress();
+  // Занятие закончено: магазинная сборка перестраивает напоминания (js/native/remind-app.js)
+  if (S.answered) globalThis.dispatchEvent?.(new CustomEvent('verbos:session-end', { detail: { answered: S.answered, mode } }));
 }
 
 export function startDaily() {

@@ -2,7 +2,7 @@
 // веб-версия этот файл не загружает.
 // Порядок важен: store.js читает прогресс при загрузке модуля, поэтому сначала — возврат прогресса
 // из нативной копии (если WebView потерял localStorage), затем поставщик покупки (до первой отрисовки,
-// иначе мелькнёт значение веб-версии «Pro по умолчанию»), затем само приложение.
+// иначе мелькнёт значение веб-версии «Pro по умолчанию»), затем само приложение, затем напоминания.
 import { plugin } from '../platform.js';
 import { createMirror } from './mirror.js';
 import { createStoreProvider, isOwnedTransaction } from './purchase.js';
@@ -44,4 +44,9 @@ if (provider) {
     else refresh();
   });
   plugin('App')?.addListener?.('resume', refresh);
+}
+
+// Напоминания о занятиях (локальные уведомления): план на неделю вперёд, настройки в «Ещё»
+if (plugin('LocalNotifications')) {
+  import('./remind-app.js').then((m) => m.startReminders()).catch((e) => console.warn('Reminders unavailable', e));
 }

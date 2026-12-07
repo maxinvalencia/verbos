@@ -142,7 +142,7 @@ npm test
 | `js/sync.js` | Синхронизация через GitHub Gist |
 | `js/version.js` | Версия приложения (= `VERSION` в `sw.js`) |
 | `js/platform.js` | Браузер или магазинная сборка (Capacitor), доступ к нативным модулям |
-| `js/native/*` | Только магазинная сборка: запуск (`boot.js`), копия прогресса в файле (`mirror.js`), покупка (`purchase.js`), экспорт через «Поделиться» (`share.js`) |
+| `js/native/*` | Только магазинная сборка: запуск (`boot.js`), копия прогресса в файле (`mirror.js`), покупка (`purchase.js`), экспорт через «Поделиться» (`share.js`), напоминания о занятиях (`remind-plan.js` — план, `reminders.js` — модуль уведомлений, `remind-app.js` — связь с приложением; экраны — `js/ui/reminders.js`) |
 | `js/ui/*` | Экраны |
 
 Скрипты в `tools/`:

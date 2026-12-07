@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -35,6 +36,11 @@
     <!-- Запись своего голоса и распознавание речи: разрешение спрашивается при первом нажатии -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- Напоминания о занятиях (@capacitor/local-notifications): Android 13+ спрашивает разрешение после первого
+         занятия (js/native/remind-app.js). Точные будильники не нужны — плагин объявляет SCHEDULE_EXACT_ALARM,
+         убираем: без него напоминание может прийти на несколько минут позже, зато без лишнего разрешения. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
 
     <!-- Android 11+: без этого приложение не видит движок синтеза и сервис распознавания речи -->
     <queries>

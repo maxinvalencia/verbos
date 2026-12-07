@@ -556,3 +556,11 @@ textarea.answer.phrase { display: block; width: 100%; font: inherit; font-size: 
   border: 0; font: inherit; font-weight: 600; color: var(--text); text-align: left; cursor: pointer;
 }
 .vr-lvl .tr-lock { vertical-align: -1px; }
+
+/* Напоминания (магазинная сборка): лист «Напоминать?» и блок в настройках */
+.remind-ask { display: flex; justify-content: center; margin: 4px 0 -4px; }
+.remind-ask img { width: 72px; height: 72px; border-radius: 18px; }
+.remind-warn { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.remind-warn p { margin: 0 0 8px; }
+.reminders > .btn { margin: 10px 0 0; }
+.reminders > p.small { margin: 10px 0 0; }

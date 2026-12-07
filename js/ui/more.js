@@ -22,6 +22,7 @@ import {
 import { isPro } from '../pro.js';
 import { isNative } from '../platform.js';
 import { proSection, proCard } from './pro.js';
+import { remindersSection } from './reminders.js';
 
 // Дни недели в прогнозе, по Date.getDay() (0 — воскресенье)
 const WEEKDAYS = [
@@ -540,6 +541,8 @@ function settingsSection() {
       stepper('sessionSize', t('more.settings.sessionSize'), 5, 60, 5),
       stepper('dailyGoal', t('more.settings.dailyGoal'), 10, 200, 10),
       select('retention', t('more.settings.retention'), [[0.8, '80%'], [0.85, '85%'], [0.9, '90% ★'], [0.95, '95%']], null, t('more.settings.retention.hint'))),
+    // Только в магазинной сборке (в браузере — null)
+    remindersSection(),
     h('section.card',
       h('div.card-title', t('more.settings.exercises')),
       EXL.map(([k, l]) => toggle(() => s.ex[k] !== false, (v) => { s.ex[k] = v; }, t(l), '', (k === 'speak' && !canRecognize()) || (k === 'listen' && !canSpeak()))),

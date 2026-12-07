@@ -20,6 +20,8 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Свой модуль приложения: системные настройки уведомлений (напоминания)
+        registerPlugin(NotificationSettingsPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
 
