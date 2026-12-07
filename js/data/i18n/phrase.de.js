@@ -6,4 +6,7 @@
 export default {
   // Группы лиц, которые перевод на этот язык не различает (1 — tú, 2 — usted, 4 — vosotros, 5 — ustedes)
   youGroups: [[2, 5]],
+  // Вежливая просьба по-немецки всегда с «Sie» (Kommen Sie bitte). Без него просьба к нескольким людям — это «ihr»:
+  // так переведено ustedes, сказанное детям и друзьям («Kinder, spielt nicht…»), и тогда годится и форма vosotros.
+  formalRe: /(^|[^\p{L}])Sie(?![\p{L}])/u,
 };

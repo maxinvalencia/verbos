@@ -31,6 +31,10 @@ export const canBuild = (ex) => phraseWords(phraseText(ex)).length <= BUILD_MAX_
 //   youRe     — необязательно: обращение в переводе примера («вы», «you»). Если оно есть, пример не в повелительном
 //               наклонении считается обращением, только когда перевод его находит. Языкам, где подлежащее
 //               опускается (итальянский, польский, украинский), оно не годится; без youRe перевод не читается.
+//   formalRe  — необязательно: слово, без которого в переводе нет вежливой просьбы («Sie» по-немецки).
+//               В Испании детям и друзьям говорят vosotros, в Латинской Америке — ustedes: «Niños, no jueguen…».
+//               Немец скажет детям «ihr» («Kinder, spielt nicht…»), а не «Sie», и по такому переводу это vosotros.
+//               Поэтому повелительное ustedes, в переводе которого formalRe не находится, допускает форму vosotros.
 //
 // Лица 2 и 5 — это и usted / ustedes, и él, ella / ellos, ellas. «You», «вы» в переводе ещё не значат, что глагол
 // в скобках — обращение: «Baja la música, que tu hermana [está estudiando]» — «…your sister is studying».
@@ -46,14 +50,17 @@ export const youGroup = (rule, p) => rule.youGroups.find((g) => g.includes(p)) |
 /**
  * Лица, которые по переводу примера не отличить от лица самого примера; [] — перевод лицо различает.
  * rule и text — правило и перевод (по умолчанию — из данных языка ученика), чтобы проверить правило любого языка;
- * text нужен, только если в правиле есть youRe.
+ * text нужен, только если в правиле есть youRe или formalRe.
  */
 export function youAlternatives(ex, { rule = phraseRule(), text } = {}) {
+  const tr = () => text ?? exampleTr(ex);
+  // Просьба к нескольким людям на «ты»: перевод читается как vosotros
+  if (ex.p === 5 && IMPERATIVE.has(ex.t) && rule.formalRe && !rule.formalRe.test(tr())) return [4];
   const group = youGroup(rule, ex.p);
   if (!group.length) return [];
   if (!IMPERATIVE.has(ex.t)) {
     if (THIRD.has(ex.p) && !FORMAL_RE.test(outside(ex))) return [];
-    if (rule.youRe && !rule.youRe.test(text ?? exampleTr(ex))) return [];
+    if (rule.youRe && !rule.youRe.test(tr())) return [];
   }
   return group.filter((q) => q !== ex.p);
 }

@@ -171,21 +171,22 @@ export async function validateLang(code) {
   }
 
   // ---------- правило перевода фраз ----------
-  // { youGroups: [[лица], …], youRe?: /…/ } — см. js/phrase.js
+  // { youGroups: [[лица], …], youRe?: /…/, formalRe?: /…/ } — см. js/phrase.js
   const rule = phrase?.default;
   if (phrase) {
     const groups = rule?.youGroups;
-    const extraKeys = rule && typeof rule === 'object' ? Object.keys(rule).filter((k) => !['youGroups', 'youRe'].includes(k)) : [];
-    if (!rule || typeof rule !== 'object' || !Array.isArray(groups)) err('phrase: нужен { youGroups: [[лица], …], youRe?: /…/ }');
+    const extraKeys = rule && typeof rule === 'object' ? Object.keys(rule).filter((k) => !['youGroups', 'youRe', 'formalRe'].includes(k)) : [];
+    if (!rule || typeof rule !== 'object' || !Array.isArray(groups)) err('phrase: нужен { youGroups: [[лица], …], youRe?: /…/, formalRe?: /…/ }');
     else {
       if (extraKeys.length) err(`phrase: лишние поля ${extraKeys.join(', ')}`);
       const all = groups.flat();
       if (!groups.every((g) => Array.isArray(g) && g.length >= 2)) err(`phrase: youGroups — группы хотя бы из двух лиц: ${JSON.stringify(groups)}`);
       else if (!all.every((p) => YOU.includes(p))) err(`phrase: youGroups — только лица-обращения ${YOU.join(', ')}: ${JSON.stringify(groups)}`);
       else if (new Set(all).size !== all.length) err(`phrase: youGroups — лицо не больше чем в одной группе: ${JSON.stringify(groups)}`);
-      if ('youRe' in rule) {
-        if (!(rule.youRe instanceof RegExp)) err('phrase: youRe — регулярное выражение или нет поля');
-        else if (rule.youRe.global || rule.youRe.sticky) err('phrase: youRe без флагов g и y (test() не должен помнить позицию)');
+      for (const k of ['youRe', 'formalRe']) {
+        if (!(k in rule)) continue;
+        if (!(rule[k] instanceof RegExp)) err(`phrase: ${k} — регулярное выражение или нет поля`);
+        else if (rule[k].global || rule[k].sticky) err(`phrase: ${k} без флагов g и y (test() не должен помнить позицию)`);
       }
     }
   }

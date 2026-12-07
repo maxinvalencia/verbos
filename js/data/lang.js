@@ -81,5 +81,5 @@ export const meaning = (inf) => data().meanings[inf];
 export const exampleTr = (ex) => data().examples[exampleIndex(ex)];
 /** Теория по времени на языке ученика: { name, what, use: [{ t, es, tr }], form, irr, markers, tips, why }. */
 export const tenseText = (id) => data().tenses[id];
-/** Правило перевода фраз: { youGroups, youRe? } — какие лица по переводу не различить (см. js/phrase.js). */
+/** Правило перевода фраз: { youGroups, youRe?, formalRe? } — какие лица по переводу не различить (см. js/phrase.js). */
 export const phraseRule = () => data().phrase;

@@ -284,7 +284,8 @@ for (const [code, groups] of Object.entries(GROUPS)) {
     assert.deepEqual(rule.youGroups, groups);
     if (!['ru', 'en'].includes(code)) assert.ok(!('youRe' in rule), 'перевод не читается: подлежащее часто опущено');
     // Для ru и en перевод читается: подставляем текст с обращением, чтобы проверялась сама таблица
-    const text = { ru: 'Вы …', en: 'You …' }[code] ?? '';
+    // (и вежливое «Sie» для немецкого: без него повелительное ustedes читается как «ihr» — проверяется отдельно)
+    const text = { ru: 'Вы …', en: 'You …', de: '… Sie …' }[code] ?? '';
     const alt = (ex) => ph.youAlternatives(ex, { rule, text });
     for (const ex of [...sample.imp, ...sample.impneg]) {
       assert.ok(ex, 'пример повелительного наклонения есть');
@@ -432,4 +433,31 @@ test('Старый прогресс: новые упражнения включ�
   assert.deepEqual(s.verbs, raw.verbs);
   const off = store.parseImport(JSON.stringify({ ...raw, settings: { ...raw.settings, ex: { ...raw.settings.ex, cloze: false } } }));
   assert.equal(off.settings.ex.cloze, false, 'выключенное раньше остаётся выключенным');
+});
+
+// Немецкий: «Sie» — usted и ustedes; ustedes детям и друзьям переведено на «ihr», и это читается как vosotros
+const { default: deRule } = await import('../js/data/i18n/phrase.de.js');
+
+test('Немецкий перевод: просьба с «Sie» — usted / ustedes, без «Sie» к нескольким людям — ещё и vosotros', () => {
+  const rule = deRule;
+  assert.deepEqual(rule.youGroups, [[2, 5]]);
+  const ninos = byEs('jugar', /^Niños, no \[jueguen\] cerca de la carretera/);
+  assert.equal(ninos.p, 5);
+  assert.deepEqual(ph.youAlternatives(ninos, { rule, text: 'Kinder, spielt nicht in der Nähe der Straße, das ist gefährlich.' }), [4]);
+  assert.deepEqual(ph.youAlternatives(ninos, { rule, text: 'Kinder, spielen Sie nicht in der Nähe der Straße.' }), [2]);
+  // «sie» со строчной — «они», «её»: не вежливое обращение
+  assert.deepEqual(ph.youAlternatives(ninos, { rule, text: 'Kinder, lasst sie in Ruhe.' }), [4]);
+  // usted в повелительном без «Sie» не бывает; лицо 2 правило не трогает
+  const usted = byEs('venir', /^Señora Martín, \[venga\] a mi despacho/);
+  assert.deepEqual(ph.youAlternatives(usted, { rule, text: 'Frau Martín, kommen Sie bitte um zehn in mein Büro.' }), [5]);
+  // vosotros и tú по-немецки различаются всегда
+  const vos = sample.imp[2];
+  assert.equal(vos.p, 4);
+  assert.deepEqual(ph.youAlternatives(vos, { rule, text: 'Habt Geduld.' }), []);
+  assert.deepEqual(ph.youAlternatives(sample.imp[0], { rule, text: 'Hab Geduld.' }), []);
+  // Вне повелительного наклонения formalRe не применяется
+  assert.deepEqual(ph.youAlternatives(coger, { rule, text: 'Würden Sie den Zug oder das Flugzeug nach Sevilla nehmen?' }), [5]);
+  assert.deepEqual(ph.youAlternatives(tienen, { rule, text: 'Meine Eltern haben ein Haus im Dorf.' }), []);
+  // У языков без formalRe ничего не меняется
+  assert.deepEqual(ph.youAlternatives(ninos, { rule: ruRule, text: 'Дети, не играйте у дороги, это опасно.' }), [2, 4]);
 });

@@ -59,17 +59,17 @@ export function renderVerbs(root) {
     list));
 
   function draw() {
-    const q = filters.q.trim().toLowerCase();
-    const qf = q.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    // Поиск не различает диакритику и вид апострофа: «etre» находит «être», «пам'ятати» — «пам’ятати».
+    const foldText = (x) => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’ʼ`´]/g, "'");
+    const qf = foldText(filters.q.trim());
     const rows = [];
     let n = 0;
     for (const v of VERBS) {
       if (filters.lvl !== 'all' && v.lvl !== filters.lvl) continue;
       const st = verbStatus(v.inf);
       if (filters.status !== 'all' && st !== filters.status) continue;
-      if (q) {
-        const inf = v.inf.normalize('NFD').replace(/[̀-ͯ]/g, '');
-        if (!inf.includes(qf) && !meaning(v.inf).toLowerCase().includes(q)) continue;
+      if (qf) {
+        if (!foldText(v.inf).includes(qf) && !foldText(meaning(v.inf)).includes(qf)) continue;
       }
       if (filters.group !== 'all' && !verbGroups(v.inf).includes(filters.group)) continue;
       n++;
