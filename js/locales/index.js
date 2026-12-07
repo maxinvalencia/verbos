@@ -8,4 +8,5 @@ export const LOCALES = {
   uk: { name: 'Українська', intl: 'uk-UA' },
   de: { name: 'Deutsch', intl: 'de-DE' },
   fr: { name: 'Français', intl: 'fr-FR' },
+  it: { name: 'Italiano', intl: 'it-IT' },
 };
