@@ -49,13 +49,8 @@ export default {
 
   // ---------- first launch ----------
   'welcome.lead': 'Spanische Verben in allen Zeiten und Formen, mit Spaced Repetition.',
-  'welcome.feature.verbs': '<b>392 Verben</b> nach Häufigkeit, 16 Zeitformen, {examples}',
-  // num is n written the way the language writes numbers (6.153)
-  'welcome.examples': { one: '{num} Beispiel', other: '{num} Beispiele' },
-  'welcome.feature.fsrs': '<b>FSRS-Algorithmus</b>: Jede Wiederholung kommt genau dann, wenn sie fällig ist',
-  'welcome.feature.modes': '<b>Schreiben, hören, sprechen</b>: Audio und Aussprachekontrolle',
-  'welcome.feature.offline': '<b>Funktioniert offline</b>, dein Fortschritt bleibt auf deinem Gerät, mit Export und Import',
   'welcome.start': 'Los geht’s',
+  'welcome.taste.done': 'So läuft eine Lerneinheit ab. Noch zwei Fragen: dein Niveau und dein Tempo.',
   'welcome.haveSync': 'Ich nutze die Synchronisierung schon auf einem anderen Gerät',
   'welcome.haveSync.hint': 'Füge deinen Token unter „Synchronisierung zwischen Geräten“ ein.',
   'welcome.haveFile': 'Ich habe eine Fortschrittsdatei',
@@ -121,6 +116,13 @@ export default {
   'today.suggest.pro': 'Diese Zeitform gehört zu Pro.',
   'today.proVerbs': 'Alle kostenlosen Verben sind schon dabei',
   'today.proVerbs.text': 'Deine Wiederholungen laufen ganz normal weiter. Weitere {verbs} der Niveaus A2–B2 gibt es mit Pro.',
+  'freeze.title': { one: 'Serie: {n} Tag in Folge', other: 'Serie: {n} Tage in Folge' },
+  'freeze.rule': { one: 'Ein Tag zählt ab {n} Antwort – oder sobald alles für heute erledigt ist.', other: 'Ein Tag zählt ab {n} Antworten – oder sobald alles für heute erledigt ist.' },
+  'freeze.stock': 'Serienschutz auf Vorrat: {n} von {max}.',
+  'freeze.next': { one: 'Der nächste kommt nach {n} gezähltem Tag.', other: 'Der nächste kommt nach {n} gezählten Tagen.' },
+  'freeze.full': 'Dein Vorrat ist voll: Neuer Serienschutz sammelt sich, sobald einer verbraucht ist.',
+  'freeze.how': { one: 'Für jeden {n} gezählten Tag in Folge bekommst du einen Serienschutz. Verpasst du einen Tag, wird er automatisch eingesetzt und deine Serie bleibt bestehen.', other: 'Für je {n} gezählte Tage in Folge bekommst du einen Serienschutz. Verpasst du einen Tag, wird er automatisch eingesetzt und deine Serie bleibt bestehen.' },
+  'freeze.saved': 'Ein Serienschutz hat deine Serie gerettet',
 
   // ---------- shared screen elements (js/ui/common.js) ----------
   'common.listen.example': 'Beispiel anhören',
@@ -343,6 +345,16 @@ export default {
   'session.summary.newVerbs': 'Neue Verben',
   'session.summary.mistakes': 'Wiederholen lohnt sich',
   'session.summary.more': 'Noch eine Lerneinheit',
+  'streak.inRow': '{days} in Folge',
+  'streak.milestone': '{days} in Folge!',
+  'streak.cheer': 'Weiter so – die Gewohnheit wächst.',
+  'streak.left': 'Noch {answers}, dann zählt der Tag.',
+  'streak.goal.title': 'Serienziel',
+  'streak.goal.day': 'Tag {x} von {n}',
+  'streak.goal.reached': 'Ziel erreicht: {days}!',
+  'streak.goal.pick': 'Wie viele Tage in Folge willst du lernen? Wähl ein Ziel – so bleibst du leichter dran.',
+  'streak.goal.next': 'Nimmst du dir das nächste Ziel vor?',
+  'streak.goal.change': 'Ziel ändern',
 
   // ---------- verbs (js/ui/verbs.js) ----------
   'verbs.title': 'Verben',
@@ -448,6 +460,11 @@ export default {
   'pro.done': 'Pro ist aktiviert. Danke!',
   'pro.restore.none': 'Keine Käufe gefunden.',
   'pro.error': 'Der Kauf hat nicht geklappt. Versuch es noch einmal.',
+  'pro.hint.text': 'Weitere {verbs} und {tenses}: einmal kaufen, kein Abo.',
+  'pro.hint.hide': 'Ausblenden',
+  'pro.trial.try': 'Ausprobieren',
+  'pro.trial.done': 'Hat es dir gefallen?',
+  'pro.trial.done.text': 'Diese Zeitform und weitere {tenses} gibt es mit Pro.',
 
   // ---------- free practice (js/ui/practice.js) ----------
   'practice.title': 'Üben',
@@ -626,7 +643,7 @@ export default {
   'more.settings.reminders.time.hint': 'Automatisch: dann, wenn du meistens lernst',
   'more.settings.reminders.auto': 'Automatisch (≈{time})',
   'more.settings.reminders.saver': 'Serie retten',
-  'more.settings.reminders.saver.hint': 'Mindestens 2 Tage in Folge und heute noch nicht gelernt? Abends eine zweite Erinnerung',
+  'more.settings.reminders.saver.hint': 'Deine Serie ab 2 Tagen endet heute und du hast keinen Serienschutz mehr? Abends eine zweite Erinnerung',
   'more.settings.reminders.denied': 'Mitteilungen für Verbos sind in den Einstellungen deines Handys ausgeschaltet.',
   'more.settings.reminders.open': 'Einstellungen öffnen',
   'more.settings.reminders.allow': 'Mitteilungen erlauben',
@@ -648,6 +665,7 @@ export default {
   'more.settings.accents.strict': 'Streng',
   'more.settings.accents.hint': 'Locker: Ein fehlender Akzent zählt als „fast“. Streng: Er zählt als Fehler',
   'more.settings.autoAdvance': 'Nach richtiger Antwort weiter',
+  'more.settings.haptics': 'Bei Antwort vibrieren',
   'more.settings.sound': 'Ton und Sprache',
   'more.settings.autoplay': 'Antworten automatisch abspielen',
   'more.settings.pronoun': 'Pronomen mitsprechen',
@@ -723,7 +741,7 @@ export default {
   'remind.daily.vamos.title': '¡Vamos!',
   'remind.daily.vamos.body': 'Deine Verben sind aufgewärmt und warten. Eine Lerneinheit, ~{min} Min.',
   'remind.saver.1.title': 'Serie in Gefahr!',
-  'remind.saver.1.body': { one: 'Heute noch keine Antwort, und {n} Tag in Folge steht auf dem Spiel. ~{min} Min. reichen.', other: 'Heute noch keine Antwort, und {n} Tage in Folge stehen auf dem Spiel. ~{min} Min. reichen.' },
+  'remind.saver.1.body': { one: 'Der heutige Tag zählt noch nicht, und {n} Tag in Folge steht auf dem Spiel. ~{min} Min. reichen.', other: 'Der heutige Tag zählt noch nicht, und {n} Tage in Folge stehen auf dem Spiel. ~{min} Min. reichen.' },
   'remind.saver.2.title': 'Ñ macht sich Sorgen',
   'remind.saver.2.body': { one: 'Deine Serie von {n} Tag endet um Mitternacht. Retten wir sie in ~{min} Min.?', other: 'Deine Serie von {n} Tagen endet um Mitternacht. Retten wir sie in ~{min} Min.?' },
   'remind.saver.3.title': 'Noch ist es nicht zu spät!',

@@ -4,21 +4,21 @@ import { h, icon, toast } from './ui/dom.js';
 import { state, save, loadError, startBackups } from './store.js';
 import { applyTheme } from './theme.js';
 import { renderToday } from './ui/today.js';
-import { renderSession, leaveSession, startDaily } from './ui/session.js';
+import { renderSession, leaveSession, startDaily, startSession } from './ui/session.js';
+import { buildSession } from './scheduler.js';
 import { renderVerbs, renderVerb } from './ui/verbs.js';
 import { renderTenses, renderTense } from './ui/tenses.js';
 import { renderPractice } from './ui/practice.js';
 import { renderMore } from './ui/more.js';
 import { TENSES } from './data/tenses.js';
 import { canRecognize, canSpeak } from './speech.js';
-import { EXAMPLE_COUNT } from './data/examples.js';
 import { startSync, onSyncStatus } from './sync.js';
 import { applyTestSwitch, onProChange, isLockedTense } from './pro.js';
 import { proBadge } from './ui/pro.js';
 import { isNative } from './platform.js';
 import { leaveOldHome, arriveFromOldHome } from './move.js';
 import {
-  t, tn, setLang, getLang, detectLang, onLangChange, localeCodes, LOCALES, fmtNumber, fmtDateTime,
+  t, setLang, getLang, detectLang, onLangChange, localeCodes, LOCALES, fmtDateTime,
 } from './i18n.js';
 
 // Веб-версия переехала на сайт студии: старый адрес отправляет туда вместе с прогрессом (js/move.js)
@@ -102,6 +102,11 @@ onProChange(() => {
 });
 
 // ---------- онбординг ----------
+// Сначала дело: «Начать» сразу открывает короткое знакомство — два первых глагола (TASTE_SIZE новых карточек).
+// Вопросы об уровне и темпе — после него; до ответа на них приложение считается не настроенным (onboarded).
+const TASTE_SIZE = 4;
+// Знакомство уже было (в том числе в прошлый запуск): продолжаем с вопросов
+const tasted = () => Object.keys(state.verbs).length > 0;
 const LEVELS = [
   ['zero', 'welcome.level.zero', 'welcome.level.zero.hint', ['pres']],
   ['a1', 'welcome.level.a1', 'welcome.level.a1.hint', ['pres', 'prog', 'perf', 'indef']],
@@ -139,7 +144,7 @@ function renderWelcome(root) {
     return undefined;
   }
   document.body.classList.add('in-session');
-  let step = 0;
+  let step = tasted() ? 1 : 0;
   let level = 'zero';
   let pace = 5;
 
@@ -151,12 +156,7 @@ function renderWelcome(root) {
         h('div.logo', 'V'),
         h('h1', 'Verbos'),
         h('p.lead', t('welcome.lead')),
-        h('ul.features',
-          h('li', tn('welcome.feature.verbs', { examples: t('welcome.examples', { n: EXAMPLE_COUNT, num: fmtNumber(EXAMPLE_COUNT) }) })),
-          h('li', tn('welcome.feature.fsrs')),
-          h('li', tn('welcome.feature.modes')),
-          h('li', tn('welcome.feature.offline'))),
-        h('button.btn.primary.big', { type: 'button', onclick: () => { step = 1; draw(); } }, t('welcome.start')),
+        h('button.btn.primary.big', { type: 'button', onclick: () => startSession(buildSession(TASTE_SIZE), { mode: 'first' }) }, t('welcome.start')),
         // В магазинной сборке подключать нечего: iCloud (iOS) и резервная копия Android возвращают прогресс сами
         isNative() ? null : h('button.link', { type: 'button', onclick: () => importFirst(t('welcome.haveSync.hint')) }, t('welcome.haveSync')),
         h('button.link', { type: 'button', onclick: () => importFirst(t('welcome.haveFile.hint')) }, t('welcome.haveFile')),

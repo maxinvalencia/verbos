@@ -1,5 +1,5 @@
 // Service worker: офлайн-кэш. При изменении файлов увеличьте VERSION.
-const VERSION = 'v1.18.0';
+const VERSION = 'v1.19.0';
 const CACHE = 'verbos-' + VERSION;
 // Аватары (эмодзи Noto с fonts.gstatic.com): отдельный кэш, переживает обновления
 const MEDIA = 'verbos-media';
@@ -27,10 +27,12 @@ const FILES = [
   'js/check.js',
   'js/speech.js',
   'js/scheduler.js',
+  'js/streak-goal.js',
   'js/pro.js',
   'js/move.js',
   'js/theme.js',
   'js/platform.js',
+  'js/haptics.js',
   'js/engine/conjugate.js',
   'js/data/verbs.js',
   'js/data/tenses.js',

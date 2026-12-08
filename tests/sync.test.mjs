@@ -196,6 +196,81 @@ test('Разошедшиеся устройства сходятся к одно
   assert.equal(count('GET /gists/:id/commits'), 4);
 });
 
+// ---------- ответы за день с двух устройств ----------
+const prog = (days) => ({ cards: {}, verbs: {}, days: structuredClone(days), unlocked: ['pres'], unlockedAt: {}, seenTenses: {}, lastExport: 0, profile: { name: '', avatar: '' } });
+const mergedDays = (a, b) => {
+  const s = prog(a);
+  store.mergeProgress(s, prog(b));
+  return s.days;
+};
+const K = '2026-12-01';
+
+test('Ответы за день с двух устройств складываются: 6 + 6 = 12 в обе стороны, повторно не удваиваются', () => {
+  const phone = { [K]: { n: 6, ok: 5, newC: 2, newV: 1, ms: 6000, by: { P: [6, 5, 6000] } } };
+  const tablet = { [K]: { n: 6, ok: 4, newC: 3, newV: 1, ms: 9000, by: { T: [6, 4, 9000] } } };
+  const ab = mergedDays(phone, tablet);
+  const ba = mergedDays(tablet, phone);
+  assert.deepEqual(ab, ba, 'результат не зависит от того, на каком устройстве объединяли');
+  assert.equal(ab[K].n, 12);
+  assert.equal(ab[K].ok, 9);
+  assert.equal(ab[K].ms, 15000);
+  assert.equal(ab[K].newC, 3, 'новые карточки — максимум');
+  assert.equal(ab[K].newV, 1);
+  assert.deepEqual(ab[K].by, { P: [6, 5, 6000], T: [6, 4, 9000] });
+  // Повторное объединение (с собой, с прежней копией любого устройства) ничего не меняет
+  assert.deepEqual(mergedDays(ab, ab), ab);
+  assert.deepEqual(mergedDays(ab, phone), ab);
+  assert.deepEqual(mergedDays(tablet, ab), ab);
+  // Телефон ответил ещё 2 раза — прибавляется только это
+  const more = structuredClone(ab);
+  more[K].n += 2;
+  more[K].by.P[0] += 2;
+  assert.equal(mergedDays(ab, more)[K].n, 14);
+  assert.equal(mergedDays(more, tablet)[K].n, 14);
+  // День засчитан: 12 ответов, хотя ни на одном устройстве нет 10
+  const s = prog(phone);
+  store.mergeProgress(s, prog(tablet));
+  assert.equal(store.streakOf(s.days, { today: K }).todayDone, true);
+  // Отметка «всё сделано» — «или»
+  assert.equal(mergedDays({ [K]: { n: 2, ok: 2, newC: 0, newV: 0, ms: 1 } }, { [K]: { n: 1, ok: 1, newC: 0, newV: 0, ms: 1, done: 1 } })[K].done, 1);
+});
+
+test('День старого формата (без счётчиков по устройствам) объединяется максимумом, как раньше', () => {
+  const a = { [K]: { n: 10, ok: 8, newC: 2, newV: 1, ms: 5000 } };
+  const b = { [K]: { n: 4, ok: 4, newC: 5, newV: 0, ms: 9000, bonusV: 5 } };
+  const want = { n: 10, ok: 8, newC: 5, newV: 1, ms: 9000, bonusV: 5 };
+  assert.deepEqual(mergedDays(a, b)[K], want, 'новых полей не появляется');
+  assert.deepEqual(mergedDays(b, a)[K], want);
+  // Одна копия нового формата, другая — старого
+  const c = { [K]: { n: 3, ok: 3, newC: 0, newV: 0, ms: 3000, by: { P: [3, 3, 3000] } } };
+  assert.equal(mergedDays(a, c)[K].n, 10);
+  assert.deepEqual(mergedDays(a, c), mergedDays(c, a));
+});
+
+test('Старая версия увеличила только n: ответы не теряются и не удваиваются', () => {
+  // Телефон (новая версия): 6 ответов. Планшет со старой версией взял этот день целиком и ответил ещё 4:
+  // n вырос, by остался телефонным
+  const phone = { [K]: { n: 6, ok: 6, newC: 0, newV: 0, ms: 6000, by: { P: [6, 6, 6000] } } };
+  const old = { [K]: { n: 10, ok: 9, newC: 0, newV: 0, ms: 10000, by: { P: [6, 6, 6000] } } };
+  const m = mergedDays(phone, old);
+  assert.equal(m[K].n, 10);
+  assert.deepEqual(m, mergedDays(old, phone));
+  // Телефон ответил ещё раз поверх объединённого: 11, и повторное объединение со старой копией это сохраняет
+  m[K].n += 1;
+  m[K].by.P[0] += 1;
+  assert.equal(mergedDays(m, old)[K].n, 11);
+  assert.equal(mergedDays(old, m)[K].n, 11);
+});
+
+test('Идентификатор устройства лежит отдельно от прогресса и не попадает в экспорт', async () => {
+  await on(device(), async () => {
+    const id = store.deviceId();
+    assert.ok(id && mem.get(store.DEVICE_KEY) === id);
+    assert.equal(store.deviceId(), id, 'один и тот же');
+    assert.ok(!store.exportData().includes(store.DEVICE_KEY));
+  });
+});
+
 test('Пауза глагола и убранное время переносятся, а не возвращаются обратно', async () => {
   await on(A, async (s) => {
     s.unlocked = ['pres', 'perf', 'indef'];

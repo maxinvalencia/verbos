@@ -174,6 +174,10 @@ a.chip.small { cursor: pointer; }
 .streak { display: flex; align-items: center; gap: 4px; padding: 8px 12px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
 .streak.on { color: var(--brand); background: var(--brand-soft); }
 .streak b { font-size: 18px; }
+.streak { border: 0; font: inherit; cursor: pointer; }
+.streak-freeze { display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; color: #4a9fd8; }
+.streak-info p { margin: 0 0 10px; }
+.streak-info svg { vertical-align: -3px; color: #4a9fd8; }
 .today-top { display: flex; align-items: center; gap: 16px; }
 .ring { position: relative; flex: none; }
 .ring-bg { stroke: var(--surface-2); }
@@ -298,6 +302,25 @@ a.chip.small { cursor: pointer; }
 .stat { display: flex; flex-direction: column; align-items: center; }
 .stat b { font-size: 28px; }
 .stat small { color: var(--muted); }
+/* серия в итогах: длина, последние 7 дней; день засчитан этим занятием — .fresh, отметка или цель — .party */
+.sum-streak { background: var(--surface-2); border-radius: 14px; padding: 12px; margin: 4px 0 12px; text-align: center; display: grid; gap: 4px; }
+.sum-streak-head { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--muted); }
+.sum-streak-head b { font-size: 18px; color: var(--text); }
+.sum-streak.fresh .sum-streak-head { color: var(--brand); animation: pop .5s ease both; }
+.sum-streak.party { background: var(--brand-soft); }
+.week { display: flex; justify-content: space-between; gap: 4px; margin-top: 6px; }
+.wk-day { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); }
+.wk-day small { font-size: 11px; }
+.wk-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; }
+.wk-day.on .wk-dot { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.wk-day.ice .wk-dot { border-color: #4a9fd8; color: #4a9fd8; }
+.wk-day.today small { color: var(--text); font-weight: 600; }
+.sum-streak.fresh .wk-day.today .wk-dot { animation: pop .5s ease .25s both; }
+@keyframes pop { 0% { opacity: 0; transform: scale(.5); } 70% { opacity: 1; transform: scale(1.15); } 100% { transform: none; } }
+/* цель серии на «Сегодня» */
+.goal-card .bar { margin: 8px 0 4px; }
+.goal-card p { margin: 0 0 6px; }
+.goal-opts { margin-top: 6px; }
 .mistakes { display: grid; gap: 6px; }
 .mistake { display: block; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 14px; }
 
@@ -409,8 +432,6 @@ a.ex-meta { display: inline-block; text-decoration: none; font-weight: 600; }
 .welcome { text-align: center; padding-top: 24px; }
 .logo { width: 84px; height: 84px; margin: 10px auto; border-radius: 24px; background: var(--brand); color: #fff; font-size: 48px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px color-mix(in srgb, var(--brand) 40%, transparent); }
 .lead { font-size: 18px; }
-.features { text-align: left; list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 10px; }
-.features li { background: var(--surface); padding: 12px 14px; border-radius: 14px; box-shadow: var(--shadow); }
 .choices { display: grid; gap: 10px; margin: 16px 0; text-align: left; }
 .choice { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); cursor: pointer; text-align: left; }
 .choice small { color: var(--muted); }
@@ -543,6 +564,7 @@ textarea.answer.phrase { display: block; width: 100%; font: inherit; font-size: 
 .pro-card.on { border-color: var(--line); }
 .pro-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -6px -8px 0 0; }
 .pro-head h3 { margin: 0; }
+.pro-hint .card-title { margin-bottom: 0; }
 .pro-list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
 .pro-list li { display: flex; gap: 8px; align-items: flex-start; }
 .pro-list svg { color: var(--ok); flex: none; margin-top: 1px; }

@@ -9,7 +9,8 @@ import {
 } from '../engine/conjugate.js';
 import { TENSE, TENSES, SUBJECTS, ADDRESSEE, IMPERATIVE } from '../data/tenses.js';
 import { meaning, exampleTr, tenseText } from '../data/lang.js';
-import { state, save } from '../store.js';
+import { state, save, streak, dayKey, dayCounted, dayQuota } from '../store.js';
+import { isMilestone, goalState } from '../streak-goal.js';
 import {
   chooseExercise, choosePracticeExercise, record, requeue, gradeFor, introduceVerb, markTenseSeen, pick, shuffle,
   idM, examplesOf, exampleFor, sessionStats, buildSession, unlockedTenses,
@@ -19,7 +20,10 @@ import { phraseBank, checkBuilt, checkPhrase, phraseWords, clozeYouPerson } from
 import { listen, canRecognize, stopSpeaking } from '../speech.js';
 import { recordCompare, recordIconBtn } from './voice.js';
 import { navigate } from '../router.js';
-import { t, tn, tr } from '../i18n.js';
+import { t, tn, tr, getLang } from '../i18n.js';
+import { haptic } from '../haptics.js';
+import { PRO_TENSE_COUNT } from '../pro.js';
+import { proCard } from './pro.js';
 
 let S = null; // текущее занятие
 
@@ -48,6 +52,9 @@ export function startSession(queue, { mode = 'daily', title = t('session.title')
     pending: null,
     view: null,
     timer: null,
+    // Был ли день засчитан в серию до занятия: итоги покажут, что его засчитало именно это занятие
+    dayAtStart: dayKey(),
+    countedAtStart: dayCounted(dayKey()),
   };
   navigate('#/session');
 }
@@ -247,6 +254,7 @@ function showFeedback(ctx, ui, result) {
   S.pending = { it, result };
   const ok = result.status === 'correct';
   const almost = result.status === 'accent';
+  haptic(ok ? 'ok' : almost ? 'almost' : 'bad');
   ui.card.classList.add(ok ? 'is-ok' : almost ? 'is-almost' : 'is-bad');
 
   const tense = result.tense || it.tense;
@@ -1038,6 +1046,38 @@ function showTenseIntro(id, done) {
 }
 
 // ---------- итоги ----------
+// Серия в итогах: длина, последние 7 дней, цель. День, засчитанный этим занятием, появляется с анимацией;
+// дошли до отметки или цели — праздничная подпись (цель важнее отметки)
+function streakBlock() {
+  const now = new Date();
+  const key = dayKey(now);
+  const sk = streak();
+  const fresh = sk.todayDone && !(S.dayAtStart === key && S.countedAtStart);
+  const goal = goalState(state.streakGoal, sk.days);
+  const goalHit = fresh && goal.kind === 'done' && sk.days === goal.days;
+  const party = goalHit || (fresh && isMilestone(sk.days));
+  const days = t('count.days', { n: sk.days });
+  const title = goalHit ? t('streak.goal.reached', { days: t('count.days', { n: goal.days }) }) : t(party ? 'streak.milestone' : 'streak.inRow', { days });
+  const left = dayQuota() - (state.days[key]?.n || 0);
+  const wd = new Intl.DateTimeFormat(getLang(), { weekday: 'short' });
+  const week = [];
+  const frozen = new Set(sk.frozen); // пропущенные дни, которые покрыла заморозка
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+    const k = dayKey(d);
+    const on = dayCounted(k);
+    const ice = !on && frozen.has(k);
+    week.push(h('div.wk-day' + (on ? '.on' : ice ? '.ice' : '') + (i ? '' : '.today'),
+      h('span.wk-dot', on ? icon('check', 14) : ice ? icon('snow', 14) : null), h('small', wd.format(d))));
+  }
+  return h('div.sum-streak' + (fresh ? '.fresh' : '') + (party ? '.party' : ''),
+    h('div.sum-streak-head', icon('flame', 24), h('b', title)),
+    party ? h('div.small', t('streak.cheer')) : null,
+    !sk.todayDone && left > 0 ? h('div.small.muted', t('streak.left', { answers: t('count.answers', { n: left }) })) : null,
+    goal.kind !== 'none' && !goalHit ? h('div.small.muted', t('streak.goal.day', { x: goal.current, n: goal.days })) : null,
+    h('div.week', week));
+}
+
 function showSummary() {
   commitPending();
   clearTimeout(S.timer);
@@ -1054,28 +1094,40 @@ function showSummary() {
     return true;
   });
   const mode = S.mode;
+  // Знакомство при первом запуске (js/app.js): дальше — вопросы об уровне и темпе
+  const first = mode === 'first';
   S.view.stage.replaceChildren(
     h('div.ex-card.summary',
       h('h2', !S.answered ? t('session.summary.closed') : withName(acc >= 85 ? pick(['¡Excelente!', '¡Perfecto!', '¡Bravo!']) : acc >= 60 ? pick(['¡Muy bien!', '¡Buen trabajo!']) : '¡Sigue así!')),
       S.answered && acc < 60 ? h('p.muted.small', { style: { textAlign: 'center' } }, t('session.summary.cheer')) : null,
+      first ? h('p.muted', { style: { textAlign: 'center' } }, t('welcome.taste.done')) : null,
       h('div.stats-row',
         h('div.stat', h('b', String(S.answered)), h('small', t('session.summary.answers'))),
         h('div.stat', h('b', acc + '%'), h('small', t('session.summary.correct'))),
         h('div.stat', h('b', String(mins)), h('small', t('session.summary.minutes')))),
+      S.answered && !first ? streakBlock() : null,
       S.newVerbs.length ? h('div', h('div.learn-sub', t('session.summary.newVerbs')), h('div.chips', S.newVerbs.map((inf) => h('a.chip', { href: '#/verb/' + encodeURIComponent(inf) }, inf)))) : null,
       mistakes.length ? h('div', h('div.learn-sub', t('session.summary.mistakes')),
         h('div.mistakes', mistakes.slice(0, 12).map((m) => h('a.mistake', { href: '#/verb/' + encodeURIComponent(m.inf) },
           h('b', m.inf),
-          m.meaning ? h('span.muted', ' — ' + meaning(m.inf)) : h('span', ' · ', TENSE[m.tense].es, ' · ', personLabel(m.tense, m.p), ' → ', h('b.irr-soft', m.expected || '')))))) : null),
-    h('div.actions', h('div.btn-row',
-      h('button.btn.ghost', { type: 'button', onclick: () => { S = null; navigate('#/'); } }, t('common.done')),
-      more ? h('button.btn.primary', { type: 'button', onclick: () => startSession(buildSession(), { mode }) }, t('session.summary.more')) : null)),
+          m.meaning ? h('span.muted', ' — ' + meaning(m.inf)) : h('span', ' · ', TENSE[m.tense].es, ' · ', personLabel(m.tense, m.p), ' → ', h('b.irr-soft', m.expected || '')))))) : null,
+      mode === 'trial' ? trialProCard() : null),
+    h('div.actions', first
+      ? h('div.btn-row', h('button.btn.primary.wide', { type: 'button', onclick: () => { S = null; navigate('#/welcome'); } }, t('common.next')))
+      : h('div.btn-row',
+        h('button.btn.ghost', { type: 'button', onclick: () => { S = null; navigate('#/'); } }, t('common.done')),
+        more ? h('button.btn.primary', { type: 'button', onclick: () => startSession(buildSession(), { mode }) }, t('session.summary.more')) : null)),
   );
   S.queue = [];
   S.view.updateProgress();
   // Занятие закончено: магазинная сборка перестраивает напоминания (js/native/remind-app.js)
   // и после удачного занятия может попросить оценку (js/native/review-app.js)
   if (S.answered) globalThis.dispatchEvent?.(new CustomEvent('verbos:session-end', { detail: { answered: S.answered, correct: S.correct, mode } }));
+}
+
+// Итоги пробной тренировки закрытого времени (js/ui/tenses.js): это время и остальные — в Pro
+function trialProCard() {
+  return proCard(t('pro.trial.done'), t('pro.trial.done.text', { tenses: t('count.tenses', { n: PRO_TENSE_COUNT - 1 }) }));
 }
 
 export function startDaily() {

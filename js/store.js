@@ -6,6 +6,7 @@
 import { putSnapshot, listSnapshots } from './backup.js';
 import { APP_VERSION } from './version.js';
 import { logRange, logAdd, packRow, unpackRow } from './log.js';
+import { normalizeGoal, mergeGoal } from './streak-goal.js';
 
 export const PROGRESS_KEY = 'verbos.v1';
 const KEY = PROGRESS_KEY;
@@ -28,6 +29,7 @@ export const DEFAULT_SETTINGS = {
   recogLang: 'es-ES',
   theme: 'auto',
   autoAdvance: true,
+  haptics: true, // вибрация на ответ в занятии (js/haptics.js)
   // Язык интерфейса (код из js/locales/index.js). Свой у каждого устройства, как тема и голос.
   // '' — ещё не выбран: при запуске берётся по языкам браузера (js/app.js)
   lang: '',
@@ -49,6 +51,7 @@ function fresh() {
     lastExport: 0,
     speakOffUntil: 0,
     profile: { name: '', avatar: '' },
+    streakGoal: null, // цель серии { days, at } (js/streak-goal.js) или null
   };
 }
 
@@ -62,6 +65,7 @@ function upgrade(s) {
   out.profile = { ...base.profile, ...(s.profile || {}) };
   for (const k of ['cards', 'verbs', 'days', 'seenTenses', 'unlockedAt']) out[k] = s[k] || {};
   if (!Array.isArray(out.unlocked) || !out.unlocked.length) out.unlocked = ['pres'];
+  out.streakGoal = normalizeGoal(s.streakGoal); // в прогрессе прежних версий цели серии нет
   delete out.log; // журнал ответов из файла экспорта хранится отдельно (js/log.js), не в прогрессе
   return out;
 }
@@ -162,20 +166,83 @@ export function today() {
   return state.days[k];
 }
 
-export function streak() {
-  const goal = Math.min(10, state.settings.dailyGoal);
-  let n = 0;
-  const d = new Date();
-  // сегодняшний день не обрывает серию, если ещё не занимались
-  const todayDone = (state.days[dayKey(d)]?.n || 0) >= goal;
-  if (todayDone) n = 1;
-  for (let i = 1; i < 3650; i++) {
-    d.setDate(d.getDate() - 1);
-    if ((state.days[dayKey(d)]?.n || 0) >= goal) n++;
-    else break;
+// Идентификатор устройства: для счётчиков ответов за день по устройствам (days[k].by, см. mergeProgress).
+// Лежит отдельно от прогресса, как токен синхронизации: в экспорт, копии и облако не попадает,
+// иначе устройство, получившее прогресс целиком, получило бы и чужой идентификатор.
+export const DEVICE_KEY = 'verbos.device';
+let deviceMem = '';
+export function deviceId() {
+  if (deviceMem) return deviceMem;
+  try {
+    deviceMem = localStorage.getItem(DEVICE_KEY) || '';
+  } catch { /* хранилище недоступно — идентификатор до перезапуска */ }
+  if (!deviceMem) {
+    deviceMem = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    try {
+      localStorage.setItem(DEVICE_KEY, deviceMem);
+    } catch { /* см. выше */ }
   }
-  return { days: n, todayDone };
+  return deviceMem;
 }
+
+/** Сколько ответов за день засчитывают его в серию. */
+export const dayQuota = () => Math.min(10, state.settings.dailyGoal);
+// День засчитан: набрано quota ответов или отмечено, что на сегодня всё сделано (done, ставит settleDay() в js/scheduler.js)
+const countedDay = (d, quota) => (d?.n || 0) >= quota || !!d?.done;
+/** День (ключ dayKey) засчитан в серию? Единственное место, где это решается. */
+export const dayCounted = (k) => countedDay(state.days[k], dayQuota());
+
+// Заморозки серии: пропуск дня не рвёт серию, если заморозка в запасе. Пропуски до FREEZE_FROM рвут серию
+// как раньше (серии существующих пользователей не пересчитываются задним числом), копить можно и до неё.
+export const FREEZE_FROM = '2026-12-09';
+export const FREEZE_EVERY = 5; // засчитанных дней на одну заморозку
+export const FREEZE_MAX = 2; // в запасе не больше
+
+const parseKey = (k) => {
+  const [y, m, d] = k.split('-').map(Number);
+  return new Date(y, m - 1, d, 12);
+};
+
+/**
+ * Серия и заморозки по истории дней — чистая функция: заморозки не хранятся, а вычисляются,
+ * поэтому два устройства с одной историей видят одно и то же.
+ * Идём по дням от первого в days до today: засчитанный день — серия +1 и +1 к накоплению
+ * (каждые FREEZE_EVERY дают заморозку, пока запас не полон); пропущенный (кроме сегодняшнего) —
+ * тратится заморозка, если серия есть, запас есть и день не раньше from, иначе серия и накопление обнуляются.
+ * Возвращает { days, todayDone, freezes, frozen (ключи замороженных дней текущей серии), toNext }.
+ */
+export function streakOf(days, { today: todayKey = dayKey(), quota = 10, from = FREEZE_FROM } = {}) {
+  const keys = Object.keys(days || {}).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k) && k <= todayKey).sort();
+  let run = 0;
+  let acc = 0;
+  let freezes = 0;
+  let frozen = [];
+  const todayDone = countedDay(days?.[todayKey], quota);
+  if (keys.length) {
+    const d = parseKey(keys[0]);
+    for (let k = keys[0]; k <= todayKey; d.setDate(d.getDate() + 1), k = dayKey(d)) {
+      if (countedDay(days[k], quota)) {
+        run++;
+        if (freezes < FREEZE_MAX && ++acc >= FREEZE_EVERY) {
+          freezes++;
+          acc = 0;
+        }
+      } else if (k === todayKey) {
+        // сегодняшний день не обрывает серию и ничего не тратит, если ещё не занимались
+      } else if (run > 0 && freezes > 0 && k >= from) {
+        freezes--;
+        frozen.push(k);
+      } else {
+        run = 0;
+        acc = 0;
+        frozen = [];
+      }
+    }
+  }
+  return { days: run, todayDone, freezes, frozen, toNext: freezes >= FREEZE_MAX ? 0 : FREEZE_EVERY - acc };
+}
+
+export const streak = () => streakOf(state.days, { today: dayKey(), quota: dayQuota() });
 
 // ---------- экспорт / импорт ----------
 export function exportData() {
@@ -236,6 +303,20 @@ const laterCard = (c, mine) => {
 };
 const pickText = (a, b) => (!a ? b || '' : !b ? a : a >= b ? a : b);
 
+// Счётчики дня по устройствам { устройство: [n, ok, ms] }: поэлементный максимум. Нет ни у одной копии — null.
+function mergeBy(a, b) {
+  if (!a && !b) return null;
+  const out = {};
+  for (const src of [a, b]) {
+    for (const [dev, c] of Object.entries(src || {})) {
+      if (!Array.isArray(c)) continue;
+      const cur = out[dev] || [0, 0, 0];
+      out[dev] = cur.map((x, i) => Math.max(x, Number(c[i]) || 0));
+    }
+  }
+  return out;
+}
+
 // Объединение двух копий прогресса: по каждой карточке берётся более свежая.
 // Ничего не удаляет; s меняется на месте (объекты s.profile и s.settings остаются теми же).
 export function mergeProgress(s, inc) {
@@ -264,8 +345,17 @@ export function mergeProgress(s, inc) {
       s.days[k] = d;
       continue;
     }
-    const m = { ...d, ...mine, n: max(mine.n, d.n), ok: max(mine.ok, d.ok), newC: max(mine.newC, d.newC), newV: max(mine.newV, d.newV), ms: max(mine.ms, d.ms) };
+    // Ответы за день: by — счётчики [n, ok, ms] каждого устройства (берётся максимум по устройству),
+    // итог — сумма по устройствам, но не меньше, чем у любой из копий: старые версии by не знают
+    // и увеличивают только n. Так 6 ответов на телефоне и 6 на планшете дают 12, а повторное
+    // объединение ничего не удваивает. Новые глаголы и карточки — максимум (на двух устройствах обычно одни и те же).
+    const by = mergeBy(mine.by, d.by);
+    const sum = [0, 0, 0];
+    if (by) for (const c of Object.values(by)) c.forEach((x, i) => { sum[i] += x; });
+    const m = { ...d, ...mine, n: Math.max(max(mine.n, d.n), sum[0]), ok: Math.max(max(mine.ok, d.ok), sum[1]), newC: max(mine.newC, d.newC), newV: max(mine.newV, d.newV), ms: Math.max(max(mine.ms, d.ms), sum[2]) };
+    if (by) m.by = by;
     for (const b of ['bonusV', 'bonusC']) if (mine[b] || d[b]) m[b] = max(mine[b], d[b]);
+    if (mine.done || d.done) m.done = 1;
     s.days[k] = m;
   }
   // Времена: если время открывали или убирали на обоих устройствах — берётся более позднее действие,
@@ -294,6 +384,8 @@ export function mergeProgress(s, inc) {
     s.profile.name = pickText(s.profile.name, inc.profile.name);
     s.profile.avatar = pickText(s.profile.avatar, inc.profile.avatar);
   }
+  // Цель серии: действует выбранная позже (при равном времени — бо́льшая), отсутствие цели её не стирает
+  s.streakGoal = mergeGoal(s.streakGoal, inc.streakGoal);
 }
 
 // Язык интерфейса — настройка этого устройства: копия прогресса (файл, резервная копия, облако)
@@ -328,7 +420,7 @@ export function adoptRemote(incoming, { since = null, full = false } = {}) {
     next.speakOffUntil = mine.speakOffUntil;
   } else keepDeviceLang(next, mine);
   if (since != null) {
-    const delta = { cards: {}, verbs: {}, days: {}, unlocked: [], unlockedAt: {}, seenTenses: {}, lastExport: mine.lastExport, profile: mine.profile };
+    const delta = { cards: {}, verbs: {}, days: {}, unlocked: [], unlockedAt: {}, seenTenses: {}, lastExport: mine.lastExport, profile: mine.profile, streakGoal: null };
     for (const [id, c] of Object.entries(mine.cards)) if ((c.last || 0) > since) delta.cards[id] = c;
     for (const [inf, v] of Object.entries(mine.verbs)) if ((v.intro || 0) > since || (v.suspAt || 0) > since) delta.verbs[inf] = v;
     const from = dayKey(since);
@@ -338,6 +430,7 @@ export function adoptRemote(incoming, { since = null, full = false } = {}) {
       delta.unlockedAt[t] = ts;
       if (mine.unlocked.includes(t)) delta.unlocked.push(t);
     }
+    if ((mine.streakGoal?.at || 0) > since) delta.streakGoal = mine.streakGoal;
     mergeProgress(next, delta);
   }
   state = next;

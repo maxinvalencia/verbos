@@ -220,3 +220,60 @@ test('Бесплатный путь с нуля: месяцы занятий б�
   assert.ok(proOffers > 0, 'дальше приложение предлагает Pro');
   assert.ok(TENSE[sch.unlockSuggestion()?.id ?? 'cond'].lvl.startsWith('B'));
 });
+
+test('Карточка Pro на «Сегодня»: после 10 ответов, без Pro, пока не закрыли', () => {
+  const days = (...ns) => Object.fromEntries(ns.map((n, i) => [`2026-01-0${i + 1}`, { n, ok: n }]));
+  assert.equal(pro.showProHint({ pro: false, days: {}, hidden: false }), false, 'ответов ещё нет');
+  assert.equal(pro.showProHint({ pro: false, days: days(9), hidden: false }), false);
+  assert.equal(pro.showProHint({ pro: false, days: days(4, 6), hidden: false }), true, 'ответы за все дни складываются');
+  assert.equal(pro.showProHint({ pro: true, days: days(40), hidden: false }), false, 'Pro куплен');
+  assert.equal(pro.showProHint({ pro: false, days: days(40), hidden: true }), false, 'карточку закрыли');
+  // Закрытие — в своём ключе устройства, не в прогрессе
+  fresh();
+  const keys = Object.keys(store.state).sort();
+  assert.equal(pro.proHintHidden(), false);
+  pro.hideProHint();
+  assert.equal(pro.proHintHidden(), true);
+  assert.equal(mem.get(pro.HINT_KEY), '1');
+  assert.deepEqual(Object.keys(store.state).sort(), keys, 'формат прогресса не меняется');
+  assert.ok(!/proHint/.test(store.exportData()));
+});
+
+test('Пробная тренировка закрытого времени: buildPractice с trial и без, одна проба на время', () => {
+  pro.setPro(false);
+  fresh([...FREE_TENSES]);
+  const verbs = ['ser', 'tener', B1_VERB];
+  assert.deepEqual(sch.buildPractice({ tenses: ['subj'], verbs, count: 5 }), [], 'без trial закрытое время отбрасывается');
+  const q = sch.buildPractice({ tenses: ['subj'], verbs, count: pro.TRIAL_COUNT, trial: true });
+  assert.equal(q.length, 5);
+  assert.ok(q.every((it) => it.tense === 'subj' && it.practice && freeVerb(it.inf)), 'только это время, бесплатные глаголы, practice');
+  // trial пропускает ровно одно закрытое время
+  assert.deepEqual(sch.buildPractice({ tenses: ['subj', 'cond'], verbs, count: 5, trial: true }), []);
+  assert.ok(sch.buildPractice({ tenses: ['pres', 'subj'], verbs, count: 20, trial: true }).every((it) => it.tense === 'pres'));
+  // Отметка о пробе — в своём ключе устройства
+  assert.equal(pro.canTrial('subj'), true);
+  assert.equal(pro.canTrial('pres'), false, 'бесплатное время не пробуют');
+  const keys = Object.keys(store.state).sort();
+  pro.markTrial('subj');
+  assert.equal(pro.canTrial('subj'), false);
+  assert.equal(pro.canTrial('cond'), true);
+  assert.ok(JSON.parse(mem.get(pro.TRIAL_KEY)).subj > 0);
+  assert.deepEqual(Object.keys(store.state).sort(), keys, 'формат прогресса не меняется');
+  assert.ok(!/verbos\.trial/.test(store.exportData()));
+});
+
+test('Пробная тренировка не создаёт карточек и не меняет не просроченные', () => {
+  pro.setPro(false);
+  fresh([...FREE_TENSES]);
+  const past = Date.now() - 10 * 86400000;
+  store.state.verbs.ser = { intro: past };
+  const later = { ...fsrs.review({}, 3, past), due: Date.now() + 5 * 86400000 };
+  store.state.cards['c:ser:subj'] = { ...later };
+  const before = Object.keys(store.state.cards).sort();
+  const q = sch.buildPractice({ tenses: ['subj'], verbs: ['ser', 'tener', 'ir'], count: pro.TRIAL_COUNT, trial: true });
+  assert.equal(q.length, 5);
+  for (const g of [3, 1]) for (const it of q) sch.record(it, g, 4000, { free: it.practice });
+  assert.deepEqual(Object.keys(store.state.cards).sort(), before, 'новых карточек нет');
+  assert.deepEqual(store.state.cards['c:ser:subj'], later, 'начатая карточка не изменилась');
+  assert.ok(!store.state.unlocked.includes('subj'));
+});

@@ -10,7 +10,7 @@ import { tenseMastery, unlockTense, buildPractice, isIntroduced, examplesOf, shu
 import { startSession } from './session.js';
 import { segs } from './dom.js';
 import { t } from '../i18n.js';
-import { isLockedTense } from '../pro.js';
+import { isLockedTense, isLockedVerb, canTrial, markTrial, TRIAL_COUNT } from '../pro.js';
 import { openPro, proBadge } from './pro.js';
 
 // Наклонение (поле mood в data/tenses.js) → ключ названия
@@ -123,7 +123,21 @@ export function renderTense(root, { id }) {
     const intro = VERBS.filter((v) => isIntroduced(v.inf)).map((v) => v.inf);
     return intro.length >= 8 ? intro : VERBS.slice(0, 30).map((v) => v.inf);
   };
-  const practiceBtn = locked ? h('button.btn.ghost', { type: 'button', onclick: () => openPro() }, t('tense.practice'), proBadge()) : h('button.btn.ghost', {
+  // Закрытое время: одна пробная тренировка на знакомых бесплатных глаголах (следов в расписании не оставляет),
+  // дальше — лист покупки
+  const trial = () => {
+    const free = VERBS.filter((v) => !isLockedVerb(v.inf));
+    const intro = free.filter((v) => isIntroduced(v.inf)).map((v) => v.inf);
+    const queue = buildPractice({
+      tenses: [id], verbs: intro.length >= 8 ? intro : free.slice(0, 30).map((v) => v.inf),
+      count: TRIAL_COUNT, exercises: ['type', 'choice', 'context', 'cloze'], trial: true,
+    });
+    if (queue.length) markTrial(id);
+    startSession(queue, { mode: 'trial', title: T.es });
+  };
+  const practiceBtn = locked ? (canTrial(id)
+    ? h('button.btn.ghost', { type: 'button', onclick: trial }, t('pro.trial.try')) // проба бесплатна — без замка
+    : h('button.btn.ghost', { type: 'button', onclick: () => openPro() }, t('tense.practice'), proBadge())) : h('button.btn.ghost', {
     type: 'button',
     onclick: () => startSession(buildPractice({ tenses: [id], verbs: practiceVerbs(), count: 20, exercises: ['type', 'choice', 'context', 'cloze', 'type'] }), { mode: 'practice' }),
   }, t('tense.practice'));

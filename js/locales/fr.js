@@ -51,13 +51,8 @@ export default {
 
   // ---------- premier lancement ----------
   'welcome.lead': 'Les verbes espagnols, tous les temps et toutes les formes, avec la répétition espacée.',
-  'welcome.feature.verbs': '<b>392 verbes</b> classés par fréquence, 16 temps, {examples}',
-  // num — n, écrit selon les règles de la langue (6 153)
-  'welcome.examples': { one: '{num} exemple', many: '{num} d’exemples', other: '{num} exemples' },
-  'welcome.feature.fsrs': '<b>Algorithme FSRS</b> : chaque révision arrive au bon moment',
-  'welcome.feature.modes': '<b>Écrivez, écoutez et parlez</b> : audio et contrôle de la prononciation',
-  'welcome.feature.offline': '<b>Fonctionne hors ligne</b>, progression sur votre appareil, export et import',
   'welcome.start': 'Commencer',
+  'welcome.taste.done': 'Voilà comment se passe une séance. Encore deux questions : votre niveau et votre rythme.',
   'welcome.haveSync': 'J’utilise déjà la synchronisation sur un autre appareil',
   'welcome.haveSync.hint': 'Collez votre jeton dans « Synchronisation entre appareils ».',
   'welcome.haveFile': 'J’ai un fichier de progression',
@@ -123,6 +118,13 @@ export default {
   'today.suggest.pro': 'Ce temps fait partie de Pro.',
   'today.proVerbs': 'Tous les verbes gratuits sont déjà en cours',
   'today.proVerbs.text': 'Vos révisions continuent comme d’habitude. Pro ajoute {verbs} des niveaux A2–B2.',
+  'freeze.title': { one: 'Série : {n} jour d’affilée', many: 'Série : {n} de jours d’affilée', other: 'Série : {n} jours d’affilée' },
+  'freeze.rule': { one: 'Une journée compte à partir de {n} réponse, ou dès que tout est fait pour aujourd’hui.', many: 'Une journée compte à partir de {n} de réponses, ou dès que tout est fait pour aujourd’hui.', other: 'Une journée compte à partir de {n} réponses, ou dès que tout est fait pour aujourd’hui.' },
+  'freeze.stock': 'Gels de série en réserve : {n} sur {max}.',
+  'freeze.next': { one: 'Le prochain dans {n} jour validé.', many: 'Le prochain dans {n} de jours validés.', other: 'Le prochain dans {n} jours validés.' },
+  'freeze.full': 'Votre réserve est pleine : de nouveaux gels s’accumuleront dès que l’un d’eux sera utilisé.',
+  'freeze.how': { one: 'Vous gagnez un gel pour chaque {n} jour validé d’affilée. Si vous manquez un jour, il est utilisé automatiquement et votre série continue.', many: 'Vous gagnez un gel tous les {n} de jours validés d’affilée. Si vous manquez un jour, il est utilisé automatiquement et votre série continue.', other: 'Vous gagnez un gel tous les {n} jours validés d’affilée. Si vous manquez un jour, il est utilisé automatiquement et votre série continue.' },
+  'freeze.saved': 'Un gel de série a sauvé votre série',
 
   // ---------- éléments communs (js/ui/common.js) ----------
   'common.listen.example': 'Écouter l’exemple',
@@ -345,6 +347,16 @@ export default {
   'session.summary.newVerbs': 'Nouveaux verbes',
   'session.summary.mistakes': 'À revoir',
   'session.summary.more': 'Une autre séance',
+  'streak.inRow': '{days} d’affilée',
+  'streak.milestone': '{days} d’affilée !',
+  'streak.cheer': 'Continuez comme ça : l’habitude s’installe.',
+  'streak.left': 'Encore {answers} et la journée compte.',
+  'streak.goal.title': 'Objectif de série',
+  'streak.goal.day': 'Jour {x} sur {n}',
+  'streak.goal.reached': 'Objectif atteint : {days} !',
+  'streak.goal.pick': 'Combien de jours d’affilée voulez-vous pratiquer ? Choisissez un objectif : c’est plus facile de tenir.',
+  'streak.goal.next': 'On passe à l’objectif suivant ?',
+  'streak.goal.change': 'Changer d’objectif',
 
   // ---------- verbes (js/ui/verbs.js) ----------
   'verbs.title': 'Verbes',
@@ -450,6 +462,11 @@ export default {
   'pro.done': 'Pro est activé. Merci !',
   'pro.restore.none': 'Aucun achat trouvé.',
   'pro.error': 'L’achat n’a pas abouti. Réessayez.',
+  'pro.hint.text': 'Encore {verbs} et {tenses} : un seul achat, sans abonnement.',
+  'pro.hint.hide': 'Masquer',
+  'pro.trial.try': 'Essayer',
+  'pro.trial.done': 'Ça vous a plu ?',
+  'pro.trial.done.text': 'Ce temps et {tenses} de plus font partie de Pro.',
 
   // ---------- pratique libre (js/ui/practice.js) ----------
   'practice.title': 'Entraînement',
@@ -628,7 +645,7 @@ export default {
   'more.settings.reminders.time.hint': 'Automatique : l’heure à laquelle vous révisez d’habitude',
   'more.settings.reminders.auto': 'Automatique (≈{time})',
   'more.settings.reminders.saver': 'Sauver la série',
-  'more.settings.reminders.saver.hint': 'Au moins 2 jours d’affilée et pas encore de séance aujourd’hui ? Un rappel de plus le soir',
+  'more.settings.reminders.saver.hint': 'Votre série d’au moins 2 jours s’arrête aujourd’hui et il ne vous reste aucun gel ? Un rappel de plus le soir',
   'more.settings.reminders.denied': 'Les notifications de Verbos sont désactivées dans les réglages du téléphone.',
   'more.settings.reminders.open': 'Ouvrir les réglages',
   'more.settings.reminders.allow': 'Autoriser les notifications',
@@ -650,6 +667,7 @@ export default {
   'more.settings.accents.strict': 'Strict',
   'more.settings.accents.hint': 'Souple : un accent oublié compte comme « presque ». Strict : c’est une erreur',
   'more.settings.autoAdvance': 'Passer à la suite après une bonne réponse',
+  'more.settings.haptics': 'Vibrer à chaque réponse',
   'more.settings.sound': 'Son et voix',
   'more.settings.autoplay': 'Lire les réponses automatiquement',
   'more.settings.pronoun': 'Prononcer aussi le pronom',
@@ -725,7 +743,7 @@ export default {
   'remind.daily.vamos.title': '¡Vamos!',
   'remind.daily.vamos.body': 'Vos verbes sont échauffés et vous attendent. Une séance, ~{min} min.',
   'remind.saver.1.title': 'Série en danger !',
-  'remind.saver.1.body': { one: 'Pas encore de réponse aujourd’hui, et {n} jour d’affilée est en jeu. ~{min} min suffisent.', many: 'Pas encore de réponse aujourd’hui, et {n} de jours d’affilée sont en jeu. ~{min} min suffisent.', other: 'Pas encore de réponse aujourd’hui, et {n} jours d’affilée sont en jeu. ~{min} min suffisent.' },
+  'remind.saver.1.body': { one: 'Aujourd’hui ne compte pas encore, et {n} jour d’affilée est en jeu. ~{min} min suffisent.', many: 'Aujourd’hui ne compte pas encore, et {n} de jours d’affilée sont en jeu. ~{min} min suffisent.', other: 'Aujourd’hui ne compte pas encore, et {n} jours d’affilée sont en jeu. ~{min} min suffisent.' },
   'remind.saver.2.title': 'Ñ s’inquiète',
   'remind.saver.2.body': { one: 'Votre série de {n} jour s’arrête à minuit. On la sauve en ~{min} min ?', many: 'Votre série de {n} de jours s’arrête à minuit. On la sauve en ~{min} min ?', other: 'Votre série de {n} jours s’arrête à minuit. On la sauve en ~{min} min ?' },
   'remind.saver.3.title': 'Il n’est pas trop tard !',

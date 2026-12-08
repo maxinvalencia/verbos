@@ -111,6 +111,57 @@ globalThis.addEventListener?.('storage', (e) => { if (e.key === KEY) notify(); }
 export const isLockedVerb = (inf) => !isPro() && isProVerb(inf);
 export const isLockedTense = (id) => !isPro() && isProTense(id);
 
+// ---------- карточка Pro на «Сегодня» и пробная тренировка ----------
+// Свои у каждого устройства, как статус: в экспорт, копии и облако не попадают.
+export const HINT_KEY = 'verbos.proHint'; // '1' — карточку закрыли
+export const TRIAL_KEY = 'verbos.trial'; // { [время]: когда пробовали, мс }
+/** Карточка Pro появляется после стольких ответов за всё время. */
+export const HINT_ANSWERS = 10;
+/** Упражнений в пробной тренировке закрытого времени. */
+export const TRIAL_COUNT = 5;
+
+const memLocal = new Map(); // если localStorage недоступен — хотя бы до перезагрузки
+function readLocal(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return memLocal.get(key) ?? null;
+  }
+}
+function writeLocal(key, v) {
+  memLocal.set(key, v);
+  try {
+    localStorage.setItem(key, v);
+  } catch { /* хранилище недоступно: остаётся memLocal */ }
+}
+
+/**
+ * Показывать ли карточку Pro на «Сегодня» (без DOM): Pro не куплен, ответов за всё время не меньше
+ * HINT_ANSWERS, карточку не закрывали. days — state.days ({ 'ГГГГ-ММ-ДД': { n, … } }).
+ */
+export function showProHint({ pro, days, hidden }) {
+  if (pro || hidden) return false;
+  let n = 0;
+  for (const d of Object.values(days || {})) n += Number(d?.n) || 0;
+  return n >= HINT_ANSWERS;
+}
+export const proHintHidden = () => readLocal(HINT_KEY) === '1';
+export const hideProHint = () => writeLocal(HINT_KEY, '1');
+
+function trials() {
+  try {
+    const v = JSON.parse(readLocal(TRIAL_KEY) || 'null');
+    return v && typeof v === 'object' ? v : {};
+  } catch {
+    return {};
+  }
+}
+/** Можно попробовать время: оно закрыто и пробной тренировки в нём ещё не было. */
+export const canTrial = (id) => isLockedTense(id) && !trials()[id];
+export function markTrial(id) {
+  writeLocal(TRIAL_KEY, JSON.stringify({ ...trials(), [id]: Date.now() }));
+}
+
 // ---------- покупка ----------
 export async function purchasePro() {
   const ok = await provider.purchase();

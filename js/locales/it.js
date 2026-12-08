@@ -52,13 +52,8 @@ export default {
 
   // ---------- primo avvio ----------
   'welcome.lead': 'I verbi spagnoli in tutti i tempi e tutte le forme, con la ripetizione spaziata.',
-  'welcome.feature.verbs': '<b>392 verbi</b> ordinati per frequenza, 16 tempi, {examples}',
-  // num — n, scritto secondo le regole della lingua (6153, 12.345)
-  'welcome.examples': { one: '{num} esempio', many: '{num} di esempi', other: '{num} esempi' },
-  'welcome.feature.fsrs': '<b>Algoritmo FSRS</b>: ogni ripasso arriva al momento giusto',
-  'welcome.feature.modes': '<b>Scrivi, ascolta e parla</b>: audio e verifica della pronuncia',
-  'welcome.feature.offline': '<b>Funziona offline</b>, progressi sul tuo dispositivo, esportazione e importazione',
   'welcome.start': 'Inizia',
+  'welcome.taste.done': 'Ecco come funziona una sessione. Mancano due domande: il tuo livello e il tuo ritmo.',
   'welcome.haveSync': 'Uso già la sincronizzazione su un altro dispositivo',
   'welcome.haveSync.hint': 'Incolla il tuo token in «Sincronizzazione tra dispositivi».',
   'welcome.haveFile': 'Ho un file con i miei progressi',
@@ -124,6 +119,13 @@ export default {
   'today.suggest.pro': 'Questo tempo fa parte di Pro.',
   'today.proVerbs': 'Stai già studiando tutti i verbi gratuiti',
   'today.proVerbs.text': 'I ripassi continuano come sempre. Con Pro hai altri {verbs} dei livelli A2–B2.',
+  'freeze.title': { one: 'Serie: {n} giorno di fila', many: 'Serie: {n} di giorni di fila', other: 'Serie: {n} giorni di fila' },
+  'freeze.rule': { one: 'Un giorno conta dopo {n} risposta, oppure quando hai fatto tutto per oggi.', many: 'Un giorno conta dopo {n} di risposte, oppure quando hai fatto tutto per oggi.', other: 'Un giorno conta dopo {n} risposte, oppure quando hai fatto tutto per oggi.' },
+  'freeze.stock': 'Congelamenti di riserva: {n} su {max}.',
+  'freeze.next': { one: 'Il prossimo tra {n} giorno valido.', many: 'Il prossimo tra {n} di giorni validi.', other: 'Il prossimo tra {n} giorni validi.' },
+  'freeze.full': 'La tua riserva è piena: nuovi congelamenti si accumulano di nuovo quando ne usi uno.',
+  'freeze.how': { one: 'Ricevi un congelamento ogni {n} giorno valido di fila. Se salti un giorno, viene usato da solo e la serie continua.', many: 'Ricevi un congelamento ogni {n} di giorni validi di fila. Se salti un giorno, viene usato da solo e la serie continua.', other: 'Ricevi un congelamento ogni {n} giorni validi di fila. Se salti un giorno, viene usato da solo e la serie continua.' },
+  'freeze.saved': 'Un congelamento ha salvato la tua serie',
 
   // ---------- elementi comuni (js/ui/common.js) ----------
   'common.listen.example': 'Ascolta l’esempio',
@@ -346,6 +348,16 @@ export default {
   'session.summary.newVerbs': 'Verbi nuovi',
   'session.summary.mistakes': 'Da rivedere',
   'session.summary.more': 'Un’altra sessione',
+  'streak.inRow': '{days} di fila',
+  'streak.milestone': '{days} di fila!',
+  'streak.cheer': 'Continua così: l’abitudine sta prendendo forma.',
+  'streak.left': 'Ancora {answers} e la giornata conta.',
+  'streak.goal.title': 'Obiettivo serie',
+  'streak.goal.day': 'Giorno {x} di {n}',
+  'streak.goal.reached': 'Obiettivo raggiunto: {days}!',
+  'streak.goal.pick': 'Quanti giorni di fila vuoi esercitarti? Scegli un obiettivo: così è più facile non mollare.',
+  'streak.goal.next': 'Passi al prossimo obiettivo?',
+  'streak.goal.change': 'Cambia obiettivo',
 
   // ---------- verbi (js/ui/verbs.js) ----------
   'verbs.title': 'Verbi',
@@ -451,6 +463,11 @@ export default {
   'pro.done': 'Pro attivato. Grazie!',
   'pro.restore.none': 'Nessun acquisto trovato.',
   'pro.error': 'L’acquisto non è andato a buon fine. Riprova.',
+  'pro.hint.text': 'Altri {verbs} e {tenses}: un solo acquisto, nessun abbonamento.',
+  'pro.hint.hide': 'Nascondi',
+  'pro.trial.try': 'Prova',
+  'pro.trial.done': 'Ti è piaciuto?',
+  'pro.trial.done.text': 'Questo tempo e altri {tenses} fanno parte di Pro.',
 
   // ---------- pratica libera (js/ui/practice.js) ----------
   'practice.title': 'Pratica',
@@ -629,7 +646,7 @@ export default {
   'more.settings.reminders.time.hint': 'Automatico: l’ora in cui di solito ti eserciti',
   'more.settings.reminders.auto': 'Automatico (≈{time})',
   'more.settings.reminders.saver': 'Salva la serie',
-  'more.settings.reminders.saver.hint': 'Almeno 2 giorni di fila e oggi niente sessione? Un altro promemoria la sera',
+  'more.settings.reminders.saver.hint': 'La tua serie di almeno 2 giorni finisce oggi e non hai più congelamenti? Un altro promemoria la sera',
   'more.settings.reminders.denied': 'Le notifiche di Verbos sono disattivate nelle impostazioni del telefono.',
   'more.settings.reminders.open': 'Apri impostazioni',
   'more.settings.reminders.allow': 'Consenti notifiche',
@@ -651,6 +668,7 @@ export default {
   'more.settings.accents.strict': 'Rigoroso',
   'more.settings.accents.hint': 'Tollerante: un accento dimenticato vale «quasi». Rigoroso: è un errore',
   'more.settings.autoAdvance': 'Vai avanti dopo una risposta giusta',
+  'more.settings.haptics': 'Vibrazione alla risposta',
   'more.settings.sound': 'Suono e voce',
   'more.settings.autoplay': 'Leggi le risposte in automatico',
   'more.settings.pronoun': 'Pronuncia anche il pronome',
@@ -726,7 +744,7 @@ export default {
   'remind.daily.vamos.title': '¡Vamos!',
   'remind.daily.vamos.body': 'I verbi si sono scaldati e ti aspettano. Una sessione, ~{min} min.',
   'remind.saver.1.title': 'Serie a rischio!',
-  'remind.saver.1.body': { one: 'Oggi ancora nessuna risposta e la serie di {n} giorno è in gioco. Bastano ~{min} min.', many: 'Oggi ancora nessuna risposta e la serie di {n} di giorni è in gioco. Bastano ~{min} min.', other: 'Oggi ancora nessuna risposta e la serie di {n} giorni è in gioco. Bastano ~{min} min.' },
+  'remind.saver.1.body': { one: 'Oggi non conta ancora e la serie di {n} giorno è in gioco. Bastano ~{min} min.', many: 'Oggi non conta ancora e la serie di {n} di giorni è in gioco. Bastano ~{min} min.', other: 'Oggi non conta ancora e la serie di {n} giorni è in gioco. Bastano ~{min} min.' },
   'remind.saver.2.title': 'Ñ è in pensiero',
   'remind.saver.2.body': { one: 'La tua serie di {n} giorno finisce a mezzanotte. La salviamo in ~{min} min?', many: 'La tua serie di {n} di giorni finisce a mezzanotte. La salviamo in ~{min} min?', other: 'La tua serie di {n} giorni finisce a mezzanotte. La salviamo in ~{min} min?' },
   'remind.saver.3.title': 'Non è troppo tardi!',

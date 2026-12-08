@@ -51,13 +51,8 @@ export default {
 
   // ---------- pierwsze uruchomienie ----------
   'welcome.lead': 'Hiszpańskie czasowniki – wszystkie czasy i formy – z powtórkami rozłożonymi w czasie.',
-  'welcome.feature.verbs': '<b>392 czasowniki</b> według częstości, 16 czasów, {examples}',
-  // num — n zapisane według reguł języka (6153, 12 345)
-  'welcome.examples': { one: '{num} przykład', few: '{num} przykłady', many: '{num} przykładów', other: '{num} przykładu' },
-  'welcome.feature.fsrs': '<b>Algorytm FSRS</b> – powtórka dokładnie wtedy, gdy trzeba',
-  'welcome.feature.modes': '<b>Pisz, słuchaj i mów</b> – odsłuch i sprawdzanie wymowy',
-  'welcome.feature.offline': '<b>Działa offline</b>, postępy na urządzeniu, eksport i import',
   'welcome.start': 'Zaczynamy',
+  'welcome.taste.done': 'Tak wygląda lekcja. Zostały dwa pytania: twój poziom i tempo.',
   'welcome.haveSync': 'Synchronizacja jest już skonfigurowana na innym urządzeniu',
   'welcome.haveSync.hint': 'Wklej token w sekcji „Synchronizacja”.',
   'welcome.haveFile': 'Mam plik z postępami',
@@ -123,6 +118,13 @@ export default {
   'today.suggest.pro': 'Ten czas jest w Pro.',
   'today.proVerbs': 'Wszystkie darmowe czasowniki są już w nauce',
   'today.proVerbs.text': 'Powtórki idą jak zwykle. Kolejne {verbs} z poziomów A2–B2 są w Pro.',
+  'freeze.title': { one: 'Seria: {n} dzień z rzędu', few: 'Seria: {n} dni z rzędu', many: 'Seria: {n} dni z rzędu', other: 'Seria: {n} dnia z rzędu' },
+  'freeze.rule': { one: 'Dzień się liczy po {n} odpowiedzi albo gdy na dziś wszystko jest zrobione.', few: 'Dzień się liczy po {n} odpowiedziach albo gdy na dziś wszystko jest zrobione.', many: 'Dzień się liczy po {n} odpowiedziach albo gdy na dziś wszystko jest zrobione.', other: 'Dzień się liczy po {n} odpowiedzi albo gdy na dziś wszystko jest zrobione.' },
+  'freeze.stock': 'Zamrożenia w zapasie: {n} z {max}.',
+  'freeze.next': { one: 'Następne za {n} zaliczony dzień.', few: 'Następne za {n} zaliczone dni.', many: 'Następne za {n} zaliczonych dni.', other: 'Następne za {n} zaliczonego dnia.' },
+  'freeze.full': 'Zapas jest pełny: nowe zamrożenia zaczną się zbierać, gdy jedno zostanie zużyte.',
+  'freeze.how': { one: 'Zamrożenie dostajesz za każdy {n} zaliczony dzień z rzędu. Jeśli opuścisz dzień, zużyje się samo i seria się nie przerwie.', few: 'Zamrożenie dostajesz za każde {n} zaliczone dni z rzędu. Jeśli opuścisz dzień, zużyje się samo i seria się nie przerwie.', many: 'Zamrożenie dostajesz za każde {n} zaliczonych dni z rzędu. Jeśli opuścisz dzień, zużyje się samo i seria się nie przerwie.', other: 'Zamrożenie dostajesz za każde {n} zaliczonego dnia z rzędu. Jeśli opuścisz dzień, zużyje się samo i seria się nie przerwie.' },
+  'freeze.saved': 'Zamrożenie uratowało twoją serię',
 
   // ---------- wspólne elementy ekranów (js/ui/common.js) ----------
   'common.listen.example': 'Odsłuchaj przykład',
@@ -345,6 +347,16 @@ export default {
   'session.summary.newVerbs': 'Nowe czasowniki',
   'session.summary.mistakes': 'Warto powtórzyć',
   'session.summary.more': 'Jeszcze jedna lekcja',
+  'streak.inRow': '{days} z rzędu',
+  'streak.milestone': '{days} z rzędu!',
+  'streak.cheer': 'Tak trzymaj – nawyk już się tworzy.',
+  'streak.left': 'Jeszcze {answers} i dzień zaliczony.',
+  'streak.goal.title': 'Cel serii',
+  'streak.goal.day': 'Dzień {x} z {n}',
+  'streak.goal.reached': 'Cel osiągnięty: {days}!',
+  'streak.goal.pick': 'Ile dni z rzędu chcesz się uczyć? Wybierz cel – łatwiej będzie wytrwać.',
+  'streak.goal.next': 'Bierzesz kolejny cel?',
+  'streak.goal.change': 'Zmień cel',
 
   // ---------- czasowniki (js/ui/verbs.js) ----------
   'verbs.title': 'Czasowniki',
@@ -450,6 +462,11 @@ export default {
   'pro.done': 'Pro włączone. Dziękujemy!',
   'pro.restore.none': 'Nie znaleziono zakupów.',
   'pro.error': 'Zakup się nie udał. Spróbuj jeszcze raz.',
+  'pro.hint.text': 'Kolejne {verbs} i {tenses} – jeden zakup, bez subskrypcji.',
+  'pro.hint.hide': 'Ukryj',
+  'pro.trial.try': 'Wypróbuj',
+  'pro.trial.done': 'Podobało ci się?',
+  'pro.trial.done.text': 'Ten czas i kolejne {tenses} są w Pro.',
 
   // ---------- trening swobodny (js/ui/practice.js) ----------
   'practice.title': 'Trening',
@@ -628,7 +645,7 @@ export default {
   'more.settings.reminders.time.hint': 'Automatycznie – o porze, o której zwykle się uczysz',
   'more.settings.reminders.auto': 'Automatycznie (≈{time})',
   'more.settings.reminders.saver': 'Ratuj serię',
-  'more.settings.reminders.saver.hint': 'Co najmniej 2 dni z rzędu, a dziś jeszcze bez lekcji? Wieczorem jeszcze jedno przypomnienie',
+  'more.settings.reminders.saver.hint': 'Seria co najmniej 2 dni skończy się dziś, a zamrożeń już nie masz? Wieczorem jeszcze jedno przypomnienie',
   'more.settings.reminders.denied': 'Powiadomienia Verbos są wyłączone w ustawieniach telefonu.',
   'more.settings.reminders.open': 'Otwórz ustawienia',
   'more.settings.reminders.allow': 'Zezwól na powiadomienia',
@@ -650,6 +667,7 @@ export default {
   'more.settings.accents.strict': 'Surowo',
   'more.settings.accents.hint': 'Łagodnie: brak akcentu to „prawie dobrze”. Surowo: błąd',
   'more.settings.autoAdvance': 'Dalej automatycznie po dobrej odpowiedzi',
+  'more.settings.haptics': 'Wibracja przy odpowiedzi',
   'more.settings.sound': 'Dźwięk i mowa',
   'more.settings.autoplay': 'Odtwarzaj odpowiedzi automatycznie',
   'more.settings.pronoun': 'Odczytuj z zaimkiem',
@@ -725,7 +743,7 @@ export default {
   'remind.daily.vamos.title': '¡Vamos!',
   'remind.daily.vamos.body': 'Czasowniki są rozgrzane i czekają na ciebie. Jedna lekcja, ~{min} min.',
   'remind.saver.1.title': 'Seria zagrożona!',
-  'remind.saver.1.body': { one: 'Dziś jeszcze ani jednej odpowiedzi, a w grze jest {n} dzień z rzędu. Wystarczy ~{min} min.', few: 'Dziś jeszcze ani jednej odpowiedzi, a w grze są {n} dni z rzędu. Wystarczy ~{min} min.', many: 'Dziś jeszcze ani jednej odpowiedzi, a w grze jest {n} dni z rzędu. Wystarczy ~{min} min.', other: 'Dziś jeszcze ani jednej odpowiedzi, a w grze jest {n} dnia z rzędu. Wystarczy ~{min} min.' },
+  'remind.saver.1.body': { one: 'Dzisiejszy dzień jeszcze się nie liczy, a w grze jest {n} dzień z rzędu. Wystarczy ~{min} min.', few: 'Dzisiejszy dzień jeszcze się nie liczy, a w grze są {n} dni z rzędu. Wystarczy ~{min} min.', many: 'Dzisiejszy dzień jeszcze się nie liczy, a w grze jest {n} dni z rzędu. Wystarczy ~{min} min.', other: 'Dzisiejszy dzień jeszcze się nie liczy, a w grze jest {n} dnia z rzędu. Wystarczy ~{min} min.' },
   'remind.saver.2.title': 'Ñ się martwi',
   'remind.saver.2.body': { one: 'Twoja seria – {n} dzień – skończy się o północy. Ratujemy ją w ~{min} min?', few: 'Twoja seria – {n} dni – skończy się o północy. Ratujemy ją w ~{min} min?', many: 'Twoja seria – {n} dni – skończy się o północy. Ratujemy ją w ~{min} min?', other: 'Twoja seria – {n} dnia – skończy się o północy. Ratujemy ją w ~{min} min?' },
   'remind.saver.3.title': 'Jeszcze nie jest za późno!',

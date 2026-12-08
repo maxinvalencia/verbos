@@ -21,6 +21,7 @@ import {
 } from '../i18n.js';
 import { isPro } from '../pro.js';
 import { isNative, nativePlatform } from '../platform.js';
+import { canHaptic } from '../haptics.js';
 import { proSection, proCard } from './pro.js';
 import { remindersSection } from './reminders.js';
 
@@ -597,7 +598,8 @@ function settingsSection() {
       EXL.map(([k, l]) => toggle(() => s.ex[k] !== false, (v) => { s.ex[k] = v; }, t(l), '', (k === 'speak' && !canRecognize()) || (k === 'listen' && !canSpeak()))),
       toggle(() => s.vosotros, (v) => { s.vosotros = v; }, t('more.settings.vosotros'), t('more.settings.vosotros.hint')),
       select('accentMode', t('more.settings.accents'), [['lenient', t('more.settings.accents.lenient')], ['strict', t('more.settings.accents.strict')]], null, t('more.settings.accents.hint')),
-      toggle(() => s.autoAdvance, (v) => { s.autoAdvance = v; }, t('more.settings.autoAdvance'))),
+      toggle(() => s.autoAdvance, (v) => { s.autoAdvance = v; }, t('more.settings.autoAdvance')),
+      canHaptic() ? toggle(() => s.haptics, (v) => { s.haptics = v; }, t('more.settings.haptics')) : null),
     h('section.card',
       h('div.card-title', t('more.settings.sound')),
       canSpeak() ? [

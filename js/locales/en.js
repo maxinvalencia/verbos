@@ -49,13 +49,8 @@ export default {
 
   // ---------- first launch ----------
   'welcome.lead': 'Spanish verbs, every tense and form, with spaced repetition.',
-  'welcome.feature.verbs': '<b>392 verbs</b> by frequency, 16 tenses, {examples}',
-  // num is n written the way the language writes numbers (6,153)
-  'welcome.examples': { one: '{num} example', other: '{num} examples' },
-  'welcome.feature.fsrs': '<b>FSRS algorithm</b>: each review comes right when it’s due',
-  'welcome.feature.modes': '<b>Write, listen and speak</b>: audio and pronunciation checks',
-  'welcome.feature.offline': '<b>Works offline</b>, progress stays on your device, export and import',
   'welcome.start': 'Get started',
+  'welcome.taste.done': 'That’s how sessions work. Two quick questions left: your level and your pace.',
   'welcome.haveSync': 'I already use sync on another device',
   'welcome.haveSync.hint': 'Paste your token under “Sync between devices.”',
   'welcome.haveFile': 'I have a progress file',
@@ -121,6 +116,13 @@ export default {
   'today.suggest.pro': 'This tense is part of Pro.',
   'today.proVerbs': 'You’ve started all the free verbs',
   'today.proVerbs.text': 'Your reviews carry on as usual. Pro adds {verbs} at levels A2–B2.',
+  'freeze.title': { one: 'Streak: {n} day', other: 'Streak: {n} days' },
+  'freeze.rule': { one: 'A day counts after {n} answer, or once everything for today is done.', other: 'A day counts after {n} answers, or once everything for today is done.' },
+  'freeze.stock': 'Streak freezes in reserve: {n} of {max}.',
+  'freeze.next': { one: 'Next one in {n} counted day.', other: 'Next one in {n} counted days.' },
+  'freeze.full': 'Your reserve is full: new freezes start building up once one is used.',
+  'freeze.how': { one: 'You earn a freeze for every {n} counted day in a row. If you miss a day, it’s used automatically and your streak lives on.', other: 'You earn a freeze for every {n} counted days in a row. If you miss a day, it’s used automatically and your streak lives on.' },
+  'freeze.saved': 'A streak freeze kept your streak alive',
 
   // ---------- shared screen elements (js/ui/common.js) ----------
   'common.listen.example': 'Listen to the example',
@@ -343,6 +345,16 @@ export default {
   'session.summary.newVerbs': 'New verbs',
   'session.summary.mistakes': 'Worth reviewing',
   'session.summary.more': 'Another session',
+  'streak.inRow': '{days} in a row',
+  'streak.milestone': '{days} in a row!',
+  'streak.cheer': 'Keep it up — the habit is taking shape.',
+  'streak.left': '{answers} more and today counts.',
+  'streak.goal.title': 'Streak goal',
+  'streak.goal.day': 'Day {x} of {n}',
+  'streak.goal.reached': 'Goal reached: {days}!',
+  'streak.goal.pick': 'How many days in a row do you want to practice? Pick a goal — it makes it easier to keep going.',
+  'streak.goal.next': 'Ready for the next goal?',
+  'streak.goal.change': 'Change goal',
 
   // ---------- verbs (js/ui/verbs.js) ----------
   'verbs.title': 'Verbs',
@@ -448,6 +460,11 @@ export default {
   'pro.done': 'Pro is on. Thank you!',
   'pro.restore.none': 'No purchases found.',
   'pro.error': 'The purchase didn’t go through. Please try again.',
+  'pro.hint.text': 'Another {verbs} and {tenses} — one purchase, no subscription.',
+  'pro.hint.hide': 'Hide',
+  'pro.trial.try': 'Try it',
+  'pro.trial.done': 'Enjoyed it?',
+  'pro.trial.done.text': 'This tense and another {tenses} are part of Pro.',
 
   // ---------- free practice (js/ui/practice.js) ----------
   'practice.title': 'Practice',
@@ -626,7 +643,7 @@ export default {
   'more.settings.reminders.time.hint': 'Automatic means the time you usually practice',
   'more.settings.reminders.auto': 'Automatic (≈{time})',
   'more.settings.reminders.saver': 'Streak saver',
-  'more.settings.reminders.saver.hint': 'On a 2+ day streak and haven’t practiced today? One more reminder in the evening',
+  'more.settings.reminders.saver.hint': 'On a 2+ day streak that ends today, with no freezes left? One more reminder in the evening',
   'more.settings.reminders.denied': 'Notifications for Verbos are turned off in your phone’s settings.',
   'more.settings.reminders.open': 'Open settings',
   'more.settings.reminders.allow': 'Allow notifications',
@@ -648,6 +665,7 @@ export default {
   'more.settings.accents.strict': 'Strict',
   'more.settings.accents.hint': 'Lenient: a missing accent counts as “almost.” Strict: it’s a mistake',
   'more.settings.autoAdvance': 'Move on after a correct answer',
+  'more.settings.haptics': 'Vibrate on answer',
   'more.settings.sound': 'Sound and speech',
   'more.settings.autoplay': 'Play answers automatically',
   'more.settings.pronoun': 'Say the pronoun too',
@@ -723,7 +741,7 @@ export default {
   'remind.daily.vamos.title': '¡Vamos!',
   'remind.daily.vamos.body': 'Your verbs are warmed up and waiting. One session, ~{min} min.',
   'remind.saver.1.title': 'Streak in danger!',
-  'remind.saver.1.body': { one: 'No answers yet today, and your {n}-day streak is on the line. ~{min} min will do.', other: 'No answers yet today, and your {n}-day streak is on the line. ~{min} min will do.' },
+  'remind.saver.1.body': { one: 'Today doesn’t count yet, and your {n}-day streak is on the line. ~{min} min will do.', other: 'Today doesn’t count yet, and your {n}-day streak is on the line. ~{min} min will do.' },
   'remind.saver.2.title': 'Ñ is worried',
   'remind.saver.2.body': { one: 'Your {n}-day streak ends at midnight. Save it in ~{min} min?', other: 'Your {n}-day streak ends at midnight. Save it in ~{min} min?' },
   'remind.saver.3.title': 'It’s not too late!',
