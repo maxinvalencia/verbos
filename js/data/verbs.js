@@ -184,7 +184,7 @@ invitar|A2|
 regalar|A2|
 llorar|A2|
 gritar|A2|
-fumar|A2|
+saludar|A2|
 alquilar|A2|
 reservar|A2|
 aprobar|A2|ue

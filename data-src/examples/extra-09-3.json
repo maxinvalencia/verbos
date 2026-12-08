@@ -70,7 +70,7 @@
     {"es": "Ahora en mi empresa [estamos importando] fruta tropical de Brasil.", "ru": "Сейчас наша компания импортирует тропические фрукты из Бразилии.", "t": "prog", "p": 3},
     {"es": "¿Alguna vez te [he importado] de verdad?", "ru": "Я хоть когда-нибудь был тебе по-настоящему дорог?", "t": "perf", "p": 0},
     {"es": "De adolescente, no me [importaban] las notas.", "ru": "В подростковом возрасте меня не волновали оценки.", "t": "imperf", "p": 5},
-    {"es": "El año que viene mi socio y yo [importaremos] vino de Chile.", "ru": "В следующем году мы с партнёром будем импортировать вино из Чили.", "t": "fut", "p": 3},
+    {"es": "El año que viene mi socio y yo [importaremos] fruta de Chile.", "ru": "В следующем году мы с партнёром будем импортировать фрукты из Чили.", "t": "fut", "p": 3},
     {"es": "Si quiere precios más bajos, [importe] el café directamente de Colombia.", "ru": "Если хотите цены пониже, импортируйте кофе напрямую из Колумбии.", "t": "imp", "p": 2},
     {"es": "¿Te [importaría] cerrar la ventana? Tengo frío.", "ru": "Тебе не трудно закрыть окно? Мне холодно.", "t": "cond", "p": 2},
     {"es": "No es que no me [importen] tus problemas, es que estoy cansado.", "ru": "Дело не в том, что меня не волнуют твои проблемы, просто я устал.", "t": "subj", "p": 5},

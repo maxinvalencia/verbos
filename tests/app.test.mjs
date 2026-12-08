@@ -205,6 +205,20 @@ test('«Трудная» карточка перестаёт быть трудн
   assert.ok(!store.state.cards[id].leech);
 });
 
+test('Карточки глагола, убранного из базы (fumar), не попадают в занятия и «трудные»', () => {
+  store.state.verbs.fumar = { intro: Date.now() - 30 * 86400000 };
+  const old = { ...fsrs.review({}, 1, Date.now() - 5 * 86400000), lapses: 9, leech: true };
+  store.state.cards['m:fumar'] = old;
+  store.state.cards['c:fumar:pres'] = old;
+  assert.ok(!sch.dueCards().some((id) => id.includes(':fumar')));
+  assert.ok(!sch.hardestVerbs(30).includes('fumar'));
+  assert.ok(!sch.buildSession(20).some((it) => it.inf === 'fumar'));
+  sch.forecast();
+  delete store.state.verbs.fumar;
+  delete store.state.cards['m:fumar'];
+  delete store.state.cards['c:fumar:pres'];
+});
+
 test('Новое время не предлагается, если в текущем одни ошибки', () => {
   store.state.unlocked = ['pres'];
   for (const v of sch.nextNewVerbs(0)) void v;

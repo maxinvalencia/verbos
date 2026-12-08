@@ -115,6 +115,6 @@
     {"es": "¿[Echarás] de menos a tus amigos cuando te mudes?", "ru": "Ты будешь скучать по друзьям, когда переедешь?", "t": "fut", "p": 1},
     {"es": "Si tuviéramos tiempo, [echaríamos] una partida de cartas.", "ru": "Если бы у нас было время, мы бы сыграли партию в карты.", "t": "cond", "p": 3},
     {"es": "Espero que no me [echen] del piso por la fiesta de ayer.", "ru": "Надеюсь, меня не выгонят из квартиры из-за вчерашней вечеринки.", "t": "subj", "p": 5},
-    {"es": "Le pedí al camarero que me [echara] un poco más de vino.", "ru": "Я попросил официанта налить мне ещё немного вина.", "t": "subjimp", "p": 2}
+    {"es": "Le pedí al camarero que me [echara] un poco más de agua.", "ru": "Я попросил официанта налить мне ещё немного воды.", "t": "subjimp", "p": 2}
   ]
 }

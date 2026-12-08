@@ -91,7 +91,7 @@
   ],
   "beber": [
     {"es": "Yo no [bebo] café por la tarde.", "ru": "Я не пью кофе во второй половине дня.", "t": "pres", "p": 0},
-    {"es": "Antes mi abuelo [bebía] un vaso de vino en cada comida.", "ru": "Раньше мой дедушка выпивал бокал вина за каждой едой.", "t": "imperf", "p": 2},
+    {"es": "Antes mi abuelo [bebía] un vaso de leche en cada comida.", "ru": "Раньше мой дедушка выпивал стакан молока за каждой едой.", "t": "imperf", "p": 2},
     {"es": "Con este calor, nosotros [beberíamos] una limonada bien fría.", "ru": "В такую жару мы бы выпили холодного лимонада.", "t": "cond", "p": 3}
   ],
   "haber": [
@@ -147,7 +147,7 @@
   "dejar": [
     {"es": "Mis padres no me [dejan] salir entre semana.", "ru": "Родители не разрешают мне гулять по будням.", "t": "pres", "p": 5},
     {"es": "Antes tú siempre [dejabas] las luces encendidas.", "ru": "Раньше ты всегда оставлял свет включённым.", "t": "imperf", "p": 1},
-    {"es": "Ojalá mi padre [hubiera dejado] de fumar hace años.", "ru": "Жаль, что мой отец не бросил курить много лет назад.", "t": "subjplusc", "p": 2}
+    {"es": "Ojalá mi padre [hubiera dejado] ese trabajo hace años.", "ru": "Жаль, что мой отец не ушёл с той работы много лет назад.", "t": "subjplusc", "p": 2}
   ],
   "llevar": [
     {"es": "Mi hermano [lleva] gafas desde los seis años.", "ru": "Мой брат носит очки с шести лет.", "t": "pres", "p": 2},
@@ -200,7 +200,7 @@
     {"es": "Chicos, espero que [hayáis entendido] las instrucciones.", "ru": "Ребята, надеюсь, вы поняли инструкции.", "t": "subjperf", "p": 4}
   ],
   "pedir": [
-    {"es": "En este bar yo siempre [pido] una caña y unas bravas.", "ru": "В этом баре я всегда заказываю пиво и картошку брава.", "t": "pres", "p": 0},
+    {"es": "En este bar yo siempre [pido] un café con leche y unas bravas.", "ru": "В этом баре я всегда заказываю кофе с молоком и картошку брава.", "t": "pres", "p": 0},
     {"es": "Esta semana mi hermana [ha pedido] dos días libres.", "ru": "На этой неделе моя сестра попросила два выходных.", "t": "perf", "p": 2},
     {"es": "Pablo, [pide] la cuenta al camarero, por favor.", "ru": "Пабло, попроси у официанта счёт, пожалуйста.", "t": "imp", "p": 1}
   ],

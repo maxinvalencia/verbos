@@ -438,6 +438,8 @@ export function hardestVerbs(n = 10) {
   for (const [id, c] of Object.entries(state.cards)) {
     if (!c.reps) continue;
     const { inf } = parseId(id);
+    // Карточки глагола, убранного из базы (fumar в 1.18), остаются в прогрессе, но в тренировку не идут
+    if (!BY_INF[inf]) continue;
     score[inf] = (score[inf] || 0) + (c.lapses || 0) * 2 + (c.d || 5) / 5 - Math.min(c.s || 0, 30) / 30;
   }
   return Object.entries(score).sort((a, b) => b[1] - a[1]).slice(0, n).filter(([, s]) => s > 2).map(([inf]) => inf);

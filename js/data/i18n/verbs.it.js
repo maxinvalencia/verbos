@@ -177,7 +177,7 @@ invitar|invitare
 regalar|regalare
 llorar|piangere
 gritar|gridare, urlare
-fumar|fumare
+saludar|salutare
 alquilar|affittare, noleggiare
 reservar|prenotare
 aprobar|superare (un esame); approvare

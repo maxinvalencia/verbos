@@ -1,6 +1,6 @@
 // Сгенерировано tools/build-examples.mjs из data-src/i18n/pl/*.json — не редактировать вручную.
 // Строка N — перевод N-го примера js/data/examples.js; HASH должен совпасть с EXAMPLES_HASH.
-export const HASH = 'ef913751e8f79bbe';
+export const HASH = '9e75a9b1648777f5';
 export default `Mój brat jest lekarzem w szpitalu w Madrycie.
 Przepraszam, to ty jesteś nową nauczycielką angielskiego?
 To lato jest wyjątkowo upalne.
@@ -560,13 +560,13 @@ Diego, co pijesz? Pachnie wspaniale.
 Dziś wypiłem tylko jedną szklankę wody, a jest bardzo gorąco.
 Tego lata moi przyjaciele po raz pierwszy pili horchatę.
 Wczoraj wieczorem Javier wypił za dużo kawy i nie mógł zasnąć.
-W Porto piliśmy z żoną wyśmienite wino.
-Dawniej mój dziadek wypijał kieliszek wina do każdego posiłku.
+W Porto piliśmy z żoną wyśmienitą kawę.
+Dawniej mój dziadek wypijał szklankę mleka do każdego posiłku.
 W dzieciństwie piliśmy wodę prosto ze źródła we wsi.
 Od poniedziałku będę pił tylko wodę i świeże soki.
-Na przyjęciu dzieci będą pić sok, a dorośli cavę.
+Na przyjęciu dzieci będą pić sok, a dorośli mrożoną herbatę.
 Sofía, pij dużo wody, bo dziś jest bardzo gorąco.
-Przyjaciele, wypijmy za zdrowie młodej pary!
+Przyjaciele, napijmy się wody, zanim pójdziemy dalej pod górę!
 Przy takim upale napilibyśmy się bardzo zimnej lemoniady.
 Na wszelki wypadek nie piłbym wody z tej rzeki.
 Przed tamtą podróżą moja babcia nigdy nie piła kawy z lodem.
@@ -574,14 +574,14 @@ Kiedy przyszliśmy, goście wypili już cały sok.
 Lekarz chce, żebyś pił mniej słodzonych napojów.
 Ważne, żeby dzieci piły wodę podczas meczu.
 Raúl, nie pij tak szybko, bo się zakrztusisz.
-Proszę pani, niech pani nie pije alkoholu, dopóki bierze pani ten lek.
+Proszę pani, niech pani nie pije kawy, dopóki bierze pani ten lek.
 Ale śmierdzi! Mam nadzieję, że nie piłeś tego mleka.
 Martwi mnie, że dziadek przez cały dzień nie pił wody.
 Gdybyś pił więcej wody, nie bolałaby cię tak głowa.
 Przewodnik poprosił nas, żebyśmy co pół godziny pili wodę.
 Do końca maratonu Andrés wypije ponad trzy litry wody.
 Lodówka jest pusta: twoi bracia pewnie wypili wszystkie koktajle mleczne.
-Napiłbym się czegoś, ale bar był zamknięty.
+Napiłbym się czegoś, ale kawiarnia była zamknięta.
 W tamtym upale wypilibyśmy cokolwiek zimnego.
 Gdyby Tomás pił więcej wody, nie zakręciłoby mu się w głowie.
 Szkoda, że moje dzieci piły w dzieciństwie tyle gazowanych napojów.
@@ -678,7 +678,7 @@ Przy lepszej pogodzie dzieci wyszłyby pobawić się w parku.
 Gdybyś wyszedł wcześniej z domu, nie spóźniłbyś się na pociąg.
 Szkoda, że ciasto nie wyszło lepiej, trochę mi się przypaliło.
 Zawsze kładę klucze na stoliku w przedpokoju.
-W tym barze do każdego piwa podają ogromne tapas.
+W tym barze do każdego napoju podają ogromne tapas.
 Właśnie nastawiam pranie.
 Mój brat wiesza nowe zasłony w salonie.
 Mamo, gdzie położyłaś moje okulary przeciwsłoneczne?
@@ -929,7 +929,7 @@ Twojego portfela tu nie ma, pewnie zostawiłeś go w biurze.
 Do poniedziałku malarze przygotują już mieszkanie.
 Nie zostawiłbym dzieci samych w domu.
 Przy takiej pensji Carmen dawno odeszłaby z firmy.
-Gdyby tylko mój tata rzucił palenie wiele lat temu.
+Gdyby tylko mój tata rzucił tę pracę wiele lat temu.
 Gdybyś pozwolił mi prowadzić, dotarlibyśmy wcześniej.
 Mój brat nosi okulary od szóstego roku życia.
 Zawsze noszę w plecaku butelkę wody.
@@ -942,7 +942,7 @@ Tomás, zaniosłeś wczoraj paczkę na pocztę?
 Jako dziecko zawsze nosiłem bardzo krótkie włosy.
 Dawniej mężczyźni nosili kapelusze do pracy.
 Jutro zawiozę cię samochodem na lotnisko.
-Carmen przyniesie wino na sobotnią kolację.
+Carmen przyniesie sałatkę na sobotnią kolację.
 Lucía, weź parasol, bo będzie padać.
 Proszę pani, niech pani zaniesie tę receptę do dowolnej apteki.
 Raúl, zawiózłbyś mnie jutro wcześnie rano na dworzec?
@@ -1251,14 +1251,14 @@ Z przykładem lepiej zrozumiałbym to wyjaśnienie.
 Z dobrym tłumaczem klient zrozumiałby wszystko.
 Gdybyś zrozumiał zasady gry, wygrałbyś.
 Gdybyśmy zrozumieli rozkład jazdy, nie spóźnilibyśmy się na pociąg.
-W tym barze zawsze zamawiam małe piwo i patatas bravas.
+W tym barze zawsze zamawiam kawę z mlekiem i patatas bravas.
 Dzieci zawsze proszą o lody na deser.
 Mój brat właśnie zamawia pizzę przez telefon.
 Już zamawiamy jedzenie; chcesz coś?
 W tym tygodniu moja siostra poprosiła o dwa dni wolnego.
 Elena, umówiłaś się już na wizytę u lekarza?
 Wczoraj Diego oświadczył się swojej dziewczynie.
-Wczoraj wieczorem goście przy stoliku numer pięć zamówili jeszcze jedną butelkę wina.
+Wczoraj wieczorem goście przy stoliku numer pięć zamówili jeszcze jedną porcję krokietów.
 Jako dziecko zawsze prosiłem o psa na urodziny.
 Kiedy jeździliśmy nad morze, zawsze zamawialiśmy paellę.
 Jutro poproszę szefa o podwyżkę.
@@ -1348,7 +1348,7 @@ Na mojej ulicy otwierają nową piekarnię.
 Kto otworzył okno? Jest strasznie zimno.
 Lucía, otworzyłaś już paczkę, którą ci wysłałem?
 W 2018 roku otworzyłam własny salon fryzjerski.
-Wczoraj wieczorem moi przyjaciele i ja otworzyliśmy butelkę szampana, żeby to uczcić.
+Wczoraj wieczorem moi przyjaciele i ja otworzyliśmy pudełko czekoladek, żeby to uczcić.
 Dawniej sklepy nie były czynne w niedziele.
 Mój dziadek zawsze otwierał prezenty bardzo ostrożnie.
 Nowe muzeum otworzy podwoje w czerwcu.
@@ -2332,7 +2332,7 @@ Zawsze myję owoce przed jedzeniem.
 W tej chwili mój tata myje furgonetkę przed domem.
 Elena, pierzesz zasłony? Świetny pomysł!
 W tym tygodniu kąpałem psa już dwa razy; uwielbia błoto!
-Kelnerzy jeszcze nie umyli kieliszków po przyjęciu.
+Kelnerzy jeszcze nie umyli talerzy po przyjęciu.
 Wczoraj uprałeś mój wełniany sweter w gorącej wodzie, prawda?
 Wczoraj wieczorem upraliśmy prześcieradła i rozwiesiliśmy je na balkonie.
 Dawniej kobiety prały ubrania ręcznie w rzece.
@@ -2846,7 +2846,7 @@ Dlaczego nie przyprowadziłeś brata na wczorajszą imprezę?
 Za każdym razem, kiedy przychodziła, ciocia przynosiła nam czekoladę.
 Jako dziecko ciągle przynosiłem do domu zwierzęta.
 Jutro przyniosę ci książkę, którą ci obiecałem.
-Goście przyniosą deser i wino.
+Goście przyniosą deser i napoje.
 Diego, przynieś jeszcze dwie szklanki, proszę.
 Panie kelnerze, proszę przynieść rachunek.
 Na twoim miejscu wziąłbym sweter: tu wieczorem robi się chłodno.
@@ -3325,7 +3325,7 @@ Mam nadzieję, że dostaniesz pracę, na której ci zależy.
 Zaskoczyło nas, że dzieci same zdołały rozbić namiot.
 Do czego służy ten przycisk?
 Nie mogę teraz rozmawiać: podaję kolację.
-Dziś kelner podał nam nie to wino.
+Dziś kelner podał nam nie to danie.
 Na weselu podali przepyszną rybę.
 Dawniej w tamtym barze kelnerzy podawali świetne tapas.
 Jutro na przyjęciu podamy paellę dla czterdziestu osób.
@@ -3920,16 +3920,16 @@ Proszę pani, jeśli będzie pani czegoś potrzebować, niech pani zawoła, a za
 A ty krzyczałbyś na kolejce górskiej?
 Nie lubię, kiedy na mnie krzyczysz.
 Nauczycielka poprosiła dzieci, żeby nie krzyczały na korytarzu.
-Palisz? — Nie, rzuciłem wiele lat temu.
-Patrz, ci panowie palą na przystanku autobusowym.
-Mój mąż i ja nie paliliśmy w domu, odkąd urodziło się dziecko.
-Mój dziadek palił przez czterdzieści lat, ale w końcu rzucił.
-Dawniej ludzie palili w barach i restauracjach.
-Mój tata mówi, że od stycznia nie będzie już palić.
-Chłopaki, jeśli chcecie palić, palcie na tarasie, dobrze?
-Nigdy nie paliłbym przy niemowlęciu.
-Wolę, żebyś nie palił w samochodzie.
-Dawniej pozwalano pasażerom palić w samolotach.
+Dlaczego nie witasz się ze mną, kiedy mijamy się na korytarzu?
+Patrz, zawodnicy pozdrawiają publiczność.
+Mój mąż i ja przywitaliśmy się już z nowymi sąsiadami.
+Prezydent przywitał się ze wszystkimi gośćmi po kolei.
+Dawniej portier witał każdego z nas po imieniu.
+Dyrektor przywita nowych uczniów pierwszego dnia.
+Dzieci, przywitajcie się z babcią, właśnie przyszła.
+Przywitałbym się z nią, ale nie wiem, czy mnie pamięta.
+Wolę, żebyś witał się ze wszystkimi, kiedy wchodzisz na zebranie.
+Nauczycielka poprosiła, żeby uczniowie witali się z nią po hiszpańsku.
 Wiele osób wypożycza rowery, żeby zwiedzić miasto.
 Tego lata sąsiedzi wynajmują swój dom turystom.
 Wynająłeś już samochód na wyjazd?
@@ -4040,7 +4040,7 @@ Teraz w mojej firmie importujemy owoce tropikalne z Brazylii.
 Czy byłem dla ciebie kiedykolwiek naprawdę ważny?
 Wczoraj nikogo nie obchodziły moje wymówki.
 Kiedy byłem nastolatkiem, oceny mnie nie obchodziły.
-W przyszłym roku mój wspólnik i ja będziemy importować wino z Chile.
+W przyszłym roku mój wspólnik i ja będziemy importować owoce z Chile.
 Jeśli chce pan niższych cen, niech pan importuje kawę bezpośrednio z Kolumbii.
 Miałbyś coś przeciwko temu, żeby zamknąć okno? Zimno mi.
 Nie chodzi o to, że twoje problemy mnie nie obchodzą, po prostu jestem zmęczony.
@@ -4073,7 +4073,7 @@ Wczoraj lekarz zalecił mi, żebym więcej ćwiczył.
 Mój nauczyciel gry na fortepianie zawsze radził mi ćwiczyć powoli.
 Spokojnie, ja polecę cię mojemu szefowi.
 Jeśli zwiedzanie się państwu podobało, proszę polecić nasze muzeum znajomym.
-Jakie wino poleciłby nam pan do mięsa?
+Jaki deser poleciłby nam pan po mięsie?
 Chcę, żebyście polecili mi jakąś dobrą książkę.
 Sąsiedzi poprosili mnie, żebym polecił im dobrego dentystę.
 Mój kot budzi mnie codziennie rano o szóstej.
@@ -4116,7 +4116,7 @@ Po kolacji będziecie wycierać naczynia.
 Raúl, wytrzyj stół, bo jest mokry.
 Nie suszyłbym tego swetra w suszarce: kurczy się.
 Potrzebuję, żeby ktoś wytarł podłogę w kuchni.
-Mama zawsze prosiła mnie, żebym wycierał kieliszki specjalną ściereczką.
+Mama zawsze prosiła mnie, żebym wycierał szklanki specjalną ściereczką.
 Niedźwiedzie łowią łososie łapami.
 Mój dziadek właśnie łowi ryby na jeziorze.
 Dziś nic nie złowiłem, ale świetnie się bawiłem.
@@ -4221,7 +4221,7 @@ Przyjaciele, życzmy młodej parze wiele szczęścia.
 Czy państwo życzyliby sobie zobaczyć kartę deserów?
 Możesz zamówić z karty, co tylko chcesz.
 Spojrzał na mnie tak, jakby chciał mi coś powiedzieć.
-Niektóre wina z czasem stają się lepsze.
+Niektóre sery z czasem stają się lepsze.
 Twój hiszpański bardzo się poprawia.
 Jak bardzo poprawiłeś się w tenisie w tym roku!
 Po południu pogoda się poprawiła i mogliśmy pójść na plażę.
@@ -4320,7 +4320,7 @@ Jako dziecko zapełniałem rysunkami całe zeszyty.
 Jutro Raúl i ja zapełnimy lodówkę na imprezę.
 Proszę państwa, proszę napełnić butelki wodą przed wycieczką.
 Z tyloma książkami mój dziadek zapełniłby całą bibliotekę.
-Kiedy przyszliśmy, kelner już napełnił kieliszki.
+Kiedy przyszliśmy, kelner już napełnił szklanki wodą.
 Daj mi znać, kiedy napełnisz wannę.
 To było tak, jakby muzyka wypełniała cały dom.
 Te nożyczki w ogóle nie tną.
@@ -4583,7 +4583,7 @@ Mam nadzieję, że grad nie zniszczy tegorocznych plonów.
 Bałem się, że mój młodszy brat zniszczy moją makietę.
 Hiszpania produkuje dużo oliwy z oliwek.
 Moje kury znoszą teraz więcej jajek niż kiedykolwiek.
-W tym roku wyprodukowaliśmy dwa razy więcej wina niż w zeszłym.
+W tym roku wyprodukowaliśmy dwa razy więcej pomarańczy niż w zeszłym.
 W zeszłym roku nasz ogródek dał więcej pomidorów, niż byliśmy w stanie zjeść.
 W gospodarstwie moich rodziców robiliśmy własny ser.
 Za dwa lata nowe fabryki będą produkować czystą energię.
@@ -4601,7 +4601,7 @@ Andrés, powstrzymaj śmiech, bo nauczycielka na nas patrzy.
 Na twoim miejscu opanowałbym nerwy i porozmawiał spokojnie.
 W tym miesiącu lepiej, żebyśmy ograniczyli wydatki.
 Gdyby tylko raport zawierał mniej błędów.
-Co tydzień policja zatrzymuje kilku pijanych kierowców.
+Co tydzień policja zatrzymuje kilku kierowców bez prawa jazdy.
 Patrz, strażnik zatrzymuje ruch, żeby dzieci mogły przejść.
 Deszcz nas nie powstrzymał: i tak wyszliśmy pobiegać.
 Podczas podróży my z przyjaciółmi kilka razy zatrzymaliśmy samochód, żeby zrobić zdjęcia.
@@ -4754,7 +4754,7 @@ Denerwuje mnie, że moi koledzy kłamią z byle powodu.
 Moja siostra poprosiła mnie, żebym skłamał za nią przed naszymi rodzicami.
 Ostrzegam cię: jeśli znowu się spóźnisz, pójdę bez ciebie.
 W radiu ostrzegają przed silnymi burzami dziś po południu.
-Lekarz już mnie ostrzegł, że muszę rzucić palenie.
+Lekarz już mnie ostrzegł, że muszę więcej spać.
 Przewodnik ostrzegł nas, że ścieżka jest niebezpieczna.
 Nauczyciele zawsze nas ostrzegali, że egzamin będzie trudny.
 Spokojnie, jeśli zobaczę coś dziwnego, ostrzegę cię.
@@ -4817,7 +4817,7 @@ Moja mama bała się, że praca nie pozwoli jej patrzeć, jak dorastają jej dzi
 Rozróżniasz bliźniaków? Ja nigdy nie wiem, kto jest kto.
 Powoli zaczynam rozróżniać akcenty poszczególnych regionów.
 W tym roku uniwersytet wyróżnił moją wykładowczynię nagrodą.
-Na degustacji moi przyjaciele nie odróżnili drogiego wina od taniego.
+Na degustacji moi przyjaciele nie odróżnili drogiej oliwy od taniej.
 Była taka mgła, że nie dostrzegaliśmy samochodów.
 Dzięki praktyce będziesz rozróżniać ptaki po śpiewie.
 Chłopaki, na egzaminie dobrze rozróżniajcie „ser” i „estar”.
@@ -4865,7 +4865,7 @@ Kiedy byłem dzieckiem, ulice mojego miasteczka pachniały jaśminem.
 Z tymi kwiatami dom będzie pachniał wiosną.
 Carmen, powąchaj te perfumy: podobają ci się?
 Gdybyś otwierał okno, prześcieradła nie pachniałyby wilgocią.
-Nie chcę, żeby moje ubrania pachniały papierosami.
+Nie chcę, żeby moje ubrania pachniały smażoną rybą.
 Kucharz poprosił nas, żebyśmy powąchali przyprawy jedną po drugiej.
 Gdybyś poczuł dym, uprzedziłbyś nas, prawda?
 Zawsze wieszam pranie na balkonie.
@@ -5103,7 +5103,7 @@ Panie Gómez, proszę spotkać się z zespołem przed dziesiątą.
 Na twoim miejscu spotkałbym się z szefem, żeby porozmawiać o wynagrodzeniu.
 Chcę, żeby moje dzieci częściej spotykały się z kuzynami.
 Diego poprosił mnie, żebym spotkał się z nim po zajęciach.
-Ustawa zakazuje palenia w barach.
+Ustawa zakazuje korzystania z telefonu za kierownicą.
 Coraz więcej miast zakazuje hulajnóg na chodnikach.
 Lekarz zabronił mojemu tacie jeść czekoladę.
 Wczoraj przy kolacji zabroniłem dzieciom używać telefonów.
@@ -5249,7 +5249,7 @@ Marta, postaw wazon przy oknie.
 Dobry dekorator postawiłby kanapę naprzeciwko kominka.
 Chcę, żebyś ustawił książki w porządku alfabetycznym.
 Nauczycielka poprosiła nas, żebyśmy ustawili krzesła w kółko.
-Palenie powoduje wiele chorób.
+Stres powoduje wiele chorób.
 Roboty na ulicy powodują korki w całej dzielnicy.
 Poranny deszcz spowodował kilka wypadków.
 Wczoraj przy kolacji swoim żartem wywołałem kłótnię.
@@ -5401,7 +5401,7 @@ Zaskoczyło mnie, że moi przyjaciele odrzucili pomysł wyjazdu na plażę.
 Szef wymaga punktualności od wszystkich pracowników.
 Klienci domagają się zwrotu pieniędzy.
 W tym tygodniu sąsiedzi zażądali spotkania z burmistrzem.
-W hotelu zażądałem innego pokoju, bo w moim śmierdziało papierosami.
+W hotelu zażądałem innego pokoju, bo w moim śmierdziało stęchlizną.
 Moja nauczycielka gry na pianinie wymagała dużej dyscypliny.
 Jeśli znowu się spóźni, zażądamy od niego wyjaśnień.
 Pablo, zażądaj faktury, kiedy będziesz płacił mechanikowi.
@@ -5558,7 +5558,7 @@ Będziesz tęsknić za przyjaciółmi, kiedy się przeprowadzisz?
 Proszę pana, niech pan rzuci okiem na ten dokument.
 Gdybyśmy mieli czas, zagralibyśmy partyjkę w karty.
 Mam nadzieję, że nie wyrzucą mnie z mieszkania przez wczorajszą imprezę.
-Poprosiłem kelnera, żeby dolał mi trochę wina.
+Poprosiłem kelnera, żeby dolał mi trochę wody.
 Bardzo cierpię, kiedy muszę przemawiać publicznie.
 Biedny pies bardzo cierpi w tym upale.
 W tym tygodniu moje dzieci bardzo się namęczyły z egzaminami.
@@ -5599,7 +5599,7 @@ Proszę pana, proszę oprzeć plecy o ścianę i głęboko odetchnąć.
 Ja bym nigdy nie oparł roweru o cudzy samochód.
 Potrzebuję, żebyś poparł mnie na jutrzejszym zebraniu.
 Bardzo bym chciał, żeby mój szef bardziej wspierał moje pomysły.
-Tytoń co roku zabija tysiące ludzi.
+Zanieczyszczenie powietrza co roku zabija tysiące ludzi.
 Zabijam czas w kawiarni, dopóki nie odjedzie mój pociąg.
 Ty zabiłeś kiedyś osę ręką?
 Wczoraj w nocy mój kot zabił mysz i zostawił ją pod drzwiami.
@@ -5786,10 +5786,10 @@ Moi rodzice chcą, żeby kuzyni zatrzymali się u nas tego lata.
 Chłopaki, mam nadzieję, że zatrzymaliście się w dobrym hotelu.
 Gdybyś zatrzymał się na starym mieście, miałbyś wszystko blisko.
 Wielu młodych ludzi, mówiąc po hiszpańsku, wtrąca angielskie słowa.
-Barman miesza składniki koktajlu.
+Kelner miesza składniki koktajlu mlecznego.
 Ojej! Chyba pomieszałem białe pranie z kolorowym.
 Wczoraj my z córką zmieszaliśmy niebieską i żółtą farbę i wyszła śliczna zieleń.
-Latem mój dziadek mieszał wino z oranżadą.
+Latem mój dziadek mieszał sok z wodą gazowaną.
 Jutro DJ będzie miksował muzykę na żywo na placu.
 Chłopaki, dobrze wymieszajcie mąkę z jajkami.
 Ja bym nie mieszał pracy z życiem prywatnym.
@@ -6018,8 +6018,8 @@ Tamta kłótnia bardzo ochłodziła naszą przyjaźń.
 Moja babcia chłodziła wodę w glinianym dzbanie.
 Jeśli otworzymy okna na noc, schłodzimy dom.
 Proszę pani, niech pani schłodzi ciasto w lodówce przez godzinę.
-Ja bym schłodził wino jeszcze trochę przed podaniem.
-Kiedy przyszli goście, schłodziłem już cavę.
+Ja bym schłodził gazpacho jeszcze trochę przed podaniem.
+Kiedy przyszli goście, schłodziłem już lemoniadę.
 Marta, lepiej, żebyś ostudziła tort przed krojeniem.
 Mama powiedziała nam, żebyśmy ostudzili mleko, zanim damy je dziecku.
 Co rano ty opróżniasz zmywarkę, a ja robię kawę.

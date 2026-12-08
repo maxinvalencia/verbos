@@ -2,7 +2,7 @@
   "distinguir": [
     {"es": "Poco a poco [estoy distinguiendo] los acentos de cada región.", "ru": "Постепенно я начинаю различать акценты разных регионов.", "t": "prog", "p": 0},
     {"es": "Este año la universidad [ha distinguido] a mi profesora con un premio.", "ru": "В этом году университет отметил мою преподавательницу премией.", "t": "perf", "p": 2},
-    {"es": "En la cata, mis amigos no [distinguieron] el vino caro del barato.", "ru": "На дегустации мои друзья не отличили дорогое вино от дешёвого.", "t": "indef", "p": 5},
+    {"es": "En la cata, mis amigos no [distinguieron] el aceite caro del barato.", "ru": "На дегустации мои друзья не отличили дорогое оливковое масло от дешёвого.", "t": "indef", "p": 5},
     {"es": "Con la práctica, [distinguirás] los pájaros por su canto.", "ru": "С практикой ты научишься различать птиц по пению.", "t": "fut", "p": 1},
     {"es": "Mi abuela [distinguiría] ese perfume entre mil.", "ru": "Моя бабушка узнала бы эти духи из тысячи.", "t": "cond", "p": 2},
     {"es": "Es importante que los niños [distingan] lo verdadero de lo falso en internet.", "ru": "Важно, чтобы дети отличали правду от лжи в интернете.", "t": "subj", "p": 5},
@@ -45,7 +45,7 @@
     {"es": "Con estas flores, la casa [olerá] a primavera.", "ru": "С этими цветами в доме будет пахнуть весной.", "t": "fut", "p": 2},
     {"es": "Carmen, [huele] este perfume: ¿te gusta?", "ru": "Кармен, понюхай эти духи: нравятся?", "t": "imp", "p": 1},
     {"es": "Si abrieras la ventana, las sábanas no [olerían] a humedad.", "ru": "Если бы ты открывал окно, простыни не пахли бы сыростью.", "t": "cond", "p": 5},
-    {"es": "No quiero que mi ropa [huela] a tabaco.", "ru": "Не хочу, чтобы моя одежда пахла табаком.", "t": "subj", "p": 2},
+    {"es": "No quiero que mi ropa [huela] a pescado frito.", "ru": "Не хочу, чтобы моя одежда пахла жареной рыбой.", "t": "subj", "p": 2},
     {"es": "El cocinero nos pidió que [oliéramos] las especias una por una.", "ru": "Повар попросил нас понюхать специи одну за другой.", "t": "subjimp", "p": 3}
   ],
   "colgar": [

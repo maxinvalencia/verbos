@@ -57,14 +57,14 @@
     {"es": "¿Tú [gritarías] en una montaña rusa?", "ru": "Ты бы кричал на американских горках?", "t": "cond", "p": 1},
     {"es": "La profesora les pidió a los niños que no [gritaran] en el pasillo.", "ru": "Учительница попросила детей не кричать в коридоре.", "t": "subjimp", "p": 5}
   ],
-  "fumar": [
-    {"es": "Mira, esos señores [están fumando] en la parada del autobús.", "ru": "Смотри, эти мужчины курят на автобусной остановке.", "t": "prog", "p": 5},
-    {"es": "Mi marido y yo no [hemos fumado] en casa desde que nació el niño.", "ru": "Мы с мужем ни разу не курили дома с тех пор, как родился ребёнок.", "t": "perf", "p": 3},
-    {"es": "Antes la gente [fumaba] en los bares y los restaurantes.", "ru": "Раньше люди курили в барах и ресторанах.", "t": "imperf", "p": 2},
-    {"es": "Mi padre dice que a partir de enero no [fumará] más.", "ru": "Папа говорит, что с января больше не будет курить.", "t": "fut", "p": 2},
-    {"es": "Yo no [fumaría] nunca delante de un bebé.", "ru": "Я бы никогда не стал курить при младенце.", "t": "cond", "p": 0},
-    {"es": "Prefiero que no [fumes] dentro del coche.", "ru": "Мне бы не хотелось, чтобы ты курил в машине.", "t": "subj", "p": 1},
-    {"es": "Antes se permitía que los pasajeros [fumaran] en los aviones.", "ru": "Раньше пассажирам разрешалось курить в самолётах.", "t": "subjimp", "p": 5}
+  "saludar": [
+    {"es": "Mira, los jugadores [están saludando] al público.", "ru": "Смотри, игроки приветствуют зрителей.", "t": "prog", "p": 5},
+    {"es": "Mi marido y yo ya [hemos saludado] a los nuevos vecinos.", "ru": "Мы с мужем уже поздоровались с новыми соседями.", "t": "perf", "p": 3},
+    {"es": "Antes el portero nos [saludaba] a todos por nuestro nombre.", "ru": "Раньше консьерж здоровался с каждым из нас по имени.", "t": "imperf", "p": 2},
+    {"es": "El director [saludará] a los alumnos nuevos el primer día.", "ru": "Директор поприветствует новых учеников в первый день.", "t": "fut", "p": 2},
+    {"es": "Yo la [saludaría], pero no sé si se acuerda de mí.", "ru": "Я бы с ней поздоровался, но не знаю, помнит ли она меня.", "t": "cond", "p": 0},
+    {"es": "Prefiero que [saludes] a todos al entrar en la reunión.", "ru": "Мне бы хотелось, чтобы ты здоровался со всеми, когда входишь на совещание.", "t": "subj", "p": 1},
+    {"es": "La profesora pidió que los alumnos la [saludaran] en español.", "ru": "Учительница попросила, чтобы ученики здоровались с ней по-испански.", "t": "subjimp", "p": 5}
   ],
   "alquilar": [
     {"es": "Este verano mis vecinos [están alquilando] su casa a turistas.", "ru": "Этим летом соседи сдают свой дом туристам.", "t": "prog", "p": 5},

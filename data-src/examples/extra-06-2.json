@@ -4,7 +4,7 @@
     {"es": "En este momento mi padre [está lavando] la furgoneta delante de casa.", "ru": "Папа сейчас моет фургон перед домом.", "t": "prog", "p": 2},
     {"es": "Elena, ¿[estás lavando] las cortinas? ¡Qué buena idea!", "ru": "Елена, ты стираешь шторы? Отличная идея!", "t": "prog", "p": 1},
     {"es": "Esta semana yo [he lavado] al perro dos veces; ¡le encanta el barro!", "ru": "На этой неделе я мыл собаку уже два раза: она обожает грязь!", "t": "perf", "p": 0},
-    {"es": "Los camareros todavía no [han lavado] las copas de la fiesta.", "ru": "Официанты ещё не помыли бокалы после праздника.", "t": "perf", "p": 5},
+    {"es": "Los camareros todavía no [han lavado] los platos de la fiesta.", "ru": "Официанты ещё не помыли тарелки после праздника.", "t": "perf", "p": 5},
     {"es": "Ayer tú [lavaste] mi jersey de lana con agua caliente, ¿verdad?", "ru": "Вчера ты постирал мой шерстяной свитер в горячей воде, да?", "t": "indef", "p": 1},
     {"es": "Anoche nosotros [lavamos] las sábanas y las tendimos en el balcón.", "ru": "Вчера вечером мы постирали простыни и развесили их на балконе.", "t": "indef", "p": 3},
     {"es": "De pequeño, yo [lavaba] el coche del vecino por unas monedas.", "ru": "В детстве я мыл соседскую машину за пару монет.", "t": "imperf", "p": 0},

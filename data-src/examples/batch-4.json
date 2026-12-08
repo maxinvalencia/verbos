@@ -11,7 +11,7 @@
   ],
   "producir": [
     {"es": "España [produce] mucho aceite de oliva.", "ru": "Испания производит много оливкового масла.", "t": "pres", "p": 2},
-    {"es": "Este año nosotros [hemos producido] el doble de vino que el año pasado.", "ru": "В этом году мы произвели вдвое больше вина, чем в прошлом.", "t": "perf", "p": 3},
+    {"es": "Este año nosotros [hemos producido] el doble de naranjas que el año pasado.", "ru": "В этом году мы вырастили вдвое больше апельсинов, чем в прошлом.", "t": "perf", "p": 3},
     {"es": "Dentro de dos años, las nuevas fábricas [producirán] energía limpia.", "ru": "Через два года новые заводы будут производить чистую энергию.", "t": "fut", "p": 5}
   ],
   "contener": [
@@ -20,7 +20,7 @@
     {"es": "Yo en tu lugar [contendría] los nervios y hablaría con calma.", "ru": "Я бы на твоём месте сдержал эмоции и поговорил спокойно.", "t": "cond", "p": 0}
   ],
   "detener": [
-    {"es": "Cada semana, la policía [detiene] a varios conductores borrachos.", "ru": "Каждую неделю полиция задерживает нескольких пьяных водителей.", "t": "pres", "p": 2},
+    {"es": "Cada semana, la policía [detiene] a varios conductores sin carné.", "ru": "Каждую неделю полиция задерживает нескольких водителей без прав.", "t": "pres", "p": 2},
     {"es": "De joven, cuando era portero, yo [detenía] casi todos los penaltis.", "ru": "В молодости, когда я был вратарём, я отбивал почти все пенальти.", "t": "imperf", "p": 0},
     {"es": "Si vosotros [detuvierais] el coche aquí, os pondrían una multa.", "ru": "Если бы вы остановили машину здесь, вас бы оштрафовали.", "t": "subjimp", "p": 4}
   ],
@@ -96,7 +96,7 @@
   ],
   "advertir": [
     {"es": "Yo te lo [advierto]: si llegas tarde otra vez, me voy sin ti.", "ru": "Предупреждаю тебя: если опоздаешь ещё раз, я уйду без тебя.", "t": "pres", "p": 0},
-    {"es": "El médico ya me [ha advertido] que tengo que dejar de fumar.", "ru": "Врач уже предупредил меня, что мне нужно бросить курить.", "t": "perf", "p": 2},
+    {"es": "El médico ya me [ha advertido] que tengo que dormir más.", "ru": "Врач уже предупредил меня, что мне нужно больше спать.", "t": "perf", "p": 2},
     {"es": "Me gustaría que vosotros [advirtierais] a los vecinos antes de la fiesta.", "ru": "Я бы хотел, чтобы вы предупредили соседей перед вечеринкой.", "t": "subjimp", "p": 4}
   ],
   "sugerir": [
@@ -265,7 +265,7 @@
     {"es": "Yo en tu lugar [me reuniría] con el jefe para hablar del sueldo.", "ru": "Я бы на твоём месте встретился с начальником, чтобы поговорить о зарплате.", "t": "cond", "p": 0}
   ],
   "prohibir": [
-    {"es": "La ley [prohíbe] fumar en los bares.", "ru": "Закон запрещает курить в барах.", "t": "pres", "p": 2},
+    {"es": "La ley [prohíbe] usar el móvil al volante.", "ru": "Закон запрещает пользоваться телефоном за рулём.", "t": "pres", "p": 2},
     {"es": "De niño, mis padres me [prohibían] ver la tele entre semana.", "ru": "В детстве родители запрещали мне смотреть телевизор по будням.", "t": "imperf", "p": 5},
     {"es": "Si yo fuera alcalde, [prohibiría] los coches en el centro.", "ru": "Если бы я был мэром, я бы запретил машины в центре.", "t": "cond", "p": 0}
   ],
@@ -335,7 +335,7 @@
     {"es": "Quiero que tú [coloques] los libros por orden alfabético.", "ru": "Я хочу, чтобы ты расставил книги по алфавиту.", "t": "subj", "p": 1}
   ],
   "provocar": [
-    {"es": "Fumar [provoca] muchas enfermedades.", "ru": "Курение вызывает много болезней.", "t": "pres", "p": 2},
+    {"es": "El estrés [provoca] muchas enfermedades.", "ru": "Стресс вызывает много болезней.", "t": "pres", "p": 2},
     {"es": "De pequeños, vosotros siempre [provocabais] al perro del vecino.", "ru": "В детстве вы всегда дразнили соседскую собаку.", "t": "imperf", "p": 4},
     {"es": "Juan, no [provoques] a tu hermano, que luego llora.", "ru": "Хуан, не дразни брата, а то он потом плачет.", "t": "impneg", "p": 1}
   ],

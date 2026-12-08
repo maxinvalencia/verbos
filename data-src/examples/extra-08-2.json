@@ -29,7 +29,7 @@
   ],
   "servir": [
     {"es": "Ahora no puedo hablar: [estoy sirviendo] la cena.", "ru": "Сейчас не могу говорить: я подаю ужин.", "t": "prog", "p": 0},
-    {"es": "Hoy el camarero nos [ha servido] el vino equivocado.", "ru": "Сегодня официант принёс нам не то вино.", "t": "perf", "p": 2},
+    {"es": "Hoy el camarero nos [ha servido] el plato equivocado.", "ru": "Сегодня официант принёс нам не то блюдо.", "t": "perf", "p": 2},
     {"es": "En la boda [sirvieron] un pescado buenísimo.", "ru": "На свадьбе подавали очень вкусную рыбу.", "t": "indef", "p": 5},
     {"es": "Mañana en la fiesta [serviremos] paella para cuarenta personas.", "ru": "Завтра на празднике мы подадим паэлью на сорок человек.", "t": "fut", "p": 3},
     {"es": "Lucía, [sirve] el agua a los invitados, por favor.", "ru": "Лусия, налей, пожалуйста, гостям воды.", "t": "imp", "p": 1},

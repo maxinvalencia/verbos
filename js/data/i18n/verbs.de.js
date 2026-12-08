@@ -177,7 +177,7 @@ invitar|einladen
 regalar|schenken
 llorar|weinen
 gritar|schreien
-fumar|rauchen
+saludar|grüßen, begrüßen
 alquilar|mieten
 reservar|reservieren, buchen
 aprobar|bestehen (Prüfung); genehmigen

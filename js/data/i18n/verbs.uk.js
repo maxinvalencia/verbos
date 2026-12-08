@@ -178,7 +178,7 @@ invitar|запрошувати
 regalar|дарувати
 llorar|плакати
 gritar|кричати
-fumar|курити
+saludar|вітатися, вітати
 alquilar|винаймати, орендувати
 reservar|бронювати
 aprobar|складати (іспит); схвалювати

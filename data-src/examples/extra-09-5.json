@@ -47,7 +47,7 @@
     {"es": "Me miró como si [deseara] decirme algo.", "ru": "Он посмотрел на меня так, будто хотел мне что-то сказать.", "t": "subjimp", "p": 2}
   ],
   "mejorar": [
-    {"es": "Algunos vinos [mejoran] con el tiempo.", "ru": "Некоторые вина с годами становятся лучше.", "t": "pres", "p": 5},
+    {"es": "Algunos quesos [mejoran] con el tiempo.", "ru": "Некоторые сыры со временем становятся лучше.", "t": "pres", "p": 5},
     {"es": "¡Cuánto [has mejorado] en el tenis este año!", "ru": "Как же ты стал лучше играть в теннис в этом году!", "t": "perf", "p": 1},
     {"es": "El tiempo [mejoró] por la tarde y pudimos ir a la playa.", "ru": "После обеда погода улучшилась, и мы смогли пойти на пляж.", "t": "indef", "p": 2},
     {"es": "Te prometo que [mejoraré] mi nota en el próximo examen.", "ru": "Обещаю, что исправлю оценку на следующем экзамене.", "t": "fut", "p": 0},

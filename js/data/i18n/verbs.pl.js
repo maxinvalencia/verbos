@@ -178,7 +178,7 @@ invitar|zapraszać
 regalar|dawać w prezencie
 llorar|płakać
 gritar|krzyczeć
-fumar|palić (papierosy)
+saludar|witać (się), pozdrawiać
 alquilar|wynajmować
 reservar|rezerwować
 aprobar|zdawać (egzamin); zatwierdzać

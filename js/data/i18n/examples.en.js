@@ -1,6 +1,6 @@
 // Сгенерировано tools/build-examples.mjs из data-src/i18n/en/*.json — не редактировать вручную.
 // Строка N — перевод N-го примера js/data/examples.js; HASH должен совпасть с EXAMPLES_HASH.
-export const HASH = 'ef913751e8f79bbe';
+export const HASH = '9e75a9b1648777f5';
 export default `My brother is a doctor at a hospital in Madrid.
 Excuse me, are you the new English teacher?
 This summer is turning out to be very hot.
@@ -560,13 +560,13 @@ Diego, what are you drinking? It smells great.
 I’ve only drunk one glass of water today, and it’s very hot.
 This summer my friends have had horchata for the first time.
 Last night Javier drank too much coffee and couldn’t sleep.
-In Porto, my wife and I drank an amazing wine.
-My grandfather used to drink a glass of wine with every meal.
+In Porto, my wife and I drank some amazing coffee.
+My grandfather used to drink a glass of milk with every meal.
 As kids, we used to drink water straight from the village fountain.
 Starting Monday, I will drink only water and fresh juice.
-At the party, the kids will drink juice and the adults, cava.
+At the party, the kids will drink juice and the adults, iced tea.
 Sofía, drink lots of water, it’s very hot today.
-Friends, let’s drink to the health of the bride and groom!
+Friends, let’s drink some water before we keep climbing!
 In this heat, we would drink a nice ice-cold lemonade.
 I wouldn’t drink water from that river, just in case.
 Before that trip, my grandmother had never drunk iced coffee.
@@ -574,14 +574,14 @@ When we arrived, the guests had already drunk all the juice.
 The doctor wants you to drink fewer sugary sodas.
 It’s important that the kids drink water during the game.
 Raúl, don’t drink so fast, you’re going to choke.
-Ma’am, don’t drink alcohol while you’re taking this medication.
+Ma’am, don’t drink coffee while you’re taking this medication.
 It smells awful! I hope you didn’t drink that milk.
 I’m worried that Grandpa hasn’t drunk any water all day.
 If you drank more water, your head wouldn’t hurt so much.
 The guide asked us to drink water every half hour.
 By the end of the marathon, Andrés will have drunk more than three liters of water.
 The fridge is empty: your brothers must have drunk all the milkshakes.
-I would have drunk something, but the bar was closed.
+I would have had something to drink, but the café was closed.
 In that heat, we would have drunk anything cold.
 If Tomás had drunk more water, he wouldn’t have gotten dizzy.
 I wish my kids hadn’t drunk so much soda when they were little.
@@ -678,7 +678,7 @@ With better weather, the kids would have gone out to play in the park.
 If you had left home earlier, you wouldn’t have missed the train.
 I wish the cake had turned out better; I burned it a little.
 I always put my keys on the table in the entryway.
-At this bar they serve huge tapas with every beer.
+At this bar they serve huge tapas with every soft drink.
 Right now I’m putting in a load of laundry.
 My brother is putting up new curtains in the living room.
 Mom, where did you put my sunglasses?
@@ -929,7 +929,7 @@ Your wallet isn’t here; you must have left it at the office.
 By Monday, the painters will have gotten the apartment ready.
 I wouldn’t have left the kids home alone.
 With a salary like that, Carmen would have left the company long ago.
-I wish my father had quit smoking years ago.
+I wish my father had left that job years ago.
 If you had let me drive, we would have gotten there sooner.
 My brother has worn glasses since he was six.
 I always carry a bottle of water in my backpack.
@@ -942,7 +942,7 @@ Tomás, did you take the package to the post office yesterday?
 As a kid, I always wore my hair very short.
 Men used to wear hats to go to work.
 Tomorrow I’ll drive you to the airport.
-Carmen will bring the wine to Saturday’s dinner.
+Carmen will bring the salad to Saturday’s dinner.
 Lucía, take the umbrella; it’s going to rain.
 Ma’am, take this prescription to any pharmacy.
 Raúl, would you take me to the station early tomorrow?
@@ -1251,14 +1251,14 @@ I would have understood the explanation better with an example.
 With a good interpreter, the client would have understood everything.
 If you had understood the rules of the game, you would have won.
 If we had understood the schedule, we wouldn’t have missed the train.
-At this bar I always order a small beer and some patatas bravas.
+At this bar I always order a coffee with milk and some patatas bravas.
 The kids always ask for ice cream for dessert.
 Right now my brother is ordering pizza over the phone.
 We’re already ordering the food; do you want anything?
 This week my sister has asked for two days off.
 Elena, have you made a doctor’s appointment yet?
 Yesterday Diego asked his girlfriend to marry him.
-Last night the customers at table five ordered another bottle of wine.
+Last night the customers at table five ordered another plate of croquettes.
 As a kid, I always asked for a dog for my birthday.
 When we used to go to the coast, we always ordered paella.
 Tomorrow I will ask my boss for a raise.
@@ -1348,7 +1348,7 @@ They’re opening a new bakery on my street.
 Who opened the window? It’s very cold.
 Lucía, have you opened the package I sent you yet?
 In 2018 I opened my own hair salon.
-Last night my friends and I opened a bottle of champagne to celebrate.
+Last night my friends and I opened a box of chocolates to celebrate.
 Stores didn’t use to open on Sundays.
 My grandfather always used to open presents very carefully.
 The new museum will open its doors in June.
@@ -2332,7 +2332,7 @@ I always wash fruit before eating it.
 Right now my dad is washing the van in front of the house.
 Elena, are you washing the curtains? What a good idea!
 I’ve washed the dog twice this week; he loves mud!
-The waiters still haven’t washed the glasses from the party.
+The waiters still haven’t washed the plates from the party.
 Yesterday you washed my wool sweater in hot water, didn’t you?
 Last night we washed the sheets and hung them out on the balcony.
 Women used to wash clothes by hand in the river.
@@ -2846,7 +2846,7 @@ Why didn’t you bring your brother to the party last night?
 Every time she came, my aunt used to bring us chocolate.
 As a kid, I was always bringing animals home.
 Tomorrow I’ll bring you the book I promised you.
-The guests will bring dessert and wine.
+The guests will bring dessert and soft drinks.
 Diego, bring two more glasses, please.
 Waiter, bring the check, please.
 If I were you, I would bring a sweater: it gets cool here at night.
@@ -3325,7 +3325,7 @@ I hope you get the job you want.
 We were surprised that the kids managed to put up the tent by themselves.
 What is this button for?
 I can’t talk now: I’m serving dinner.
-The waiter has served us the wrong wine today.
+The waiter has served us the wrong dish today.
 At the wedding they served some delicious fish.
 The waiters at that bar used to serve really great tapas.
 Tomorrow at the party we’ll serve paella for forty people.
@@ -3920,16 +3920,16 @@ Ma’am, if you need anything, shout and I’ll come right away.
 Would you scream on a roller coaster?
 I don’t like it when you yell at me.
 The teacher asked the children not to shout in the hallway.
-Do you smoke? — No, I quit years ago.
-Look, those men are smoking at the bus stop.
-My husband and I haven’t smoked at home since the baby was born.
-My grandfather smoked for forty years, but he finally quit.
-People used to smoke in bars and restaurants.
-My dad says he won’t smoke anymore starting in January.
-Guys, if you want to smoke, smoke on the terrace, please.
-I would never smoke in front of a baby.
-I’d rather you didn’t smoke inside the car.
-In the past, passengers were allowed to smoke on planes.
+Why don’t you say hello to me when we see each other in the hallway?
+Look, the players are waving to the crowd.
+My husband and I have already said hello to the new neighbors.
+The president greeted all the guests one by one.
+The doorman used to greet each of us by name.
+The principal will greet the new students on the first day.
+Kids, say hello to Grandma, she’s just arrived.
+I’d say hello to her, but I don’t know if she remembers me.
+I’d rather you said hello to everyone when you come into the meeting.
+The teacher asked the students to greet her in Spanish.
 A lot of people rent bikes to see the city.
 This summer my neighbors are renting out their house to tourists.
 Have you rented the car for the trip yet?
@@ -4040,7 +4040,7 @@ Right now at my company we’re importing tropical fruit from Brazil.
 Have I ever really mattered to you?
 Yesterday nobody cared about my excuses.
 As a teenager, grades didn’t matter to me.
-Next year my partner and I will import wine from Chile.
+Next year my partner and I will import fruit from Chile.
 If you want lower prices, import the coffee directly from Colombia.
 Would you mind closing the window? I’m cold.
 It’s not that your problems don’t matter to me, it’s that I’m tired.
@@ -4073,7 +4073,7 @@ Yesterday the doctor recommended that I exercise more.
 My piano teacher always used to recommend that I practice slowly.
 Don’t worry, I’ll recommend you to my boss.
 If you enjoyed the tour, recommend our museum to your friends.
-What wine would you recommend for us with the meat?
+What dessert would you recommend for us after the meat?
 I want you to recommend a good book to me.
 My neighbors asked me to recommend a good dentist to them.
 My cat wakes me up every morning at six.
@@ -4116,7 +4116,7 @@ After dinner, you will dry the dishes.
 Raúl, dry the table, it’s wet.
 I wouldn’t dry that sweater in the dryer: it shrinks.
 I need someone to dry the kitchen floor.
-My mother always asked me to dry the wine glasses with a special cloth.
+My mother always asked me to dry the glasses with a special cloth.
 Bears catch salmon with their paws.
 My grandfather is fishing at the lake right now.
 I haven’t caught anything today, but I’ve had a great time.
@@ -4221,7 +4221,7 @@ Friends, let’s wish the bride and groom lots of happiness.
 Would you like to see the dessert menu?
 You can order whatever you want from the menu.
 He looked at me as if he wanted to tell me something.
-Some wines improve with age.
+Some cheeses improve with age.
 Your Spanish is improving a lot.
 You’ve improved so much at tennis this year!
 The weather improved in the afternoon and we were able to go to the beach.
@@ -4320,7 +4320,7 @@ As a child, I used to fill entire notebooks with drawings.
 Tomorrow Raúl and I will fill the fridge for the party.
 Ladies and gentlemen, fill your water bottles before the excursion.
 With so many books, my grandfather would fill an entire library.
-When we arrived, the waiter had already filled the glasses.
+When we arrived, the waiter had already filled the water glasses.
 Let me know when you’ve filled the bathtub.
 It was as if the music filled the whole house.
 These scissors don’t cut anything.
@@ -4583,7 +4583,7 @@ I hope the hail doesn’t destroy this year’s harvest.
 I was afraid my little brother would destroy my model.
 Spain produces a lot of olive oil.
 My hens are producing more eggs than ever.
-This year we have produced twice as much wine as last year.
+This year we have produced twice as many oranges as last year.
 Last year our vegetable garden produced more tomatoes than we could eat.
 On my parents' farm, we used to produce our own cheese.
 In two years, the new factories will produce clean energy.
@@ -4601,7 +4601,7 @@ Andrés, hold in your laughter; the teacher is looking at us.
 If I were you, I would keep my nerves in check and talk calmly.
 This month it’s better for us to keep our spending down.
 I wish the report contained fewer mistakes.
-Every week, the police arrest several drunk drivers.
+Every week, the police stop several drivers without a license.
 Look, the guard is stopping traffic so the children can cross.
 The rain didn’t stop us: we went running anyway.
 During the trip, my friends and I stopped the car several times to take pictures.
@@ -4754,7 +4754,7 @@ It bothers me that my coworkers lie about silly things.
 My sister asked me to lie to our parents for her.
 I’m warning you: if you’re late again, I’m leaving without you.
 On the radio they’re warning of heavy storms this afternoon.
-The doctor has already warned me that I have to quit smoking.
+The doctor has already warned me that I have to sleep more.
 The guide warned us that the path was dangerous.
 The teachers always warned us that the exam would be hard.
 Don’t worry, if I see anything strange, I’ll warn you.
@@ -4817,7 +4817,7 @@ My mother was afraid that her job would keep her from seeing her children grow u
 Can you tell the twins apart? I never know who’s who.
 Little by little, I’m telling the regional accents apart.
 This year the university has honored my teacher with an award.
-At the tasting, my friends couldn’t tell the expensive wine from the cheap one.
+At the tasting, my friends couldn’t tell the expensive olive oil from the cheap one.
 It was so foggy that we couldn’t make out the cars.
 With practice, you’ll tell birds apart by their songs.
 Guys, distinguish carefully between "ser" and "estar" on the exam.
@@ -4865,7 +4865,7 @@ When I was a kid, the streets of my town smelled of jasmine.
 With these flowers, the house will smell like spring.
 Carmen, smell this perfume: do you like it?
 If you opened the window, the sheets wouldn’t smell damp.
-I don’t want my clothes to smell like cigarette smoke.
+I don’t want my clothes to smell of fried fish.
 The chef asked us to smell the spices one by one.
 If you had smelled the smoke, you would have warned us, right?
 I always hang the laundry on the balcony.
@@ -5103,7 +5103,7 @@ Mr. Gómez, meet with the team before ten.
 If I were you, I would meet with the boss to talk about your salary.
 I want my children to get together with their cousins more often.
 Diego asked me to meet him after class.
-The law prohibits smoking in bars.
+The law prohibits using your phone while driving.
 More and more cities are banning scooters on sidewalks.
 The doctor has forbidden my father to eat chocolate.
 Yesterday at dinner I forbade the kids to use their phones.
@@ -5249,7 +5249,7 @@ Marta, put the vase next to the window.
 A good decorator would put the sofa facing the fireplace.
 I want you to arrange the books in alphabetical order.
 The teacher asked us to put the chairs in a circle.
-Smoking causes many diseases.
+Stress causes many diseases.
 The roadwork on the street is causing traffic jams all over the neighborhood.
 This morning’s rain has caused several accidents.
 Yesterday I started an argument at dinner with a joke.
@@ -5401,7 +5401,7 @@ It surprised me that my friends rejected the idea of going to the beach.
 The boss demands punctuality from all the employees.
 The customers are demanding their money back.
 This week the neighbors have demanded a meeting with the mayor.
-At the hotel I demanded another room because mine smelled of cigarette smoke.
+At the hotel I demanded another room because mine smelled damp.
 My piano teacher used to demand a lot of discipline.
 If he’s late again, we’ll demand an explanation from him.
 Pablo, demand an invoice when you pay the mechanic.
@@ -5558,7 +5558,7 @@ Will you miss your friends when you move?
 Sir, please take a look at this document.
 If we had time, we would play a game of cards.
 I hope they don’t kick me out of the apartment because of yesterday’s party.
-I asked the waiter to pour me a little more wine.
+I asked the waiter to pour me a little more water.
 I suffer a lot when I have to speak in public.
 The poor dog is suffering a lot in this heat.
 This week my kids have suffered a lot over their exams.
@@ -5599,7 +5599,7 @@ Sir, lean your back against the wall and take a deep breath.
 I would never lean my bike against someone else’s car.
 I need you to back me up at tomorrow’s meeting.
 I’d love for my boss to support my ideas more.
-Tobacco kills thousands of people every year.
+Air pollution kills thousands of people every year.
 I’m killing time at a café until my train leaves.
 Have you ever killed a wasp with your hand?
 Last night my cat killed a mouse and left it by the door.
@@ -5786,10 +5786,10 @@ My parents want my cousins to stay at our house this summer.
 Guys, I hope you’ve checked into a good hotel.
 If you stayed in the old town, you would have everything close by.
 Many young people mix in English words when they speak Spanish.
-The bartender is mixing the ingredients for the cocktail.
+The waiter is mixing the ingredients for the milkshake.
 Oops! I think I’ve mixed the whites with the colors.
 Yesterday my daughter and I mixed blue and yellow paint and got a beautiful green.
-In the summer, my grandfather used to mix his wine with soda.
+In the summer, my grandfather used to mix his juice with soda.
 Tomorrow the DJ will mix music live in the square.
 Guys, mix the flour well with the eggs.
 I wouldn’t mix work with my personal life.
@@ -6018,8 +6018,8 @@ That argument cooled our friendship a lot.
 My grandmother used to cool water in a clay jug.
 If we open the windows at night, we’ll cool down the house.
 Ma’am, chill the dough in the fridge for an hour.
-I would chill the wine a little more before serving it.
-When the guests arrived, I had already chilled the cava.
+I would chill the gazpacho a little more before serving it.
+When the guests arrived, I had already chilled the lemonade.
 Marta, it’s better for you to let the cake cool before cutting it.
 Mom told us to cool the milk before giving it to the baby.
 Every morning you empty the dishwasher and I make the coffee.

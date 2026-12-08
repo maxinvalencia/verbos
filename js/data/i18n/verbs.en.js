@@ -177,7 +177,7 @@ invitar|to invite
 regalar|to give (as a gift)
 llorar|to cry
 gritar|to shout
-fumar|to smoke
+saludar|to greet, to say hello
 alquilar|to rent
 reservar|to book, to reserve
 aprobar|to pass (an exam); to approve

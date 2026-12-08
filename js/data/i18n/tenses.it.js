@@ -252,7 +252,7 @@ export default {
     irr: ['Tutte le irregolarità vengono dal subjuntivo: no vengas, no digas, no hagas, no vayas, no seas.'],
     markers: ['non', 'mai', 'neanche, nemmeno'],
     tips: [
-      'Errore tipico: «no hablar» (calco di «non parlare») o «no habla» al posto di «no hables». No + infinito si trova solo nei cartelli (No fumar); a una persona si dice habla → no hables.',
+      'Errore tipico: «no hablar» (calco di «non parlare») o «no habla» al posto di «no hables». No + infinito si trova solo nei cartelli (No tocar); a una persona si dice habla → no hables.',
       'I pronomi vanno prima del verbo e si scrivono staccati, mentre l’italiano li può attaccare (non alzarti): No te levantes. No se lo digas.',
     ],
     why: [

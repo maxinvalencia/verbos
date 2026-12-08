@@ -178,7 +178,7 @@ invitar|inviter
 regalar|offrir (en cadeau)
 llorar|pleurer
 gritar|crier
-fumar|fumer
+saludar|saluer, dire bonjour
 alquilar|louer
 reservar|réserver
 aprobar|réussir (un examen) ; approuver

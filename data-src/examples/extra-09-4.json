@@ -5,7 +5,7 @@
     {"es": "Mi profesor de piano siempre me [recomendaba] practicar despacio.", "ru": "Мой учитель по фортепиано всегда советовал мне заниматься в медленном темпе.", "t": "imperf", "p": 2},
     {"es": "Tranquila, yo te [recomendaré] a mi jefe.", "ru": "Не волнуйся, я порекомендую тебя своему начальнику.", "t": "fut", "p": 0},
     {"es": "Si les ha gustado la visita, [recomienden] nuestro museo a sus amigos.", "ru": "Если вам понравилась экскурсия, порекомендуйте наш музей друзьям.", "t": "imp", "p": 5},
-    {"es": "¿Qué vino nos [recomendaría] usted para la carne?", "ru": "Какое вино вы бы нам посоветовали к мясу?", "t": "cond", "p": 2},
+    {"es": "¿Qué postre nos [recomendaría] usted después de la carne?", "ru": "Какой десерт вы бы нам посоветовали после мяса?", "t": "cond", "p": 2},
     {"es": "Mis vecinos me pidieron que les [recomendara] un buen dentista.", "ru": "Соседи попросили меня посоветовать им хорошего стоматолога.", "t": "subjimp", "p": 0}
   ],
   "despertar": [
@@ -43,7 +43,7 @@
     {"es": "Raúl, [seca] la mesa, que está mojada.", "ru": "Рауль, вытри стол, он мокрый.", "t": "imp", "p": 1},
     {"es": "Yo no [secaría] ese jersey en la secadora: se encoge.", "ru": "Я бы не сушил этот свитер в сушилке: он сядет.", "t": "cond", "p": 0},
     {"es": "Necesito que alguien [seque] el suelo de la cocina.", "ru": "Нужно, чтобы кто-нибудь вытер пол на кухне.", "t": "subj", "p": 2},
-    {"es": "Mi madre siempre me pedía que [secara] las copas con un paño especial.", "ru": "Мама всегда просила меня вытирать бокалы специальным полотенцем.", "t": "subjimp", "p": 0}
+    {"es": "Mi madre siempre me pedía que [secara] los vasos con un paño especial.", "ru": "Мама всегда просила меня вытирать стаканы специальным полотенцем.", "t": "subjimp", "p": 0}
   ],
   "pescar": [
     {"es": "Los osos [pescan] salmones con las patas.", "ru": "Медведи ловят лосося лапами.", "t": "pres", "p": 5},

@@ -8,7 +8,7 @@
     {"es": "Tomás, ¿[llevaste] ayer el paquete a correos?", "ru": "Томас, ты вчера отнёс посылку на почту?", "t": "indef", "p": 1},
     {"es": "De pequeño, yo siempre [llevaba] el pelo muy corto.", "ru": "В детстве я всегда ходил с очень короткой стрижкой.", "t": "imperf", "p": 0},
     {"es": "Antes los hombres [llevaban] sombrero para ir a trabajar.", "ru": "Раньше мужчины ходили на работу в шляпах.", "t": "imperf", "p": 5},
-    {"es": "Carmen [llevará] el vino a la cena del sábado.", "ru": "Кармен принесёт вино на субботний ужин.", "t": "fut", "p": 2},
+    {"es": "Carmen [llevará] la ensalada a la cena del sábado.", "ru": "Кармен принесёт салат на субботний ужин.", "t": "fut", "p": 2},
     {"es": "Lucía, [lleva] el paraguas, que va a llover.", "ru": "Лусия, возьми зонт, сейчас пойдёт дождь.", "t": "imp", "p": 1},
     {"es": "Señora, [lleve] esta receta a cualquier farmacia.", "ru": "Сеньора, отнесите этот рецепт в любую аптеку.", "t": "imp", "p": 2},
     {"es": "Raúl, ¿me [llevarías] a la estación mañana temprano?", "ru": "Рауль, ты не мог бы отвезти меня завтра рано утром на вокзал?", "t": "cond", "p": 1},

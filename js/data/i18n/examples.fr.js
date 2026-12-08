@@ -1,6 +1,6 @@
 // Сгенерировано tools/build-examples.mjs из data-src/i18n/fr/*.json — не редактировать вручную.
 // Строка N — перевод N-го примера js/data/examples.js; HASH должен совпасть с EXAMPLES_HASH.
-export const HASH = 'ef913751e8f79bbe';
+export const HASH = '9e75a9b1648777f5';
 export default `Mon frère est médecin dans un hôpital de Madrid.
 Excuse-moi, tu es la nouvelle professeure d’anglais ?
 Cet été est particulièrement chaud.
@@ -560,13 +560,13 @@ Diego, qu’est-ce que tu bois ? Ça sent super bon.
 Aujourd’hui, je n’ai bu qu’un verre d’eau, et il fait très chaud.
 Cet été, mes amis ont bu de l’horchata pour la première fois.
 Hier soir, Javier a bu trop de café et il n’a pas pu dormir.
-À Porto, ma femme et moi avons bu un vin excellent.
-Avant, mon grand-père buvait un verre de vin à chaque repas.
+À Porto, ma femme et moi avons bu un café excellent.
+Avant, mon grand-père buvait un verre de lait à chaque repas.
 Enfants, nous buvions l’eau directement à la fontaine du village.
 À partir de lundi, je ne boirai que de l’eau et des jus de fruits frais.
-À la fête, les enfants boiront du jus et les adultes, du cava.
+À la fête, les enfants boiront du jus et les adultes, du thé glacé.
 Sofía, bois beaucoup d’eau, il fait très chaud aujourd’hui.
-Les amis, buvons à la santé des mariés !
+Les amis, buvons de l’eau avant de continuer à monter !
 Avec cette chaleur, nous boirions volontiers une limonade bien fraîche.
 Je ne boirais pas l’eau de cette rivière, au cas où.
 Avant ce voyage, ma grand-mère n’avait jamais bu de café glacé.
@@ -574,14 +574,14 @@ Quand nous sommes arrivés, les invités avaient déjà bu tout le jus.
 Le médecin veut que tu boives moins de sodas sucrés.
 Il est important que les enfants boivent de l’eau pendant le match.
 Raúl, ne bois pas si vite, tu vas t’étouffer.
-Madame, ne buvez pas d’alcool pendant que vous prenez ce médicament.
+Madame, ne buvez pas de café pendant que vous prenez ce médicament.
 Ça sent vraiment mauvais ! J’espère que tu n’as pas bu ce lait.
 Ça m’inquiète que grand-père n’ait pas bu d’eau de toute la journée.
 Si tu buvais plus d’eau, tu n’aurais pas aussi mal à la tête.
 Le guide nous a demandé de boire de l’eau toutes les demi-heures.
 À la fin du marathon, Andrés aura bu plus de trois litres d’eau.
 Le frigo est vide : tes frères ont sans doute bu tous les milk-shakes.
-J’aurais bu quelque chose, mais le bar était fermé.
+J’aurais bu quelque chose, mais le café était fermé.
 Avec cette chaleur, nous aurions bu n’importe quoi de frais.
 Si Tomás avait bu plus d’eau, il n’aurait pas eu de vertiges.
 Si seulement mes enfants n’avaient pas bu autant de sodas quand ils étaient petits.
@@ -678,7 +678,7 @@ Avec un meilleur temps, les enfants seraient sortis jouer au parc.
 Si tu étais sorti de chez toi plus tôt, tu n’aurais pas raté le train.
 Si seulement le gâteau avait été plus réussi ; je l’ai un peu brûlé.
 Je pose toujours mes clés sur la table de l’entrée.
-Dans ce bar, on sert des tapas énormes avec chaque demi.
+Dans ce bar, on sert des tapas énormes avec chaque boisson.
 En ce moment même, je suis en train de lancer une machine.
 Mon frère est en train de poser de nouveaux rideaux dans le salon.
 Maman, où as-tu mis mes lunettes de soleil ?
@@ -929,7 +929,7 @@ Ton portefeuille n’est pas ici ; tu l’as sans doute laissé au bureau.
 D’ici lundi, les peintres auront déjà terminé l’appartement.
 Je n’aurais pas laissé les enfants seuls à la maison.
 Avec un salaire pareil, Carmen aurait quitté l’entreprise depuis longtemps.
-Si seulement mon père avait arrêté de fumer il y a des années.
+Si seulement mon père avait quitté ce travail il y a des années.
 Si tu m’avais laissé conduire, nous serions arrivés plus tôt.
 Mon frère porte des lunettes depuis l’âge de six ans.
 Je porte toujours une bouteille d’eau dans mon sac à dos.
@@ -942,7 +942,7 @@ Tomás, tu as porté le colis à la poste hier ?
 Petit, je portais toujours les cheveux très courts.
 Autrefois, les hommes portaient un chapeau pour aller travailler.
 Demain, je t’emmènerai à l’aéroport en voiture.
-Carmen apportera le vin au dîner de samedi.
+Carmen apportera la salade au dîner de samedi.
 Lucía, prends le parapluie, il va pleuvoir.
 Madame, apportez cette ordonnance dans n’importe quelle pharmacie.
 Raúl, tu m’emmènerais à la gare demain de bonne heure ?
@@ -1251,14 +1251,14 @@ J’aurais mieux compris l’explication avec un exemple.
 Avec un bon interprète, le client aurait tout compris.
 Si tu avais compris les règles du jeu, tu aurais gagné.
 Si nous avions compris les horaires, nous n’aurions pas raté le train.
-Dans ce bar, je commande toujours une petite bière et des patatas bravas.
+Dans ce bar, je commande toujours un café au lait et des patatas bravas.
 Les enfants demandent toujours une glace comme dessert.
 En ce moment, mon frère est en train de commander une pizza par téléphone.
 Nous sommes déjà en train de commander à manger ; tu veux quelque chose ?
 Cette semaine, ma sœur a demandé deux jours de congé.
 Elena, tu as déjà pris rendez-vous chez le médecin ?
 Hier, Diego a demandé sa copine en mariage.
-Hier soir, les clients de la table cinq ont commandé une autre bouteille de vin.
+Hier soir, les clients de la table cinq ont commandé une autre assiette de croquettes.
 Petit, je demandais toujours un chien pour mon anniversaire.
 Quand nous allions sur la côte, nous commandions toujours une paella.
 Demain, je demanderai une augmentation à mon chef.
@@ -1348,7 +1348,7 @@ Dans ma rue, on est en train d’ouvrir une nouvelle boulangerie.
 Qui a ouvert la fenêtre ? Il fait très froid.
 Lucía, tu as déjà ouvert le colis que je t’ai envoyé ?
 En 2018, j’ai ouvert mon propre salon de coiffure.
-Hier soir, mes amis et moi avons ouvert une bouteille de champagne pour fêter ça.
+Hier soir, mes amis et moi avons ouvert une boîte de chocolats pour fêter ça.
 Avant, les magasins n’ouvraient pas le dimanche.
 Mon grand-père ouvrait toujours les cadeaux avec beaucoup de soin.
 Le nouveau musée ouvrira ses portes en juin.
@@ -2332,7 +2332,7 @@ Je lave toujours les fruits avant de les manger.
 En ce moment, mon père est en train de laver la camionnette devant la maison.
 Elena, tu es en train de laver les rideaux ? Quelle bonne idée !
 Cette semaine, j’ai lavé le chien deux fois ; il adore la boue !
-Les serveurs n’ont pas encore lavé les verres de la fête.
+Les serveurs n’ont pas encore lavé les assiettes de la fête.
 Hier, tu as lavé mon pull en laine à l’eau chaude, n’est-ce pas ?
 Hier soir, nous avons lavé les draps et nous les avons étendus sur le balcon.
 Autrefois, les femmes lavaient le linge à la main dans la rivière.
@@ -2846,7 +2846,7 @@ Pourquoi tu n’as pas amené ton frère à la fête d’hier soir ?
 Chaque fois qu’elle venait, ma tante nous apportait du chocolat.
 Petit, je ramenais toujours des animaux à la maison.
 Demain, je t’apporterai le livre que je t’ai promis.
-Les invités apporteront le dessert et le vin.
+Les invités apporteront le dessert et les sodas.
 Diego, apporte deux verres de plus, s’il te plaît.
 Monsieur, apportez l’addition, s’il vous plaît.
 À ta place, j’apporterais un pull : ici, il fait frais le soir.
@@ -3325,7 +3325,7 @@ J’espère que tu obtiendras le travail que tu veux.
 Nous avons été surpris que les enfants réussissent à monter la tente tout seuls.
 À quoi sert ce bouton ?
 Je ne peux pas parler maintenant : je suis en train de servir le dîner.
-Aujourd’hui, le serveur nous a servi le mauvais vin.
+Aujourd’hui, le serveur nous a servi le mauvais plat.
 Au mariage, on a servi un poisson délicieux.
 Avant, dans ce bar, les serveurs servaient des tapas excellentes.
 Demain, à la fête, nous servirons de la paella pour quarante personnes.
@@ -3920,16 +3920,16 @@ Madame, si vous avez besoin de quelque chose, criez et je viendrai tout de suite
 Tu crierais, toi, dans des montagnes russes ?
 Je n’aime pas que tu me cries dessus.
 La maîtresse a demandé aux enfants de ne pas crier dans le couloir.
-Tu fumes ? — Non, j’ai arrêté il y a des années.
-Regarde, ces messieurs fument à l’arrêt de bus.
-Mon mari et moi, nous n’avons pas fumé à la maison depuis la naissance du petit.
-Mon grand-père a fumé pendant quarante ans, mais il a fini par arrêter.
-Avant, les gens fumaient dans les bars et les restaurants.
-Mon père dit qu’à partir de janvier, il ne fumera plus.
-Les gars, si vous voulez fumer, fumez sur la terrasse, s’il vous plaît.
-Je ne fumerais jamais devant un bébé.
-Je préfère que tu ne fumes pas dans la voiture.
-Autrefois, on permettait aux passagers de fumer dans les avions.
+Pourquoi tu ne me salues pas quand on se croise dans le couloir ?
+Regarde, les joueurs saluent le public.
+Mon mari et moi, nous avons déjà salué les nouveaux voisins.
+Le président a salué tous les invités un par un.
+Avant, le gardien nous saluait tous par notre prénom.
+Le directeur saluera les nouveaux élèves le premier jour.
+Les enfants, saluez mamie, elle vient d’arriver.
+Je la saluerais bien, mais je ne sais pas si elle se souvient de moi.
+Je préfère que tu salues tout le monde en entrant dans la réunion.
+La professeure a demandé que les élèves la saluent en espagnol.
 Beaucoup de gens louent des vélos pour visiter la ville.
 Cet été, mes voisins louent leur maison à des touristes.
 Tu as déjà loué la voiture pour le voyage ?
@@ -4040,7 +4040,7 @@ En ce moment, dans mon entreprise, nous importons des fruits tropicaux du Brési
 Est-ce que j’ai déjà vraiment compté pour toi ?
 Hier, personne ne s’est soucié de mes excuses.
 À l’adolescence, les notes m’importaient peu.
-L’année prochaine, mon associé et moi, nous importerons du vin du Chili.
+L’année prochaine, mon associé et moi, nous importerons des fruits du Chili.
 Si vous voulez des prix plus bas, importez le café directement de Colombie.
 Ça te dérangerait de fermer la fenêtre ? J’ai froid.
 Ce n’est pas que tes problèmes ne m’importent pas, c’est que je suis fatigué.
@@ -4073,7 +4073,7 @@ Hier, le médecin m’a recommandé de faire plus de sport.
 Mon professeur de piano me recommandait toujours de travailler lentement.
 Ne t’inquiète pas, je te recommanderai à mon chef.
 Si la visite vous a plu, recommandez notre musée à vos amis.
-Quel vin nous recommanderiez-vous avec la viande ?
+Quel dessert nous recommanderiez-vous après la viande ?
 Je veux que vous me recommandiez un bon livre.
 Mes voisins m’ont demandé de leur recommander un bon dentiste.
 Mon chat me réveille tous les matins à six heures.
@@ -4116,7 +4116,7 @@ Après le dîner, vous essuierez la vaisselle.
 Raúl, essuie la table, elle est mouillée.
 Je ne sécherais pas ce pull au sèche-linge : il rétrécit.
 J’ai besoin que quelqu’un essuie le sol de la cuisine.
-Ma mère me demandait toujours d’essuyer les verres à pied avec un torchon spécial.
+Ma mère me demandait toujours d’essuyer les verres avec un torchon spécial.
 Les ours pêchent les saumons avec leurs pattes.
 En ce moment, mon grand-père est en train de pêcher au lac.
 Aujourd’hui, je n’ai rien pêché, mais je me suis super bien amusé.
@@ -4221,7 +4221,7 @@ Mes amis, souhaitons beaucoup de bonheur aux mariés.
 Souhaiteriez-vous voir la carte des desserts ?
 Tu peux commander ce que tu veux sur la carte.
 Il m’a regardé comme s’il voulait me dire quelque chose.
-Certains vins se bonifient avec le temps.
+Certains fromages se bonifient avec le temps.
 Ton espagnol s’améliore beaucoup.
 Comme tu as progressé au tennis cette année !
 Le temps s’est amélioré l’après-midi et nous avons pu aller à la plage.
@@ -4320,7 +4320,7 @@ Enfant, je remplissais des cahiers entiers de dessins.
 Demain, Raúl et moi, nous remplirons le frigo pour la fête.
 Messieurs, remplissez vos bouteilles d’eau avant l’excursion.
 Avec tous ces livres, mon grand-père remplirait une bibliothèque entière.
-Quand nous sommes arrivés, le serveur avait déjà rempli les verres.
+Quand nous sommes arrivés, le serveur avait déjà rempli les verres d’eau.
 Préviens-moi quand tu auras rempli la baignoire.
 C’était comme si la musique remplissait toute la maison.
 Ces ciseaux ne coupent rien.
@@ -4583,7 +4583,7 @@ J’espère que la grêle ne détruira pas la récolte de cette année.
 J’avais peur que mon petit frère détruise ma maquette.
 L’Espagne produit beaucoup d’huile d’olive.
 En ce moment, mes poules produisent plus d’œufs que jamais.
-Cette année, nous avons produit deux fois plus de vin que l’année dernière.
+Cette année, nous avons produit deux fois plus d’oranges que l’année dernière.
 L’année dernière, notre potager a produit plus de tomates que nous ne pouvions en manger.
 Dans la ferme de mes parents, nous produisions notre propre fromage.
 Dans deux ans, les nouvelles usines produiront de l’énergie propre.
@@ -4601,7 +4601,7 @@ Andrés, retiens ton rire, la prof nous regarde.
 À ta place, je maîtriserais mes nerfs et je parlerais calmement.
 Ce mois-ci, il vaut mieux que nous limitions nos dépenses.
 Si seulement le rapport contenait moins d’erreurs !
-Chaque semaine, la police arrête plusieurs conducteurs ivres.
+Chaque semaine, la police arrête plusieurs conducteurs sans permis.
 Regarde, l’agent est en train d’arrêter la circulation pour que les enfants passent.
 La pluie ne nous a pas arrêtés : nous sommes allés courir quand même.
 Pendant le voyage, mes amis et moi avons arrêté la voiture plusieurs fois pour prendre des photos.
@@ -4754,7 +4754,7 @@ Même si la vérité était dure, mes amis ne me mentiraient jamais.
 Ma sœur m’a demandé de mentir à nos parents pour elle.
 Je te préviens : si tu arrives encore en retard, je pars sans toi.
 À la radio, on met en garde contre de violents orages cet après-midi.
-Le médecin m’a déjà averti que je dois arrêter de fumer.
+Le médecin m’a déjà averti que je dois dormir davantage.
 Le guide nous a avertis que le chemin était dangereux.
 Les professeurs nous avertissaient toujours que l’examen serait difficile.
 Ne t’inquiète pas, si je vois quelque chose de bizarre, je te préviendrai.
@@ -4817,7 +4817,7 @@ Ma mère craignait que son travail l’empêche de voir grandir ses enfants.
 Tu distingues les jumeaux ? Moi, je ne sais jamais qui est qui.
 Petit à petit, je commence à distinguer les accents de chaque région.
 Cette année, l’université a distingué ma professeure par un prix.
-À la dégustation, mes amis n’ont pas distingué le vin cher du vin bon marché.
+À la dégustation, mes amis n’ont pas distingué l’huile d’olive chère de l’huile bon marché.
 Il y avait tellement de brouillard que nous ne distinguions pas les voitures.
 Avec de la pratique, tu distingueras les oiseaux à leur chant.
 Les gars, distinguez bien « ser » et « estar » à l’examen.
@@ -4865,7 +4865,7 @@ Quand j’étais enfant, les rues de mon village sentaient le jasmin.
 Avec ces fleurs, la maison sentira le printemps.
 Carmen, sens ce parfum : il te plaît ?
 Si tu ouvrais la fenêtre, les draps ne sentiraient pas l’humidité.
-Je ne veux pas que mes vêtements sentent le tabac.
+Je ne veux pas que mes vêtements sentent le poisson frit.
 Le cuisinier nous a demandé de sentir les épices une par une.
 Si tu avais senti la fumée, tu nous aurais prévenus, non ?
 J’étends toujours le linge sur le balcon.
@@ -5103,7 +5103,7 @@ Monsieur Gómez, réunissez-vous avec l’équipe avant dix heures.
 À ta place, je rencontrerais le chef pour parler de ton salaire.
 Je veux que mes enfants se retrouvent plus souvent avec leurs cousins.
 Diego m’a demandé de le retrouver après les cours.
-La loi interdit de fumer dans les bars.
+La loi interdit d’utiliser son téléphone au volant.
 De plus en plus de villes interdisent les trottinettes sur les trottoirs.
 Le médecin a interdit le chocolat à mon père.
 Hier, au dîner, j’ai interdit aux enfants d’utiliser leur portable.
@@ -5249,7 +5249,7 @@ Marta, pose le vase près de la fenêtre.
 Un bon décorateur placerait le canapé face à la cheminée.
 Je veux que tu ranges les livres par ordre alphabétique.
 La maîtresse nous a demandé de placer les chaises en cercle.
-Fumer provoque beaucoup de maladies.
+Le stress provoque beaucoup de maladies.
 Les travaux dans la rue provoquent des embouteillages dans tout le quartier.
 La pluie de ce matin a provoqué plusieurs accidents.
 Hier, avec une blague, j’ai provoqué une dispute au dîner.
@@ -5401,7 +5401,7 @@ Je ne veux pas que vous refusiez l’offre sans la lire.
 Le patron exige la ponctualité de tous les employés.
 Les clients exigent d’être remboursés.
 Cette semaine, les voisins ont exigé une réunion avec le maire.
-À l’hôtel, j’ai exigé une autre chambre parce que la mienne sentait le tabac.
+À l’hôtel, j’ai exigé une autre chambre parce que la mienne sentait l’humidité.
 Ma professeure de piano exigeait beaucoup de discipline.
 S’il arrive encore en retard, nous exigerons une explication.
 Pablo, exige une facture quand tu paieras le mécanicien.
@@ -5558,7 +5558,7 @@ Tes amis te manqueront quand tu déménageras ?
 Monsieur, jetez un coup d’œil à ce document, s’il vous plaît.
 Si nous avions le temps, nous ferions une partie de cartes.
 J’espère qu’on ne me mettra pas à la porte de l’appartement à cause de la fête d’hier.
-J’ai demandé au serveur de me verser un peu plus de vin.
+J’ai demandé au serveur de me verser un peu plus d’eau.
 Je souffre beaucoup quand je dois parler en public.
 Le pauvre chien souffre beaucoup avec cette chaleur.
 Cette semaine, mes enfants ont beaucoup souffert pendant leurs examens.
@@ -5599,7 +5599,7 @@ Monsieur, appuyez le dos contre le mur et respirez profondément.
 Je n’appuierais jamais mon vélo contre la voiture de quelqu’un d’autre.
 J’ai besoin que tu me soutiennes à la réunion de demain.
 J’adorerais que mon chef soutienne davantage mes idées.
-Le tabac tue des milliers de personnes chaque année.
+La pollution de l’air tue des milliers de personnes chaque année.
 Je tue le temps dans un café en attendant que mon train parte.
 Tu as déjà tué une guêpe avec la main ?
 Cette nuit, mon chat a tué une souris et l’a laissée devant la porte.
@@ -5786,10 +5786,10 @@ Mes parents veulent que mes cousins logent chez nous cet été.
 Les gars, j’espère que vous êtes descendus dans un bon hôtel.
 Si tu logeais dans la vieille ville, tu aurais tout à proximité.
 Beaucoup de jeunes mélangent des mots anglais quand ils parlent espagnol.
-Le barman est en train de mélanger les ingrédients du cocktail.
+Le serveur est en train de mélanger les ingrédients du milk-shake.
 Oups ! Je crois que j’ai mélangé le linge blanc avec le linge de couleur.
 Hier, ma fille et moi avons mélangé de la peinture bleue et jaune, et ça a donné un vert magnifique.
-L’été, mon grand-père mélangeait son vin avec de la limonade.
+L’été, mon grand-père mélangeait son jus avec de l’eau gazeuse.
 Demain, le DJ mixera de la musique en direct sur la place.
 Les enfants, mélangez bien la farine avec les œufs.
 Moi, je ne mélangerais pas le travail et la vie privée.
@@ -6018,8 +6018,8 @@ Cette dispute a beaucoup refroidi notre amitié.
 Ma grand-mère gardait l’eau au frais dans une cruche en terre cuite.
 Si nous ouvrons les fenêtres la nuit, nous rafraîchirons la maison.
 Madame, faites refroidir la pâte une heure au réfrigérateur.
-Moi, je mettrais le vin au frais un peu plus longtemps avant de le servir.
-Quand les invités sont arrivés, j’avais déjà mis le cava au frais.
+Moi, je mettrais le gazpacho au frais un peu plus longtemps avant de le servir.
+Quand les invités sont arrivés, j’avais déjà mis la citronnade au frais.
 Marta, il vaut mieux que tu laisses refroidir le gâteau avant de le couper.
 Maman nous a dit de faire refroidir le lait avant de le donner au bébé.
 Chaque matin, tu vides le lave-vaisselle et moi, je fais le café.

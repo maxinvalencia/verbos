@@ -62,7 +62,7 @@
     {"es": "Ojalá el pastel [hubiera salido] mejor; se me quemó un poco.", "ru": "Жаль, что торт не очень удался: он у меня немного подгорел.", "t": "subjplusc", "p": 2}
   ],
   "poner": [
-    {"es": "En este bar [ponen] unas tapas enormes con cada caña.", "ru": "В этом баре к каждому пиву подают огромные тапас.", "t": "pres", "p": 5},
+    {"es": "En este bar [ponen] unas tapas enormes con cada refresco.", "ru": "В этом баре к каждому напитку подают огромные тапас.", "t": "pres", "p": 5},
     {"es": "Ahora mismo yo [estoy poniendo] la lavadora.", "ru": "Я как раз сейчас ставлю стирку.", "t": "prog", "p": 0},
     {"es": "Mi hermano [está poniendo] cortinas nuevas en el salón.", "ru": "Мой брат вешает новые шторы в гостиной.", "t": "prog", "p": 2},
     {"es": "Mamá, ¿dónde [has puesto] mis gafas de sol?", "ru": "Мама, куда ты положила мои солнечные очки?", "t": "perf", "p": 1},

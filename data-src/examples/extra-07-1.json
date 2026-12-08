@@ -133,7 +133,7 @@
     {"es": "¿Por qué no [trajiste] a tu hermano a la fiesta de anoche?", "ru": "Почему ты не привёл брата на вчерашнюю вечеринку?", "t": "indef", "p": 1},
     {"es": "De niño, yo siempre [traía] animales a casa.", "ru": "В детстве я вечно приносил домой животных.", "t": "imperf", "p": 0},
     {"es": "Mañana yo te [traeré] el libro que te prometí.", "ru": "Завтра я принесу тебе книгу, которую обещал.", "t": "fut", "p": 0},
-    {"es": "Los invitados [traerán] el postre y el vino.", "ru": "Гости принесут десерт и вино.", "t": "fut", "p": 5},
+    {"es": "Los invitados [traerán] el postre y los refrescos.", "ru": "Гости принесут десерт и газировку.", "t": "fut", "p": 5},
     {"es": "Diego, [trae] dos vasos más, por favor.", "ru": "Диего, принеси ещё два стакана, пожалуйста.", "t": "imp", "p": 1},
     {"es": "Camarero, [traiga] la cuenta, por favor.", "ru": "Официант, принесите, пожалуйста, счёт.", "t": "imp", "p": 2},
     {"es": "Yo que tú, [traería] un jersey: aquí refresca por la noche.", "ru": "На твоём месте я бы взял свитер: здесь ночью прохладно.", "t": "cond", "p": 0},

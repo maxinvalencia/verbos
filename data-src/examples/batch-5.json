@@ -110,7 +110,7 @@
     {"es": "Necesito que tú me [apoyes] en la reunión de mañana.", "ru": "Мне нужно, чтобы ты поддержал меня на завтрашнем собрании.", "t": "subj", "p": 1}
   ],
   "matar": [
-    {"es": "El tabaco [mata] a miles de personas cada año.", "ru": "Табак ежегодно убивает тысячи людей.", "t": "pres", "p": 2},
+    {"es": "La contaminación del aire [mata] a miles de personas cada año.", "ru": "Загрязнение воздуха ежегодно убивает тысячи людей.", "t": "pres", "p": 2},
     {"es": "En el pueblo, mis abuelos [mataban] un cerdo cada invierno.", "ru": "В деревне бабушка с дедушкой каждую зиму забивали свинью.", "t": "imperf", "p": 5},
     {"es": "¡Niños, no [matéis] las hormigas!", "ru": "Дети, не убивайте муравьёв!", "t": "impneg", "p": 4}
   ],
@@ -200,7 +200,7 @@
     {"es": "Chicos, espero que [os hayáis alojado] en un buen hotel.", "ru": "Ребята, надеюсь, вы остановились в хорошем отеле.", "t": "subjperf", "p": 4}
   ],
   "mezclar": [
-    {"es": "El camarero [está mezclando] los ingredientes del cóctel.", "ru": "Бармен смешивает ингредиенты коктейля.", "t": "prog", "p": 2},
+    {"es": "El camarero [está mezclando] los ingredientes del batido.", "ru": "Официант смешивает ингредиенты молочного коктейля.", "t": "prog", "p": 2},
     {"es": "¡Uy! Creo que [he mezclado] la ropa blanca con la de color.", "ru": "Ой! Кажется, я смешал белое бельё с цветным.", "t": "perf", "p": 0},
     {"es": "Chicos, [mezclad] bien la harina con los huevos.", "ru": "Ребята, хорошенько смешайте муку с яйцами.", "t": "imp", "p": 4}
   ],
@@ -311,7 +311,7 @@
   ],
   "enfriar": [
     {"es": "Esta nevera ya no [enfría] bien.", "ru": "Этот холодильник уже плохо охлаждает.", "t": "pres", "p": 2},
-    {"es": "Cuando llegaron los invitados, yo ya [había enfriado] el cava.", "ru": "Когда пришли гости, я уже охладил игристое вино.", "t": "plusc", "p": 0},
+    {"es": "Cuando llegaron los invitados, yo ya [había enfriado] la limonada.", "ru": "Когда пришли гости, я уже охладил лимонад.", "t": "plusc", "p": 0},
     {"es": "Señora, [enfríe] la masa una hora en la nevera.", "ru": "Сеньора, охладите тесто в холодильнике в течение часа.", "t": "imp", "p": 2}
   ],
   "vaciar": [

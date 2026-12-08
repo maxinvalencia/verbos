@@ -116,7 +116,7 @@
   ],
   "exigir": [
     {"es": "Los clientes [están exigiendo] la devolución del dinero.", "ru": "Клиенты требуют вернуть деньги.", "t": "prog", "p": 5},
-    {"es": "En el hotel yo [exigí] otra habitación porque la mía olía a tabaco.", "ru": "В отеле я потребовал другой номер, потому что в моём пахло табаком.", "t": "indef", "p": 0},
+    {"es": "En el hotel yo [exigí] otra habitación porque la mía olía a humedad.", "ru": "В отеле я потребовал другой номер, потому что в моём пахло сыростью.", "t": "indef", "p": 0},
     {"es": "Mi profesora de piano [exigía] mucha disciplina.", "ru": "Моя учительница по фортепиано требовала большой дисциплины.", "t": "imperf", "p": 2},
     {"es": "Si llega tarde otra vez, le [exigiremos] una explicación.", "ru": "Если он снова опоздает, мы потребуем от него объяснений.", "t": "fut", "p": 3},
     {"es": "¿Tú [exigirías] tanto a tus hijos?", "ru": "Ты бы стал столько требовать от своих детей?", "t": "cond", "p": 1},

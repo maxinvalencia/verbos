@@ -84,10 +84,10 @@
     {"es": "Hoy los niños [han gritado] toda la tarde en el parque.", "ru": "Сегодня дети весь день кричали в парке.", "t": "perf", "p": 5},
     {"es": "No me gusta que tú me [grites].", "ru": "Мне не нравится, когда ты на меня кричишь.", "t": "subj", "p": 1}
   ],
-  "fumar": [
-    {"es": "¿Tú [fumas]? — No, lo dejé hace años.", "ru": "Ты куришь? — Нет, я бросил много лет назад.", "t": "pres", "p": 1},
-    {"es": "Mi abuelo [fumó] durante cuarenta años, pero al final lo dejó.", "ru": "Мой дедушка курил сорок лет, но в конце концов бросил.", "t": "indef", "p": 2},
-    {"es": "Chicos, si queréis fumar, [fumad] en la terraza, por favor.", "ru": "Ребята, если хотите курить, курите на террасе, пожалуйста.", "t": "imp", "p": 4}
+  "saludar": [
+    {"es": "¿Por qué no me [saludas] cuando nos vemos en el pasillo?", "ru": "Почему ты не здороваешься со мной, когда мы встречаемся в коридоре?", "t": "pres", "p": 1},
+    {"es": "El presidente [saludó] a todos los invitados uno por uno.", "ru": "Президент поздоровался со всеми гостями по очереди.", "t": "indef", "p": 2},
+    {"es": "Niños, [saludad] a la abuela, que acaba de llegar.", "ru": "Дети, поздоровайтесь с бабушкой, она только что пришла.", "t": "imp", "p": 4}
   ],
   "alquilar": [
     {"es": "Mucha gente [alquila] bicis para visitar la ciudad.", "ru": "Многие берут напрокат велосипеды, чтобы осмотреть город.", "t": "pres", "p": 2},
@@ -276,7 +276,7 @@
   ],
   "llenar": [
     {"es": "Yo siempre [lleno] el depósito antes de un viaje largo.", "ru": "Я всегда заправляю полный бак перед дальней поездкой.", "t": "pres", "p": 0},
-    {"es": "Cuando llegamos, el camarero ya [había llenado] las copas.", "ru": "Когда мы пришли, официант уже наполнил бокалы.", "t": "plusc", "p": 2},
+    {"es": "Cuando llegamos, el camarero ya [había llenado] los vasos de agua.", "ru": "Когда мы пришли, официант уже наполнил стаканы водой.", "t": "plusc", "p": 2},
     {"es": "Señores, [llenen] las botellas de agua antes de la excursión.", "ru": "Господа, наполните бутылки водой перед экскурсией.", "t": "imp", "p": 5}
   ],
   "cortar": [

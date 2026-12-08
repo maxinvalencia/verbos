@@ -136,7 +136,7 @@
     {"es": "Aquella discusión [enfrió] mucho nuestra amistad.", "ru": "Та ссора сильно охладила нашу дружбу.", "t": "indef", "p": 2},
     {"es": "Mi abuela [enfriaba] el agua en un botijo de barro.", "ru": "Моя бабушка охлаждала воду в глиняном кувшине.", "t": "imperf", "p": 2},
     {"es": "Si abrimos las ventanas por la noche, [enfriaremos] la casa.", "ru": "Если откроем окна на ночь, в доме станет прохладнее.", "t": "fut", "p": 3},
-    {"es": "Yo [enfriaría] el vino un poco más antes de servirlo.", "ru": "Я бы ещё немного охладил вино перед подачей.", "t": "cond", "p": 0},
+    {"es": "Yo [enfriaría] el gazpacho un poco más antes de servirlo.", "ru": "Я бы ещё немного охладил гаспачо перед подачей.", "t": "cond", "p": 0},
     {"es": "Marta, es mejor que [enfríes] la tarta antes de cortarla.", "ru": "Марта, лучше охлади торт, прежде чем его резать.", "t": "subj", "p": 1},
     {"es": "Mamá nos dijo que [enfriáramos] la leche antes de dársela al bebé.", "ru": "Мама сказала нам остудить молоко, прежде чем давать его малышу.", "t": "subjimp", "p": 3}
   ]
