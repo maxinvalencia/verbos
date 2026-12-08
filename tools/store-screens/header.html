@@ -1,8 +1,12 @@
 <!DOCTYPE html>
-<!-- Шапка страницы приложения в App Store (Product Page Header): 3840×1646, PNG без альфа-канала.
-     Важное держится в безопасной зоне 1646×661 (x 1097, y 493): на iPhone видна только она, шире — iPad и Mac.
-     Текста на языке магазина нет — только испанские формы, поэтому картинка одна на все языки.
-     Снимок: tools/store-header.sh. Параметры адреса: ?guides=1 — рамка безопасной зоны, ?t=<сек> — кадр видео-варианта. -->
+<!-- Творческие картинки для App Store (iOS 27), PNG без альфа-канала.
+     Шапка страницы приложения (Product Page Header): 3840×1646. Важное держится в безопасной зоне 1646×661
+     (x 1097, y 493): на iPhone видна только она, шире — iPad и Mac.
+     Картинка для поисковой выдачи (?kind=search): 3840×2560, безопасная зона 2168×1030 (x 836, y 765).
+     Она показывает решённое упражнение, а не барабан: в поиске нужно с одного взгляда понять, что делает приложение.
+     Текста на языке магазина нет — только испанский, поэтому каждая картинка одна на все языки.
+     Снимок: node tools/store-header.mjs. Параметры адреса: ?kind=search, ?guides=1 — рамка безопасной зоны,
+     ?t=<сек> — кадр видео-варианта шапки. -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -10,9 +14,9 @@
 <style>
   :root { --green: #145F4D; --green-2: #0F4A3C; --coral: #E4572E; --paper: #FAF7F2; --sun: #F4B942; --ink: #2A1424; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 3840px; height: 1646px; overflow: hidden; background: var(--green); }
+  html, body { width: 3840px; height: var(--h, 1646px); overflow: hidden; background: var(--green); }
   body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-  #stage { position: relative; width: 3840px; height: 1646px; overflow: hidden;
+  #stage { position: relative; width: 3840px; height: var(--h, 1646px); overflow: hidden;
     background: radial-gradient(58% 92% at 50% 50%, #17695A 0%, var(--green) 46%, var(--green-2) 100%); }
 
   /* Фон по краям (виден только на широких экранах): формы глаголов одним цветом и размером, без повторов */
@@ -31,6 +35,25 @@
   .buddy { position: absolute; }
   .ground { position: absolute; border-radius: 50%; background: rgba(15, 74, 60, .55); }
   .guide { position: absolute; outline: 4px dashed #fff; pointer-events: none; }
+
+  /* Поиск: карточка упражнения в цветах приложения (css/app.css) */
+  .search .sea span { opacity: .05; }
+  .card { position: absolute; background: #FFFFFF; border-radius: 110px; box-shadow: inset 0 0 0 12px #2E9E6A, 0 50px 140px rgba(8, 40, 32, .45); color: #2A2522; }
+  .card > div { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; line-height: 1; transform: translateY(-50%); }
+  .ask { gap: 30px; font-size: 120px; font-weight: 700; }
+  .ask .verb { color: #5A514B; font-weight: 600; margin-right: 14px; }
+  .pill { padding: 30px 58px 34px; border-radius: 999px; }
+  .pill.tense { background: #FCE6DE; color: #E4572E; }
+  .pill.person { background: #FDF0D2; }
+  .line { gap: .2em; font-weight: 700; letter-spacing: -.03em; }
+  .field { padding: .17em .3em .23em; border-radius: .26em; background: #EEF8F2; box-shadow: inset 0 0 0 9px #2E9E6A; }
+  .keys { gap: 26px; font-size: 96px; font-weight: 500; }
+  .keys span { width: 196px; height: 156px; display: flex; align-items: center; justify-content: center; padding-bottom: 8px; border-radius: 40px; background: #F3EEE6; box-shadow: inset 0 0 0 5px #E8E1D7; }
+  .ok { gap: 40px; font-size: 168px; font-weight: 800; letter-spacing: -.02em; color: #2E9E6A; }
+  .ok svg { width: 170px; height: 170px; }
+  .forms { gap: 44px; font-size: 136px; font-weight: 800; letter-spacing: -.02em; color: #A69D96; }
+  .forms b { color: #2A2522; font-weight: 800; }
+  .forms i { width: 20px; height: 20px; border-radius: 50%; background: #CFC6BC; }
 </style>
 </head>
 <body>
@@ -60,7 +83,7 @@ const FORMS = ['tengo', 'fui', 'dijo', 'quiero', 'voy', 'puedes', 'soy', 'estuve
   'cantaba', 'iremos', 'tuviste', 'saldré', 'oigo', 'visto', 'habría', 'sea', 'vaya', 'comieron', 'puso', 'traje', 'vivías', 'cabe', 'quise', 'escrito', 'juego', 'pienso', 'vuelve',
   'hecho', 'dicho', 'vendrá', 'pudo', 'hizo', 'eres', 'somos', 'estoy', 'doy', 'veo', 'leyó', 'sigue', 'cierra', 'abrió', 'salgo', 'traigo', 'conozco', 'anduve', 'haya', 'tenga', 'diga',
   'ríe', 'huele', 'cupo', 'quepo', 'valgo', 'caigo', 'fueron', 'era', 'iba', 'veía', 'podré', 'querrá', 'sabrá', 'pondré', 'haré', 'diré', 'dormí', 'pidió', 'sintió', 'murió'];
-function sea() {
+function sea(search) {
   const box = el('div', 'sea');
   let a = 20261208;
   const rnd = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -68,21 +91,44 @@ function sea() {
   // Строки с шагом 222 px, одна — ровно по середине: полоса 661 px (широкий экран) не режет слова пополам.
   // В строке два слова по краям полосы; полосы слева и справа одинаковые.
   const SIZE = 118;
-  for (const [x0, x1] of [[90, 900], [2940, 3750]]) {
-    for (let r = -3; r <= 3; r++) {
-      const line = [];
-      let w = 0;
-      for (let k = bag.length - 1; k >= 0 && line.length < 2; k--) {
-        const sp = el('span', '', {}, bag[k], box);
-        const sw = sp.offsetWidth;
-        if (w + sw + (line.length ? 150 : 0) > x1 - x0) { sp.remove(); continue; }
-        bag.splice(k, 1);
-        w += sw;
-        line.push([sp, sw]);
-      }
-      const y = 823 + r * 222 - SIZE / 2;
-      line.forEach(([sp, sw], n) => Object.assign(sp.style, { left: (n === 0 ? x0 : x1 - sw) + 'px', top: y + 'px' }));
+  // Строка в отрезке x0…x1 с серединой по y: не больше max слов, крайние — по краям отрезка, остальные равномерно.
+  const fill = (x0, x1, y, max) => {
+    const line = [];
+    let w = 0;
+    for (let k = bag.length - 1; k >= 0 && line.length < max; k--) {
+      const sp = el('span', '', {}, bag[k], box);
+      const sw = sp.offsetWidth;
+      if (w + sw + 150 * line.length > x1 - x0) { sp.remove(); continue; }
+      bag.splice(k, 1);
+      w += sw;
+      line.push([sp, sw]);
     }
+    const gap = line.length > 1 ? (x1 - x0 - w) / (line.length - 1) : 0;
+    let x = x0;
+    line.forEach(([sp, sw], n) => {
+      Object.assign(sp.style, { left: (n && n === line.length - 1 ? x1 - sw : x) + 'px', top: y - SIZE / 2 + 'px' });
+      x += sw + gap;
+    });
+  };
+  if (!search) {
+    for (const [x0, x1] of [[90, 900], [2940, 3750]]) {
+      for (let r = -3; r <= 3; r++) fill(x0, x1, 823 + r * 222, 2);
+    }
+    return;
+  }
+  // Поиск: шаг 290 px — безопасная полоса 1030 px тоже не режет слова. Рядом с карточкой (ближе 90 px) слова
+  // стоят только по бокам, за безопасной зоной; выше и ниже — во всю ширину, но не под маскотом (search.skip).
+  for (let r = -4; r <= 4; r++) {
+    const y = search.cy + r * 290;
+    const side = y + SIZE / 2 > search.y0 - 90 && y - SIZE / 2 < search.y1 + 90;
+    const cut = !side && search.skip && y + SIZE / 2 > search.skip.y0 && y - SIZE / 2 < search.skip.y1;
+    if (side) {
+      fill(90, search.x0, y, 2);
+      fill(search.x1, 3750, y, 2);
+    } else if (cut) {
+      fill(90, search.skip.x0, y, 5);
+      fill(search.skip.x1, 3750, y, 2);
+    } else fill(90, 3750, y, 6);
   }
 }
 
@@ -175,7 +221,47 @@ function render(t) {
   return { x0, total, stemX, trackX, trackW, base };
 }
 window.renderHeader = render;
-document.title = JSON.stringify(render(q.has('t') ? parseFloat(q.get('t')) : null));
+
+// ---------- картинка для поиска ----------
+// Решённое упражнение: глагол и форма, фраза с ответом в поле ввода, клавиши испанских букв, «¡Perfecto!».
+// В безопасной полосе (y 765…1795) — фраза, клавиши и оценка; подсказка сверху и соседние формы снизу
+// видны только там, где картинка показана целиком. Полоса проходит между строками и ничего не режет,
+// а по бокам карточки в ней остаётся по 140 px фона.
+const CHECK = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#2E9E6A"/><path d="M27,52 L43,68 L74,34" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function renderSearch() {
+  const H = 2560;
+  const SAFE = [836, 765, 2168, 1030];
+  document.documentElement.style.setProperty('--h', H + 'px');
+  stage.className = 'search';
+  stage.innerHTML = '';
+  const card = { x: 976, y: 470, w: 1888, h: 1620 };
+  const buddyH = 396;
+  const buddyW = buddyH * 560 / 712;
+  const bx = card.x + card.w - 300 - buddyW;
+  sea({ cy: H / 2, x0: SAFE[0] - 60, x1: SAFE[0] + SAFE[2] + 60, y0: card.y, y1: card.y + card.h,
+    skip: { x0: bx - 300, x1: bx + buddyW + 300, y0: card.y - buddyH, y1: card.y } });
+
+  // маскот стоит на верхнем крае карточки и смотрит вниз, на ответ
+  const svg = BUDDY.replace('__PX1__', 428).replace('__PX2__', 580).replaceAll('__PY__', 492);
+  el('div', 'buddy', { left: bx + 'px', top: card.y - buddyH * (702 / 712) + 12 + 'px', width: buddyW + 'px', height: buddyH + 'px', transform: 'rotate(4deg)', transformOrigin: '50% 100%' }, svg);
+
+  const box = el('div', 'card', { left: card.x + 'px', top: card.y + 'px', width: card.w + 'px', height: card.h + 'px' });
+  const row = (cls, cy, html) => el('div', cls, { top: cy - card.y + 'px' }, html, box);
+  row('ask', 640, '<span class="verb">(hablar)</span><span class="pill tense">Presente</span><span class="pill person">yo</span>');
+  const line = row('line', 1025, '<span class="field">Hablo</span><span>español.</span>');
+  // фраза — во всю ширину карточки с полями по 140 px
+  line.style.fontSize = '100px';
+  const w100 = line.firstChild.offsetWidth + line.lastChild.offsetWidth + 20;
+  line.style.fontSize = Math.min(250, (card.w - 280) / w100 * 100).toFixed(1) + 'px';
+  row('keys', 1335, ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü'].map((c) => `<span>${c}</span>`).join(''));
+  row('ok', 1625, CHECK + '<span>¡Perfecto!</span>');
+  row('forms', 1925, '<b>hablo</b><i></i><span>hablas</span><i></i><span>habla</span>');
+
+  if (q.has('guides')) el('div', 'guide', { left: SAFE[0] + 'px', top: SAFE[1] + 'px', width: SAFE[2] + 'px', height: SAFE[3] + 'px' });
+  return { card, font: line.style.fontSize };
+}
+window.renderSearch = renderSearch;
+document.title = JSON.stringify(q.get('kind') === 'search' ? renderSearch() : render(q.has('t') ? parseFloat(q.get('t')) : null));
 </script>
 </body>
 </html>
