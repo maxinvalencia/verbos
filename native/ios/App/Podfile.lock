@@ -9,6 +9,8 @@ PODS:
   - CapacitorFilesystem (9.0.0):
     - Capacitor
     - IONFilesystemLib (= 2.0.1)
+  - CapacitorHaptics (9.0.0):
+    - Capacitor
   - CapacitorLocalNotifications (9.0.0):
     - Capacitor
   - CapacitorShare (9.0.2):
@@ -25,6 +27,7 @@ DEPENDENCIES:
   - "CapacitorCommunitySpeechRecognition (from `../../node_modules/@capacitor-community/speech-recognition`)"
   - "CapacitorCommunityTextToSpeech (from `../../node_modules/@capacitor-community/text-to-speech`)"
   - "CapacitorFilesystem (from `../../node_modules/@capacitor/filesystem`)"
+  - "CapacitorHaptics (from `../../node_modules/@capacitor/haptics`)"
   - "CapacitorLocalNotifications (from `../../node_modules/@capacitor/local-notifications`)"
   - "CapacitorShare (from `../../node_modules/@capacitor/share`)"
   - "CapacitorSplashScreen (from `../../node_modules/@capacitor/splash-screen`)"
@@ -45,6 +48,8 @@ EXTERNAL SOURCES:
     :path: "../../node_modules/@capacitor-community/text-to-speech"
   CapacitorFilesystem:
     :path: "../../node_modules/@capacitor/filesystem"
+  CapacitorHaptics:
+    :path: "../../node_modules/@capacitor/haptics"
   CapacitorLocalNotifications:
     :path: "../../node_modules/@capacitor/local-notifications"
   CapacitorShare:
@@ -60,12 +65,13 @@ SPEC CHECKSUMS:
   CapacitorCommunitySpeechRecognition: 412bc53b7cc39a733b7c260d49b985385540d518
   CapacitorCommunityTextToSpeech: a9f7c5bcdc424197d11bb7ae3e9010b415e931b0
   CapacitorFilesystem: a8855b604ae1228e6a2239a7e362e9327d58e51f
+  CapacitorHaptics: 180b7d3726681c916015a89d56ea460f03d4d6d5
   CapacitorLocalNotifications: b63ffd9b9a9bd7dd253efbaece6865848ae370c5
   CapacitorShare: acfea262a5272b101b13a8ab1d69582a1d9237bb
   CapacitorSplashScreen: 06c674d3b438fae76790ad6fcf10b3bb673fbde3
   CapgoNativePurchases: f0dd836bc1967aed3338fbb21a5bbb53e2512d4d
   IONFilesystemLib: 306469e4c563f61de82d7bca2bbfed9e64d1b2d2
 
-PODFILE CHECKSUM: dade90329346829b69d434582cd920997ed38d70
+PODFILE CHECKSUM: 3d80d7ec91b18c62565ad764679076d0d2d9dce8
 
 COCOAPODS: 1.16.2
