@@ -51,13 +51,8 @@ export default {
 
   // ---------- premier lancement ----------
   'welcome.lead': 'Les verbes espagnols, tous les temps et toutes les formes, avec la répétition espacée.',
-  'welcome.feature.verbs': '<b>392 verbes</b> classés par fréquence, 16 temps, {examples}',
-  // num — n, écrit selon les règles de la langue (6 153)
-  'welcome.examples': { one: '{num} exemple', many: '{num} d’exemples', other: '{num} exemples' },
-  'welcome.feature.fsrs': '<b>Algorithme FSRS</b> : chaque révision arrive au bon moment',
-  'welcome.feature.modes': '<b>Écrivez, écoutez et parlez</b> : audio et contrôle de la prononciation',
-  'welcome.feature.offline': '<b>Fonctionne hors ligne</b>, progression sur votre appareil, export et import',
   'welcome.start': 'Commencer',
+  'welcome.taste.done': 'Voilà comment se passe une séance. Encore deux questions : votre niveau et votre rythme.',
   'welcome.haveSync': 'J’utilise déjà la synchronisation sur un autre appareil',
   'welcome.haveSync.hint': 'Collez votre jeton dans « Synchronisation entre appareils ».',
   'welcome.haveFile': 'J’ai un fichier de progression',

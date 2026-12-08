@@ -1054,10 +1054,13 @@ function showSummary() {
     return true;
   });
   const mode = S.mode;
+  // Знакомство при первом запуске (js/app.js): дальше — вопросы об уровне и темпе
+  const first = mode === 'first';
   S.view.stage.replaceChildren(
     h('div.ex-card.summary',
       h('h2', !S.answered ? t('session.summary.closed') : withName(acc >= 85 ? pick(['¡Excelente!', '¡Perfecto!', '¡Bravo!']) : acc >= 60 ? pick(['¡Muy bien!', '¡Buen trabajo!']) : '¡Sigue así!')),
       S.answered && acc < 60 ? h('p.muted.small', { style: { textAlign: 'center' } }, t('session.summary.cheer')) : null,
+      first ? h('p.muted', { style: { textAlign: 'center' } }, t('welcome.taste.done')) : null,
       h('div.stats-row',
         h('div.stat', h('b', String(S.answered)), h('small', t('session.summary.answers'))),
         h('div.stat', h('b', acc + '%'), h('small', t('session.summary.correct'))),
@@ -1067,9 +1070,11 @@ function showSummary() {
         h('div.mistakes', mistakes.slice(0, 12).map((m) => h('a.mistake', { href: '#/verb/' + encodeURIComponent(m.inf) },
           h('b', m.inf),
           m.meaning ? h('span.muted', ' — ' + meaning(m.inf)) : h('span', ' · ', TENSE[m.tense].es, ' · ', personLabel(m.tense, m.p), ' → ', h('b.irr-soft', m.expected || '')))))) : null),
-    h('div.actions', h('div.btn-row',
-      h('button.btn.ghost', { type: 'button', onclick: () => { S = null; navigate('#/'); } }, t('common.done')),
-      more ? h('button.btn.primary', { type: 'button', onclick: () => startSession(buildSession(), { mode }) }, t('session.summary.more')) : null)),
+    h('div.actions', first
+      ? h('button.btn.primary.wide', { type: 'button', onclick: () => { S = null; navigate('#/welcome'); } }, t('common.next'))
+      : h('div.btn-row',
+        h('button.btn.ghost', { type: 'button', onclick: () => { S = null; navigate('#/'); } }, t('common.done')),
+        more ? h('button.btn.primary', { type: 'button', onclick: () => startSession(buildSession(), { mode }) }, t('session.summary.more')) : null)),
   );
   S.queue = [];
   S.view.updateProgress();

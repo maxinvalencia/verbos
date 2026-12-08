@@ -51,13 +51,8 @@ export default {
 
   // ---------- primeira abertura ----------
   'welcome.lead': 'Verbos em espanhol, com todos os tempos e formas, usando repetição espaçada.',
-  'welcome.feature.verbs': '<b>392 verbos</b> por frequência, 16 tempos, {examples}',
-  // num — n escrito segundo as regras do idioma (6.153)
-  'welcome.examples': { one: '{num} exemplo', many: '{num} de exemplos', other: '{num} exemplos' },
-  'welcome.feature.fsrs': '<b>Algoritmo FSRS</b>: cada revisão chega na hora certa',
-  'welcome.feature.modes': '<b>Escreva, ouça e fale</b>: áudio e verificação da pronúncia',
-  'welcome.feature.offline': '<b>Funciona off-line</b>, progresso no seu dispositivo, exportação e importação',
   'welcome.start': 'Começar',
+  'welcome.taste.done': 'É assim que funciona uma sessão. Faltam duas perguntas: seu nível e seu ritmo.',
   'welcome.haveSync': 'Já uso a sincronização em outro dispositivo',
   'welcome.haveSync.hint': 'Cole o seu token em “Sincronização entre dispositivos”.',
   'welcome.haveFile': 'Tenho um arquivo de progresso',

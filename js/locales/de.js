@@ -49,13 +49,8 @@ export default {
 
   // ---------- first launch ----------
   'welcome.lead': 'Spanische Verben in allen Zeiten und Formen, mit Spaced Repetition.',
-  'welcome.feature.verbs': '<b>392 Verben</b> nach Häufigkeit, 16 Zeitformen, {examples}',
-  // num is n written the way the language writes numbers (6.153)
-  'welcome.examples': { one: '{num} Beispiel', other: '{num} Beispiele' },
-  'welcome.feature.fsrs': '<b>FSRS-Algorithmus</b>: Jede Wiederholung kommt genau dann, wenn sie fällig ist',
-  'welcome.feature.modes': '<b>Schreiben, hören, sprechen</b>: Audio und Aussprachekontrolle',
-  'welcome.feature.offline': '<b>Funktioniert offline</b>, dein Fortschritt bleibt auf deinem Gerät, mit Export und Import',
   'welcome.start': 'Los geht’s',
+  'welcome.taste.done': 'So läuft eine Lerneinheit ab. Noch zwei Fragen: dein Niveau und dein Tempo.',
   'welcome.haveSync': 'Ich nutze die Synchronisierung schon auf einem anderen Gerät',
   'welcome.haveSync.hint': 'Füge deinen Token unter „Synchronisierung zwischen Geräten“ ein.',
   'welcome.haveFile': 'Ich habe eine Fortschrittsdatei',

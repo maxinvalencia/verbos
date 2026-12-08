@@ -51,13 +51,8 @@ export default {
 
   // ---------- pierwsze uruchomienie ----------
   'welcome.lead': 'Hiszpańskie czasowniki – wszystkie czasy i formy – z powtórkami rozłożonymi w czasie.',
-  'welcome.feature.verbs': '<b>392 czasowniki</b> według częstości, 16 czasów, {examples}',
-  // num — n zapisane według reguł języka (6153, 12 345)
-  'welcome.examples': { one: '{num} przykład', few: '{num} przykłady', many: '{num} przykładów', other: '{num} przykładu' },
-  'welcome.feature.fsrs': '<b>Algorytm FSRS</b> – powtórka dokładnie wtedy, gdy trzeba',
-  'welcome.feature.modes': '<b>Pisz, słuchaj i mów</b> – odsłuch i sprawdzanie wymowy',
-  'welcome.feature.offline': '<b>Działa offline</b>, postępy na urządzeniu, eksport i import',
   'welcome.start': 'Zaczynamy',
+  'welcome.taste.done': 'Tak wygląda lekcja. Zostały dwa pytania: twój poziom i tempo.',
   'welcome.haveSync': 'Synchronizacja jest już skonfigurowana na innym urządzeniu',
   'welcome.haveSync.hint': 'Wklej token w sekcji „Synchronizacja”.',
   'welcome.haveFile': 'Mam plik z postępami',

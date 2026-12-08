@@ -409,8 +409,6 @@ a.ex-meta { display: inline-block; text-decoration: none; font-weight: 600; }
 .welcome { text-align: center; padding-top: 24px; }
 .logo { width: 84px; height: 84px; margin: 10px auto; border-radius: 24px; background: var(--brand); color: #fff; font-size: 48px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px color-mix(in srgb, var(--brand) 40%, transparent); }
 .lead { font-size: 18px; }
-.features { text-align: left; list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 10px; }
-.features li { background: var(--surface); padding: 12px 14px; border-radius: 14px; box-shadow: var(--shadow); }
 .choices { display: grid; gap: 10px; margin: 16px 0; text-align: left; }
 .choice { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); cursor: pointer; text-align: left; }
 .choice small { color: var(--muted); }

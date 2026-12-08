@@ -49,13 +49,8 @@ export default {
 
   // ---------- first launch ----------
   'welcome.lead': 'Spanish verbs, every tense and form, with spaced repetition.',
-  'welcome.feature.verbs': '<b>392 verbs</b> by frequency, 16 tenses, {examples}',
-  // num is n written the way the language writes numbers (6,153)
-  'welcome.examples': { one: '{num} example', other: '{num} examples' },
-  'welcome.feature.fsrs': '<b>FSRS algorithm</b>: each review comes right when it’s due',
-  'welcome.feature.modes': '<b>Write, listen and speak</b>: audio and pronunciation checks',
-  'welcome.feature.offline': '<b>Works offline</b>, progress stays on your device, export and import',
   'welcome.start': 'Get started',
+  'welcome.taste.done': 'That’s how sessions work. Two quick questions left: your level and your pace.',
   'welcome.haveSync': 'I already use sync on another device',
   'welcome.haveSync.hint': 'Paste your token under “Sync between devices.”',
   'welcome.haveFile': 'I have a progress file',

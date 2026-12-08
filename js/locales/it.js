@@ -52,13 +52,8 @@ export default {
 
   // ---------- primo avvio ----------
   'welcome.lead': 'I verbi spagnoli in tutti i tempi e tutte le forme, con la ripetizione spaziata.',
-  'welcome.feature.verbs': '<b>392 verbi</b> ordinati per frequenza, 16 tempi, {examples}',
-  // num — n, scritto secondo le regole della lingua (6153, 12.345)
-  'welcome.examples': { one: '{num} esempio', many: '{num} di esempi', other: '{num} esempi' },
-  'welcome.feature.fsrs': '<b>Algoritmo FSRS</b>: ogni ripasso arriva al momento giusto',
-  'welcome.feature.modes': '<b>Scrivi, ascolta e parla</b>: audio e verifica della pronuncia',
-  'welcome.feature.offline': '<b>Funziona offline</b>, progressi sul tuo dispositivo, esportazione e importazione',
   'welcome.start': 'Inizia',
+  'welcome.taste.done': 'Ecco come funziona una sessione. Mancano due domande: il tuo livello e il tuo ritmo.',
   'welcome.haveSync': 'Uso già la sincronizzazione su un altro dispositivo',
   'welcome.haveSync.hint': 'Incolla il tuo token in «Sincronizzazione tra dispositivi».',
   'welcome.haveFile': 'Ho un file con i miei progressi',
