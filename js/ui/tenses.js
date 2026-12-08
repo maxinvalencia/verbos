@@ -136,7 +136,7 @@ export function renderTense(root, { id }) {
     startSession(queue, { mode: 'trial', title: T.es });
   };
   const practiceBtn = locked ? (canTrial(id)
-    ? h('button.btn.ghost', { type: 'button', onclick: trial }, t('pro.trial.try'), proBadge())
+    ? h('button.btn.ghost', { type: 'button', onclick: trial }, t('pro.trial.try')) // проба бесплатна — без замка
     : h('button.btn.ghost', { type: 'button', onclick: () => openPro() }, t('tense.practice'), proBadge())) : h('button.btn.ghost', {
     type: 'button',
     onclick: () => startSession(buildPractice({ tenses: [id], verbs: practiceVerbs(), count: 20, exercises: ['type', 'choice', 'context', 'cloze', 'type'] }), { mode: 'practice' }),

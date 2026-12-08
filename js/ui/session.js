@@ -1061,10 +1061,14 @@ function streakBlock() {
   const left = dayQuota() - (state.days[key]?.n || 0);
   const wd = new Intl.DateTimeFormat(getLang(), { weekday: 'short' });
   const week = [];
+  const frozen = new Set(sk.frozen); // пропущенные дни, которые покрыла заморозка
   for (let i = 6; i >= 0; i--) {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
-    const on = dayCounted(dayKey(d));
-    week.push(h('div.wk-day' + (on ? '.on' : '') + (i ? '' : '.today'), h('span.wk-dot', on ? icon('check', 14) : null), h('small', wd.format(d))));
+    const k = dayKey(d);
+    const on = dayCounted(k);
+    const ice = !on && frozen.has(k);
+    week.push(h('div.wk-day' + (on ? '.on' : ice ? '.ice' : '') + (i ? '' : '.today'),
+      h('span.wk-dot', on ? icon('check', 14) : ice ? icon('snow', 14) : null), h('small', wd.format(d))));
   }
   return h('div.sum-streak' + (fresh ? '.fresh' : '') + (party ? '.party' : ''),
     h('div.sum-streak-head', icon('flame', 24), h('b', title)),
