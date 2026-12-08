@@ -1,6 +1,9 @@
 // Запись своего голоса (MediaRecorder) для сравнения с образцом.
 // Отдельно от распознавания речи: они не должны одновременно занимать микрофон.
-import { stopSpeaking } from './speech.js';
+// Магазинная сборка: запись — та же (MediaRecorder в WebView работает на iOS и Android), но на Android
+// разрешение на микрофон спрашивается нативным запросом до getUserMedia (ensureMicPermission в js/speech.js).
+import { stopSpeaking, ensureMicPermission } from './speech.js';
+import { nativePlatform } from './platform.js';
 
 export const canRecord = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
 
@@ -48,7 +51,12 @@ export function record({ maxMs = 12000, silenceMs = 1300, waitMs = 7000, onLevel
       }
     }
 
-    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then((s) => {
+    const getMic = () => navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    const denied = () => Object.assign(new Error('Microphone permission denied'), { name: 'NotAllowedError' });
+    const mic = nativePlatform() === 'android'
+      ? ensureMicPermission().then((ok) => (ok ? getMic() : Promise.reject(denied())))
+      : getMic();
+    mic.then((s) => {
       stream = s;
       if (reason) {
         cleanup();
@@ -142,12 +150,5 @@ export function stopPlayback() {
   }
 }
 
-export function recordErrorText(err) {
-  // Ошибки браузера различаются по name (NotAllowedError…), наши — по message (no-speech)
-  const name = err?.name && err.name !== 'Error' ? err.name : err?.message;
-  if (name === 'NotAllowedError' || name === 'SecurityError') return 'Нет доступа к микрофону. Разрешите его в настройках браузера.';
-  if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'Микрофон не найден.';
-  if (name === 'no-speech') return 'Ничего не слышно — попробуйте ещё раз, ближе к микрофону.';
-  if (name === 'NotReadableError') return 'Микрофон занят другим приложением.';
-  return 'Не удалось записать звук.';
-}
+/** Код ошибки записи: у ошибок браузера — name (NotAllowedError…), у наших — message (no-speech). Текст — в js/ui/voice.js. */
+export const recordErrorCode = (err) => (err?.name && err.name !== 'Error' ? err.name : err?.message);

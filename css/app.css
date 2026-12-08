@@ -20,8 +20,9 @@
   --shadow: 0 1px 2px rgba(60, 40, 20, .06), 0 4px 16px rgba(60, 40, 20, .06);
   --radius: 16px;
   --tabs-h: 64px;
-  --safe-b: env(safe-area-inset-bottom, 0px);
-  --safe-t: env(safe-area-inset-top, 0px);
+  /* --safe-area-inset-* задаёт только Android-сборка (native/android, MainActivity): там env() пока нули */
+  --safe-b: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --safe-t: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
   color-scheme: light;
 }
 [data-theme="dark"] {
@@ -366,6 +367,7 @@ a.ex-meta { display: inline-block; text-decoration: none; font-weight: 600; }
 .end-table th, .end-table td { padding: 7px 6px; text-align: left; border-bottom: 1px solid var(--line); }
 .end-table th { color: var(--muted); font-weight: 500; font-size: 13px; }
 .end-table td { cursor: pointer; }
+@media (max-width: 400px) { .end-table th, .end-table td { padding: 7px 3px; } }
 .end { color: var(--brand); }
 .irr-details summary { cursor: pointer; color: var(--brand); font-weight: 500; padding: 6px 0; }
 .irr-details .chips { max-height: 360px; overflow: auto; }
@@ -514,7 +516,7 @@ textarea.answer.phrase { display: block; width: 100%; font: inherit; font-size: 
   display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; min-height: 104px; padding: 10px;
   border: 2px dashed var(--line); border-radius: 14px; margin: 6px 0 12px; text-align: left;
 }
-.build-line.empty::before { content: 'Нажимайте на слова по порядку'; color: var(--muted); font-size: 14px; margin: auto; }
+.build-line.empty::before { content: attr(data-hint); color: var(--muted); font-size: 14px; margin: auto; }
 .build-line.ok { border-style: solid; border-color: var(--ok); background: var(--ok-soft); }
 .build-line.almost { border-style: solid; border-color: var(--almost); background: var(--almost-soft); }
 .build-line.bad { border-style: solid; border-color: var(--bad); background: var(--bad-soft); }
@@ -530,3 +532,35 @@ textarea.answer.phrase { display: block; width: 100%; font: inherit; font-size: 
 .fb-phrase .fb-mine { margin-top: 8px; font-size: 15px; }
 .fb-phrase .small { margin-top: 6px; }
 .miss { text-decoration: underline wavy var(--almost); text-underline-offset: 3px; }
+
+/* ---------- Pro ---------- */
+.pro-badge {
+  display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border-radius: 999px; flex: none;
+  background: var(--accent-soft); color: var(--almost); font-size: 11px; font-weight: 700; line-height: 18px; white-space: nowrap;
+}
+.card-title .pro-badge { margin-left: auto; }
+.pro-card { border: 1.5px solid var(--accent); }
+.pro-card.on { border-color: var(--line); }
+.pro-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -6px -8px 0 0; }
+.pro-head h3 { margin: 0; }
+.pro-list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
+.pro-list li { display: flex; gap: 8px; align-items: flex-start; }
+.pro-list svg { color: var(--ok); flex: none; margin-top: 1px; }
+.pro-price { font-weight: 650; margin: 4px 0 0; }
+.pro-sheet .link { display: block; margin: 8px auto 0; }
+.chip.locked { color: var(--muted); }
+.chip.locked svg { flex: none; }
+.btn .pro-badge { margin-left: 2px; }
+.locked-block {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px;
+  border: 0; font: inherit; font-weight: 600; color: var(--text); text-align: left; cursor: pointer;
+}
+.vr-lvl .tr-lock { vertical-align: -1px; }
+
+/* Напоминания (магазинная сборка): лист «Напоминать?» и блок в настройках */
+.remind-ask { display: flex; justify-content: center; margin: 4px 0 -4px; }
+.remind-ask img { width: 72px; height: 72px; border-radius: 18px; }
+.remind-warn { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.remind-warn p { margin: 0 0 8px; }
+.reminders > .btn { margin: 10px 0 0; }
+.reminders > p.small { margin: 10px 0 0; }

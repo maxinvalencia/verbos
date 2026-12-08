@@ -9,6 +9,7 @@ globalThis.addEventListener = () => {};
 globalThis.document = { visibilityState: 'visible' };
 
 const { checkForm, checkInfinitive, compareSpeech, matchSpokenForm } = await import('../js/check.js');
+const { tr } = await import('../js/i18n.js');
 const fsrs = await import('../js/fsrs.js');
 const store = await import('../js/store.js');
 const sch = await import('../js/scheduler.js');
@@ -26,17 +27,17 @@ test('checkForm: верные ответы и варианты', () => {
 test('checkForm: ударения и диагностика', () => {
   const a = checkForm('hablo', { inf: 'hablar', tense: 'indef', p: 2 });
   assert.equal(a.status, 'wrong'); // hablo — другая форма (presente yo)
-  assert.match(a.note, /Presente/);
+  assert.match(tr(a.note), /Presente/);
   assert.equal(checkForm('comi', { inf: 'comer', tense: 'indef', p: 0 }).status, 'accent');
   assert.equal(checkForm('comi', { inf: 'comer', tense: 'indef', p: 0, accentMode: 'strict' }).status, 'wrong');
   const reg = checkForm('teno', { inf: 'tener', tense: 'pres', p: 0 });
-  assert.match(reg.note, /общему правилу/);
+  assert.match(tr(reg.note), /общему правилу/);
   const orth = checkForm('buscé', { inf: 'buscar', tense: 'indef', p: 0 });
-  assert.match(orth.note, /qu/);
+  assert.match(tr(orth.note), /qu/);
   const pers = checkForm('hablas', { inf: 'hablar', tense: 'pres', p: 0 });
-  assert.match(pers.note, /tú/);
+  assert.match(tr(pers.note), /tú/);
   assert.equal(checkForm('hablamoss', { inf: 'hablar', tense: 'pres', p: 3 }).typo, true);
-  assert.match(checkForm('levanto', { inf: 'levantarse', tense: 'pres', p: 0 }).note, /местоимение/);
+  assert.match(tr(checkForm('levanto', { inf: 'levantarse', tense: 'pres', p: 0 }).note), /местоимение/);
 });
 
 test('checkInfinitive', () => {
@@ -306,8 +307,17 @@ test('Версия приложения совпадает с версией ser
   const { APP_VERSION } = await import('../js/version.js');
   const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   assert.equal(sw.match(/const VERSION = '(.+?)'/)[1], 'v' + APP_VERSION);
-  const js = readdirSync(new URL('../js/', import.meta.url), { recursive: true }).filter((f) => f.endsWith('.js'));
-  for (const f of js) assert.ok(sw.includes(`'js/${f}'`), `js/${f} есть в sw.js`);
+  const js = readdirSync(new URL('../js/', import.meta.url), { recursive: true }).filter((f) => f.endsWith('.js')).map((f) => f.replace(/\\/g, '/'));
+  // Данные и словари языков кэшируются только для выбранного языка (LANG_FILES в sw.js), остальное — в FILES.
+  // Русский словарь общий: i18n.js берёт из него недостающие строки.
+  const langFile = (f) => f.startsWith('data/i18n/') || (/^locales\/[\w-]+\.js$/.test(f) && !['locales/index.js', 'locales/ru.js'].includes(f));
+  // js/native/ — только магазинная сборка (Capacitor, native/www): веб-версия эти файлы не загружает, service worker там не работает
+  const nativeFile = (f) => f.startsWith('native/');
+  for (const f of js) {
+    if (nativeFile(f)) assert.ok(!sw.includes(`'js/${f}'`), `js/${f} — только для магазинной сборки`);
+    else if (langFile(f)) assert.ok(!sw.includes(`'js/${f}'`), `js/${f} кэшируется только для своего языка`);
+    else assert.ok(sw.includes(`'js/${f}'`), `js/${f} есть в sw.js`);
+  }
   // Если файла из списка нет, обновление не установится на телефонах
   const { existsSync } = await import('node:fs');
   for (const [, f] of sw.matchAll(/^ {2}'([^']+)',?$/gm)) if (f !== './') assert.ok(existsSync(new URL('../' + f, import.meta.url)), `${f} из sw.js существует`);

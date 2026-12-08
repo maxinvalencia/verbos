@@ -1,0 +1,32 @@
+{
+  "appId": "studio.relaxgames.verbos",
+  "appName": "Verbos",
+  "webDir": "www",
+  "backgroundColor": "#FAF7F2",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#FAF7F2"
+  },
+  "android": {
+    "backgroundColor": "#FAF7F2"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 3000,
+      "launchAutoHide": true,
+      "backgroundColor": "#FAF7F2",
+      "showSpinner": false
+    },
+    "SystemBars": {
+      "insetsHandling": "disable"
+    },
+    "NativePurchases": {
+      "autoFinishTransactions": true
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_verbos",
+      "iconColor": "#145F4D",
+      "presentationOptions": []
+    }
+  }
+}

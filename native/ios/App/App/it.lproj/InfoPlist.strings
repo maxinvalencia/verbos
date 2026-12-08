@@ -1,0 +1,4 @@
+/* Тексты запросов разрешений (Info.plist). Русский — эталон. */
+"CFBundleDisplayName" = "Verbos";
+"NSMicrophoneUsageDescription" = "Il microfono serve per controllare la tua pronuncia e registrare la tua voce da confrontare con il modello.";
+"NSSpeechRecognitionUsageDescription" = "Il riconoscimento vocale controlla se hai pronunciato correttamente la forma spagnola.";

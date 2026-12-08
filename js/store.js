@@ -1,11 +1,14 @@
 // Локальное хранилище прогресса (localStorage) + резервные копии + экспорт/импорт.
 // Прогресс НЕ должен теряться при обновлениях: формат данных меняется только с миграцией
 // (upgrade), старые данные читаются тестом tests/fixtures/progress-v1.json.
+// Текстов интерфейса здесь нет: в прогресс, экспорт, резервные копии и облако попадают только коды
+// (ошибки импорта — err.code, подписи копий — label), текст на языке интерфейса делают экраны.
 import { putSnapshot, listSnapshots } from './backup.js';
 import { APP_VERSION } from './version.js';
 import { logRange, logAdd, packRow, unpackRow } from './log.js';
 
-const KEY = 'verbos.v1';
+export const PROGRESS_KEY = 'verbos.v1';
+const KEY = PROGRESS_KEY;
 const APP_ID = 'verbos-es';
 export const DATA_VERSION = 1;
 
@@ -25,6 +28,9 @@ export const DEFAULT_SETTINGS = {
   recogLang: 'es-ES',
   theme: 'auto',
   autoAdvance: true,
+  // Язык интерфейса (код из js/locales/index.js). Свой у каждого устройства, как тема и голос.
+  // '' — ещё не выбран: при запуске берётся по языкам браузера (js/app.js)
+  lang: '',
 };
 
 function fresh() {
@@ -51,6 +57,8 @@ function upgrade(s) {
   const out = { ...base, ...s };
   out.settings = { ...base.settings, ...(s.settings || {}) };
   out.settings.ex = { ...base.settings.ex, ...((s.settings && s.settings.ex) || {}) };
+  // До 1.7 интерфейс был только русским: такой прогресс остаётся на русском, а не переходит на язык браузера
+  if (!s.settings || !('lang' in s.settings)) out.settings.lang = 'ru';
   out.profile = { ...base.profile, ...(s.profile || {}) };
   for (const k of ['cards', 'verbs', 'days', 'seenTenses', 'unlockedAt']) out[k] = s[k] || {};
   if (!Array.isArray(out.unlocked) || !out.unlocked.length) out.unlocked = ['pres'];
@@ -74,7 +82,7 @@ function load() {
     }
     storedMissing = true;
   } catch (e) {
-    console.warn('Не удалось прочитать прогресс', e);
+    console.warn('Progress is unreadable', e);
     loadError = true;
     try {
       if (raw) localStorage.setItem(KEY + '.broken-' + Date.now(), raw);
@@ -100,7 +108,7 @@ export function save(immediate = false) {
       saveFailed = false;
       for (const fn of saveListeners) fn();
     } catch (e) {
-      console.error('Не удалось сохранить прогресс', e);
+      console.error('Progress not saved', e);
       // Прогресс останется в резервной копии IndexedDB; сообщаем один раз
       if (!saveFailed) globalThis.dispatchEvent?.(new Event('verbos:save-error'));
       saveFailed = true;
@@ -187,7 +195,7 @@ export function importLog(data) {
   if (!Array.isArray(data?.log)) return Promise.resolve(0);
   const rows = data.log.map(unpackRow).filter(Boolean);
   return logAdd(rows).then(() => rows.length, (e) => {
-    console.warn('Журнал не импортирован', e);
+    console.warn('Answer log not imported', e);
     return 0;
   });
 }
@@ -198,15 +206,18 @@ export function markExported() {
   save(true);
 }
 
+// Ошибка импорта: code — для текста на экране ('not-json', 'not-progress'), message — для разработчика
+const importError = (code, message) => Object.assign(new Error(message), { code });
+
 export function parseImport(text) {
   let data;
   try {
     data = JSON.parse(text);
   } catch {
-    throw new Error('Файл не похож на JSON.');
+    throw importError('not-json', 'Not a JSON file');
   }
   if (!data || data.app !== APP_ID || typeof data.cards !== 'object') {
-    throw new Error('Это не файл прогресса Verbos.');
+    throw importError('not-progress', 'Not a Verbos progress file');
   }
   const out = upgrade(data);
   // Журнал едет рядом, но в прогресс не попадает: свойство не копируется и не сохраняется
@@ -285,9 +296,17 @@ export function mergeProgress(s, inc) {
   }
 }
 
+// Язык интерфейса — настройка этого устройства: копия прогресса (файл, резервная копия, облако)
+// его не меняет, даже если в ней свой язык или она сделана до 1.7 (тогда upgrade() даёт 'ru').
+// Пустой язык тоже остаётся пустым: его выберет первый запуск.
+function keepDeviceLang(next, mine) {
+  next.settings.lang = mine.settings.lang;
+  return next;
+}
+
 export function importData(incoming, mode = 'merge') {
   if (mode === 'replace') {
-    state = upgrade({ ...incoming, onboarded: true, appVersion: APP_VERSION });
+    state = keepDeviceLang(upgrade({ ...incoming, onboarded: true, appVersion: APP_VERSION }), state);
     save(true);
     return;
   }
@@ -307,7 +326,7 @@ export function adoptRemote(incoming, { since = null, full = false } = {}) {
   if (!full) {
     next.settings = mine.settings;
     next.speakOffUntil = mine.speakOffUntil;
-  }
+  } else keepDeviceLang(next, mine);
   if (since != null) {
     const delta = { cards: {}, verbs: {}, days: {}, unlocked: [], unlockedAt: {}, seenTenses: {}, lastExport: mine.lastExport, profile: mine.profile };
     for (const [id, c] of Object.entries(mine.cards)) if ((c.last || 0) > since) delta.cards[id] = c;
@@ -329,6 +348,8 @@ export function adoptRemote(incoming, { since = null, full = false } = {}) {
 const countCards = (s) => Object.keys(s?.cards || {}).length;
 
 // Копия текущего прогресса (или переданной строки raw). Пустой прогресс не копируется.
+// label — код повода ('restore', 'update', 'import', 'reset', 'first-sync', 'cloud-replace'; у копии за день — ''),
+// подпись на языке интерфейса делает экран. by — версия приложения, сделавшая копию.
 export function snapshot(kind = 'day', label = '', raw = null) {
   let s = state;
   let data = raw;
@@ -347,11 +368,12 @@ export function snapshot(kind = 'day', label = '', raw = null) {
     at,
     label,
     app: s.appVersion || '',
+    by: APP_VERSION,
     cards: countCards(s),
     verbs: Object.keys(s.verbs || {}).length,
     data,
   }).then(() => true, (e) => {
-    console.warn('Резервная копия не сохранена', e);
+    console.warn('Backup not saved', e);
     return false;
   });
 }
@@ -361,7 +383,7 @@ export { listSnapshots };
 // Заменить прогресс копией (перед этим сохраняется копия текущего)
 export async function restoreSnapshot(snap) {
   const data = parseImport(snap.data);
-  await snapshot('safety', 'Перед восстановлением копии');
+  await snapshot('safety', 'restore');
   importData(data, 'replace');
 }
 
@@ -379,12 +401,12 @@ export async function startBackups() {
         importData(parseImport(best.data), 'replace');
         return best;
       } catch (e) {
-        console.warn('Копия не читается', e);
+        console.warn('Backup is unreadable', e);
       }
     }
   }
   // Первый запуск новой версии — сохраняем данные в том виде, в каком их оставила прежняя
-  if (storedRaw && state.appVersion !== APP_VERSION) await snapshot('update', `Перед обновлением до ${APP_VERSION}`, storedRaw);
+  if (storedRaw && state.appVersion !== APP_VERSION) await snapshot('update', 'update', storedRaw);
   storedRaw = null;
   if (state.appVersion !== APP_VERSION) {
     state.appVersion = APP_VERSION;

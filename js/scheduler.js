@@ -12,6 +12,7 @@ import { review, currentR, DAY } from './fsrs.js';
 import { canRecognize, canSpeak } from './speech.js';
 import { logAnswer, F } from './log.js';
 import { canBuild } from './phrase.js';
+import { isLockedVerb, isLockedTense } from './pro.js';
 
 export const LEECH_LAPSES = 6;
 export const MASTERED_S = 21; // стабильность ≥ 21 дня — «выучено»
@@ -47,6 +48,9 @@ function weighted(pairs) {
 export const isIntroduced = (inf) => !!state.verbs[inf]?.intro;
 export const isActive = (inf) => isIntroduced(inf) && !state.verbs[inf].susp;
 export const unlockedTenses = () => TENSES.filter((t) => state.unlocked.includes(t.id)).map((t) => t.id);
+// Pro: без него новое (глаголы, времена, карточки) берётся только из бесплатной части. Уже начатые карточки
+// за границей повторяются как раньше (dueCards их не фильтрует) — прогресс прежних пользователей не пропадает.
+const openTenses = () => unlockedTenses().filter((t) => !isLockedTense(t));
 
 function cardActive(id) {
   const { kind, inf, tense } = parseId(id);
@@ -78,7 +82,7 @@ export function budget() {
 export function nextNewVerbs(n = 5) {
   const out = [];
   for (const v of VERBS) {
-    if (!state.verbs[v.inf]) out.push(v.inf);
+    if (!state.verbs[v.inf] && !isLockedVerb(v.inf)) out.push(v.inf);
     if (out.length >= n) break;
   }
   return out;
@@ -86,10 +90,10 @@ export function nextNewVerbs(n = 5) {
 
 // Карточки «новое время для уже знакомого глагола»
 export function gapCards(limit = 50) {
-  const tenses = unlockedTenses();
+  const tenses = openTenses();
   const out = [];
   for (const v of VERBS) {
-    if (!isActive(v.inf)) continue;
+    if (!isActive(v.inf) || isLockedVerb(v.inf)) continue;
     for (const t of tenses) {
       const id = idC(v.inf, t);
       if (state.cards[id] || !hasTense(v.inf, t)) continue;
@@ -101,7 +105,7 @@ export function gapCards(limit = 50) {
 }
 
 export function firstTenseFor(inf) {
-  return unlockedTenses().find((t) => hasTense(inf, t)) || 'pres';
+  return openTenses().find((t) => hasTense(inf, t)) || 'pres';
 }
 
 // ---------- сборка занятия ----------
@@ -179,7 +183,8 @@ export function sessionStats() {
   const now = Date.now();
   const due = dueCards(now).length;
   const b = budget();
-  const newVerbs = Math.min(b.verbs, nextNewVerbs(b.verbs).length);
+  // Новый глагол занимает две новые карточки (значение и время): с остатком в одну его не будет
+  const newVerbs = Math.min(b.verbs, nextNewVerbs(b.verbs).length, Math.floor(b.cards / 2));
   const gaps = gapCards(b.cards).length;
   return { due, newVerbs, gaps, budget: b };
 }
@@ -347,9 +352,13 @@ export function requeue(queue, it, grade) {
 }
 
 // ---------- свободная тренировка ----------
+// Без Pro закрытые глаголы и времена в тренировку не попадают, даже уже начатые
 export function buildPractice({ tenses, verbs, count = 20, exercises = ['type'] }) {
   const pool = [];
-  for (const inf of verbs) for (const t of tenses) if (hasTense(inf, t)) pool.push([inf, t]);
+  for (const inf of verbs) {
+    if (isLockedVerb(inf)) continue;
+    for (const t of tenses) if (hasTense(inf, t) && !isLockedTense(t)) pool.push([inf, t]);
+  }
   const out = [];
   let bag = [];
   while (out.length < count && pool.length) {
@@ -442,7 +451,8 @@ export function counts() {
   return { introduced, known, cards, total: VERBS.length };
 }
 
-// Предложение открыть следующее время: когда текущие освоены достаточно
+// Предложение открыть следующее время: когда текущие освоены достаточно.
+// Без Pro это может быть закрытое время (isLockedTense) — тогда экран предлагает Pro.
 export function unlockSuggestion() {
   const next = TENSES.find((t) => !state.unlocked.includes(t.id));
   if (!next) return null;
@@ -454,17 +464,24 @@ export function unlockSuggestion() {
   return null;
 }
 
+// Закрытое без Pro время не открывается: false
 export function unlockTense(t) {
+  if (isLockedTense(t)) return false;
   if (!state.unlocked.includes(t)) {
     state.unlocked.push(t);
     (state.unlockedAt ||= {})[t] = Date.now();
     state.unlocked.sort((a, b) => TENSE[a].order - TENSE[b].order);
     save(true);
   }
+  return true;
 }
+
+// Бесплатное кончилось: все бесплатные глаголы уже введены (и закрытые ещё есть)
+export const freeVerbsDone = () => VERBS.some((v) => isLockedVerb(v.inf)) && !nextNewVerbs(1).length;
 
 // Мини-занятие «выучить этот глагол сейчас» (со страницы глагола)
 export function learnVerbQueue(inf) {
+  if (isLockedVerb(inf)) return [];
   const t = firstTenseFor(inf);
   return [
     item({ kind: 'intro', inf, tense: t }),

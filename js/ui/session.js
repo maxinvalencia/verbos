@@ -1,22 +1,25 @@
 // Экран занятия: очередь карточек, упражнения, обратная связь.
-import { h, icon, accentBar, textInput, segs, diffInput, toast, pl, confirmDialog } from './dom.js';
+import { h, icon, accentBar, textInput, segs, diffInput, toast, confirmDialog } from './dom.js';
 import {
-  say, spokenForm, audioBtn, personLabel, tenseChip, conjTable, exampleNode, plainExample, exampleForm, verbTitle,
+  say, spokenForm, audioBtn, personLabel, tenseChip, conjTable, exampleNode, plainExample, exampleForm, verbTitle, groupName,
+  speechErrorText,
 } from './common.js';
 import {
-  conjugate, conjugateRegular, conjugateNaive, highlight, BY_INF, VERBS, TENSE_IDS, personsFor, verbGroups, GROUPS,
+  conjugate, conjugateRegular, conjugateNaive, hasRegularStem, highlight, BY_INF, VERBS, TENSE_IDS, personsFor, verbGroups,
 } from '../engine/conjugate.js';
 import { TENSE, TENSES, SUBJECTS, ADDRESSEE, IMPERATIVE } from '../data/tenses.js';
+import { meaning, exampleTr, tenseText } from '../data/lang.js';
 import { state, save } from '../store.js';
 import {
   chooseExercise, choosePracticeExercise, record, requeue, gradeFor, introduceVerb, markTenseSeen, pick, shuffle,
   idM, examplesOf, exampleFor, sessionStats, buildSession, unlockedTenses,
 } from '../scheduler.js';
 import { checkForm, checkInfinitive, normalize, stripSubject, matchSpokenForm } from '../check.js';
-import { phraseBank, checkBuilt, checkPhrase, phraseWords } from '../phrase.js';
-import { listen, canRecognize, speechErrorText, stopSpeaking } from '../speech.js';
+import { phraseBank, checkBuilt, checkPhrase, phraseWords, clozeYouPerson } from '../phrase.js';
+import { listen, canRecognize, stopSpeaking } from '../speech.js';
 import { recordCompare, recordIconBtn } from './voice.js';
 import { navigate } from '../router.js';
+import { t, tn, tr } from '../i18n.js';
 
 let S = null; // текущее занятие
 
@@ -27,9 +30,9 @@ addEventListener('pagehide', () => {
   }
 });
 
-export function startSession(queue, { mode = 'daily', title = 'Занятие' } = {}) {
+export function startSession(queue, { mode = 'daily', title = t('session.title') } = {}) {
   if (!queue.length) {
-    toast('Нечего повторять — всё сделано!');
+    toast(t('session.empty'));
     return;
   }
   S = {
@@ -52,9 +55,13 @@ export function startSession(queue, { mode = 'daily', title = 'Занятие' }
 export const hasSession = () => !!S;
 
 const isP3 = (inf, tense) => personsFor(inf, tense, true).length <= 2;
-function personText(inf, tense, p) {
-  if (BY_INF[inf].tags.aux && personsFor(inf, tense, true).length === 1) return 'безличная форма (3 л. ед. ч.)';
-  if (isP3(inf, tense)) return p === 2 ? '3 л. ед. ч. (одна вещь)' : '3 л. мн. ч. (несколько вещей)';
+// Лицо для задания; short — без пояснения в скобках (подписи полей в таблице)
+function personText(inf, tense, p, { short = false } = {}) {
+  if (BY_INF[inf].tags.aux && personsFor(inf, tense, true).length === 1) return t(short ? 'session.person.impersonal.short' : 'session.person.impersonal');
+  if (isP3(inf, tense)) {
+    if (p === 2) return t(short ? 'session.person.sg3.short' : 'session.person.sg3');
+    return t(short ? 'session.person.pl3.short' : 'session.person.pl3');
+  }
   return personLabel(tense, p);
 }
 
@@ -68,7 +75,7 @@ export function renderSession(root) {
   const progFill = h('div.bar-fill');
   const counter = h('span.counter');
   const top = h('div.session-top',
-    h('button.icon-btn', { 'aria-label': 'Закончить', onclick: () => finishEarly() }, icon('close')),
+    h('button.icon-btn', { 'aria-label': t('session.finish'), onclick: () => finishEarly() }, icon('close')),
     h('div.bar.session-bar', progFill),
     counter);
   const stage = h('div.stage');
@@ -97,7 +104,7 @@ export function leaveSession() {
 async function finishEarly() {
   commitPending();
   if (S.answered && S.queue.some((x) => x.kind !== 'intro')) {
-    const ok = await confirmDialog('Закончить занятие?', 'Прогресс по отвеченным карточкам сохранён.', 'Закончить');
+    const ok = await confirmDialog(t('session.finish.title'), t('session.finish.text'), t('session.finish'));
     if (!ok) return;
   }
   showSummary();
@@ -166,19 +173,19 @@ function commitPending() {
 
 // ---------- общая разметка упражнения ----------
 const EX_LABEL = {
-  choice: 'Выберите форму', type: 'Напишите форму', context: 'Вставьте глагол', cloze: 'Восстановите пример',
-  build: 'Соберите фразу', translate: 'Переведите фразу',
-  listen: 'Диктант', speak: 'Скажите вслух', analyze: 'Узнайте форму', table: 'Заполните таблицу',
-  'm-choice-es': 'Что значит?', 'm-choice-ru': 'Как по-испански?', 'm-type': 'Как по-испански?',
-  'm-listen': 'Что вы услышали?', 'm-speak': 'Скажите по-испански',
+  choice: 'session.ex.choice', type: 'session.ex.type', context: 'session.ex.context', cloze: 'session.ex.cloze',
+  build: 'session.ex.build', translate: 'session.ex.translate',
+  listen: 'session.ex.listen', speak: 'session.ex.speak', analyze: 'session.ex.analyze', table: 'session.ex.table',
+  'm-choice-es': 'session.ex.m-choice-es', 'm-choice-ru': 'session.ex.m-es', 'm-type': 'session.ex.m-es',
+  'm-listen': 'session.ex.m-listen', 'm-speak': 'session.ex.m-speak',
 };
 
 function shell(ctx, ...body) {
   const fb = h('div.feedback');
   const actions = h('div.actions');
-  const tag = h('div.ex-tag', EX_LABEL[ctx.ex] || '', ctx.it.retry ? h('span.chip.small.warn', 'ещё раз') : null,
-    ctx.it.step ? h('span.chip.small', 'закрепление') : null,
-    state.cards[ctx.it.id]?.leech ? h('span.chip.small.warn', 'трудный') : null);
+  const tag = h('div.ex-tag', EX_LABEL[ctx.ex] ? t(EX_LABEL[ctx.ex]) : '', ctx.it.retry ? h('span.chip.small.warn', t('session.tag.retry')) : null,
+    ctx.it.step ? h('span.chip.small', t('session.tag.step')) : null,
+    state.cards[ctx.it.id]?.leech ? h('span.chip.small.warn', t('session.tag.leech')) : null);
   const card = h('div.ex-card', tag, ...body, fb);
   S.view.stage.append(card, actions);
   // add — вставить элемент перед блоком обратной связи
@@ -189,13 +196,13 @@ function conjPrompt(ctx, { showTense = true, showPerson = true } = {}) {
   const { inf, tense } = ctx.it;
   return h('div.prompt',
     h('div.prompt-verb', h('span.verb-inf', inf), audioBtn(inf)),
-    h('div.prompt-ru', BY_INF[inf].ru),
+    h('div.prompt-ru', meaning(inf)),
     h('div.prompt-chips',
       showTense ? tenseChip(tense) : null,
       showPerson ? h('span.chip.person', personText(inf, tense, ctx.p)) : null));
 }
 
-function inputRow(ctx, onSubmit, { placeholder = 'форма глагола', hintBtn, multiline = false } = {}) {
+function inputRow(ctx, onSubmit, { placeholder = t('session.input.form'), hintBtn, multiline = false } = {}) {
   // Целая фраза не помещается в одну строку на телефоне
   const input = multiline
     ? h('textarea.answer.phrase', { rows: '2', autocomplete: 'off', autocorrect: 'off', autocapitalize: 'off', spellcheck: 'false', lang: 'es', enterkeyhint: 'done', placeholder, 'aria-label': placeholder })
@@ -216,9 +223,9 @@ function inputRow(ctx, onSubmit, { placeholder = 'форма глагола', hi
     }
   });
   const btns = h('div.btn-row',
-    h('button.btn.ghost', { type: 'button', onclick: () => { input.disabled = true; onSubmit('', { gaveUp: true }); } }, 'Не знаю'),
+    h('button.btn.ghost', { type: 'button', onclick: () => { input.disabled = true; onSubmit('', { gaveUp: true }); } }, t('session.dontKnow')),
     hintBtn || null,
-    h('button.btn.primary', { type: 'button', onclick: submit }, 'Проверить'));
+    h('button.btn.primary', { type: 'button', onclick: submit }, t('session.check')));
   setTimeout(() => input.focus(), 60);
   setKeys(null);
   return { node: h('div.answer-box', input, accentBar(input), btns), input, btns };
@@ -231,6 +238,7 @@ function cellOf(inf, tense, p) {
 // ---------- обратная связь ----------
 /**
  * result: { status, ms, choice, hinted, note, input, expected (строка), tense, p, extra (узел), typo }
+ * note — строка или пояснение от проверки ответа ({ key, params }, см. js/check.js)
  */
 function showFeedback(ctx, ui, result) {
   const { it } = ctx;
@@ -250,36 +258,36 @@ function showFeedback(ctx, ui, result) {
   const speakEx = ctx.ex === 'speak' || ctx.ex === 'm-speak';
   const recBtn = speakEx || !result.expected ? null : recordIconBtn(recText, rcSlot);
   if (speakEx && !result.selfRated && result.expected) {
-    const rc = recordCompare(recText, { hint: 'Запишите себя и сравните с образцом' });
+    const rc = recordCompare(recText, { hint: t('record.hint') });
     if (rc) rcSlot.replaceChildren(rc);
   }
-  lines.push(h('div.fb-status', icon(ok ? 'check' : almost ? 'bulb' : 'close', 20), ok ? pick(['Верно!', '¡Muy bien!', '¡Correcto!', '¡Perfecto!']) : almost ? 'Почти верно' : result.gaveUp ? 'Ответ' : 'Неверно'));
+  lines.push(h('div.fb-status', icon(ok ? 'check' : almost ? 'bulb' : 'close', 20), ok ? pick([t('session.fb.correct'), '¡Muy bien!', '¡Correcto!', '¡Perfecto!']) : t(almost ? 'session.fb.almost' : result.gaveUp ? 'session.fb.answer' : 'session.fb.wrong')));
 
   if (it.kind === 'c' && result.expected) {
     const hl = cellOf(it.inf, tense, p) ? highlight(it.inf, tense, p, Math.max(0, cellOf(it.inf, tense, p).indexOf(result.expected))) : [[result.expected, null]];
-    if (!ok && result.input && !result.choice && !result.noDiff) lines.push(h('div.fb-yours', h('span.muted', 'Ваш ответ: '), diffInput(result.input, result.expected)));
+    if (!ok && result.input && !result.choice && !result.noDiff) lines.push(h('div.fb-yours', tn('session.fb.yours', { muted: (c) => h('span.muted', c), answer: diffInput(result.input, result.expected) })));
     lines.push(h('div.fb-answer', segs(hl || [[result.expected, null]]), audioBtn(() => spokenForm(tense, p, result.expected)), recBtn));
     const all = cellOf(it.inf, tense, p);
-    if (all && all.length > 1) lines.push(h('div.muted.small', 'Также верно: ' + all.filter((f) => f !== result.expected).join(', ')));
-    if (hl && hl.some(([, c]) => c === 'irr')) lines.push(h('div.small.muted', h('span.irr', 'выделено'), ' — отличие от правильного спряжения'));
+    if (all && all.length > 1) lines.push(h('div.muted.small', t('session.fb.alsoCorrect', { forms: all.filter((f) => f !== result.expected).join(', ') })));
+    if (hl && hl.some(([, c]) => c === 'irr')) lines.push(h('div.small.muted', tn('session.fb.irr', { irr: (c) => h('span.irr', c) })));
     if (!['choice', 'type', 'speak', 'translate'].includes(ctx.ex)) lines.push(h('div.fb-meta', tenseChip(tense), h('span.chip.person', personText(it.inf, tense, p))));
   } else if (result.expected && result.showAnswer !== false) {
     lines.push(h('div.fb-answer', h('b', result.expected), audioBtn(result.expected), recBtn));
-    if (it.kind === 'm') lines.push(h('div.muted', BY_INF[it.inf].ru));
+    if (it.kind === 'm') lines.push(h('div.muted', meaning(it.inf)));
   }
   lines.push(rcSlot);
-  if (result.note) lines.push(h('div.fb-note', result.note));
+  if (result.note) lines.push(h('div.fb-note', tr(result.note)));
   if (result.extra) lines.push(result.extra);
 
   // Таблица времени — сразу при ошибке, по кнопке при верном ответе
   if (it.kind === 'c') {
     const tbl = h('div.fb-table', { hidden: ok || almost }, conjTable(it.inf, tense, { compact: true }));
-    if (ok || almost) lines.push(h('button.link', { type: 'button', onclick: (e) => { tbl.hidden = !tbl.hidden; e.target.textContent = tbl.hidden ? 'Вся таблица' : 'Скрыть таблицу'; } }, 'Вся таблица'));
+    if (ok || almost) lines.push(h('button.link', { type: 'button', onclick: (e) => { tbl.hidden = !tbl.hidden; e.target.textContent = t(tbl.hidden ? 'session.fb.table' : 'session.fb.hideTable'); } }, t('session.fb.table')));
     lines.push(tbl);
   }
   ui.fb.replaceChildren(...lines);
 
-  const nextBtn = h('button.btn.primary.wide', { type: 'button', onclick: () => next() }, 'Далее');
+  const nextBtn = h('button.btn.primary.wide', { type: 'button', onclick: () => next() }, t('common.next'));
   const btns = [];
   if (result.status === 'wrong' && !result.choice && !result.gaveUp && result.input) {
     btns.push(h('button.btn.ghost', {
@@ -287,11 +295,11 @@ function showFeedback(ctx, ui, result) {
       onclick: (e) => {
         result.override = true;
         e.target.disabled = true;
-        e.target.textContent = 'Засчитано';
+        e.target.textContent = t('session.fb.accepted');
         ui.card.classList.remove('is-bad');
         ui.card.classList.add('is-almost');
       },
-    }, result.typo ? 'Опечатка — засчитать' : 'Я ответил верно'));
+    }, t(result.typo ? 'session.fb.acceptTypo' : 'session.fb.accept')));
   }
   btns.push(nextBtn);
   ui.actions.replaceChildren(h('div.btn-row', btns));
@@ -335,11 +343,10 @@ function phraseExtra(ex, { words = null, yours = '', partial = false } = {}) {
     }));
   }
   return h('div.fb-phrase',
-    h('div.ex-es', body, ' ', audioBtn(() => plainExample(ex), { label: 'Прослушать фразу' })),
-    h('div.ex-ru', ex.ru),
-    yours ? h('div.fb-mine', h('span.muted', 'Ваш перевод: '), yours) : null,
-    yours && missed ? h('div.small.muted', h('span.miss', 'Подчёркнуты'), ' слова образца, которых нет в вашем переводе.',
-      partial ? '' : ' На оценку они не влияют: ту же мысль можно выразить иначе.') : null);
+    h('div.ex-es', body, ' ', audioBtn(() => plainExample(ex), { label: t('session.phrase.listen') })),
+    h('div.ex-ru', exampleTr(ex)),
+    yours ? h('div.fb-mine', tn('session.phrase.yours', { muted: (c) => h('span.muted', c), text: yours })) : null,
+    yours && missed ? h('div.small.muted', tn(partial ? 'session.phrase.missed.partial' : 'session.phrase.missed', { miss: (c) => h('span.miss', c) })) : null);
 }
 
 // ---------- варианты ответа ----------
@@ -372,10 +379,12 @@ function formDistractors(inf, tense, p) {
   const add = (f) => {
     if (f && !bad.has(f) && !out.includes(f)) out.push(f);
   };
-  const reg = conjugateRegular(inf).T[tense][p];
-  if (reg) add(reg[0]);
-  const nv = conjugateNaive(inf).T[tense][p];
-  if (nv) add(nv[0]);
+  if (hasRegularStem(inf)) {
+    const reg = conjugateRegular(inf).T[tense][p];
+    if (reg) add(reg[0]);
+    const nv = conjugateNaive(inf).T[tense][p];
+    if (nv) add(nv[0]);
+  }
   const T = conjugate(inf).T;
   const others = shuffle(personsFor(inf, tense, true).filter((q) => q !== p));
   if (others.length) add(T[tense][others[0]][0]);
@@ -388,7 +397,7 @@ function formDistractors(inf, tense, p) {
 
 function meaningDistractors(inf, n = 3) {
   const v = BY_INF[inf];
-  const pool = VERBS.filter((x) => x.inf !== inf && x.ru !== v.ru && Math.abs(x.rank - v.rank) < 120);
+  const pool = VERBS.filter((x) => x.inf !== inf && meaning(x.inf) !== meaning(inf) && Math.abs(x.rank - v.rank) < 120);
   const intro = pool.filter((x) => state.verbs[x.inf]);
   const src = intro.length >= n + 2 ? intro : pool;
   return shuffle(src).slice(0, n);
@@ -405,7 +414,7 @@ const RENDER = {
     const { node, btns } = choiceList(opts, (o) => {
       const ok = cell.includes(o.f);
       markOptions(btns, opts, (x) => cell.includes(x.f), o);
-      showFeedback(ctx, ui, { status: ok ? 'correct' : 'wrong', choice: true, expected: cell[0], input: o.f, note: ok ? '' : diagnose(o.f, ctx) });
+      showFeedback(ctx, ui, { status: ok ? 'correct' : 'wrong', choice: true, expected: cell[0], input: o.f, note: ok ? null : diagnose(o.f, ctx) });
     });
     ui.add(node);
   },
@@ -438,19 +447,19 @@ const RENDER = {
         tenseBox.replaceChildren(tenseChip(tense));
         e.target.disabled = true;
       },
-    }, 'Время?');
+    }, t('session.context.hint'));
     const ui = shell(ctx, h('div.prompt',
       sentence,
-      h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`), ' ', BY_INF[inf].ru),
+      h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`), ' ', meaning(inf)),
       tenseBox));
     const altNote = h('div.fb-note.alt-note', { hidden: true });
     const { node, input } = inputRow(ctx, (val, o = {}) => {
       // Ответ в другом времени, которое здесь тоже уместно, — не ошибка: просим нужное время
       if (!o.gaveUp && fr.alt?.length && checkForm(val, { inf, tense, p: ctx.p }).status === 'wrong') {
-        const t = fr.alt.find((a) => cellOf(inf, a, ctx.p) && checkForm(val, { inf, tense: a, p: ctx.p }).status !== 'wrong');
-        if (t) {
+        const alt = fr.alt.find((a) => cellOf(inf, a, ctx.p) && checkForm(val, { inf, tense: a, p: ctx.p }).status !== 'wrong');
+        if (alt) {
           altNote.hidden = false;
-          altNote.replaceChildren(`«${stripSubject(normalize(val))}» (${TENSE[t].es}) здесь тоже звучит естественно. Но тренируем другое время — напишите форму: `, tenseChip(tense));
+          altNote.replaceChildren(...tn('session.context.alt', { form: stripSubject(normalize(val)), tense: TENSE[alt].es, chip: tenseChip(tense) }));
           hintBtn.disabled = true;
           input.disabled = false;
           input.select();
@@ -461,7 +470,7 @@ const RENDER = {
       submitForm(ctx, ui, val, {
         ...o,
         hinted,
-        extra: h('div.fb-why', icon('bulb', 16), ' ', fr.why),
+        extra: h('div.fb-why', icon('bulb', 16), ' ', tenseText(tense).why[TENSE[tense].frames.indexOf(fr)]),
         speakText: fr.es.replace('{S}', subj).replace('___', cellOf(inf, tense, ctx.p)[0]).replace(/\s*\([^)]*\)/, ''),
       });
     }, { hintBtn });
@@ -482,18 +491,38 @@ const RENDER = {
         tenseBox.replaceChildren(tenseChip(ex.t), h('span.chip.person', personText(inf, ex.t, ex.p)));
         e.target.disabled = true;
       },
-    }, 'Подсказка');
+    }, t('session.cloze.hint'));
     const sentence = h('div.sentence', exampleNode(ex, { blank: true }));
     const ui = shell(ctx, h('div.prompt',
       sentence,
-      h('div.prompt-ru.ex-ru', ex.ru),
+      h('div.prompt-ru.ex-ru', exampleTr(ex)),
       h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`)),
       tenseBox));
-    const { node } = inputRow(ctx, (val, o = {}) => {
+    // Обращение, которое по переводу не различить (группа youGroups языка ученика: «вы», «you», «Sie»…),
+    // а в испанской фразе оно не названо:
+    // форма другого такого лица — не ошибка, один раз просим нужное лицо (как в переводе фразы)
+    const altNote = h('div.fb-note.alt-note', { hidden: true });
+    let warned = false;
+    const { node, input } = inputRow(ctx, (val, o = {}) => {
+      const q = o.gaveUp || warned ? null : clozeYouPerson(val, ex, inf, { accentMode: state.settings.accentMode });
+      if (q != null) {
+        warned = true;
+        altNote.hidden = false;
+        altNote.replaceChildren(...tn('session.translate.formalYou', { form: stripSubject(normalize(val)), person: ADDRESSEE[q], need: ADDRESSEE[ex.p] }));
+        if (tenseBox.hidden) {
+          tenseBox.hidden = false;
+          tenseBox.replaceChildren(h('span.chip.person', personText(inf, ex.t, ex.p)));
+        }
+        input.disabled = false;
+        input.select();
+        input.focus();
+        return;
+      }
+      altNote.hidden = true;
       sentence.replaceChildren(exampleNode(ex));
       submitForm(ctx, ui, val, { ...o, hinted, tense: ex.t, p: ex.p, expected: exampleForm(ex), speakText: plainExample(ex) });
     }, { hintBtn });
-    ui.add(node);
+    ui.add(altNote, node);
   },
 
   // Собрать перевод фразы из слов; среди плиток — неверные формы того же глагола
@@ -501,12 +530,12 @@ const RENDER = {
     const ex = ctx.example;
     const { inf } = ctx.it;
     const bank = phraseBank(ex, inf, { vosotros: state.settings.vosotros });
-    const line = h('div.build-line', { 'aria-label': 'Ваша фраза' });
-    const pool = h('div.build-bank', { 'aria-label': 'Слова' });
+    const line = h('div.build-line', { 'aria-label': t('session.build.line'), 'data-hint': t('session.build.empty') });
+    const pool = h('div.build-bank', { 'aria-label': t('session.build.bank') });
     const chosen = [];
     let done = false;
-    const checkBtn = h('button.btn.primary', { type: 'button', disabled: true, onclick: () => finish(false) }, 'Проверить');
-    const giveUp = h('button.btn.ghost', { type: 'button', onclick: () => finish(true) }, 'Не знаю');
+    const checkBtn = h('button.btn.primary', { type: 'button', disabled: true, onclick: () => finish(false) }, t('session.check'));
+    const giveUp = h('button.btn.ghost', { type: 'button', onclick: () => finish(true) }, t('session.dontKnow'));
     const refresh = () => {
       line.replaceChildren(...chosen.map((t) => t.picked));
       line.classList.toggle('empty', !chosen.length);
@@ -535,8 +564,8 @@ const RENDER = {
     });
     pool.append(...tiles.map((t) => t.btn));
     const ui = shell(ctx, h('div.prompt',
-      h('div.sentence.ru', ex.ru),
-      h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`), ' ', BY_INF[inf].ru)));
+      h('div.sentence.ru', exampleTr(ex)),
+      h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`), ' ', meaning(inf))));
     const box = h('div.answer-box', line, pool, h('div.btn-row', giveUp, checkBtn));
     ui.add(box);
     refresh();
@@ -544,7 +573,7 @@ const RENDER = {
     function finish(gaveUp) {
       if (done) return;
       done = true;
-      const r = gaveUp ? { status: 'wrong', expected: bank.expected, note: '' } : checkBuilt(chosen.map((t) => t.w), bank, ex, inf);
+      const r = gaveUp ? { status: 'wrong', expected: bank.expected, note: null } : checkBuilt(chosen.map((x) => x.w), bank, ex, inf);
       for (const t of tiles) t.picked.disabled = true;
       line.classList.add(r.status === 'correct' ? 'ok' : r.status === 'accent' ? 'almost' : 'bad');
       // Набор слов больше не нужен — место под разбор ответа
@@ -569,31 +598,32 @@ const RENDER = {
     const ex = ctx.example;
     const { inf } = ctx.it;
     let hinted = false;
-    let warned = false; // про «вы» уже напомнили
+    let warned = false; // про обращение уже напомнили
     const personChip = () => h('span.chip.person', personText(inf, ex.t, ex.p));
     const chips = h('div.prompt-chips', tenseChip(ex.t));
     const showPerson = () => {
       if (chips.childElementCount < 2) chips.append(personChip());
       hintBtn.disabled = true;
     };
-    const hintBtn = h('button.btn.ghost', { type: 'button', onclick: () => { hinted = true; showPerson(); } }, 'Лицо?');
+    const hintBtn = h('button.btn.ghost', { type: 'button', onclick: () => { hinted = true; showPerson(); } }, t('session.translate.hint'));
     // Диктовка: распознанная фраза попадает в поле, её можно поправить перед проверкой
-    const mic = canRecognize() ? h('button.icon-btn', { type: 'button', 'aria-label': 'Продиктовать', title: 'Продиктовать' }, icon('mic', 20)) : null;
+    const mic = canRecognize() ? h('button.icon-btn', { type: 'button', 'aria-label': t('session.translate.dictate'), title: t('session.translate.dictate') }, icon('mic', 20)) : null;
     const ui = shell(ctx, h('div.prompt',
-      h('div.sentence.ru', ex.ru),
-      h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`), ' ', BY_INF[inf].ru),
+      h('div.sentence.ru', exampleTr(ex)),
+      h('div.prompt-ru', h('span.verb-inf.small', `(${inf})`), ' ', meaning(inf)),
       chips));
     const altNote = h('div.fb-note.alt-note', { hidden: true });
     const { node, input, btns } = inputRow(ctx, (val, o = {}) => {
       const r = o.gaveUp
-        ? { status: 'wrong', expected: checkPhrase('', ex, inf).expected, note: '', attempted: '', words: null, exact: false }
+        ? { status: 'wrong', expected: checkPhrase('', ex, inf).expected, note: null, attempted: '', words: null, exact: false }
         : checkPhrase(val, ex, inf, { accentMode: state.settings.accentMode });
-      // «Вы» по-русски — и usted, и vosotros, и ustedes: один раз просим нужное лицо, ошибкой не считаем
+      // Обращение, которое по переводу не различить (группа youGroups: по-русски «вы» — usted, vosotros, ustedes;
+      // по-бразильски «você» — tú и usted), — подсказка с лицом примера (need) и лицом ответа (person):
+      // один раз просим нужное лицо, ошибкой не считаем
       if (r.status === 'person' && !warned) {
         warned = true;
         altNote.hidden = false;
-        const YOU = { 2: 'usted', 4: 'vosotros', 5: 'ustedes' };
-        altNote.replaceChildren(`«${r.attempted}» — это форма для ${YOU[r.person]}. По-русски «вы» — и usted, и vosotros, и ustedes; здесь нужна форма для `, h('b', YOU[ex.p]), '.');
+        altNote.replaceChildren(...tn('session.translate.formalYou', { form: r.attempted, person: ADDRESSEE[r.person], need: ADDRESSEE[ex.p] }));
         showPerson();
         input.disabled = false;
         input.focus();
@@ -620,7 +650,7 @@ const RENDER = {
         speakText: plainExample(ex),
         extra: phraseExtra(ex, { words: r.words, yours: !o.gaveUp && !r.exact ? val.trim() : '', partial: r.partial }),
       });
-    }, { placeholder: 'фраза по-испански', hintBtn: [mic, hintBtn], multiline: true });
+    }, { placeholder: t('session.input.phrase'), hintBtn: [mic, hintBtn], multiline: true });
     if (mic) {
       mic.addEventListener('click', async () => {
         if (mic.classList.contains('rec') || input.disabled) return;
@@ -628,7 +658,7 @@ const RENDER = {
         try {
           const alts = await listen({ lang: state.settings.recogLang });
           if (alts.length && !input.disabled) input.value = alts[0];
-          else if (!alts.length) toast('Ничего не услышал — попробуйте ещё раз.');
+          else if (!alts.length) toast(t('session.speak.nothing'));
         } catch (e) {
           toast(speechErrorText(e), { ms: 5000 });
         }
@@ -646,10 +676,10 @@ const RENDER = {
     const txt = spokenForm(tense, ctx.p, f);
     const ui = shell(ctx, h('div.prompt',
       h('div.listen-row',
-        h('button.big-audio', { type: 'button', onclick: () => say(txt), 'aria-label': 'Прослушать' }, icon('play', 34)),
-        h('button.icon-btn', { type: 'button', onclick: () => say(txt, true), 'aria-label': 'Медленно' }, icon('turtle'))),
-      h('div.prompt-ru', 'Глагол: ', h('b', inf), ' — ', BY_INF[inf].ru),
-      h('div.muted.small', 'Напишите только форму глагола')));
+        h('button.big-audio', { type: 'button', onclick: () => say(txt), 'aria-label': t('common.listen') }, icon('play', 34)),
+        h('button.icon-btn', { type: 'button', onclick: () => say(txt, true), 'aria-label': t('common.slow') }, icon('turtle'))),
+      h('div.prompt-ru', tn('session.listen.verb', { inf, gloss: meaning(inf) })),
+      h('div.muted.small', t('session.listen.hint'))));
     const { node } = inputRow(ctx, (val, o = {}) => submitForm(ctx, ui, val, { ...o, speak: false }));
     ui.add(node);
     setTimeout(() => say(txt), 250);
@@ -665,7 +695,7 @@ const RENDER = {
     const mic = micButton(async (alts) => {
       tries++;
       const m = matchSpeech(alts, cell, inf);
-      heard.replaceChildren(h('span.muted', 'Услышано: '), h('b', alts[0] || '—'));
+      heard.replaceChildren(...heardText(alts));
       if (m.status === 'ok' || m.status === 'accent') {
         showFeedback(ctx, ui, { status: m.status === 'accent' ? 'accent' : 'correct', expected: cell[0], speak: false, note: m.note || '' });
         mic.remove();
@@ -678,9 +708,9 @@ const RENDER = {
       }
     });
     const extra = h('div.btn-row',
-      h('button.btn.ghost', { type: 'button', onclick: () => cantSpeak(ctx) }, 'Не могу говорить'),
-      h('button.btn.ghost', { type: 'button', onclick: () => { extra.replaceChildren(selfAssess(ctx, ui, cell[0])); } }, 'Оценить себя'));
-    ui.add(h('div.mic-wrap', mic, h('div.muted.small', 'Нажмите и скажите форму (можно с местоимением)')));
+      h('button.btn.ghost', { type: 'button', onclick: () => cantSpeak(ctx) }, t('session.speak.cant')),
+      h('button.btn.ghost', { type: 'button', onclick: () => { extra.replaceChildren(selfAssess(ctx, ui, cell[0])); } }, t('session.speak.self')));
+    ui.add(h('div.mic-wrap', mic, h('div.muted.small', t('session.speak.hint'))));
     ui.actions.append(extra);
     setKeys(null);
   },
@@ -707,11 +737,11 @@ const RENDER = {
     const list = shuffle(opts).map((o) => ({ ...o, label: label(o.t, o.q) }));
     const ui = shell(ctx, h('div.prompt',
       h('div.prompt-verb', h('span.verb-inf', f), audioBtn(() => spokenForm(tense, ctx.p, f))),
-      h('div.prompt-ru', h('b', inf), ' — ', BY_INF[inf].ru)));
+      h('div.prompt-ru', h('b', inf), ' — ', meaning(inf))));
     const { node, btns } = choiceList(list, (o) => {
       const ok = fits(o.t, o.q);
       markOptions(btns, list, (x) => fits(x.t, x.q), o);
-      showFeedback(ctx, ui, { status: ok ? 'correct' : 'wrong', choice: true, expected: f, note: ok ? '' : `«${f}» — это ${label(tense, ctx.p)}.` });
+      showFeedback(ctx, ui, { status: ok ? 'correct' : 'wrong', choice: true, expected: f, note: ok ? '' : t('session.analyze.note', { form: f, what: label(tense, ctx.p) }) });
     });
     ui.add(node);
   },
@@ -719,12 +749,12 @@ const RENDER = {
   // ---- значение глагола ----
   'm-choice-es'(ctx) {
     const v = BY_INF[ctx.it.inf];
-    const opts = shuffle([v, ...meaningDistractors(v.inf)]).map((x) => ({ label: x.ru, v: x }));
+    const opts = shuffle([v, ...meaningDistractors(v.inf)]).map((x) => ({ label: meaning(x.inf), v: x }));
     const ui = shell(ctx, h('div.prompt', h('div.prompt-verb', h('span.verb-inf', v.inf), audioBtn(v.inf))));
     const { node, btns } = choiceList(opts, (o) => {
       const ok = o.v === v;
       markOptions(btns, opts, (x) => x.v === v, o);
-      showFeedback(ctx, ui, { status: ok ? 'correct' : 'wrong', choice: true, expected: v.inf, showAnswer: false, note: ok ? '' : `${v.inf} — ${v.ru}` });
+      showFeedback(ctx, ui, { status: ok ? 'correct' : 'wrong', choice: true, expected: v.inf, showAnswer: false, note: ok ? '' : `${v.inf} — ${meaning(v.inf)}` });
     });
     ui.add(node);
     if (state.settings.autoplay) setTimeout(() => say(v.inf), 200);
@@ -733,31 +763,31 @@ const RENDER = {
   'm-choice-ru'(ctx) {
     const v = BY_INF[ctx.it.inf];
     const opts = shuffle([v, ...meaningDistractors(v.inf)]).map((x) => ({ label: x.inf, v: x }));
-    const ui = shell(ctx, h('div.prompt', h('div.prompt-big', v.ru)));
+    const ui = shell(ctx, h('div.prompt', h('div.prompt-big', meaning(v.inf))));
     const { node, btns } = choiceList(opts, (o) => {
       const ok = o.v === v;
       markOptions(btns, opts, (x) => x.v === v, o);
-      showFeedback(ctx, ui, { status: ok ? 'correct' : 'wrong', choice: true, expected: v.inf, showAnswer: !ok, note: ok ? '' : `Вы выбрали: ${o.v.inf} — ${o.v.ru}` });
+      showFeedback(ctx, ui, { status: ok ? 'correct' : 'wrong', choice: true, expected: v.inf, showAnswer: !ok, note: ok ? '' : t('session.meaning.picked', { inf: o.v.inf, gloss: meaning(o.v.inf) }) });
     });
     ui.add(node);
   },
 
   'm-type'(ctx) {
     const v = BY_INF[ctx.it.inf];
-    const ui = shell(ctx, h('div.prompt', h('div.prompt-big', v.ru), h('div.muted.small', 'Инфинитив по-испански')));
+    const ui = shell(ctx, h('div.prompt', h('div.prompt-big', meaning(v.inf)), h('div.muted.small', t('session.meaning.typeHint'))));
     const { node } = inputRow(ctx, (val, o = {}) => {
       const r = o.gaveUp ? { status: 'wrong', expected: v.inf } : checkInfinitive(val, v.inf);
       showFeedback(ctx, ui, { ...r, input: val, gaveUp: o.gaveUp });
-    }, { placeholder: 'инфинитив' });
+    }, { placeholder: t('session.input.infinitive') });
     ui.add(node);
   },
 
   'm-listen'(ctx) {
     const v = BY_INF[ctx.it.inf];
-    const opts = shuffle([v, ...meaningDistractors(v.inf)]).map((x) => ({ label: x.ru, v: x }));
+    const opts = shuffle([v, ...meaningDistractors(v.inf)]).map((x) => ({ label: meaning(x.inf), v: x }));
     const ui = shell(ctx, h('div.prompt', h('div.listen-row',
-      h('button.big-audio', { type: 'button', onclick: () => say(v.inf), 'aria-label': 'Прослушать' }, icon('play', 34)),
-      h('button.icon-btn', { type: 'button', onclick: () => say(v.inf, true), 'aria-label': 'Медленно' }, icon('turtle')))));
+      h('button.big-audio', { type: 'button', onclick: () => say(v.inf), 'aria-label': t('common.listen') }, icon('play', 34)),
+      h('button.icon-btn', { type: 'button', onclick: () => say(v.inf, true), 'aria-label': t('common.slow') }, icon('turtle')))));
     const { node, btns } = choiceList(opts, (o) => {
       const ok = o.v === v;
       markOptions(btns, opts, (x) => x.v === v, o);
@@ -770,13 +800,13 @@ const RENDER = {
   'm-speak'(ctx) {
     const v = BY_INF[ctx.it.inf];
     const heard = h('div.heard');
-    const ui = shell(ctx, h('div.prompt', h('div.prompt-big', v.ru)), heard);
+    const ui = shell(ctx, h('div.prompt', h('div.prompt-big', meaning(v.inf))), heard);
     let tries = 0;
     const accept = v.refl ? [v.inf, v.inf.slice(0, -2)] : [v.inf];
     const mic = micButton((alts) => {
       tries++;
       const m = matchSpeech(alts, accept);
-      heard.replaceChildren(h('span.muted', 'Услышано: '), h('b', alts[0] || '—'));
+      heard.replaceChildren(...heardText(alts));
       if (m.status === 'ok' || m.status === 'accent') {
         showFeedback(ctx, ui, { status: 'correct', expected: v.inf, speak: false });
         mic.remove();
@@ -784,9 +814,9 @@ const RENDER = {
       } else if (tries >= 2) extra.replaceChildren(selfAssess(ctx, ui, v.inf));
     });
     const extra = h('div.btn-row',
-      h('button.btn.ghost', { type: 'button', onclick: () => cantSpeak(ctx) }, 'Не могу говорить'),
-      h('button.btn.ghost', { type: 'button', onclick: () => extra.replaceChildren(selfAssess(ctx, ui, v.inf)) }, 'Оценить себя'));
-    ui.add(h('div.mic-wrap', mic, h('div.muted.small', 'Нажмите и скажите инфинитив')));
+      h('button.btn.ghost', { type: 'button', onclick: () => cantSpeak(ctx) }, t('session.speak.cant')),
+      h('button.btn.ghost', { type: 'button', onclick: () => extra.replaceChildren(selfAssess(ctx, ui, v.inf)) }, t('session.speak.self')));
+    ui.add(h('div.mic-wrap', mic, h('div.muted.small', t('session.speak.hint.infinitive'))));
     ui.actions.append(extra);
     setKeys(null);
   },
@@ -811,10 +841,10 @@ const RENDER = {
       });
     });
     let bar = accentBar(focused);
-    const rows = h('div.table-inputs', inputs.map(({ p, inp }) => h('label.ti-row', h('span.conj-p', personText(inf, tense, p).split(' (')[0]), inp)));
+    const rows = h('div.table-inputs', inputs.map(({ p, inp }) => h('label.ti-row', h('span.conj-p', personText(inf, tense, p, { short: true })), inp)));
     const ui = shell(ctx, h('div.prompt',
       h('div.prompt-verb', h('span.verb-inf', inf), audioBtn(inf)),
-      h('div.prompt-ru', BY_INF[inf].ru),
+      h('div.prompt-ru', meaning(inf)),
       h('div.prompt-chips', tenseChip(tense))), rows);
     const submit = () => {
       let good = 0;
@@ -832,11 +862,11 @@ const RENDER = {
         status: all ? 'correct' : most ? 'accent' : 'wrong',
         ms: performance.now() - t0,
         expected: null,
-        note: `Верно ${good} из ${inputs.length}.`,
+        note: t('session.table.score', { good, total: inputs.length }),
         speak: false,
       });
     };
-    ui.add(h('div.answer-box', bar, h('div.btn-row', h('button.btn.primary', { type: 'button', onclick: submit }, 'Проверить'))));
+    ui.add(h('div.answer-box', bar, h('div.btn-row', h('button.btn.primary', { type: 'button', onclick: submit }, t('session.check')))));
     setTimeout(() => focused?.focus(), 60);
     setKeys(null);
   },
@@ -844,7 +874,7 @@ const RENDER = {
 
 function diagnose(input, ctx) {
   const r = checkForm(input, { inf: ctx.it.inf, tense: ctx.it.tense, p: ctx.p, accentMode: 'strict' });
-  return r.note || '';
+  return r.note;
 }
 
 function submitForm(ctx, ui, val, o = {}) {
@@ -852,7 +882,7 @@ function submitForm(ctx, ui, val, o = {}) {
   const p = o.p ?? ctx.p;
   const cell = cellOf(ctx.it.inf, tense, p);
   let r;
-  if (o.gaveUp) r = { status: 'wrong', expected: o.expected || cell[0], note: '' };
+  if (o.gaveUp) r = { status: 'wrong', expected: o.expected || cell[0], note: null };
   else {
     r = checkForm(val, { inf: ctx.it.inf, tense, p, accentMode: state.settings.accentMode });
     const exp = o.expected?.toLowerCase();
@@ -876,7 +906,7 @@ function submitForm(ctx, ui, val, o = {}) {
 
 // ---------- речь ----------
 function micButton(onResult) {
-  const btn = h('button.mic', { type: 'button', 'aria-label': 'Говорить' }, icon('mic', 34));
+  const btn = h('button.mic', { type: 'button', 'aria-label': t('session.speak.mic') }, icon('mic', 34));
   btn.addEventListener('click', async () => {
     if (btn.classList.contains('rec')) return;
     btn.classList.add('rec');
@@ -884,7 +914,7 @@ function micButton(onResult) {
       const alts = await listen({ lang: state.settings.recogLang });
       btn.classList.remove('rec');
       if (!alts.length) {
-        toast('Ничего не услышал — попробуйте ещё раз.');
+        toast(t('session.speak.nothing'));
         return;
       }
       onResult(alts);
@@ -901,28 +931,31 @@ function matchSpeech(alts, forms, inf = null) {
   const m = matchSpokenForm(alts, forms, inf);
   if (m.status === 'other') {
     const o = m.other;
-    return { status: 'other', note: `Распозналось «${o.f}» — это ${TENSE[o.t].es}, ${personText(inf, o.t, o.q)}. Проверьте ударение и окончание.` };
+    return { status: 'other', note: t('session.speak.other', { form: o.f, tense: TENSE[o.t].es, person: personText(inf, o.t, o.q) }) };
   }
-  if (m.status === 'accent') return { status: 'accent', note: 'Проверьте ударение в слове.' };
+  if (m.status === 'accent') return { status: 'accent', note: t('session.speak.accent') };
   return m;
 }
+
+// «Услышано: …» под кнопкой микрофона
+const heardText = (alts) => tn('session.speak.heard', { muted: (c) => h('span.muted', c), text: alts[0] || '—' });
 
 // «¡Bravo!» → «¡Bravo, Максим!»
 const withName = (s) => (state.profile.name ? s.replace(/!$/, `, ${state.profile.name}!`) : s);
 
 function selfAssess(ctx, ui, answer) {
   return h('div.self',
-    h('div', 'Правильно: ', h('b', answer), ' ', audioBtn(answer)),
-    recordCompare(answer, { hint: 'Запишите себя, сравните с образцом и оцените' }),
+    h('div', tn('session.self.answer', { answer }), ' ', audioBtn(answer)),
+    recordCompare(answer, { hint: t('session.self.record') }),
     h('div.btn-row',
-      h('button.btn.ghost', { type: 'button', onclick: () => showFeedback(ctx, ui, { status: 'wrong', expected: answer, gaveUp: true, speak: false, selfRated: true }) }, 'Я ошибся'),
-      h('button.btn.primary', { type: 'button', onclick: () => showFeedback(ctx, ui, { status: 'correct', expected: answer, ms: 0, speak: false, selfRated: true }) }, 'Я сказал верно')));
+      h('button.btn.ghost', { type: 'button', onclick: () => showFeedback(ctx, ui, { status: 'wrong', expected: answer, gaveUp: true, speak: false, selfRated: true }) }, t('session.self.wrong')),
+      h('button.btn.primary', { type: 'button', onclick: () => showFeedback(ctx, ui, { status: 'correct', expected: answer, ms: 0, speak: false, selfRated: true }) }, t('session.self.right'))));
 }
 
 function cantSpeak(ctx) {
   state.speakOffUntil = Date.now() + 3600 * 1000;
   save();
-  toast('Хорошо, час без заданий на речь.');
+  toast(t('session.speak.off'));
   const ex = ctx.it.kind === 'm' ? 'm-type' : 'type';
   const nctx = { ...ctx, ex, t0: performance.now() };
   S.view.stage.replaceChildren();
@@ -937,15 +970,15 @@ function showIntro(it) {
   const ex = exampleFor(inf, tense) || examplesOf(inf)[0];
   S.introShown.add(inf + ':' + tense);
   const card = h('div.ex-card.intro',
-    h('div.ex-tag', 'Новый глагол', h('span.chip.small', v.lvl)),
+    h('div.ex-tag', t('session.intro.title'), h('span.chip.small', v.lvl)),
     verbTitle(inf),
-    groups.length ? h('div.chips', groups.map((g) => h('span.chip.small.group', GROUPS[g]))) : h('div.chips', h('span.chip.small.ok', 'Правильный глагол')),
+    groups.length ? h('div.chips', groups.map((g) => h('span.chip.small.group', groupName(g)))) : h('div.chips', h('span.chip.small.ok', t('session.intro.regular'))),
     h('div.learn-title', tenseChip(tense)),
     conjTable(inf, tense, { compact: true }),
     ex ? h('div.example',
       h('div.ex-es', exampleNode(ex), ' ', audioBtn(() => plainExample(ex))),
-      h('div.ex-ru', ex.ru)) : null,
-    h('p.muted.small', 'Прочитайте вслух каждую форму — проговаривание помогает запомнить.'));
+      h('div.ex-ru', exampleTr(ex))) : null,
+    h('p.muted.small', t('session.intro.hint')));
   const actions = h('div.btn-row',
     h('button.btn.ghost', {
       type: 'button',
@@ -961,8 +994,8 @@ function showIntro(it) {
         S.newVerbs.push(inf);
         next();
       },
-    }, 'Уже знаю'),
-    h('button.btn.primary', { type: 'button', onclick: () => { introduceVerb(inf); S.newVerbs.push(inf); next(); } }, 'Запомнил →'));
+    }, t('session.intro.known')),
+    h('button.btn.primary', { type: 'button', onclick: () => { introduceVerb(inf); S.newVerbs.push(inf); next(); } }, t('session.intro.got')));
   S.view.stage.replaceChildren(card, h('div.actions', actions));
   setKeys((e) => { if (e.key === 'Enter') { e.preventDefault(); actions.lastChild.click(); } });
   if (state.settings.autoplay) setTimeout(() => say(inf), 250);
@@ -973,32 +1006,33 @@ function showLearn(it, done) {
   const leech = state.cards[it.id]?.leech;
   const T = TENSE[tense];
   const card = h('div.ex-card.intro',
-    h('div.ex-tag', leech ? 'Повторим внимательно' : 'Новое время для глагола'),
+    h('div.ex-tag', t(leech ? 'session.learn.leech' : 'session.learn.title')),
     verbTitle(inf),
     h('div.learn-title', tenseChip(tense)),
     conjTable(inf, tense, { compact: true }),
     h('p.muted.small', leech
-      ? 'Эта форма часто вызывает ошибки. Посмотрите на выделенные буквы и проговорите формы вслух.'
-      : `Модель: ${T.model}. Выделено то, что отличается от правильного спряжения.`));
-  const btn = h('button.btn.primary.wide', { type: 'button', onclick: done }, 'Понятно →');
+      ? t('session.learn.leech.hint')
+      : t('session.learn.hint', { model: T.model })));
+  const btn = h('button.btn.primary.wide', { type: 'button', onclick: done }, t('session.learn.ok'));
   S.view.stage.replaceChildren(card, h('div.actions', btn));
   setKeys((e) => { if (e.key === 'Enter') { e.preventDefault(); done(); } });
 }
 
-function showTenseIntro(t, done) {
-  const T = TENSE[t];
+function showTenseIntro(id, done) {
+  const T = TENSE[id];
+  const X = tenseText(id);
   const card = h('div.ex-card.intro',
-    h('div.ex-tag', 'Новое время', h('span.chip.small', T.lvl)),
+    h('div.ex-tag', t('session.tenseIntro.title'), h('span.chip.small', T.lvl)),
     h('h2.tense-name', T.es),
-    h('div.muted', T.ru),
-    h('p', T.what),
-    h('div.box', h('b', 'Как образуется. '), T.form),
-    h('div.learn-sub', 'Примеры'),
-    T.use.slice(0, 3).map((u) => h('div.example', h('div.small.muted', u.t), h('div.ex-es', u.es, ' ', audioBtn(u.es)), h('div.ex-ru', u.ru))),
-    h('div.learn-sub', 'Слова-маркеры'),
-    h('div.chips', T.markers.slice(0, 6).map((m) => h('span.chip.small', m))),
-    h('p.muted.small', 'Полная теория — во вкладке «Времена».'));
-  const btn = h('button.btn.primary.wide', { type: 'button', onclick: done }, 'Понятно, начнём →');
+    h('div.muted', X.name),
+    h('p', X.what),
+    h('div.box', tn('session.tenseIntro.form', { form: X.form })),
+    h('div.learn-sub', t('session.tenseIntro.examples')),
+    X.use.slice(0, 3).map((u) => h('div.example', h('div.small.muted', u.t), h('div.ex-es', u.es, ' ', audioBtn(u.es)), h('div.ex-ru', u.tr))),
+    h('div.learn-sub', t('session.tenseIntro.markers')),
+    h('div.chips', X.markers.slice(0, 6).map((m) => h('span.chip.small', m))),
+    h('p.muted.small', t('session.tenseIntro.more')));
+  const btn = h('button.btn.primary.wide', { type: 'button', onclick: done }, t('session.tenseIntro.ok'));
   S.view.stage.replaceChildren(card, h('div.actions', btn));
   setKeys((e) => { if (e.key === 'Enter') { e.preventDefault(); done(); } });
 }
@@ -1022,23 +1056,25 @@ function showSummary() {
   const mode = S.mode;
   S.view.stage.replaceChildren(
     h('div.ex-card.summary',
-      h('h2', !S.answered ? 'Занятие закрыто' : withName(acc >= 85 ? pick(['¡Excelente!', '¡Perfecto!', '¡Bravo!']) : acc >= 60 ? pick(['¡Muy bien!', '¡Buen trabajo!']) : '¡Sigue así!')),
-      S.answered && acc < 60 ? h('p.muted.small', { style: { textAlign: 'center' } }, 'Ошибки — это нормально: трудные формы вернутся раньше и закрепятся.') : null,
+      h('h2', !S.answered ? t('session.summary.closed') : withName(acc >= 85 ? pick(['¡Excelente!', '¡Perfecto!', '¡Bravo!']) : acc >= 60 ? pick(['¡Muy bien!', '¡Buen trabajo!']) : '¡Sigue así!')),
+      S.answered && acc < 60 ? h('p.muted.small', { style: { textAlign: 'center' } }, t('session.summary.cheer')) : null,
       h('div.stats-row',
-        h('div.stat', h('b', String(S.answered)), h('small', 'ответов')),
-        h('div.stat', h('b', acc + '%'), h('small', 'верно')),
-        h('div.stat', h('b', String(mins)), h('small', 'мин'))),
-      S.newVerbs.length ? h('div', h('div.learn-sub', 'Новые глаголы'), h('div.chips', S.newVerbs.map((inf) => h('a.chip', { href: '#/verb/' + encodeURIComponent(inf) }, inf)))) : null,
-      mistakes.length ? h('div', h('div.learn-sub', 'Стоит повторить'),
+        h('div.stat', h('b', String(S.answered)), h('small', t('session.summary.answers'))),
+        h('div.stat', h('b', acc + '%'), h('small', t('session.summary.correct'))),
+        h('div.stat', h('b', String(mins)), h('small', t('session.summary.minutes')))),
+      S.newVerbs.length ? h('div', h('div.learn-sub', t('session.summary.newVerbs')), h('div.chips', S.newVerbs.map((inf) => h('a.chip', { href: '#/verb/' + encodeURIComponent(inf) }, inf)))) : null,
+      mistakes.length ? h('div', h('div.learn-sub', t('session.summary.mistakes')),
         h('div.mistakes', mistakes.slice(0, 12).map((m) => h('a.mistake', { href: '#/verb/' + encodeURIComponent(m.inf) },
           h('b', m.inf),
-          m.meaning ? h('span.muted', ' — ' + BY_INF[m.inf].ru) : h('span', ' · ', TENSE[m.tense].es, ' · ', personLabel(m.tense, m.p), ' → ', h('b.irr-soft', m.expected || '')))))) : null),
+          m.meaning ? h('span.muted', ' — ' + meaning(m.inf)) : h('span', ' · ', TENSE[m.tense].es, ' · ', personLabel(m.tense, m.p), ' → ', h('b.irr-soft', m.expected || '')))))) : null),
     h('div.actions', h('div.btn-row',
-      h('button.btn.ghost', { type: 'button', onclick: () => { S = null; navigate('#/'); } }, 'Готово'),
-      more ? h('button.btn.primary', { type: 'button', onclick: () => startSession(buildSession(), { mode }) }, 'Ещё занятие') : null)),
+      h('button.btn.ghost', { type: 'button', onclick: () => { S = null; navigate('#/'); } }, t('common.done')),
+      more ? h('button.btn.primary', { type: 'button', onclick: () => startSession(buildSession(), { mode }) }, t('session.summary.more')) : null)),
   );
   S.queue = [];
   S.view.updateProgress();
+  // Занятие закончено: магазинная сборка перестраивает напоминания (js/native/remind-app.js)
+  if (S.answered) globalThis.dispatchEvent?.(new CustomEvent('verbos:session-end', { detail: { answered: S.answered, mode } }));
 }
 
 export function startDaily() {

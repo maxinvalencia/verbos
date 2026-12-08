@@ -1,0 +1,31 @@
+{
+  "name": "verbos-native",
+  "version": "1.13.0",
+  "private": true,
+  "description": "Capacitor shell for the Verbos PWA (iOS and Android)",
+  "type": "module",
+  "scripts": {
+    "build:web": "node ../tools/build-native.mjs",
+    "sync": "node ../tools/build-native.mjs && node scripts/apply-config.mjs && cap sync",
+    "ios": "node ../tools/build-native.mjs && node scripts/apply-config.mjs && cap sync ios && cap open ios",
+    "android": "node ../tools/build-native.mjs && node scripts/apply-config.mjs && cap sync android && cap open android",
+    "assets": "node scripts/asset-sources.mjs && capacitor-assets generate --ios --android --iconBackgroundColor '#145F4D' --iconBackgroundColorDark '#145F4D' --splashBackgroundColor '#FAF7F2' --splashBackgroundColorDark '#16171B' && node scripts/icon-extras.mjs"
+  },
+  "dependencies": {
+    "@capacitor-community/speech-recognition": "8.0.0",
+    "@capacitor-community/text-to-speech": "8.0.2",
+    "@capacitor/android": "9.1.0",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.1.0",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/ios": "9.1.0",
+    "@capacitor/local-notifications": "9.0.0",
+    "@capacitor/share": "9.0.2",
+    "@capacitor/splash-screen": "9.0.2",
+    "@capgo/native-purchases": "9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "9.1.0"
+  }
+}

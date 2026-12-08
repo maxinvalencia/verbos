@@ -1,0 +1,5 @@
+# Зависимости и собранная веб-часть (npm install; node ../tools/build-native.mjs)
+node_modules/
+www/
+# Сборки, Pods, кэши Gradle и копии www внутри проектов — в ios/.gitignore и android/.gitignore
+.DS_Store

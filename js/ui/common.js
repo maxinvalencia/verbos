@@ -1,9 +1,11 @@
 // Общие элементы интерфейса: озвучка форм, таблицы спряжения, примеры.
 import { h, icon, segs } from './dom.js';
-import { conjugate, highlight, PERSONS, PERSONS_SHORT, BY_INF } from '../engine/conjugate.js';
+import { conjugate, highlight, PERSONS, PERSONS_SHORT, GROUPS } from '../engine/conjugate.js';
 import { TENSE, IMPERATIVE } from '../data/tenses.js';
+import { meaning, exampleTr, tenseText } from '../data/lang.js';
 import { state } from '../store.js';
 import { speak, canSpeak } from '../speech.js';
+import { t } from '../i18n.js';
 
 export const say = (text, slow = false, onend = undefined) =>
   speak(text, { rate: slow ? Math.max(0.5, state.settings.ttsRate - 0.35) : state.settings.ttsRate, voiceURI: state.settings.voiceURI, onend });
@@ -16,7 +18,7 @@ export function spokenForm(tense, p, f) {
   return `${PRON[p]} ${f}`;
 }
 
-export function audioBtn(getText, { label = 'Прослушать', slow = false, cls = '' } = {}) {
+export function audioBtn(getText, { label = t('common.listen'), slow = false, cls = '' } = {}) {
   if (!canSpeak()) return null;
   return h('button.icon-btn' + (cls ? '.' + cls : ''), {
     type: 'button',
@@ -31,20 +33,47 @@ export function audioBtn(getText, { label = 'Прослушать', slow = false
 
 // Названия упражнений для статистики и истории ответов
 const EX_NAMES = {
-  type: 'Ввод формы', choice: 'Выбор из вариантов', context: 'Контекстные фразы', cloze: 'Примеры с пропуском',
-  build: 'Сборка фразы', translate: 'Перевод фразы',
-  listen: 'Диктант', speak: 'Речь', analyze: 'Узнать форму', table: 'Вся таблица',
-  'm-choice-es': 'Значение: выбор', 'm-choice-ru': 'Значение: выбор', 'm-type': 'Значение: ввод',
-  'm-listen': 'Значение: на слух', 'm-speak': 'Значение: вслух', known: 'Уже знаю',
+  type: 'ex.name.type', choice: 'ex.name.choice', context: 'ex.name.context', cloze: 'ex.name.cloze',
+  build: 'ex.name.build', translate: 'ex.name.translate',
+  listen: 'ex.name.listen', speak: 'ex.name.speak', analyze: 'ex.name.analyze', table: 'ex.name.table',
+  'm-choice-es': 'ex.name.m-choice', 'm-choice-ru': 'ex.name.m-choice', 'm-type': 'ex.name.m-type',
+  'm-listen': 'ex.name.m-listen', 'm-speak': 'ex.name.m-speak', known: 'ex.name.known',
 };
-export const exName = (ex) => EX_NAMES[ex] || 'Другое';
+export const exName = (ex) => t(EX_NAMES[ex] || 'ex.name.other');
+
+// Названия групп глаголов (группы — в движке спряжения, GROUPS)
+export const groupName = (g) => t(GROUPS[g]);
+
+// Ошибки синхронизации (коды — в js/sync.js)
+const SYNC_ERRORS = {
+  auth: 'sync.error.auth',
+  forbidden: 'sync.error.forbidden',
+  network: 'sync.error.network',
+  rate: 'sync.error.rate',
+  'bad-remote': 'sync.error.bad-remote',
+  newer: 'sync.error.newer',
+  quota: 'sync.error.quota',
+};
+export const syncErrorText = (code) => t(SYNC_ERRORS[code] || 'sync.error.unknown');
+
+// Ошибки распознавания речи (коды — в err.message, см. js/speech.js)
+const SPEECH_ERRORS = {
+  'not-allowed': 'speech.error.denied',
+  'service-not-allowed': 'speech.error.denied',
+  unsupported: 'speech.error.unsupported',
+  network: 'speech.error.network',
+  'no-speech': 'speech.error.no-speech',
+  'audio-capture': 'speech.error.no-mic',
+};
+export const speechErrorText = (err) => t(SPEECH_ERRORS[err && err.message] || 'speech.error.unknown');
 
 export const personLabel = (tense, p) => (IMPERATIVE.has(tense) ? ['—', 'tú', 'usted', 'nosotros', 'vosotros', 'ustedes'][p] : PERSONS[p]);
 export const personShort = (tense, p) => (IMPERATIVE.has(tense) ? ['—', 'tú', 'usted', 'nosotros', 'vosotros', 'ustedes'][p] : PERSONS_SHORT[p]);
 
-export function tenseChip(t, { ru = true } = {}) {
+export function tenseChip(t, { name = true } = {}) {
   const T = TENSE[t];
-  return h('span.chip.tense-chip', { title: T.ru }, T.es, ru ? h('small', ' · ' + T.ru) : null);
+  const tr = tenseText(t).name;
+  return h('span.chip.tense-chip', { title: tr }, T.es, name ? h('small', ' · ' + tr) : null);
 }
 
 // Таблица одного времени: подсветка неправильных мест, тап — озвучка
@@ -82,17 +111,16 @@ export const exampleForm = (ex) => (ex.es.match(/\[(.+?)\]/) || [])[1] || '';
 
 export function exampleCard(ex, { shadow } = {}) {
   return h('div.example',
-    h('div.ex-es', exampleNode(ex), ' ', audioBtn(() => plainExample(ex), { label: 'Прослушать пример' }), shadow ? shadow(ex) : null),
-    h('div.ex-ru', ex.ru),
+    h('div.ex-es', exampleNode(ex), ' ', audioBtn(() => plainExample(ex), { label: t('common.listen.example') }), shadow ? shadow(ex) : null),
+    h('div.ex-ru', exampleTr(ex)),
     h('div.ex-meta', TENSE[ex.t]?.es || ''));
 }
 
 export function verbTitle(inf) {
-  const v = BY_INF[inf];
   return h('div.verb-title',
     h('span.verb-inf', inf),
-    audioBtn(inf, { label: 'Прослушать инфинитив' }),
-    h('div.verb-ru', v.ru));
+    audioBtn(inf, { label: t('common.listen.infinitive') }),
+    h('div.verb-ru', meaning(inf)));
 }
 
 export function progressRing(value, max, size = 120, label) {
@@ -105,7 +133,7 @@ export function progressRing(value, max, size = 120, label) {
     <circle cx="${size / 2}" cy="${size / 2}" r="${r}" class="ring-fg" stroke-width="10" fill="none"
       stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - frac)}" stroke-linecap="round"
       transform="rotate(-90 ${size / 2} ${size / 2})"/></svg>`;
-  wrap.append(h('div.ring-label', h('b', String(value)), h('small', label || `из ${max}`)));
+  wrap.append(h('div.ring-label', h('b', String(value)), h('small', label || t('common.ofMax', { max }))));
   return wrap;
 }
 
