@@ -58,3 +58,8 @@ if (provider) {
 if (plugin('LocalNotifications')) {
   import('./remind-app.js').then((m) => m.startReminders()).catch((e) => console.warn('Reminders unavailable', e));
 }
+
+// Просьба оценить приложение после удачного занятия (системное окно магазина)
+if (plugin('StoreReview')) {
+  import('./review-app.js').then((m) => m.startReviewPrompt()).catch((e) => console.warn('Store review unavailable', e));
+}

@@ -19,6 +19,7 @@
 		9582B68E2FE9ACE70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B68D2FE9ACE50072D4E8 /* SceneDelegate.swift */; };
 		A084ECDBA7D38E1E42DFC39D /* Pods_App.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF277DCFFFF123FFC6DF26C7 /* Pods_App.framework */; };
 		E0C63644E067F505E236ACD0 /* CloudKVPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2518C56B4B5530E1796A21C /* CloudKVPlugin.swift */; };
+		A7D21F0C3B9E4C5D8E6F1A2B /* StoreReviewPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8E32A1D4C0F5D6E9F7A2B3C /* StoreReviewPlugin.swift */; };
 		E2C892F89751E6DADF991F3A /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = DD1E8962E9F4B741DD927AD6 /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
 
@@ -47,6 +48,7 @@
 		CBDD575AA95B176E2E4477BA /* pl */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		D451862A55D51CB977B5AFE9 /* Verbos.storekit */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = Verbos.storekit; sourceTree = "<group>"; };
 		F2518C56B4B5530E1796A21C /* CloudKVPlugin.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CloudKVPlugin.swift; sourceTree = "<group>"; };
+		B8E32A1D4C0F5D6E9F7A2B3C /* StoreReviewPlugin.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StoreReviewPlugin.swift; sourceTree = "<group>"; };
 		FC68EB0AF532CFC21C3344DD /* Pods-App.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-App.debug.xcconfig"; path = "Pods/Target Support Files/Pods-App/Pods-App.debug.xcconfig"; sourceTree = "<group>"; };
 		FE31958781EC4DE80812B948 /* fr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -105,6 +107,7 @@
 				50B271D01FEDC1A000F3C39B /* public */,
 				DD1E8962E9F4B741DD927AD6 /* InfoPlist.strings */,
 				F2518C56B4B5530E1796A21C /* CloudKVPlugin.swift */,
+				B8E32A1D4C0F5D6E9F7A2B3C /* StoreReviewPlugin.swift */,
 				1D80C469DF80D2186160A43B /* AppViewController.swift */,
 				5651DAED2E60FA28EC704EE8 /* App.entitlements */,
 			);
@@ -245,6 +248,7 @@
 				9582B68C2FE9ACC30072D4E8 /* CapacitorView.swift in Sources */,
 				9582B68E2FE9ACE70072D4E8 /* SceneDelegate.swift in Sources */,
 				E0C63644E067F505E236ACD0 /* CloudKVPlugin.swift in Sources */,
+				A7D21F0C3B9E4C5D8E6F1A2B /* StoreReviewPlugin.swift in Sources */,
 				5CC309B66EDEDB09BF68C10B /* AppViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -393,11 +397,11 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 11600;
+				CURRENT_PROJECT_VERSION = 11700;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.16.0;
+				MARKETING_VERSION = 1.17.0;
 				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
 				PRODUCT_BUNDLE_IDENTIFIER = studio.relaxgames.verbos;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -415,11 +419,11 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 11600;
+				CURRENT_PROJECT_VERSION = 11700;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.16.0;
+				MARKETING_VERSION = 1.17.0;
 				PRODUCT_BUNDLE_IDENTIFIER = studio.relaxgames.verbos;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";

@@ -1074,7 +1074,8 @@ function showSummary() {
   S.queue = [];
   S.view.updateProgress();
   // Занятие закончено: магазинная сборка перестраивает напоминания (js/native/remind-app.js)
-  if (S.answered) globalThis.dispatchEvent?.(new CustomEvent('verbos:session-end', { detail: { answered: S.answered, mode } }));
+  // и после удачного занятия может попросить оценку (js/native/review-app.js)
+  if (S.answered) globalThis.dispatchEvent?.(new CustomEvent('verbos:session-end', { detail: { answered: S.answered, correct: S.correct, mode } }));
 }
 
 export function startDaily() {

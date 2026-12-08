@@ -22,6 +22,8 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         // Свой модуль приложения: системные настройки уведомлений (напоминания)
         registerPlugin(NotificationSettingsPlugin.class);
+        // Свой модуль приложения: окно оценки Google Play
+        registerPlugin(StoreReviewPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
 
