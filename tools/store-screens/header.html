@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!-- Шапка страницы приложения в App Store (Product Page Header): 3840×1646, PNG без альфа-канала.
+     Важное держится в безопасной зоне 1646×661 (x 1097, y 493): на iPhone видна только она, шире — iPad и Mac.
+     Текста на языке магазина нет — только испанские формы, поэтому картинка одна на все языки.
+     Снимок: tools/store-header.sh. Параметры адреса: ?guides=1 — рамка безопасной зоны, ?t=<сек> — кадр видео-варианта. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<style>
+  :root { --green: #145F4D; --green-2: #0F4A3C; --coral: #E4572E; --paper: #FAF7F2; --sun: #F4B942; --ink: #2A1424; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 3840px; height: 1646px; overflow: hidden; background: var(--green); }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 3840px; height: 1646px; overflow: hidden;
+    background: radial-gradient(58% 92% at 50% 50%, #17695A 0%, var(--green) 46%, var(--green-2) 100%); }
+
+  /* Фон по краям (виден только на широких экранах): формы глаголов одним цветом и размером, без повторов */
+  .sea span { position: absolute; color: var(--paper); opacity: .075; font-weight: 800; font-size: 118px; letter-spacing: -.02em; white-space: nowrap; line-height: 1; }
+
+  /* Барабан: основа стоит, окончания и лица прокручиваются; в фокусе — жёлтая плитка и жёлтая метка лица */
+  .fade { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(180deg, transparent 13%, #000 30%, #000 70%, transparent 87%); mask-image: linear-gradient(180deg, transparent 13%, #000 30%, #000 70%, transparent 87%); }
+  .track { position: absolute; border-radius: 52px; background: rgba(250, 247, 242, .08); box-shadow: inset 0 0 0 4px rgba(250, 247, 242, .18);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 170px, #000 calc(100% - 170px), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 170px, #000 calc(100% - 170px), transparent 100%); }
+  .tile { position: absolute; border-radius: 40px; background: var(--sun); }
+  .stem, .end { position: absolute; font-weight: 800; letter-spacing: -.035em; line-height: 1; white-space: nowrap; color: var(--paper); }
+  .stem { text-align: right; }
+  .end.on { color: var(--ink); }
+  .who { position: absolute; display: flex; align-items: center; justify-content: center; color: var(--paper); font-weight: 700; letter-spacing: -.01em; line-height: 1; white-space: nowrap; border-radius: 999px; box-shadow: inset 0 0 0 4px rgba(250, 247, 242, .55); }
+  .who.on { background: var(--sun); color: var(--ink); box-shadow: none; }
+  .buddy { position: absolute; }
+  .ground { position: absolute; border-radius: 50%; background: rgba(15, 74, 60, .55); }
+  .guide { position: absolute; outline: 4px dashed #fff; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const stage = document.getElementById('stage');
+const el = (tag, cls, style = {}, html = '', parent = stage) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  Object.assign(e.style, style);
+  if (html) e.innerHTML = html;
+  parent.appendChild(e);
+  return e;
+};
+
+// Маскот с иконки (icons/src/icon.svg) без зелёной подложки. Его рамка в координатах иконки: x 232…792, y 150…862
+const BUDDY = `<svg viewBox="232 150 560 712" xmlns="http://www.w3.org/2000/svg">
+  <path d="M252,840 V621.2 C252,472.9 350.8,382 512,382 C673.2,382 772,472.9 772,621.2 V840 A12,12 0 0 1 760,852 H624 A12,12 0 0 1 612,840 V621.2 C612,564.2 574,529.2 512,529.2 C450,529.2 412,564.2 412,621.2 V840 A12,12 0 0 1 400,852 H264 A12,12 0 0 1 252,840 Z" fill="#E4572E"/>
+  <circle cx="436" cy="474" r="56" fill="#FAF7F2"/><circle cx="__PX1__" cy="__PY__" r="30" fill="#2A1424"/>
+  <circle cx="588" cy="474" r="56" fill="#FAF7F2"/><circle cx="__PX2__" cy="__PY__" r="30" fill="#2A1424"/>
+  <g transform="rotate(-7 512 223.6)"><path d="M340.4,242.5 C391.9,169.6 460.5,169.6 512,223.6 S632.1,277.6 683.6,204.7" fill="none" stroke="#F4B942" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>`;
+
+// ---------- фон ----------
+const FORMS = ['tengo', 'fui', 'dijo', 'quiero', 'voy', 'puedes', 'soy', 'estuve', 'vine', 'pongo', 'comí', 'viviré', 'sé', 'hago', 'dices', 'pide', 'duermo', 'supe',
+  'cantaba', 'iremos', 'tuviste', 'saldré', 'oigo', 'visto', 'habría', 'sea', 'vaya', 'comieron', 'puso', 'traje', 'vivías', 'cabe', 'quise', 'escrito', 'juego', 'pienso', 'vuelve',
+  'hecho', 'dicho', 'vendrá', 'pudo', 'hizo', 'eres', 'somos', 'estoy', 'doy', 'veo', 'leyó', 'sigue', 'cierra', 'abrió', 'salgo', 'traigo', 'conozco', 'anduve', 'haya', 'tenga', 'diga',
+  'ríe', 'huele', 'cupo', 'quepo', 'valgo', 'caigo', 'fueron', 'era', 'iba', 'veía', 'podré', 'querrá', 'sabrá', 'pondré', 'haré', 'diré', 'dormí', 'pidió', 'sintió', 'murió'];
+function sea() {
+  const box = el('div', 'sea');
+  let a = 20261208;
+  const rnd = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const bag = FORMS.map((f) => [rnd(), f]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  // Строки с шагом 222 px, одна — ровно по середине: полоса 661 px (широкий экран) не режет слова пополам.
+  // В строке два слова по краям полосы; полосы слева и справа одинаковые.
+  const SIZE = 118;
+  for (const [x0, x1] of [[90, 900], [2940, 3750]]) {
+    for (let r = -3; r <= 3; r++) {
+      const line = [];
+      let w = 0;
+      for (let k = bag.length - 1; k >= 0 && line.length < 2; k--) {
+        const sp = el('span', '', {}, bag[k], box);
+        const sw = sp.offsetWidth;
+        if (w + sw + (line.length ? 150 : 0) > x1 - x0) { sp.remove(); continue; }
+        bag.splice(k, 1);
+        w += sw;
+        line.push([sp, sw]);
+      }
+      const y = 823 + r * 222 - SIZE / 2;
+      line.forEach(([sp, sw], n) => Object.assign(sp.style, { left: (n === 0 ? x0 : x1 - sw) + 'px', top: y + 'px' }));
+    }
+  }
+}
+
+// ---------- барабан ----------
+// Настоящий порядок лиц; строки идут по кругу. В фокусе — yo: рядом с ним только короткие окончания
+const ROWS = [['yo', 'o'], ['tú', 'as'], ['él', 'a'], ['nosotros', 'amos'], ['vosotros', 'áis'], ['ellos', 'an']];
+const N = ROWS.length;
+const F = 232; // кегль формы
+const ROW = 204; // шаг строк: три строки целиком в безопасной зоне (661 px)
+const CY = 823; // середина картинки и безопасной зоны
+const LIFT = 18; // строчные буквы оптически по центру строки
+const width = (text, size, extra = {}) => {
+  const e = el('span', 'stem', { fontSize: size + 'px', visibility: 'hidden', ...extra }, text);
+  const w = e.offsetWidth;
+  e.remove();
+  return w;
+};
+function render(t) {
+  stage.innerHTML = '';
+  sea();
+  // t — время в секундах для видео-варианта: шаг барабана каждые STEP секунд; в картинке барабан стоит
+  const STEP = 1.6;
+  const MOVE = 0.5;
+  let pos = 0;
+  let shift = 0;
+  if (t != null) {
+    const n = Math.floor(t / STEP);
+    const u = Math.min(1, Math.max(0, (t - n * STEP - (STEP - MOVE)) / MOVE));
+    pos = n;
+    shift = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  }
+  const row = (d) => ROWS[(((pos + d) % N) + N) % N];
+  const stemW = width('habl', F);
+  const endW = (d) => width(row(d)[1], F);
+  const PAD = 28; // поля плитки вокруг буквы, со всех четырёх сторон
+  const EDGE = 4; // обводка дорожки: плитка стоит вплотную к ней
+  const XH = 0.535 * F; // высота строчной буквы
+  const trackW = Math.max(...[-2, -1, 0, 1, 2].map(endW)) + 2 * (PAD + EDGE);
+  const CHIP = { h: 112, font: 76, pad: 32 };
+  const chipW = (d) => width(row(d)[0], CHIP.font, { fontWeight: 700, letterSpacing: '-.01em' }) + 2 * CHIP.pad;
+  const buddyH = 316;
+  const buddyW = buddyH * 560 / 712;
+  const GAP_CHIP = 48;
+  const GAP_STEM = 8;
+  const GAP_BUDDY = 60;
+  // Группа центрируется по самой широкой из видимых плашек лица (в анимации — по самой широкой вообще, чтобы кадр не дёргался).
+  const chipMax = Math.max(...(t == null ? [-1, 0, 1] : [0, 1, 2, 3, 4, 5]).map(chipW));
+  const total = chipMax + GAP_CHIP + stemW + GAP_STEM + trackW + GAP_BUDDY + buddyW;
+  const x0 = (3840 - total) / 2;
+  const stemX = x0 + chipMax + GAP_CHIP;
+  const trackX = stemX + stemW + GAP_STEM;
+  const endX = trackX + EDGE + PAD;
+  const mid = (cy) => cy - F / 2 - LIFT + 0.876 * F - XH / 2; // середина строчных букв строки
+  const top = (cy) => cy - F / 2 - LIFT;
+  const fade = el('div', 'fade');
+
+  // дорожка окончаний и плитка фокуса
+  el('div', 'track', { left: trackX + 'px', top: CY - 2.7 * ROW + 'px', width: trackW + 'px', height: 5.4 * ROW + 'px' });
+  const tileW = endW(0) + (endW(1) - endW(0)) * shift + 2 * PAD;
+  el('div', 'tile', { left: trackX + EDGE + 'px', top: mid(CY) - XH / 2 - PAD + 'px', width: tileW + 'px', height: XH + 2 * PAD + 'px' });
+
+  // строки: лицо слева от основы, окончание в дорожке; чем дальше от фокуса, тем бледнее
+  const dim = (a) => (a <= 1 ? 1 - 0.5 * a : a <= 2 ? 0.5 - 0.3 * (a - 1) : Math.max(0, 0.2 - 0.2 * (a - 2)));
+  for (let d = -3; d <= 3; d++) {
+    const off = d - shift;
+    const a = Math.abs(off);
+    const cy = CY + off * ROW;
+    const on = a < 0.5;
+    const [who, end] = row(d);
+    if (dim(a) <= 0.01) continue;
+    el('div', 'end' + (on ? ' on' : ''), { left: endX + 'px', top: top(cy) + 'px', fontSize: F + 'px', opacity: on ? 1 : dim(a) }, end, on ? stage : fade);
+    if (a > 1.5) continue; // лица — только у трёх строк безопасной зоны: длинное «vosotros» узкий экран обрезал бы
+    const cw = chipW(d);
+    el('div', 'who' + (on ? ' on' : ''), { left: stemX - GAP_CHIP - cw + 'px', top: mid(cy) - CHIP.h / 2 + 'px', width: cw + 'px', height: CHIP.h + 'px', fontSize: CHIP.font + 'px', opacity: on ? 1 : Math.min(dim(a) * 1.3, dim(a) * (1.5 - a) * 2.6) }, who, on ? stage : fade);
+  }
+  el('div', 'stem', { left: stemX + 'px', width: stemW + 'px', top: top(CY) + 'px', fontSize: F + 'px' }, 'habl');
+
+  // маскот справа от дорожки: стоит на линии шрифта и смотрит на окончание в фокусе
+  const base = top(CY) + 0.876 * F;
+  const bx = trackX + trackW + GAP_BUDDY;
+  const hop = t == null ? 0 : Math.sin(shift * Math.PI) * -16;
+  el('div', 'ground', { left: bx - 6 + 'px', top: base - 6 + 'px', width: buddyW + 12 + 'px', height: '24px' });
+  const svg = BUDDY.replace('__PX1__', 420).replace('__PX2__', 572).replaceAll('__PY__', (476 - (t == null ? 0 : Math.sin(shift * Math.PI) * 10)).toFixed(1));
+  el('div', 'buddy', { left: bx + 'px', top: base - buddyH * (702 / 712) + hop + 'px', width: buddyW + 'px', height: buddyH + 'px', transform: 'rotate(-3deg)', transformOrigin: '50% 100%' }, svg);
+
+  if (q.has('guides')) {
+    el('div', 'guide', { left: '1097px', top: '493px', width: '1646px', height: '661px' });
+    el('div', 'guide', { left: '1097px', top: '0', width: '1646px', height: '1646px', outlineColor: 'rgba(255,255,255,.4)' });
+  }
+  return { x0, total, stemX, trackX, trackW, base };
+}
+window.renderHeader = render;
+document.title = JSON.stringify(render(q.has('t') ? parseFloat(q.get('t')) : null));
+</script>
+</body>
+</html>
