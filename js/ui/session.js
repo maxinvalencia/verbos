@@ -5,7 +5,7 @@ import {
   speechErrorText,
 } from './common.js';
 import {
-  conjugate, conjugateRegular, conjugateNaive, highlight, BY_INF, VERBS, TENSE_IDS, personsFor, verbGroups,
+  conjugate, conjugateRegular, conjugateNaive, hasRegularStem, highlight, BY_INF, VERBS, TENSE_IDS, personsFor, verbGroups,
 } from '../engine/conjugate.js';
 import { TENSE, TENSES, SUBJECTS, ADDRESSEE, IMPERATIVE } from '../data/tenses.js';
 import { meaning, exampleTr, tenseText } from '../data/lang.js';
@@ -379,10 +379,12 @@ function formDistractors(inf, tense, p) {
   const add = (f) => {
     if (f && !bad.has(f) && !out.includes(f)) out.push(f);
   };
-  const reg = conjugateRegular(inf).T[tense][p];
-  if (reg) add(reg[0]);
-  const nv = conjugateNaive(inf).T[tense][p];
-  if (nv) add(nv[0]);
+  if (hasRegularStem(inf)) {
+    const reg = conjugateRegular(inf).T[tense][p];
+    if (reg) add(reg[0]);
+    const nv = conjugateNaive(inf).T[tense][p];
+    if (nv) add(nv[0]);
+  }
   const T = conjugate(inf).T;
   const others = shuffle(personsFor(inf, tense, true).filter((q) => q !== p));
   if (others.length) add(T[tense][others[0]][0]);
@@ -528,7 +530,7 @@ const RENDER = {
     const ex = ctx.example;
     const { inf } = ctx.it;
     const bank = phraseBank(ex, inf, { vosotros: state.settings.vosotros });
-    const line = h('div.build-line', { 'aria-label': t('session.build.line') });
+    const line = h('div.build-line', { 'aria-label': t('session.build.line'), 'data-hint': t('session.build.empty') });
     const pool = h('div.build-bank', { 'aria-label': t('session.build.bank') });
     const chosen = [];
     let done = false;

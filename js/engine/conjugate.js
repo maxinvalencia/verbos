@@ -440,6 +440,12 @@ export function conjugateNaive(inf) {
   return r;
 }
 
+// У ir (и irse) нет основы: форма «по правилу» — голое окончание вроде «ieron», «o».
+// Как неверный вариант в упражнениях она бессмысленна
+export function hasRegularStem(inf) {
+  return inf.replace(/se$/, '').length > 2;
+}
+
 export function form(inf, tense, p) {
   const cell = conjugate(inf).T[tense][p];
   return cell ? cell[0] : null;

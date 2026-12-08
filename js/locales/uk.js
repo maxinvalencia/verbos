@@ -292,6 +292,7 @@ export default {
   'session.cloze.hint': 'Підказка',
   'session.build.line': 'Ваша фраза',
   'session.build.bank': 'Слова',
+  'session.build.empty': 'Натискайте на слова по черзі',
   'session.translate.hint': 'Особа?',
   'session.translate.dictate': 'Продиктувати',
   // person, need — usted, vosotros або ustedes

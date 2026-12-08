@@ -473,3 +473,15 @@ test('Польский перевод: «Proszę», «Niech państwo» — usted
   assert.ok(!rule.formalRe.test('Dziewczyny, nie rozmawiajcie tak głośno w kompanii.'));
   assert.ok(rule.formalRe.test('Panie Kowalski, niech pan wejdzie.'));
 });
+
+test('у ir среди лишних слов нет голых окончаний («ieron», «o»)', () => {
+  const endings = new Set(['o', 'as', 'a', 'amos', 'áis', 'an', 'es', 'e', 'emos', 'éis', 'en', 'í', 'iste', 'ió', 'imos', 'isteis', 'ieron', 'ía', 'ías', 'íamos', 'íais', 'ían']);
+  for (const inf of ['ir', 'irse']) {
+    for (const ex of EXAMPLES[inf] || []) {
+      for (let i = 0; i < 5; i++) {
+        const bad = ph.phraseBank(ex, inf).extra.filter((w) => endings.has(w));
+        assert.deepEqual(bad, [], `${inf}: ${ex.s}`);
+      }
+    }
+  }
+});

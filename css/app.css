@@ -516,7 +516,7 @@ textarea.answer.phrase { display: block; width: 100%; font: inherit; font-size: 
   display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; min-height: 104px; padding: 10px;
   border: 2px dashed var(--line); border-radius: 14px; margin: 6px 0 12px; text-align: left;
 }
-.build-line.empty::before { content: 'Нажимайте на слова по порядку'; color: var(--muted); font-size: 14px; margin: auto; }
+.build-line.empty::before { content: attr(data-hint); color: var(--muted); font-size: 14px; margin: auto; }
 .build-line.ok { border-style: solid; border-color: var(--ok); background: var(--ok-soft); }
 .build-line.almost { border-style: solid; border-color: var(--almost); background: var(--almost-soft); }
 .build-line.bad { border-style: solid; border-color: var(--bad); background: var(--bad-soft); }

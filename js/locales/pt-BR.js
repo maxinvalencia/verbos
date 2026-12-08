@@ -294,6 +294,7 @@ export default {
   'session.cloze.hint': 'Dica',
   'session.build.line': 'Sua frase',
   'session.build.bank': 'Palavras',
+  'session.build.empty': 'Toque nas palavras em ordem',
   'session.translate.hint': 'Pessoa?',
   'session.translate.dictate': 'Ditar',
   // person, need — tú, usted, vosotros ou ustedes: “você” / “o senhor” = tú ou usted; “vocês” / “os senhores” = vosotros ou ustedes

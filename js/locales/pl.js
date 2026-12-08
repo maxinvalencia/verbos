@@ -294,6 +294,7 @@ export default {
   'session.cloze.hint': 'Podpowiedź',
   'session.build.line': 'Twoje zdanie',
   'session.build.bank': 'Słowa',
+  'session.build.empty': 'Dotykaj słów po kolei',
   'session.translate.hint': 'Osoba?',
   'session.translate.dictate': 'Podyktuj',
   // person, need — usted albo ustedes: polska forma grzecznościowa („Proszę…”) nie zawsze pokazuje liczbę

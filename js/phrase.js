@@ -4,7 +4,7 @@
 // остальная часть фразы сравнивается с образцом и показывается как подсказка, но ошибкой не считается —
 // один и тот же смысл можно выразить другими словами и в другом порядке.
 // Пояснения (note), как и в js/check.js, — ключ словаря интерфейса с подстановками: { key, params } или null.
-import { conjugate, conjugateRegular, conjugateNaive } from './engine/conjugate.js';
+import { conjugate, conjugateRegular, conjugateNaive, hasRegularStem } from './engine/conjugate.js';
 import { EXAMPLES } from './data/examples.js';
 import { IMPERATIVE } from './data/tenses.js';
 import { normalize, checkForm, compareSpeech, levenshtein, fold, formIndex } from './check.js';
@@ -135,8 +135,10 @@ export function phraseBank(ex, inf, { vosotros = true } = {}) {
   const add = (f) => {
     if (f && !fits.has(f) && !wrong.includes(f)) wrong.push(f);
   };
-  add(conjugateRegular(inf).T[ex.t]?.[ex.p]?.[0]);
-  add(conjugateNaive(inf).T[ex.t]?.[ex.p]?.[0]);
+  if (hasRegularStem(inf)) {
+    add(conjugateRegular(inf).T[ex.t]?.[ex.p]?.[0]);
+    add(conjugateNaive(inf).T[ex.t]?.[ex.p]?.[0]);
+  }
   for (const q of shuffle([0, 1, 2, 3, 4, 5])) {
     if (q === ex.p || same.includes(q) || (q === 4 && !vosotros)) continue;
     add(T[ex.t][q]?.[0]);

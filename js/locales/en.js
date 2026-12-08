@@ -292,6 +292,7 @@ export default {
   'session.cloze.hint': 'Hint',
   'session.build.line': 'Your sentence',
   'session.build.bank': 'Words',
+  'session.build.empty': 'Tap the words in order',
   'session.translate.hint': 'Person?',
   'session.translate.dictate': 'Dictate',
   // person, need: tú, usted, vosotros or ustedes

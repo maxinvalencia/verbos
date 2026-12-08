@@ -295,6 +295,7 @@ export default {
   'session.cloze.hint': 'Suggerimento',
   'session.build.line': 'La tua frase',
   'session.build.bank': 'Parole',
+  'session.build.empty': 'Tocca le parole in ordine',
   'session.translate.hint': 'Persona?',
   'session.translate.dictate': 'Detta',
   // person, need — vosotros o ustedes (in italiano tutti e due «voi»)

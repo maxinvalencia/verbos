@@ -294,6 +294,7 @@ export default {
   'session.cloze.hint': 'Indice',
   'session.build.line': 'Votre phrase',
   'session.build.bank': 'Mots',
+  'session.build.empty': 'Touchez les mots dans l’ordre',
   'session.translate.hint': 'Personne ?',
   'session.translate.dictate': 'Dicter',
   // person, need — usted, vosotros ou ustedes (tous rendus par « vous »)

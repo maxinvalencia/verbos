@@ -292,6 +292,7 @@ export default {
   'session.cloze.hint': 'Tipp',
   'session.build.line': 'Dein Satz',
   'session.build.bank': 'Wörter',
+  'session.build.empty': 'Tippe die Wörter der Reihe nach an',
   'session.translate.hint': 'Person?',
   'session.translate.dictate': 'Diktieren',
   // person, need: usted or ustedes (German “Sie” covers both)
