@@ -337,6 +337,16 @@ export default {
   'session.summary.newVerbs': 'Новые глаголы',
   'session.summary.mistakes': 'Стоит повторить',
   'session.summary.more': 'Ещё занятие',
+  'streak.inRow': '{days} подряд',
+  'streak.milestone': '{days} подряд!',
+  'streak.cheer': 'Так держать — привычка уже складывается.',
+  'streak.left': 'Ещё {answers} — и день засчитан.',
+  'streak.goal.title': 'Цель серии',
+  'streak.goal.day': 'День {x} из {n}',
+  'streak.goal.reached': 'Цель взята: {days}!',
+  'streak.goal.pick': 'Сколько дней подряд вы хотите заниматься? Выберите цель — так легче не бросить.',
+  'streak.goal.next': 'Возьмёте следующую цель?',
+  'streak.goal.change': 'Сменить цель',
 
   // ---------- глаголы (js/ui/verbs.js) ----------
   'verbs.title': 'Глаголы',

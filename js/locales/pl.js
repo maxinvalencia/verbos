@@ -340,6 +340,16 @@ export default {
   'session.summary.newVerbs': 'Nowe czasowniki',
   'session.summary.mistakes': 'Warto powtórzyć',
   'session.summary.more': 'Jeszcze jedna lekcja',
+  'streak.inRow': '{days} z rzędu',
+  'streak.milestone': '{days} z rzędu!',
+  'streak.cheer': 'Tak trzymaj – nawyk już się tworzy.',
+  'streak.left': 'Jeszcze {answers} i dzień zaliczony.',
+  'streak.goal.title': 'Cel serii',
+  'streak.goal.day': 'Dzień {x} z {n}',
+  'streak.goal.reached': 'Cel osiągnięty: {days}!',
+  'streak.goal.pick': 'Ile dni z rzędu chcesz się uczyć? Wybierz cel – łatwiej będzie wytrwać.',
+  'streak.goal.next': 'Bierzesz kolejny cel?',
+  'streak.goal.change': 'Zmień cel',
 
   // ---------- czasowniki (js/ui/verbs.js) ----------
   'verbs.title': 'Czasowniki',

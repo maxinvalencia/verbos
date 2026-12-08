@@ -338,6 +338,16 @@ export default {
   'session.summary.newVerbs': 'New verbs',
   'session.summary.mistakes': 'Worth reviewing',
   'session.summary.more': 'Another session',
+  'streak.inRow': '{days} in a row',
+  'streak.milestone': '{days} in a row!',
+  'streak.cheer': 'Keep it up — the habit is taking shape.',
+  'streak.left': '{answers} more and today counts.',
+  'streak.goal.title': 'Streak goal',
+  'streak.goal.day': 'Day {x} of {n}',
+  'streak.goal.reached': 'Goal reached: {days}!',
+  'streak.goal.pick': 'How many days in a row do you want to practice? Pick a goal — it makes it easier to keep going.',
+  'streak.goal.next': 'Ready for the next goal?',
+  'streak.goal.change': 'Change goal',
 
   // ---------- verbs (js/ui/verbs.js) ----------
   'verbs.title': 'Verbs',

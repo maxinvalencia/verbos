@@ -340,6 +340,16 @@ export default {
   'session.summary.newVerbs': 'Verbos novos',
   'session.summary.mistakes': 'Vale revisar',
   'session.summary.more': 'Mais uma sessão',
+  'streak.inRow': 'Sequência de {days}',
+  'streak.milestone': '{days} seguidos!',
+  'streak.cheer': 'Continue assim: o hábito está se formando.',
+  'streak.left': 'Mais {answers} e o dia conta.',
+  'streak.goal.title': 'Meta de sequência',
+  'streak.goal.day': 'Dia {x} de {n}',
+  'streak.goal.reached': 'Meta cumprida: {days}!',
+  'streak.goal.pick': 'Quantos dias seguidos você quer praticar? Escolha uma meta: fica mais fácil não desistir.',
+  'streak.goal.next': 'Vamos para a próxima meta?',
+  'streak.goal.change': 'Mudar meta',
 
   // ---------- verbos (js/ui/verbs.js) ----------
   'verbs.title': 'Verbos',

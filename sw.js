@@ -27,6 +27,7 @@ const FILES = [
   'js/check.js',
   'js/speech.js',
   'js/scheduler.js',
+  'js/streak-goal.js',
   'js/pro.js',
   'js/move.js',
   'js/theme.js',

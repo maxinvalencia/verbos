@@ -338,6 +338,16 @@ export default {
   'session.summary.newVerbs': 'Нові дієслова',
   'session.summary.mistakes': 'Варто повторити',
   'session.summary.more': 'Ще одне заняття',
+  'streak.inRow': '{days} поспіль',
+  'streak.milestone': '{days} поспіль!',
+  'streak.cheer': 'Так тримати — звичка вже складається.',
+  'streak.left': 'Ще {answers} — і день зараховано.',
+  'streak.goal.title': 'Ціль серії',
+  'streak.goal.day': 'День {x} з {n}',
+  'streak.goal.reached': 'Ціль досягнуто: {days}!',
+  'streak.goal.pick': 'Скільки днів поспіль ви хочете займатися? Оберіть ціль — так легше не кинути.',
+  'streak.goal.next': 'Візьмете наступну ціль?',
+  'streak.goal.change': 'Змінити ціль',
 
   // ---------- дієслова (js/ui/verbs.js) ----------
   'verbs.title': 'Дієслова',

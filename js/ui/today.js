@@ -1,6 +1,6 @@
 // Главная: «Сегодня».
 import { h, icon } from './dom.js';
-import { progressRing, syncErrorText } from './common.js';
+import { progressRing, syncErrorText, bar } from './common.js';
 import { state, today, streak, save } from '../store.js';
 import { sessionStats, nextNewVerbs, unlockSuggestion, counts, unlockedTenses, freeVerbsDone, gapCards } from '../scheduler.js';
 import { startDaily } from './session.js';
@@ -13,6 +13,7 @@ import {
   isLockedTense, isPro, PRO_VERB_COUNT, PRO_TENSE_COUNT, showProHint, proHintHidden, hideProHint, canTrial,
 } from '../pro.js';
 import { openPro, proCard, proBadge } from './pro.js';
+import { goalState, goalOptions } from '../streak-goal.js';
 
 export function renderToday(root) {
   const d = today();
@@ -106,6 +107,10 @@ export function renderToday(root) {
       h('a.btn.ghost', { href: '#/more' }, t('today.backup.open'))));
   }
 
+  // Цель серии — третьей карточкой, сразу после главной
+  const goalCard = streakGoalCard(sk.days);
+  if (goalCard) blocks.splice(2, 0, goalCard);
+
   const unlocked = unlockedTenses().map((t) => TENSE[t].es);
   blocks.push(h('section.card.small-card',
     h('div.card-title', t('today.tenses')),
@@ -117,6 +122,30 @@ export function renderToday(root) {
   function line(label, n, hint) {
     return h('div.tl', h('b', String(n)), h('div', h('div', label), h('small.muted', hint)));
   }
+}
+
+// Цель серии: нет цели — выбрать; идёт — «день X из N» и полоска; взята — поздравление и следующая.
+// Серия прервалась — цель остаётся, отсчёт от текущей серии. editing — показать варианты, чтобы сменить цель.
+function streakGoalCard(days, editing = false) {
+  const g = goalState(state.streakGoal, days);
+  if (g.kind === 'none' && days < 1) return null;
+  const card = h('section.card.goal-card', h('div.card-title', icon('flame', 18), ' ' + t('streak.goal.title')));
+  const redraw = (edit) => card.replaceWith(streakGoalCard(days, edit) || '');
+  const choose = (n) => {
+    state.streakGoal = { days: n, at: Date.now() };
+    save();
+    redraw(false);
+  };
+  const options = () => h('div.chips.goal-opts', goalOptions(days).map((n) =>
+    h('button.chip' + (n === g.days ? '.on' : ''), { type: 'button', onclick: () => choose(n) }, t('count.days', { n }))));
+  if (g.kind === 'none') card.append(h('p.small', t('streak.goal.pick')), options());
+  else if (g.kind === 'done') {
+    card.append(h('p', h('b', t('streak.goal.reached', { days: t('count.days', { n: g.days }) }))), h('p.small.muted', t('streak.goal.next')), options());
+  } else {
+    card.append(h('div', t('streak.goal.day', { x: g.current, n: g.days })), bar(g.frac));
+    card.append(editing ? options() : h('button.link', { type: 'button', onclick: () => redraw(true) }, t('streak.goal.change')));
+  }
+  return card;
 }
 
 // Разовый бонус на сегодня: ещё 5 новых глаголов (лимит в настройках не меняется)

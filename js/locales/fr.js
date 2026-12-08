@@ -340,6 +340,16 @@ export default {
   'session.summary.newVerbs': 'Nouveaux verbes',
   'session.summary.mistakes': 'À revoir',
   'session.summary.more': 'Une autre séance',
+  'streak.inRow': '{days} d’affilée',
+  'streak.milestone': '{days} d’affilée !',
+  'streak.cheer': 'Continuez comme ça : l’habitude s’installe.',
+  'streak.left': 'Encore {answers} et la journée compte.',
+  'streak.goal.title': 'Objectif de série',
+  'streak.goal.day': 'Jour {x} sur {n}',
+  'streak.goal.reached': 'Objectif atteint : {days} !',
+  'streak.goal.pick': 'Combien de jours d’affilée voulez-vous pratiquer ? Choisissez un objectif : c’est plus facile de tenir.',
+  'streak.goal.next': 'On passe à l’objectif suivant ?',
+  'streak.goal.change': 'Changer d’objectif',
 
   // ---------- verbes (js/ui/verbs.js) ----------
   'verbs.title': 'Verbes',

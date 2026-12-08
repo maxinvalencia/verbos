@@ -341,6 +341,16 @@ export default {
   'session.summary.newVerbs': 'Verbi nuovi',
   'session.summary.mistakes': 'Da rivedere',
   'session.summary.more': 'Un’altra sessione',
+  'streak.inRow': '{days} di fila',
+  'streak.milestone': '{days} di fila!',
+  'streak.cheer': 'Continua così: l’abitudine sta prendendo forma.',
+  'streak.left': 'Ancora {answers} e la giornata conta.',
+  'streak.goal.title': 'Obiettivo serie',
+  'streak.goal.day': 'Giorno {x} di {n}',
+  'streak.goal.reached': 'Obiettivo raggiunto: {days}!',
+  'streak.goal.pick': 'Quanti giorni di fila vuoi esercitarti? Scegli un obiettivo: così è più facile non mollare.',
+  'streak.goal.next': 'Passi al prossimo obiettivo?',
+  'streak.goal.change': 'Cambia obiettivo',
 
   // ---------- verbi (js/ui/verbs.js) ----------
   'verbs.title': 'Verbi',

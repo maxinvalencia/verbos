@@ -338,6 +338,16 @@ export default {
   'session.summary.newVerbs': 'Neue Verben',
   'session.summary.mistakes': 'Wiederholen lohnt sich',
   'session.summary.more': 'Noch eine Lerneinheit',
+  'streak.inRow': '{days} in Folge',
+  'streak.milestone': '{days} in Folge!',
+  'streak.cheer': 'Weiter so – die Gewohnheit wächst.',
+  'streak.left': 'Noch {answers}, dann zählt der Tag.',
+  'streak.goal.title': 'Serienziel',
+  'streak.goal.day': 'Tag {x} von {n}',
+  'streak.goal.reached': 'Ziel erreicht: {days}!',
+  'streak.goal.pick': 'Wie viele Tage in Folge willst du lernen? Wähl ein Ziel – so bleibst du leichter dran.',
+  'streak.goal.next': 'Nimmst du dir das nächste Ziel vor?',
+  'streak.goal.change': 'Ziel ändern',
 
   // ---------- verbs (js/ui/verbs.js) ----------
   'verbs.title': 'Verben',

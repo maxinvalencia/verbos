@@ -9,7 +9,8 @@ import {
 } from '../engine/conjugate.js';
 import { TENSE, TENSES, SUBJECTS, ADDRESSEE, IMPERATIVE } from '../data/tenses.js';
 import { meaning, exampleTr, tenseText } from '../data/lang.js';
-import { state, save } from '../store.js';
+import { state, save, streak, dayKey, dayCounted, dayQuota } from '../store.js';
+import { isMilestone, goalState } from '../streak-goal.js';
 import {
   chooseExercise, choosePracticeExercise, record, requeue, gradeFor, introduceVerb, markTenseSeen, pick, shuffle,
   idM, examplesOf, exampleFor, sessionStats, buildSession, unlockedTenses,
@@ -19,7 +20,7 @@ import { phraseBank, checkBuilt, checkPhrase, phraseWords, clozeYouPerson } from
 import { listen, canRecognize, stopSpeaking } from '../speech.js';
 import { recordCompare, recordIconBtn } from './voice.js';
 import { navigate } from '../router.js';
-import { t, tn, tr } from '../i18n.js';
+import { t, tn, tr, getLang } from '../i18n.js';
 import { haptic } from '../haptics.js';
 import { PRO_TENSE_COUNT } from '../pro.js';
 import { proCard } from './pro.js';
@@ -51,6 +52,9 @@ export function startSession(queue, { mode = 'daily', title = t('session.title')
     pending: null,
     view: null,
     timer: null,
+    // Был ли день засчитан в серию до занятия: итоги покажут, что его засчитало именно это занятие
+    dayAtStart: dayKey(),
+    countedAtStart: dayCounted(dayKey()),
   };
   navigate('#/session');
 }
@@ -1042,6 +1046,34 @@ function showTenseIntro(id, done) {
 }
 
 // ---------- итоги ----------
+// Серия в итогах: длина, последние 7 дней, цель. День, засчитанный этим занятием, появляется с анимацией;
+// дошли до отметки или цели — праздничная подпись (цель важнее отметки)
+function streakBlock() {
+  const now = new Date();
+  const key = dayKey(now);
+  const sk = streak();
+  const fresh = sk.todayDone && !(S.dayAtStart === key && S.countedAtStart);
+  const goal = goalState(state.streakGoal, sk.days);
+  const goalHit = fresh && goal.kind === 'done' && sk.days === goal.days;
+  const party = goalHit || (fresh && isMilestone(sk.days));
+  const days = t('count.days', { n: sk.days });
+  const title = goalHit ? t('streak.goal.reached', { days: t('count.days', { n: goal.days }) }) : t(party ? 'streak.milestone' : 'streak.inRow', { days });
+  const left = dayQuota() - (state.days[key]?.n || 0);
+  const wd = new Intl.DateTimeFormat(getLang(), { weekday: 'short' });
+  const week = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+    const on = dayCounted(dayKey(d));
+    week.push(h('div.wk-day' + (on ? '.on' : '') + (i ? '' : '.today'), h('span.wk-dot', on ? icon('check', 14) : null), h('small', wd.format(d))));
+  }
+  return h('div.sum-streak' + (fresh ? '.fresh' : '') + (party ? '.party' : ''),
+    h('div.sum-streak-head', icon('flame', 24), h('b', title)),
+    party ? h('div.small', t('streak.cheer')) : null,
+    !sk.todayDone && left > 0 ? h('div.small.muted', t('streak.left', { answers: t('count.answers', { n: left }) })) : null,
+    goal.kind !== 'none' && !goalHit ? h('div.small.muted', t('streak.goal.day', { x: goal.current, n: goal.days })) : null,
+    h('div.week', week));
+}
+
 function showSummary() {
   commitPending();
   clearTimeout(S.timer);
@@ -1069,6 +1101,7 @@ function showSummary() {
         h('div.stat', h('b', String(S.answered)), h('small', t('session.summary.answers'))),
         h('div.stat', h('b', acc + '%'), h('small', t('session.summary.correct'))),
         h('div.stat', h('b', String(mins)), h('small', t('session.summary.minutes')))),
+      S.answered && !first ? streakBlock() : null,
       S.newVerbs.length ? h('div', h('div.learn-sub', t('session.summary.newVerbs')), h('div.chips', S.newVerbs.map((inf) => h('a.chip', { href: '#/verb/' + encodeURIComponent(inf) }, inf)))) : null,
       mistakes.length ? h('div', h('div.learn-sub', t('session.summary.mistakes')),
         h('div.mistakes', mistakes.slice(0, 12).map((m) => h('a.mistake', { href: '#/verb/' + encodeURIComponent(m.inf) },

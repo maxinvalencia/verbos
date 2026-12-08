@@ -298,6 +298,24 @@ a.chip.small { cursor: pointer; }
 .stat { display: flex; flex-direction: column; align-items: center; }
 .stat b { font-size: 28px; }
 .stat small { color: var(--muted); }
+/* серия в итогах: длина, последние 7 дней; день засчитан этим занятием — .fresh, отметка или цель — .party */
+.sum-streak { background: var(--surface-2); border-radius: 14px; padding: 12px; margin: 4px 0 12px; text-align: center; display: grid; gap: 4px; }
+.sum-streak-head { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--muted); }
+.sum-streak-head b { font-size: 18px; color: var(--text); }
+.sum-streak.fresh .sum-streak-head { color: var(--brand); animation: pop .5s ease both; }
+.sum-streak.party { background: var(--brand-soft); }
+.week { display: flex; justify-content: space-between; gap: 4px; margin-top: 6px; }
+.wk-day { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); }
+.wk-day small { font-size: 11px; }
+.wk-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; }
+.wk-day.on .wk-dot { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.wk-day.today small { color: var(--text); font-weight: 600; }
+.sum-streak.fresh .wk-day.today .wk-dot { animation: pop .5s ease .25s both; }
+@keyframes pop { 0% { opacity: 0; transform: scale(.5); } 70% { opacity: 1; transform: scale(1.15); } 100% { transform: none; } }
+/* цель серии на «Сегодня» */
+.goal-card .bar { margin: 8px 0 4px; }
+.goal-card p { margin: 0 0 6px; }
+.goal-opts { margin-top: 6px; }
 .mistakes { display: grid; gap: 6px; }
 .mistake { display: block; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 14px; }
 

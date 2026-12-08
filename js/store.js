@@ -6,6 +6,7 @@
 import { putSnapshot, listSnapshots } from './backup.js';
 import { APP_VERSION } from './version.js';
 import { logRange, logAdd, packRow, unpackRow } from './log.js';
+import { normalizeGoal, mergeGoal } from './streak-goal.js';
 
 export const PROGRESS_KEY = 'verbos.v1';
 const KEY = PROGRESS_KEY;
@@ -50,6 +51,7 @@ function fresh() {
     lastExport: 0,
     speakOffUntil: 0,
     profile: { name: '', avatar: '' },
+    streakGoal: null, // цель серии { days, at } (js/streak-goal.js) или null
   };
 }
 
@@ -63,6 +65,7 @@ function upgrade(s) {
   out.profile = { ...base.profile, ...(s.profile || {}) };
   for (const k of ['cards', 'verbs', 'days', 'seenTenses', 'unlockedAt']) out[k] = s[k] || {};
   if (!Array.isArray(out.unlocked) || !out.unlocked.length) out.unlocked = ['pres'];
+  out.streakGoal = normalizeGoal(s.streakGoal); // в прогрессе прежних версий цели серии нет
   delete out.log; // журнал ответов из файла экспорта хранится отдельно (js/log.js), не в прогрессе
   return out;
 }
@@ -299,6 +302,8 @@ export function mergeProgress(s, inc) {
     s.profile.name = pickText(s.profile.name, inc.profile.name);
     s.profile.avatar = pickText(s.profile.avatar, inc.profile.avatar);
   }
+  // Цель серии: действует выбранная позже (при равном времени — бо́льшая), отсутствие цели её не стирает
+  s.streakGoal = mergeGoal(s.streakGoal, inc.streakGoal);
 }
 
 // Язык интерфейса — настройка этого устройства: копия прогресса (файл, резервная копия, облако)
@@ -333,7 +338,7 @@ export function adoptRemote(incoming, { since = null, full = false } = {}) {
     next.speakOffUntil = mine.speakOffUntil;
   } else keepDeviceLang(next, mine);
   if (since != null) {
-    const delta = { cards: {}, verbs: {}, days: {}, unlocked: [], unlockedAt: {}, seenTenses: {}, lastExport: mine.lastExport, profile: mine.profile };
+    const delta = { cards: {}, verbs: {}, days: {}, unlocked: [], unlockedAt: {}, seenTenses: {}, lastExport: mine.lastExport, profile: mine.profile, streakGoal: null };
     for (const [id, c] of Object.entries(mine.cards)) if ((c.last || 0) > since) delta.cards[id] = c;
     for (const [inf, v] of Object.entries(mine.verbs)) if ((v.intro || 0) > since || (v.suspAt || 0) > since) delta.verbs[inf] = v;
     const from = dayKey(since);
@@ -343,6 +348,7 @@ export function adoptRemote(incoming, { since = null, full = false } = {}) {
       delta.unlockedAt[t] = ts;
       if (mine.unlocked.includes(t)) delta.unlocked.push(t);
     }
+    if ((mine.streakGoal?.at || 0) > since) delta.streakGoal = mine.streakGoal;
     mergeProgress(next, delta);
   }
   state = next;
