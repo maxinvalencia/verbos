@@ -116,6 +116,13 @@ export default {
   'today.suggest.pro': 'This tense is part of Pro.',
   'today.proVerbs': 'You’ve started all the free verbs',
   'today.proVerbs.text': 'Your reviews carry on as usual. Pro adds {verbs} at levels A2–B2.',
+  'freeze.title': { one: 'Streak: {n} day', other: 'Streak: {n} days' },
+  'freeze.rule': { one: 'A day counts after {n} answer, or once everything for today is done.', other: 'A day counts after {n} answers, or once everything for today is done.' },
+  'freeze.stock': 'Streak freezes in reserve: {n} of {max}.',
+  'freeze.next': { one: 'Next one in {n} counted day.', other: 'Next one in {n} counted days.' },
+  'freeze.full': 'Your reserve is full: new freezes start building up once one is used.',
+  'freeze.how': { one: 'You earn a freeze for every {n} counted day in a row. If you miss a day, it’s used automatically and your streak lives on.', other: 'You earn a freeze for every {n} counted days in a row. If you miss a day, it’s used automatically and your streak lives on.' },
+  'freeze.saved': 'A streak freeze kept your streak alive',
 
   // ---------- shared screen elements (js/ui/common.js) ----------
   'common.listen.example': 'Listen to the example',
@@ -636,7 +643,7 @@ export default {
   'more.settings.reminders.time.hint': 'Automatic means the time you usually practice',
   'more.settings.reminders.auto': 'Automatic (≈{time})',
   'more.settings.reminders.saver': 'Streak saver',
-  'more.settings.reminders.saver.hint': 'On a 2+ day streak and haven’t practiced today? One more reminder in the evening',
+  'more.settings.reminders.saver.hint': 'On a 2+ day streak that ends today, with no freezes left? One more reminder in the evening',
   'more.settings.reminders.denied': 'Notifications for Verbos are turned off in your phone’s settings.',
   'more.settings.reminders.open': 'Open settings',
   'more.settings.reminders.allow': 'Allow notifications',

@@ -166,24 +166,83 @@ export function today() {
   return state.days[k];
 }
 
+// Идентификатор устройства: для счётчиков ответов за день по устройствам (days[k].by, см. mergeProgress).
+// Лежит отдельно от прогресса, как токен синхронизации: в экспорт, копии и облако не попадает,
+// иначе устройство, получившее прогресс целиком, получило бы и чужой идентификатор.
+export const DEVICE_KEY = 'verbos.device';
+let deviceMem = '';
+export function deviceId() {
+  if (deviceMem) return deviceMem;
+  try {
+    deviceMem = localStorage.getItem(DEVICE_KEY) || '';
+  } catch { /* хранилище недоступно — идентификатор до перезапуска */ }
+  if (!deviceMem) {
+    deviceMem = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    try {
+      localStorage.setItem(DEVICE_KEY, deviceMem);
+    } catch { /* см. выше */ }
+  }
+  return deviceMem;
+}
+
 /** Сколько ответов за день засчитывают его в серию. */
 export const dayQuota = () => Math.min(10, state.settings.dailyGoal);
+// День засчитан: набрано quota ответов или отмечено, что на сегодня всё сделано (done, ставит settleDay() в js/scheduler.js)
+const countedDay = (d, quota) => (d?.n || 0) >= quota || !!d?.done;
 /** День (ключ dayKey) засчитан в серию? Единственное место, где это решается. */
-export const dayCounted = (k) => (state.days[k]?.n || 0) >= dayQuota();
+export const dayCounted = (k) => countedDay(state.days[k], dayQuota());
 
-export function streak() {
-  let n = 0;
-  const d = new Date();
-  // сегодняшний день не обрывает серию, если ещё не занимались
-  const todayDone = dayCounted(dayKey(d));
-  if (todayDone) n = 1;
-  for (let i = 1; i < 3650; i++) {
-    d.setDate(d.getDate() - 1);
-    if (dayCounted(dayKey(d))) n++;
-    else break;
+// Заморозки серии: пропуск дня не рвёт серию, если заморозка в запасе. Пропуски до FREEZE_FROM рвут серию
+// как раньше (серии существующих пользователей не пересчитываются задним числом), копить можно и до неё.
+export const FREEZE_FROM = '2026-12-09';
+export const FREEZE_EVERY = 5; // засчитанных дней на одну заморозку
+export const FREEZE_MAX = 2; // в запасе не больше
+
+const parseKey = (k) => {
+  const [y, m, d] = k.split('-').map(Number);
+  return new Date(y, m - 1, d, 12);
+};
+
+/**
+ * Серия и заморозки по истории дней — чистая функция: заморозки не хранятся, а вычисляются,
+ * поэтому два устройства с одной историей видят одно и то же.
+ * Идём по дням от первого в days до today: засчитанный день — серия +1 и +1 к накоплению
+ * (каждые FREEZE_EVERY дают заморозку, пока запас не полон); пропущенный (кроме сегодняшнего) —
+ * тратится заморозка, если серия есть, запас есть и день не раньше from, иначе серия и накопление обнуляются.
+ * Возвращает { days, todayDone, freezes, frozen (ключи замороженных дней текущей серии), toNext }.
+ */
+export function streakOf(days, { today: todayKey = dayKey(), quota = 10, from = FREEZE_FROM } = {}) {
+  const keys = Object.keys(days || {}).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k) && k <= todayKey).sort();
+  let run = 0;
+  let acc = 0;
+  let freezes = 0;
+  let frozen = [];
+  const todayDone = countedDay(days?.[todayKey], quota);
+  if (keys.length) {
+    const d = parseKey(keys[0]);
+    for (let k = keys[0]; k <= todayKey; d.setDate(d.getDate() + 1), k = dayKey(d)) {
+      if (countedDay(days[k], quota)) {
+        run++;
+        if (freezes < FREEZE_MAX && ++acc >= FREEZE_EVERY) {
+          freezes++;
+          acc = 0;
+        }
+      } else if (k === todayKey) {
+        // сегодняшний день не обрывает серию и ничего не тратит, если ещё не занимались
+      } else if (run > 0 && freezes > 0 && k >= from) {
+        freezes--;
+        frozen.push(k);
+      } else {
+        run = 0;
+        acc = 0;
+        frozen = [];
+      }
+    }
   }
-  return { days: n, todayDone };
+  return { days: run, todayDone, freezes, frozen, toNext: freezes >= FREEZE_MAX ? 0 : FREEZE_EVERY - acc };
 }
+
+export const streak = () => streakOf(state.days, { today: dayKey(), quota: dayQuota() });
 
 // ---------- экспорт / импорт ----------
 export function exportData() {
@@ -244,6 +303,20 @@ const laterCard = (c, mine) => {
 };
 const pickText = (a, b) => (!a ? b || '' : !b ? a : a >= b ? a : b);
 
+// Счётчики дня по устройствам { устройство: [n, ok, ms] }: поэлементный максимум. Нет ни у одной копии — null.
+function mergeBy(a, b) {
+  if (!a && !b) return null;
+  const out = {};
+  for (const src of [a, b]) {
+    for (const [dev, c] of Object.entries(src || {})) {
+      if (!Array.isArray(c)) continue;
+      const cur = out[dev] || [0, 0, 0];
+      out[dev] = cur.map((x, i) => Math.max(x, Number(c[i]) || 0));
+    }
+  }
+  return out;
+}
+
 // Объединение двух копий прогресса: по каждой карточке берётся более свежая.
 // Ничего не удаляет; s меняется на месте (объекты s.profile и s.settings остаются теми же).
 export function mergeProgress(s, inc) {
@@ -272,8 +345,17 @@ export function mergeProgress(s, inc) {
       s.days[k] = d;
       continue;
     }
-    const m = { ...d, ...mine, n: max(mine.n, d.n), ok: max(mine.ok, d.ok), newC: max(mine.newC, d.newC), newV: max(mine.newV, d.newV), ms: max(mine.ms, d.ms) };
+    // Ответы за день: by — счётчики [n, ok, ms] каждого устройства (берётся максимум по устройству),
+    // итог — сумма по устройствам, но не меньше, чем у любой из копий: старые версии by не знают
+    // и увеличивают только n. Так 6 ответов на телефоне и 6 на планшете дают 12, а повторное
+    // объединение ничего не удваивает. Новые глаголы и карточки — максимум (на двух устройствах обычно одни и те же).
+    const by = mergeBy(mine.by, d.by);
+    const sum = [0, 0, 0];
+    if (by) for (const c of Object.values(by)) c.forEach((x, i) => { sum[i] += x; });
+    const m = { ...d, ...mine, n: Math.max(max(mine.n, d.n), sum[0]), ok: Math.max(max(mine.ok, d.ok), sum[1]), newC: max(mine.newC, d.newC), newV: max(mine.newV, d.newV), ms: Math.max(max(mine.ms, d.ms), sum[2]) };
+    if (by) m.by = by;
     for (const b of ['bonusV', 'bonusC']) if (mine[b] || d[b]) m[b] = max(mine[b], d[b]);
+    if (mine.done || d.done) m.done = 1;
     s.days[k] = m;
   }
   // Времена: если время открывали или убирали на обоих устройствах — берётся более позднее действие,

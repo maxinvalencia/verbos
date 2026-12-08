@@ -174,6 +174,10 @@ a.chip.small { cursor: pointer; }
 .streak { display: flex; align-items: center; gap: 4px; padding: 8px 12px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
 .streak.on { color: var(--brand); background: var(--brand-soft); }
 .streak b { font-size: 18px; }
+.streak { border: 0; font: inherit; cursor: pointer; }
+.streak-freeze { display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; color: #4a9fd8; }
+.streak-info p { margin: 0 0 10px; }
+.streak-info svg { vertical-align: -3px; color: #4a9fd8; }
 .today-top { display: flex; align-items: center; gap: 16px; }
 .ring { position: relative; flex: none; }
 .ring-bg { stroke: var(--surface-2); }

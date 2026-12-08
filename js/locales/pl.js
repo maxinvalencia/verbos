@@ -118,6 +118,13 @@ export default {
   'today.suggest.pro': 'Ten czas jest w Pro.',
   'today.proVerbs': 'Wszystkie darmowe czasowniki są już w nauce',
   'today.proVerbs.text': 'Powtórki idą jak zwykle. Kolejne {verbs} z poziomów A2–B2 są w Pro.',
+  'freeze.title': { one: 'Seria: {n} dzień z rzędu', few: 'Seria: {n} dni z rzędu', many: 'Seria: {n} dni z rzędu', other: 'Seria: {n} dnia z rzędu' },
+  'freeze.rule': { one: 'Dzień się liczy po {n} odpowiedzi albo gdy na dziś wszystko jest zrobione.', few: 'Dzień się liczy po {n} odpowiedziach albo gdy na dziś wszystko jest zrobione.', many: 'Dzień się liczy po {n} odpowiedziach albo gdy na dziś wszystko jest zrobione.', other: 'Dzień się liczy po {n} odpowiedzi albo gdy na dziś wszystko jest zrobione.' },
+  'freeze.stock': 'Zamrożenia w zapasie: {n} z {max}.',
+  'freeze.next': { one: 'Następne za {n} zaliczony dzień.', few: 'Następne za {n} zaliczone dni.', many: 'Następne za {n} zaliczonych dni.', other: 'Następne za {n} zaliczonego dnia.' },
+  'freeze.full': 'Zapas jest pełny: nowe zamrożenia zaczną się zbierać, gdy jedno zostanie zużyte.',
+  'freeze.how': { one: 'Zamrożenie dostajesz za każdy {n} zaliczony dzień z rzędu. Jeśli opuścisz dzień, zużyje się samo i seria się nie przerwie.', few: 'Zamrożenie dostajesz za każde {n} zaliczone dni z rzędu. Jeśli opuścisz dzień, zużyje się samo i seria się nie przerwie.', many: 'Zamrożenie dostajesz za każde {n} zaliczonych dni z rzędu. Jeśli opuścisz dzień, zużyje się samo i seria się nie przerwie.', other: 'Zamrożenie dostajesz za każde {n} zaliczonego dnia z rzędu. Jeśli opuścisz dzień, zużyje się samo i seria się nie przerwie.' },
+  'freeze.saved': 'Zamrożenie uratowało twoją serię',
 
   // ---------- wspólne elementy ekranów (js/ui/common.js) ----------
   'common.listen.example': 'Odsłuchaj przykład',
@@ -638,7 +645,7 @@ export default {
   'more.settings.reminders.time.hint': 'Automatycznie – o porze, o której zwykle się uczysz',
   'more.settings.reminders.auto': 'Automatycznie (≈{time})',
   'more.settings.reminders.saver': 'Ratuj serię',
-  'more.settings.reminders.saver.hint': 'Co najmniej 2 dni z rzędu, a dziś jeszcze bez lekcji? Wieczorem jeszcze jedno przypomnienie',
+  'more.settings.reminders.saver.hint': 'Seria co najmniej 2 dni skończy się dziś, a zamrożeń już nie masz? Wieczorem jeszcze jedno przypomnienie',
   'more.settings.reminders.denied': 'Powiadomienia Verbos są wyłączone w ustawieniach telefonu.',
   'more.settings.reminders.open': 'Otwórz ustawienia',
   'more.settings.reminders.allow': 'Zezwól na powiadomienia',

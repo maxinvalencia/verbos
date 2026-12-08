@@ -119,6 +119,13 @@ export default {
   'today.suggest.pro': 'Questo tempo fa parte di Pro.',
   'today.proVerbs': 'Stai già studiando tutti i verbi gratuiti',
   'today.proVerbs.text': 'I ripassi continuano come sempre. Con Pro hai altri {verbs} dei livelli A2–B2.',
+  'freeze.title': { one: 'Serie: {n} giorno di fila', many: 'Serie: {n} di giorni di fila', other: 'Serie: {n} giorni di fila' },
+  'freeze.rule': { one: 'Un giorno conta dopo {n} risposta, oppure quando hai fatto tutto per oggi.', many: 'Un giorno conta dopo {n} di risposte, oppure quando hai fatto tutto per oggi.', other: 'Un giorno conta dopo {n} risposte, oppure quando hai fatto tutto per oggi.' },
+  'freeze.stock': 'Congelamenti di riserva: {n} su {max}.',
+  'freeze.next': { one: 'Il prossimo tra {n} giorno valido.', many: 'Il prossimo tra {n} di giorni validi.', other: 'Il prossimo tra {n} giorni validi.' },
+  'freeze.full': 'La tua riserva è piena: nuovi congelamenti si accumulano di nuovo quando ne usi uno.',
+  'freeze.how': { one: 'Ricevi un congelamento ogni {n} giorno valido di fila. Se salti un giorno, viene usato da solo e la serie continua.', many: 'Ricevi un congelamento ogni {n} di giorni validi di fila. Se salti un giorno, viene usato da solo e la serie continua.', other: 'Ricevi un congelamento ogni {n} giorni validi di fila. Se salti un giorno, viene usato da solo e la serie continua.' },
+  'freeze.saved': 'Un congelamento ha salvato la tua serie',
 
   // ---------- elementi comuni (js/ui/common.js) ----------
   'common.listen.example': 'Ascolta l’esempio',
@@ -639,7 +646,7 @@ export default {
   'more.settings.reminders.time.hint': 'Automatico: l’ora in cui di solito ti eserciti',
   'more.settings.reminders.auto': 'Automatico (≈{time})',
   'more.settings.reminders.saver': 'Salva la serie',
-  'more.settings.reminders.saver.hint': 'Almeno 2 giorni di fila e oggi niente sessione? Un altro promemoria la sera',
+  'more.settings.reminders.saver.hint': 'La tua serie di almeno 2 giorni finisce oggi e non hai più congelamenti? Un altro promemoria la sera',
   'more.settings.reminders.denied': 'Le notifiche di Verbos sono disattivate nelle impostazioni del telefono.',
   'more.settings.reminders.open': 'Apri impostazioni',
   'more.settings.reminders.allow': 'Consenti notifiche',

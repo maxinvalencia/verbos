@@ -118,6 +118,13 @@ export default {
   'today.suggest.pro': 'Este tempo faz parte do Pro.',
   'today.proVerbs': 'Todos os verbos gratuitos já estão em estudo',
   'today.proVerbs.text': 'As revisões continuam normalmente. O Pro traz mais {verbs} dos níveis A2–B2.',
+  'freeze.title': { one: 'Sequência: {n} dia seguido', many: 'Sequência: {n} de dias seguidos', other: 'Sequência: {n} dias seguidos' },
+  'freeze.rule': { one: 'Um dia conta a partir de {n} resposta, ou quando tudo de hoje já estiver feito.', many: 'Um dia conta a partir de {n} de respostas, ou quando tudo de hoje já estiver feito.', other: 'Um dia conta a partir de {n} respostas, ou quando tudo de hoje já estiver feito.' },
+  'freeze.stock': 'Congelamentos guardados: {n} de {max}.',
+  'freeze.next': { one: 'O próximo vem em {n} dia contado.', many: 'O próximo vem em {n} de dias contados.', other: 'O próximo vem em {n} dias contados.' },
+  'freeze.full': 'Seu estoque está cheio: novos congelamentos voltam a se acumular quando um for usado.',
+  'freeze.how': { one: 'Você ganha um congelamento a cada {n} dia contado seguido. Se você perder um dia, ele é usado automaticamente e sua sequência continua.', many: 'Você ganha um congelamento a cada {n} de dias contados seguidos. Se você perder um dia, ele é usado automaticamente e sua sequência continua.', other: 'Você ganha um congelamento a cada {n} dias contados seguidos. Se você perder um dia, ele é usado automaticamente e sua sequência continua.' },
+  'freeze.saved': 'Um congelamento salvou sua sequência',
 
   // ---------- elementos comuns (js/ui/common.js) ----------
   'common.listen.example': 'Ouvir o exemplo',
@@ -638,7 +645,7 @@ export default {
   'more.settings.reminders.time.hint': 'Automático: o horário em que você costuma estudar',
   'more.settings.reminders.auto': 'Automático (≈{time})',
   'more.settings.reminders.saver': 'Salvar a sequência',
-  'more.settings.reminders.saver.hint': 'Com 2 dias seguidos ou mais e nenhuma sessão hoje, mais um lembrete à noite',
+  'more.settings.reminders.saver.hint': 'Se uma sequência de 2 dias ou mais acabar hoje e não sobrar congelamento, mais um lembrete à noite',
   'more.settings.reminders.denied': 'As notificações do Verbos estão desativadas nas configurações do celular.',
   'more.settings.reminders.open': 'Abrir configurações',
   'more.settings.reminders.allow': 'Permitir notificações',

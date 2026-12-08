@@ -116,6 +116,13 @@ export default {
   'today.suggest.pro': 'Diese Zeitform gehört zu Pro.',
   'today.proVerbs': 'Alle kostenlosen Verben sind schon dabei',
   'today.proVerbs.text': 'Deine Wiederholungen laufen ganz normal weiter. Weitere {verbs} der Niveaus A2–B2 gibt es mit Pro.',
+  'freeze.title': { one: 'Serie: {n} Tag in Folge', other: 'Serie: {n} Tage in Folge' },
+  'freeze.rule': { one: 'Ein Tag zählt ab {n} Antwort – oder sobald alles für heute erledigt ist.', other: 'Ein Tag zählt ab {n} Antworten – oder sobald alles für heute erledigt ist.' },
+  'freeze.stock': 'Serienschutz auf Vorrat: {n} von {max}.',
+  'freeze.next': { one: 'Der nächste kommt nach {n} gezähltem Tag.', other: 'Der nächste kommt nach {n} gezählten Tagen.' },
+  'freeze.full': 'Dein Vorrat ist voll: Neuer Serienschutz sammelt sich, sobald einer verbraucht ist.',
+  'freeze.how': { one: 'Für jeden {n} gezählten Tag in Folge bekommst du einen Serienschutz. Verpasst du einen Tag, wird er automatisch eingesetzt und deine Serie bleibt bestehen.', other: 'Für je {n} gezählte Tage in Folge bekommst du einen Serienschutz. Verpasst du einen Tag, wird er automatisch eingesetzt und deine Serie bleibt bestehen.' },
+  'freeze.saved': 'Ein Serienschutz hat deine Serie gerettet',
 
   // ---------- shared screen elements (js/ui/common.js) ----------
   'common.listen.example': 'Beispiel anhören',
@@ -636,7 +643,7 @@ export default {
   'more.settings.reminders.time.hint': 'Automatisch: dann, wenn du meistens lernst',
   'more.settings.reminders.auto': 'Automatisch (≈{time})',
   'more.settings.reminders.saver': 'Serie retten',
-  'more.settings.reminders.saver.hint': 'Mindestens 2 Tage in Folge und heute noch nicht gelernt? Abends eine zweite Erinnerung',
+  'more.settings.reminders.saver.hint': 'Deine Serie ab 2 Tagen endet heute und du hast keinen Serienschutz mehr? Abends eine zweite Erinnerung',
   'more.settings.reminders.denied': 'Mitteilungen für Verbos sind in den Einstellungen deines Handys ausgeschaltet.',
   'more.settings.reminders.open': 'Einstellungen öffnen',
   'more.settings.reminders.allow': 'Mitteilungen erlauben',

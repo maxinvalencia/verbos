@@ -7,7 +7,7 @@
 import { VERBS, BY_INF, personsFor, irregularPersons, hasTense, getVerb } from './engine/conjugate.js';
 import { TENSES, TENSE } from './data/tenses.js';
 import { EXAMPLES } from './data/examples.js';
-import { state, save, today, endOfToday, dayQuota } from './store.js';
+import { state, save, today, endOfToday, dayQuota, dayKey, dayCounted, deviceId } from './store.js';
 import { review, currentR, DAY } from './fsrs.js';
 import { canRecognize, canSpeak } from './speech.js';
 import { logAnswer, F } from './log.js';
@@ -189,6 +189,23 @@ export function sessionStats() {
   return { due, newVerbs, gaps, budget: b };
 }
 
+// День без долгов засчитывается в серию: нечего повторять, нет новых глаголов и новых форм —
+// значит, всё на сегодня сделано, даже если ответов меньше dayQuota(). Отметка done в дне
+// (на другом устройстве её тоже видно: при объединении берётся «или»). Возвращает, засчитан ли день.
+// Вызывается при открытии «Сегодня» и после занятия.
+export function settleDay() {
+  if (dayCounted(dayKey())) return true;
+  if (!state.onboarded) return false;
+  const st = sessionStats();
+  if (st.due || st.newVerbs || st.gaps) return false;
+  today().done = 1;
+  save();
+  // Как при пороговом ответе в record(): магазинная сборка перестраивает напоминания о серии
+  globalThis.dispatchEvent?.(new Event('verbos:day-counted'));
+  return true;
+}
+globalThis.addEventListener?.('verbos:session-end', () => settleDay());
+
 // ---------- выбор упражнения ----------
 function exOn(key) {
   return state.settings.ex[key] !== false;
@@ -273,9 +290,15 @@ export function record(it, grade, ms = 0, { free = false, hinted = false, overri
   d.n += 1;
   // День только что засчитан в серию: магазинная сборка сразу переносит вечернее напоминание о серии на завтра
   // (итог занятия для этого поздно — из приложения могут уйти посреди занятия)
-  if (d.n === dayQuota()) globalThis.dispatchEvent?.(new Event('verbos:day-counted'));
+  if (d.n === dayQuota() && !d.done) globalThis.dispatchEvent?.(new Event('verbos:day-counted'));
   if (grade > 1) d.ok += 1;
   d.ms += Math.min(ms, 60000);
+  // Свои счётчики устройства [n, ok, ms]: при объединении ответы с разных устройств складываются (mergeProgress)
+  const by = (d.by ??= {});
+  const mine = by[deviceId()] ??= [0, 0, 0];
+  mine[0] += 1;
+  if (grade > 1) mine[1] += 1;
+  mine[2] += Math.min(ms, 60000);
 
   let card = state.cards[it.id];
   const wasNew = !card || !card.reps;

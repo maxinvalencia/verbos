@@ -1,8 +1,8 @@
 // Главная: «Сегодня».
-import { h, icon } from './dom.js';
+import { h, icon, dialog, toast } from './dom.js';
 import { progressRing, syncErrorText, bar } from './common.js';
-import { state, today, streak, save } from '../store.js';
-import { sessionStats, nextNewVerbs, unlockSuggestion, counts, unlockedTenses, freeVerbsDone, gapCards } from '../scheduler.js';
+import { state, today, streak, save, dayQuota, FREEZE_MAX, FREEZE_EVERY } from '../store.js';
+import { sessionStats, nextNewVerbs, unlockSuggestion, counts, unlockedTenses, freeVerbsDone, gapCards, settleDay } from '../scheduler.js';
 import { startDaily } from './session.js';
 import { TENSE } from '../data/tenses.js';
 import { meaning, tenseText } from '../data/lang.js';
@@ -15,7 +15,39 @@ import {
 import { openPro, proCard, proBadge } from './pro.js';
 import { goalState, goalOptions } from '../streak-goal.js';
 
+// Окно серии: сколько дней, когда день засчитывается, заморозки
+function streakInfo(sk) {
+  const p = (...c) => h('p.small', ...c);
+  dialog({
+    title: t('freeze.title', { n: sk.days }),
+    content: h('div.streak-info',
+      p(t('freeze.rule', { n: dayQuota() })),
+      p(icon('snow', 16), ' ', t('freeze.stock', { n: sk.freezes, max: FREEZE_MAX }), ' ',
+        sk.toNext ? t('freeze.next', { n: sk.toNext }) : t('freeze.full')),
+      p(t('freeze.how', { n: FREEZE_EVERY }))),
+  });
+}
+
+// Заморозка сработала: сообщаем один раз за каждый замороженный день. Последний показанный день — настройка
+// устройства (в прогресс не попадает: на другом устройстве сообщение покажется тоже)
+const FREEZE_SEEN_KEY = 'verbos.freezeSeen';
+function freezeNotice(sk) {
+  const last = sk.frozen[sk.frozen.length - 1];
+  if (!last) return;
+  let seen = '';
+  try {
+    seen = localStorage.getItem(FREEZE_SEEN_KEY) || '';
+  } catch { /* хранилище недоступно — покажем */ }
+  if (last <= seen) return;
+  try {
+    localStorage.setItem(FREEZE_SEEN_KEY, last);
+  } catch { /* не страшно: покажем ещё раз */ }
+  toast(t('freeze.saved'));
+}
+
 export function renderToday(root) {
+  // Всё на сегодня сделано — день засчитан в серию, даже если ответов меньше нормы
+  settleDay();
   const d = today();
   const st = sessionStats();
   const sk = streak();
@@ -30,7 +62,10 @@ export function renderToday(root) {
   const hello = h('div.hello',
     h('a.hello-av', { href: '#/more', 'aria-label': t(state.profile.avatar ? 'today.profile' : 'today.profile.empty') }, av),
     h('div.hello-main', h('h1', greeting(state.profile.name)), h('div.muted', t('today.summary', { learning: t('count.verbs', { n: c.introduced }), known: t('today.known', { n: c.known }) }))),
-    h('div.streak' + (sk.todayDone ? '.on' : ''), { title: t('today.streak') }, icon('flame', 22), h('b', String(sk.days))));
+    h('button.streak' + (sk.todayDone ? '.on' : ''), { type: 'button', title: t('today.streak'), onclick: () => streakInfo(sk) },
+      icon('flame', 22), h('b', String(sk.days)),
+      sk.freezes ? h('span.streak-freeze', icon('snow', 18), h('b', String(sk.freezes))) : null));
+  freezeNotice(sk);
 
   const ring = progressRing(d.n, goal, 132, t('today.goal', { goal }));
   const lines = h('div.today-lines',
