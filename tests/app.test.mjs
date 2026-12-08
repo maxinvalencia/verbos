@@ -341,7 +341,7 @@ test('День засчитан в серию — событие verbos:day-coun
   const seen = [];
   globalThis.dispatchEvent = (e) => seen.push(e.type);
   const d = store.today();
-  const goal = store.streakGoal();
+  const goal = store.dayQuota();
   d.n = goal - 2;
   try {
     const it = { kind: 'm', id: sch.idM('tener'), inf: 'tener', ex: 'm-choice-es', retry: 0, step: 0 };

@@ -163,18 +163,19 @@ export function today() {
 }
 
 /** Сколько ответов за день засчитывают его в серию. */
-export const streakGoal = () => Math.min(10, state.settings.dailyGoal);
+export const dayQuota = () => Math.min(10, state.settings.dailyGoal);
+/** День (ключ dayKey) засчитан в серию? Единственное место, где это решается. */
+export const dayCounted = (k) => (state.days[k]?.n || 0) >= dayQuota();
 
 export function streak() {
-  const goal = streakGoal();
   let n = 0;
   const d = new Date();
   // сегодняшний день не обрывает серию, если ещё не занимались
-  const todayDone = (state.days[dayKey(d)]?.n || 0) >= goal;
+  const todayDone = dayCounted(dayKey(d));
   if (todayDone) n = 1;
   for (let i = 1; i < 3650; i++) {
     d.setDate(d.getDate() - 1);
-    if ((state.days[dayKey(d)]?.n || 0) >= goal) n++;
+    if (dayCounted(dayKey(d))) n++;
     else break;
   }
   return { days: n, todayDone };
