@@ -166,6 +166,7 @@ export default {
   'sync.error.bad-remote': 'Die Cloud-Kopie kann nicht gelesen werden. Du kannst sie mit dem Fortschritt dieses Geräts überschreiben.',
   'sync.error.newer': 'Die Cloud-Kopie stammt von einer neueren Version der App. Aktualisiere die App auf diesem Gerät.',
   'sync.error.unknown': 'Synchronisierung fehlgeschlagen. Später folgt ein neuer Versuch.',
+  'sync.error.quota': 'Die Fortschrittskopie hat nicht in iCloud gepasst. Dein Fortschritt auf diesem Gerät ist in Ordnung; die Synchronisierung wird später wiederholt.',
 
   // ---------- speech recognition and voice recording ----------
   'speech.error.denied': 'Kein Zugriff aufs Mikrofon. Erlaube ihn in den Browsereinstellungen.',
@@ -559,6 +560,13 @@ export default {
   'more.sync.overwrite.confirm': 'Cloud-Kopie überschreiben?',
   'more.sync.overwrite.confirm.text': 'Die Cloud-Kopie wird durch den Fortschritt dieses Geräts ersetzt. Frühere Versionen bleiben im Gist-Verlauf auf GitHub.',
   'more.sync.overwrite.ok': 'Überschreiben',
+  'more.icloud.title': 'Synchronisierung über iCloud',
+  'more.icloud.on': 'Aktiv',
+  'more.icloud.text': 'Dein Fortschritt wird automatisch in deiner iCloud gespeichert und erscheint auf deinen anderen iPhones und iPads mit derselben Apple-ID. Die Einstellungen bleiben auf jedem Gerät eigene.',
+  'more.icloud.unavailable': 'Damit dein Fortschritt in iCloud gespeichert wird und auf andere Geräte kommt, melde dich in den iPhone-Einstellungen bei iCloud an. Wenn du angemeldet bist, prüfe, ob iCloud Drive eingeschaltet ist.',
+  'more.icloud.overwrite.text': 'Die Kopie in iCloud wird durch den Fortschritt dieses Geräts ersetzt.',
+  'more.gbackup.title': 'Google-Sicherung',
+  'more.gbackup.text': 'Android speichert deinen Fortschritt automatisch in der Sicherung deines Google-Kontos. Installierst du Verbos auf einem neuen Telefon mit demselben Konto, ist dein Fortschritt wieder da. Die Sicherung schaltest du in den Telefoneinstellungen ein: Google → Sicherung.',
 
   'more.data.title': 'Fortschritt und Backups',
   'more.data.text': 'Dein Fortschritt ist auf diesem Gerät gespeichert und bleibt bei App-Updates erhalten. Jeden Tag und vor jedem Update wird ein Backup erstellt. Um ihn auf ein anderes Gerät zu übertragen, nutze die Synchronisierung oder exportiere ihn in eine Datei. Letzter Export: {last}.',
@@ -671,6 +679,7 @@ export default {
   'more.settings.delete.confirm': 'Gesamten Fortschritt löschen?',
   'more.settings.delete.confirm.text': 'Alle Karten, der Verlauf und die Einstellungen werden gelöscht. Wiederherstellen kannst du sie nur aus einem Backup auf diesem Gerät oder aus einer Exportdatei.',
   'more.settings.delete.confirm.text.sync': 'Alle Karten, der Verlauf und die Einstellungen werden gelöscht. Wiederherstellen kannst du sie nur aus einem Backup auf diesem Gerät oder aus einer Exportdatei. Die Synchronisierung wird auf diesem Gerät ausgeschaltet; die Cloud-Kopie bleibt erhalten.',
+  'more.settings.delete.confirm.text.icloud': 'Alle Karten, der Verlauf und die Einstellungen werden auf diesem Gerät und in iCloud gelöscht, also auch auf deinen anderen Geräten. Zurückholen kannst du sie nur aus einer Sicherung auf diesem Gerät oder aus einer Exportdatei.',
   'more.settings.delete.ok': 'Löschen',
   'more.settings.delete.confirm2': 'Bist du sicher?',
   'more.settings.delete.confirm2.text': 'Du fängst wieder bei null an.',

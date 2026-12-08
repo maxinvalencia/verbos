@@ -1,4 +1,7 @@
-// Синхронизация прогресса между устройствами через закрытый Gist на GitHub (без своего сервера).
+// Синхронизация прогресса между устройствами без своего сервера.
+// В веб-версии — через закрытый Gist на GitHub (токен пользователя). В магазинной сборке на iOS —
+// через iCloud пользователя (js/native/icloud.js подставляет «облако файлов» через setCloudProvider):
+// ничего подключать не нужно, всё идёт само под Apple ID устройства. Правила объединения одни и те же.
 //
 // В Gist лежит один файл — тот же JSON, что даёт «Экспорт», плюс поле sync.
 // Каждый цикл: взять копию из облака → объединить с прогрессом устройства (mergeProgress:
@@ -16,7 +19,7 @@
 // Ошибки — коды (SyncError.code, syncInfo().error); текст на языке интерфейса — syncErrorText в js/ui/common.js.
 import { state, save, onSaved, parseImport, mergeProgress, adoptRemote, snapshot, DATA_VERSION } from './store.js';
 import { APP_VERSION } from './version.js';
-import { logAdd, logMonth, logMonths, monthOf, encodeLog, decodeLog } from './log.js';
+import { logAdd, logMonth, logMonths, monthOf, encodeLog, decodeLog, gzipText, gunzipText } from './log.js';
 
 const CFG_KEY = 'verbos.sync';
 const API = 'https://api.github.com';
@@ -36,7 +39,7 @@ class SyncError extends Error {
 }
 
 // Ошибки, которые не пройдут сами: о них стоит сказать на главном экране
-export const syncNeedsAttention = (code) => ['auth', 'forbidden', 'bad-remote', 'newer'].includes(code);
+export const syncNeedsAttention = (code) => ['auth', 'forbidden', 'bad-remote', 'newer', 'quota'].includes(code);
 
 // ---------- служебные данные ----------
 // { token, gistId, url, version, gen, sig, syncedAt, force, error: { code, at },
@@ -65,10 +68,32 @@ function emit(out = null) {
   for (const fn of [...listeners]) fn(info, out);
 }
 
+// ---------- облако файлов магазинной сборки ----------
+// provider: { id, maxLogMonths, available(), list() → { имя: { rev, size } }, read(имя) → текст | null,
+//   write({ имя: текст | null }) → { имя: { rev, size } }, onChange(fn) }.
+// rev меняется вместе с содержимым файла. null в write — удалить файл.
+let provider = null;
+let cloudReady = true; // облако доступно (на iOS: вход в iCloud выполнен и iCloud для приложения не выключен)
+/** Магазинная сборка: синхронизация через облако платформы вместо Gist. Вызывается до startSync. */
+export function setCloudProvider(p) {
+  provider = p;
+}
+/** 'icloud' — синхронизация через облако платформы, '' — через Gist (веб-версия). */
+export const cloudKind = () => provider?.id || '';
+const isOn = (c) => (provider ? c.cloud === provider.id : !!c.token);
+
 let running = null;
 export function syncInfo() {
   const c = loadCfg();
-  return { connected: !!c.token, busy: !!running, syncedAt: c.syncedAt || 0, error: c.error?.code || '', url: c.url || '' };
+  return {
+    connected: isOn(c),
+    busy: !!running,
+    syncedAt: c.syncedAt || 0,
+    error: c.error?.code || '',
+    url: c.url || '',
+    kind: cloudKind(),
+    available: provider ? cloudReady : true,
+  };
 }
 export const syncToken = () => loadCfg().token || '';
 
@@ -197,12 +222,12 @@ async function pullLog(cfg, gist) {
   }
 }
 
-async function pendingLog(cfg) {
+async function pendingLog(cfg, from = '') {
   const files = {};
   const counts = {};
   try {
     for (const [month, n] of Object.entries(await logMonths())) {
-      if (n <= (cfg.log?.[month]?.n || 0)) continue;
+      if (month < from || n <= (cfg.log?.[month]?.n || 0)) continue;
       const rows = await logMonth(month);
       files[logFile(month)] = { content: await encodeLog(rows, { month }) };
       counts[month] = rows.length;
@@ -227,29 +252,7 @@ async function pull(cfg, out) {
   // Отпечаток считаем до объединения: дальше прогресс устройства и копия делят одни объекты
   const remoteSig = remote ? progressSig(remote) : '';
   cfg.url = gist.html_url || cfg.url;
-  if (remote) {
-    const gen = remote.sync?.gen || '';
-    if (!cfg.gen && !cardCount(state) && cardCount(remote)) {
-      // Новое устройство: берём копию из облака целиком, вместе с настройками
-      adoptRemote(remote, { full: true });
-      out.adopted = true;
-    } else if (cfg.gen && gen && gen !== cfg.gen) {
-      // На другом устройстве прогресс заменили целиком
-      await snapshot('safety', 'cloud-replace');
-      adoptRemote(remote, { since: cfg.syncedAt || 0 });
-      out.adopted = true;
-    } else {
-      if (!cfg.gen) await snapshot('safety', 'first-sync');
-      const before = progressSig(state);
-      mergeProgress(state, remote);
-      if (progressSig(state) !== before) {
-        save(true);
-        out.merged = true;
-      }
-    }
-    if (gen) cfg.gen = gen;
-    out.pulled = true;
-  }
+  if (remote) await absorb(cfg, remote, out);
   await pullLog(cfg, gist);
   cfg.version = gist.history?.[0]?.version || null;
   cfg.sig = remoteSig;
@@ -315,28 +318,166 @@ async function cycle(cfg, out) {
   await push(cfg, out);
 }
 
+// ---------- цикл через облако файлов (магазинная сборка) ----------
+// Прогресс в облаке сжат: на iCloud под все данные приложения дан 1 МБ.
+const PROGRESS_KIND = 'progress';
+async function packProgress(text) {
+  const gz = await gzipText(text).catch(() => null);
+  return gz ? JSON.stringify({ app: 'verbos-es', kind: PROGRESS_KIND, enc: 'gz', data: gz }) : text;
+}
+async function unpackProgress(text) {
+  let raw = text;
+  try {
+    const f = JSON.parse(text);
+    if (f && f.kind === PROGRESS_KIND && f.enc === 'gz') raw = await gunzipText(f.data);
+  } catch {
+    throw new SyncError('bad-remote');
+  }
+  let data;
+  try {
+    data = parseImport(raw);
+  } catch {
+    throw new SyncError('bad-remote');
+  }
+  if ((data.v || 1) > DATA_VERSION) throw new SyncError('newer');
+  return data;
+}
+
+// Прогресс из облака → устройство (Gist и облако файлов)
+async function absorb(cfg, remote, out) {
+  const gen = remote.sync?.gen || '';
+  if (!cfg.gen && !cardCount(state) && cardCount(remote)) {
+    // Новое устройство: берём копию из облака целиком, вместе с настройками
+    adoptRemote(remote, { full: true });
+    out.adopted = true;
+  } else if (cfg.gen && gen && gen !== cfg.gen && (!provider || cfg.seen)) {
+    // На другом устройстве прогресс заменили целиком.
+    // В облаке файлов — только если это устройство уже видело копию из облака: на новом iPhone iCloud
+    // может отдать копию позже первой отправки, и тогда это не замена, а обычное объединение.
+    await snapshot('safety', 'cloud-replace');
+    adoptRemote(remote, { since: cfg.syncedAt || 0 });
+    out.adopted = true;
+  } else {
+    if (!cfg.gen) await snapshot('safety', 'first-sync');
+    const before = progressSig(state);
+    mergeProgress(state, remote);
+    if (progressSig(state) !== before) {
+      save(true);
+      out.merged = true;
+    }
+  }
+  if (gen) cfg.gen = gen;
+  if (provider) cfg.seen = true;
+  out.pulled = true;
+}
+
+// Месяцы журнала, которые держим в облаке: на iCloud места мало, старые месяцы остаются только на устройствах
+function logWindow(now = Date.now()) {
+  const n = provider.maxLogMonths || Infinity;
+  if (!Number.isFinite(n)) return '';
+  const d = new Date(now);
+  d.setUTCDate(1);
+  d.setUTCMonth(d.getUTCMonth() - (n - 1));
+  return monthOf(d.getTime());
+}
+
+async function fileCycle(cfg, out) {
+  const list = await provider.list();
+  const meta = list[SYNC_FILE];
+  const from = logWindow();
+  // Удалить всё (cfg.wipe): копия и журнал в облаке заменяются пустыми
+  const wipe = {};
+  if (cfg.wipe) for (const name of Object.keys(list)) if (LOG_RE.test(name)) wipe[name] = null;
+
+  if (!cfg.force) {
+    if (meta) {
+      if (meta.rev !== cfg.rev) {
+        const text = await provider.read(SYNC_FILE);
+        if (text != null) {
+          const remote = await unpackProgress(text);
+          const remoteSig = progressSig(remote);
+          await absorb(cfg, remote, out);
+          cfg.sig = remoteSig;
+        }
+        cfg.rev = meta.rev;
+      }
+    } else if (cfg.rev) {
+      // Копию в облаке удалили: отправляем всё заново
+      cfg.rev = null;
+      cfg.sig = '';
+      delete cfg.log;
+    }
+    const seen = cfg.log || (cfg.log = {});
+    for (const [name, f] of Object.entries(list)) {
+      const month = name.match(LOG_RE)?.[1];
+      if (!month || seen[month]?.rev === f.rev) continue;
+      try {
+        const rows = await decodeLog(await provider.read(name));
+        await logAdd(rows);
+        seen[month] = { rev: f.rev, n: rows.filter((r) => monthOf(r.t) === month).length };
+      } catch (e) {
+        console.warn('Answer log for ' + month + ' not read', e);
+      }
+    }
+  }
+
+  // Пустому устройству нечего отправлять: ждём копию из облака (на новом iPhone она приходит не сразу)
+  if (!cfg.force && !meta && !cardCount(state)) return;
+  if (cfg.force || !cfg.gen) cfg.gen = newGen();
+  const sig = progressSig(state);
+  const changed = cfg.force || !meta || sig !== cfg.sig;
+  if (cfg.wipe) delete cfg.log;
+  const log = await pendingLog(cfg, from);
+  const files = { ...wipe };
+  if (changed) files[SYNC_FILE] = await packProgress(payload(cfg.gen));
+  for (const [name, f] of Object.entries(log.files)) files[name] = f.content;
+  // Месяцы старше окна убираем из облака
+  if (from) for (const name of Object.keys(list)) { const m = name.match(LOG_RE)?.[1]; if (m && m < from) files[name] = null; }
+  if (!Object.keys(files).length) return;
+  const revs = await provider.write(files);
+  if (changed) {
+    cfg.rev = revs[SYNC_FILE]?.rev || null;
+    cfg.sig = sig;
+    if (!meta) out.created = true;
+  }
+  for (const [month, n] of Object.entries(log.counts)) (cfg.log ||= {})[month] = { rev: revs[logFile(month)]?.rev || null, n };
+  delete cfg.force;
+  delete cfg.wipe;
+  out.pushed = true;
+}
+
 const offline = () => typeof navigator !== 'undefined' && navigator.onLine === false;
 
 async function run({ manual = false } = {}) {
   const cfg = loadCfg();
-  if (!cfg.token) return { skipped: 'off' };
+  if (!isOn(cfg)) return { skipped: 'off' };
   // С негодным токеном сами не стучимся: только по кнопке
   if (!manual && cfg.error?.code === 'auth') return { skipped: 'auth' };
-  if (offline()) return { skipped: 'offline' };
+  if (provider) {
+    let ok = false;
+    try {
+      ok = await provider.available();
+    } catch { /* нет модуля — считаем недоступным */ }
+    if (ok !== cloudReady) {
+      cloudReady = ok;
+      emit();
+    }
+    if (!ok) return { skipped: 'unavailable' };
+  } else if (offline()) return { skipped: 'offline' };
   const forced = !!cfg.force;
   const out = { pulled: false, pushed: false, merged: false, adopted: false, created: false, error: '' };
   try {
-    await cycle(cfg, out);
+    await (provider ? fileCycle(cfg, out) : cycle(cfg, out));
     cfg.syncedAt = Date.now();
     delete cfg.error;
   } catch (e) {
     if (!(e instanceof SyncError)) console.error('Sync failed', e);
-    out.error = e instanceof SyncError ? e.code : 'unknown';
+    out.error = e instanceof SyncError ? e.code : e?.code === 'quota' ? 'quota' : 'unknown';
     cfg.error = { code: out.error, at: Date.now() };
   }
   // Пока шёл обмен, синхронизацию могли отключить или отметить замену прогресса
   const cur = loadCfg();
-  if (!cur.token) return { skipped: 'off' };
+  if (!isOn(cur)) return { skipped: 'off' };
   if (cur.force && !forced) cfg.force = true;
   storeCfg(cfg);
   return out;
@@ -388,10 +529,25 @@ export function disconnect() {
   emit();
 }
 
+/**
+ * Перед «Удалить всё»: в веб-версии синхронизация отключается (копия в облаке остаётся),
+ * в магазинной сборке копия в облаке заменяется пустой — иначе прогресс вернулся бы из iCloud.
+ */
+export function resetSync() {
+  if (!provider) {
+    disconnect();
+    return;
+  }
+  clearTimeout(timer);
+  timer = null;
+  storeCfg({ cloud: provider.id, force: true, wipe: true });
+  emit();
+}
+
 /** Прогресс на устройстве заменили целиком: следующая отправка заменит и копию в облаке. */
 export function markReplaced() {
   const cfg = loadCfg();
-  if (!cfg.token) return;
+  if (!isOn(cfg)) return;
   cfg.force = true;
   storeCfg(cfg);
 }
@@ -420,8 +576,15 @@ function auto() {
 export function startSync() {
   if (started) return null;
   started = true;
+  if (provider) {
+    // В магазинной сборке синхронизация включена всегда: подключать нечего
+    const cfg = loadCfg();
+    if (cfg.cloud !== provider.id) storeCfg({ cloud: provider.id });
+    // Копия пришла с другого устройства
+    provider.onChange?.(() => auto());
+  }
   onSaved(() => {
-    if (!loadCfg().token) return;
+    if (!isOn(loadCfg())) return;
     clearTimeout(timer);
     timer = setTimeout(auto, SAVE_DELAY);
   });

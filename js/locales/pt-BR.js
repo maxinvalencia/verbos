@@ -168,6 +168,7 @@ export default {
   'sync.error.bad-remote': 'Não foi possível ler a cópia na nuvem. Você pode substituí-la pelo progresso deste dispositivo.',
   'sync.error.newer': 'A cópia na nuvem foi feita por uma versão mais nova do aplicativo. Atualize o aplicativo neste dispositivo.',
   'sync.error.unknown': 'Não foi possível sincronizar. Vamos tentar de novo mais tarde.',
+  'sync.error.quota': 'A cópia do progresso não coube no iCloud. Seu progresso neste aparelho está em ordem; a sincronização vai tentar de novo mais tarde.',
 
   // ---------- reconhecimento de fala e gravação ----------
   'speech.error.denied': 'Sem acesso ao microfone. Permita o acesso nas configurações do navegador.',
@@ -561,6 +562,13 @@ export default {
   'more.sync.overwrite.confirm': 'Substituir a cópia na nuvem?',
   'more.sync.overwrite.confirm.text': 'A cópia na nuvem será substituída pelo progresso deste dispositivo. As versões anteriores continuam no histórico do Gist no GitHub.',
   'more.sync.overwrite.ok': 'Substituir',
+  'more.icloud.title': 'Sincronização pelo iCloud',
+  'more.icloud.on': 'Ativada',
+  'more.icloud.text': 'Seu progresso é salvo automaticamente no seu iCloud e aparece nos seus outros iPhone e iPad com o mesmo ID Apple. As configurações continuam próprias de cada aparelho.',
+  'more.icloud.unavailable': 'Para salvar o progresso no iCloud e levá-lo aos seus outros aparelhos, entre no iCloud nos Ajustes do iPhone. Se você já entrou, verifique se o iCloud Drive está ativado.',
+  'more.icloud.overwrite.text': 'A cópia no iCloud será substituída pelo progresso deste aparelho.',
+  'more.gbackup.title': 'Backup no Google',
+  'more.gbackup.text': 'O Android salva seu progresso automaticamente no backup da sua conta Google. Se você instalar o Verbos em um celular novo com a mesma conta, o progresso volta. O backup é ativado nas configurações do celular: Google → Backup.',
 
   'more.data.title': 'Progresso e backups',
   'more.data.text': 'O progresso fica salvo neste dispositivo e é mantido quando o aplicativo é atualizado. Todo dia, e antes de cada atualização, é feito um backup. Para passar o progresso para outro dispositivo, use a sincronização ou exporte um arquivo. Última exportação: {last}.',
@@ -673,6 +681,7 @@ export default {
   'more.settings.delete.confirm': 'Apagar todo o progresso?',
   'more.settings.delete.confirm.text': 'Todos os cartões, o histórico e as configurações serão apagados. Só será possível recuperá-los de um backup neste dispositivo ou de um arquivo exportado.',
   'more.settings.delete.confirm.text.sync': 'Todos os cartões, o histórico e as configurações serão apagados. Só será possível recuperá-los de um backup neste dispositivo ou de um arquivo exportado. A sincronização neste dispositivo será desativada; a cópia na nuvem continua.',
+  'more.settings.delete.confirm.text.icloud': 'Todos os cartões, o histórico e as configurações serão apagados neste aparelho e no iCloud, ou seja, também nos seus outros aparelhos. Só será possível recuperá-los de um backup neste aparelho ou de um arquivo exportado.',
   'more.settings.delete.ok': 'Apagar',
   'more.settings.delete.confirm2': 'Apagar mesmo?',
   'more.settings.delete.confirm2.text': 'Você vai começar do zero.',

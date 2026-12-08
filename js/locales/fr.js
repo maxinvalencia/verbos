@@ -168,6 +168,7 @@ export default {
   'sync.error.bad-remote': 'La copie dans le cloud est illisible. Vous pouvez la remplacer par la progression de cet appareil.',
   'sync.error.newer': 'La copie dans le cloud vient d’une version plus récente de l’app. Mettez l’app à jour sur cet appareil.',
   'sync.error.unknown': 'Échec de la synchronisation. Nouvel essai plus tard.',
+  'sync.error.quota': 'La copie de votre progression n’a pas tenu dans iCloud. Votre progression sur cet appareil est intacte ; la synchronisation réessaiera plus tard.',
 
   // ---------- reconnaissance vocale et enregistrement ----------
   'speech.error.denied': 'Pas d’accès au micro. Autorisez-le dans les réglages du navigateur.',
@@ -561,6 +562,13 @@ export default {
   'more.sync.overwrite.confirm': 'Écraser la copie dans le cloud ?',
   'more.sync.overwrite.confirm.text': 'La copie dans le cloud sera remplacée par la progression de cet appareil. Les versions précédentes restent dans l’historique du Gist sur GitHub.',
   'more.sync.overwrite.ok': 'Écraser',
+  'more.icloud.title': 'Synchronisation iCloud',
+  'more.icloud.on': 'Activée',
+  'more.icloud.text': 'Votre progression est enregistrée automatiquement dans votre iCloud et apparaît sur vos autres iPhone et iPad avec le même identifiant Apple. Les réglages restent propres à chaque appareil.',
+  'more.icloud.unavailable': 'Pour enregistrer votre progression dans iCloud et la retrouver sur vos autres appareils, connectez-vous à iCloud dans les Réglages de l’iPhone. Si vous êtes connecté, vérifiez qu’iCloud Drive est activé.',
+  'more.icloud.overwrite.text': 'La copie dans iCloud sera remplacée par la progression de cet appareil.',
+  'more.gbackup.title': 'Sauvegarde Google',
+  'more.gbackup.text': 'Android enregistre automatiquement votre progression dans la sauvegarde de votre compte Google. Installez Verbos sur un nouveau téléphone avec le même compte et votre progression revient. La sauvegarde s’active dans les paramètres du téléphone : Google → Sauvegarde.',
 
   'more.data.title': 'Progression et sauvegardes',
   'more.data.text': 'Votre progression est enregistrée sur cet appareil et conservée lors des mises à jour de l’app. Une sauvegarde est faite chaque jour et avant chaque mise à jour. Pour la transférer sur un autre appareil, utilisez la synchronisation ou l’export vers un fichier. Dernier export : {last}.',
@@ -673,6 +681,7 @@ export default {
   'more.settings.delete.confirm': 'Supprimer toute la progression ?',
   'more.settings.delete.confirm.text': 'Toutes les cartes, l’historique et les réglages seront supprimés. Vous ne pourrez les récupérer qu’à partir d’une sauvegarde sur cet appareil ou d’un fichier d’export.',
   'more.settings.delete.confirm.text.sync': 'Toutes les cartes, l’historique et les réglages seront supprimés. Vous ne pourrez les récupérer qu’à partir d’une sauvegarde sur cet appareil ou d’un fichier d’export. La synchronisation sera désactivée sur cet appareil ; la copie dans le cloud restera.',
+  'more.settings.delete.confirm.text.icloud': 'Toutes les cartes, l’historique et les réglages seront supprimés sur cet appareil et dans iCloud, donc aussi sur vos autres appareils. Vous ne pourrez les récupérer qu’à partir d’une sauvegarde sur cet appareil ou d’un fichier d’export.',
   'more.settings.delete.ok': 'Supprimer',
   'more.settings.delete.confirm2': 'Vraiment tout supprimer ?',
   'more.settings.delete.confirm2.text': 'Vous repartirez de zéro.',

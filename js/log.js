@@ -183,6 +183,17 @@ const b64ToBytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
 const canGzip = () => typeof CompressionStream !== 'undefined' && typeof DecompressionStream !== 'undefined';
 const pipe = (data, stream) => new Response(new Blob([data]).stream().pipeThrough(stream));
 
+/** Текст → сжатый gzip и закодированный в base64 (или null, если браузер не умеет сжимать). */
+export async function gzipText(text) {
+  if (!canGzip()) return null;
+  return bytesToB64(new Uint8Array(await pipe(text, new CompressionStream('gzip')).arrayBuffer()));
+}
+/** Обратное к gzipText. */
+export async function gunzipText(b64) {
+  if (!canGzip()) throw new Error('This browser cannot decompress');
+  return pipe(b64ToBytes(b64), new DecompressionStream('gzip')).text();
+}
+
 /** Записи → текст файла. Сжимается, если браузер умеет: журнал очень однообразен и сжимается в 5–10 раз. */
 export async function encodeLog(rows, meta = {}) {
   const packed = rows.map(packRow);

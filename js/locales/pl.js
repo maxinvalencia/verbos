@@ -168,6 +168,7 @@ export default {
   'sync.error.bad-remote': 'Nie da się odczytać kopii w chmurze. Możesz ją nadpisać postępami z tego urządzenia.',
   'sync.error.newer': 'Kopię w chmurze zapisała nowsza wersja aplikacji. Zaktualizuj aplikację na tym urządzeniu.',
   'sync.error.unknown': 'Nie udało się zsynchronizować. Kolejna próba nastąpi później.',
+  'sync.error.quota': 'Kopia postępów nie zmieściła się w iCloud. Postępy na tym urządzeniu są w porządku; synchronizacja spróbuje ponownie później.',
 
   // ---------- rozpoznawanie mowy i nagrywanie głosu ----------
   'speech.error.denied': 'Brak dostępu do mikrofonu. Zezwól na niego w ustawieniach przeglądarki.',
@@ -561,6 +562,13 @@ export default {
   'more.sync.overwrite.confirm': 'Nadpisać kopię w chmurze?',
   'more.sync.overwrite.confirm.text': 'Kopia w chmurze zostanie zastąpiona postępami z tego urządzenia. Poprzednie wersje zostaną w historii Gista na GitHubie.',
   'more.sync.overwrite.ok': 'Nadpisz',
+  'more.icloud.title': 'Synchronizacja przez iCloud',
+  'more.icloud.on': 'Włączona',
+  'more.icloud.text': 'Postępy zapisują się automatycznie w Twoim iCloud i pojawiają się na innych iPhone’ach i iPadach z tym samym Apple ID. Ustawienia każde urządzenie ma własne.',
+  'more.icloud.unavailable': 'Aby postępy zapisywały się w iCloud i trafiały na inne urządzenia, zaloguj się do iCloud w Ustawieniach iPhone’a. Jeśli jesteś zalogowany, sprawdź, czy iCloud Drive jest włączony.',
+  'more.icloud.overwrite.text': 'Kopia w iCloud zostanie zastąpiona postępami z tego urządzenia.',
+  'more.gbackup.title': 'Kopia zapasowa Google',
+  'more.gbackup.text': 'Android sam zapisuje postępy w kopii zapasowej Twojego konta Google. Gdy zainstalujesz Verbos na nowym telefonie z tym samym kontem, postępy wrócą. Kopię zapasową włącza się w ustawieniach telefonu: Google → Kopia zapasowa.',
 
   'more.data.title': 'Postępy i kopie zapasowe',
   'more.data.text': 'Postępy są przechowywane na tym urządzeniu i nie znikają przy aktualizacjach aplikacji. Codziennie i przed każdą aktualizacją powstaje kopia zapasowa. Żeby przenieść postępy na inne urządzenie, włącz synchronizację albo zrób eksport do pliku. Ostatni eksport: {last}.',
@@ -673,6 +681,7 @@ export default {
   'more.settings.delete.confirm': 'Usunąć wszystkie postępy?',
   'more.settings.delete.confirm.text': 'Wszystkie fiszki, historia i ustawienia zostaną usunięte. Odzyskasz je tylko z kopii zapasowej na tym urządzeniu albo z pliku eksportu.',
   'more.settings.delete.confirm.text.sync': 'Wszystkie fiszki, historia i ustawienia zostaną usunięte. Odzyskasz je tylko z kopii zapasowej na tym urządzeniu albo z pliku eksportu. Synchronizacja na tym urządzeniu zostanie wyłączona, kopia w chmurze zostanie.',
+  'more.settings.delete.confirm.text.icloud': 'Wszystkie karty, historia i ustawienia zostaną usunięte na tym urządzeniu i w iCloud, a więc także na Twoich innych urządzeniach. Odzyskać je będzie można tylko z kopii zapasowej na tym urządzeniu albo z pliku eksportu.',
   'more.settings.delete.ok': 'Usuń',
   'more.settings.delete.confirm2': 'Na pewno usunąć?',
   'more.settings.delete.confirm2.text': 'Zaczniesz od zera.',

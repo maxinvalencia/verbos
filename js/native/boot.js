@@ -22,6 +22,14 @@ const purchases = plugin('NativePurchases');
 const provider = purchases ? createStoreProvider(purchases, { productId: pro.PRODUCT_ID }) : null;
 if (provider) pro.setProvider(provider);
 
+// Синхронизация между устройствами: на iOS — через iCloud пользователя (вместо Gist веб-версии).
+// На Android прогресс сохраняет автоматическая резервная копия Android в Google-аккаунт (allowBackup).
+const kv = plugin('CloudKV');
+if (kv) {
+  const [{ setCloudProvider }, { createICloudProvider }] = await Promise.all([import('../sync.js'), import('./icloud.js')]);
+  setCloudProvider(createICloudProvider(kv));
+}
+
 const { onSaved } = await import('../store.js');
 await import('../app.js');
 plugin('SplashScreen')?.hide().catch(() => {});

@@ -166,6 +166,7 @@ export default {
   'sync.error.bad-remote': 'The cloud copy can’t be read. You can overwrite it with this device’s progress.',
   'sync.error.newer': 'The cloud copy was made by a newer version of the app. Update the app on this device.',
   'sync.error.unknown': 'Couldn’t sync. It will try again later.',
+  'sync.error.quota': 'The progress copy did not fit in iCloud. Your progress on this device is fine; sync will try again later.',
 
   // ---------- speech recognition and voice recording ----------
   'speech.error.denied': 'No access to the microphone. Allow it in your browser settings.',
@@ -559,6 +560,13 @@ export default {
   'more.sync.overwrite.confirm': 'Overwrite the cloud copy?',
   'more.sync.overwrite.confirm.text': 'The cloud copy will be replaced with this device’s progress. Earlier versions stay in the Gist history on GitHub.',
   'more.sync.overwrite.ok': 'Overwrite',
+  'more.icloud.title': 'iCloud sync',
+  'more.icloud.on': 'On',
+  'more.icloud.text': 'Your progress is saved to your iCloud automatically and appears on your other iPhone and iPad with the same Apple ID. Settings stay separate on each device.',
+  'more.icloud.unavailable': 'To keep your progress in iCloud and on your other devices, sign in to iCloud in the iPhone Settings. If you are signed in, check that iCloud Drive is on.',
+  'more.icloud.overwrite.text': 'The iCloud copy will be replaced with the progress from this device.',
+  'more.gbackup.title': 'Google backup',
+  'more.gbackup.text': 'Android saves your progress in your Google account backup automatically. Install Verbos on a new phone with the same account and your progress comes back. Backup is turned on in the phone settings: Google → Backup.',
 
   'more.data.title': 'Progress and backups',
   'more.data.text': 'Your progress is stored on this device and kept through app updates. A backup is made every day and before every update. To move it to another device, use sync or export to a file. Last export: {last}.',
@@ -671,6 +679,7 @@ export default {
   'more.settings.delete.confirm': 'Delete all progress?',
   'more.settings.delete.confirm.text': 'All cards, history and settings will be deleted. You can get them back only from a backup on this device or from an export file.',
   'more.settings.delete.confirm.text.sync': 'All cards, history and settings will be deleted. You can get them back only from a backup on this device or from an export file. Sync will be turned off on this device; the cloud copy will stay.',
+  'more.settings.delete.confirm.text.icloud': 'All cards, history and settings will be deleted on this device and in iCloud, so on your other devices too. You can get them back only from a backup on this device or from an export file.',
   'more.settings.delete.ok': 'Delete',
   'more.settings.delete.confirm2': 'Are you sure?',
   'more.settings.delete.confirm2.text': 'You’ll start from scratch.',

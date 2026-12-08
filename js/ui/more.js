@@ -14,13 +14,13 @@ import { forecast, tenseMastery, hardestVerbs, counts } from '../scheduler.js';
 import { spanishVoices, onVoices, canSpeak, canRecognize } from '../speech.js';
 import { applyTheme } from '../theme.js';
 import {
-  syncInfo, onSyncStatus, syncNow, connect, disconnect, markReplaced, overwriteRemote, syncToken, TOKEN_URL,
+  syncInfo, onSyncStatus, syncNow, connect, disconnect, resetSync, markReplaced, overwriteRemote, syncToken, TOKEN_URL, cloudKind,
 } from '../sync.js';
 import {
   t, tn, setLang, getLang, localeCodes, LOCALES, fmtDate, fmtDateTime,
 } from '../i18n.js';
 import { isPro } from '../pro.js';
-import { isNative } from '../platform.js';
+import { isNative, nativePlatform } from '../platform.js';
 import { proSection, proCard } from './pro.js';
 import { remindersSection } from './reminders.js';
 
@@ -209,7 +209,56 @@ function ago(ts) {
   return fmtWhen(ts);
 }
 
+// Магазинная сборка: на iOS — iCloud (включён сам), на Android — резервная копия Android в Google-аккаунте.
+// Gist с токеном GitHub — только в веб-версии.
 function syncSection() {
+  if (cloudKind() === 'icloud') return icloudSection();
+  if (isNative()) return nativePlatform() === 'android' ? googleBackupSection() : null;
+  return gistSection();
+}
+
+function icloudSection() {
+  const box = h('section.card.sync-card');
+  const off = onSyncStatus(() => {
+    if (!box.isConnected) off();
+    else draw();
+  });
+  function draw() {
+    const info = syncInfo();
+    const title = h('div.card-title', icon('refresh', 18), ' ' + t('more.icloud.title'));
+    if (!info.available) {
+      box.replaceChildren(title, h('p.small.warn-text', t('more.icloud.unavailable')));
+      return;
+    }
+    const failed = info.error && !info.busy;
+    const status = info.busy ? t('more.sync.busy')
+      : failed ? t('more.sync.failed')
+        : info.syncedAt ? t('more.sync.synced', { when: ago(info.syncedAt) }) : t('more.icloud.on');
+    box.replaceChildren(...[
+      title,
+      h('div.sync-state' + (failed ? '.err' : ''), failed ? null : icon('check', 18), ' ', status),
+      failed ? h('p.small.warn-text', syncErrorText(info.error)) : null,
+      h('p.small.muted', t('more.icloud.text')),
+      h('div.btn-row.wrap',
+        h('button.btn.ghost', { type: 'button', disabled: info.busy, onclick: () => syncNow({ manual: true }) }, t('more.sync.now')),
+        info.error === 'bad-remote' && !info.busy ? h('button.btn.ghost', { type: 'button', onclick: overwrite }, t('more.sync.overwrite')) : null),
+    ].filter(Boolean));
+  }
+  async function overwrite() {
+    if (!(await confirmDialog(t('more.sync.overwrite.confirm'), t('more.icloud.overwrite.text'), t('more.sync.overwrite.ok'), true))) return;
+    overwriteRemote();
+  }
+  draw();
+  return box;
+}
+
+function googleBackupSection() {
+  return h('section.card.sync-card',
+    h('div.card-title', icon('refresh', 18), ' ' + t('more.gbackup.title')),
+    h('p.small.muted', t('more.gbackup.text')));
+}
+
+function gistSection() {
   const box = h('section.card.sync-card');
   const title = () => h('div.card-title', icon('refresh', 18), ' ' + t('more.sync.title'));
   let connecting = false;
@@ -587,10 +636,12 @@ function settingsSection() {
         h('button.btn.danger', {
           type: 'button',
           onclick: async () => {
-            if (!(await confirmDialog(t('more.settings.delete.confirm'), t(syncInfo().connected ? 'more.settings.delete.confirm.text.sync' : 'more.settings.delete.confirm.text'), t('more.settings.delete.ok'), true))) return;
+            const deleteText = !syncInfo().connected ? 'more.settings.delete.confirm.text'
+              : cloudKind() ? 'more.settings.delete.confirm.text.icloud' : 'more.settings.delete.confirm.text.sync';
+            if (!(await confirmDialog(t('more.settings.delete.confirm'), t(deleteText), t('more.settings.delete.ok'), true))) return;
             if (!(await confirmDialog(t('more.settings.delete.confirm2'), t('more.settings.delete.confirm2.text'), t('more.settings.delete.confirm2.ok'), true))) return;
             await snapshot('safety', 'reset');
-            disconnect();
+            resetSync();
             resetAll();
             await logClear().catch(() => {});
             location.hash = '#/';

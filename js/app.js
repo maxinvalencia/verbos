@@ -141,8 +141,8 @@ function renderWelcome(root) {
   const draw = () => {
     const page = h('div.page.welcome');
     if (step === 0) {
-      page.append(
-        ...[langPicker()].filter(Boolean),
+      page.append(...[
+        langPicker(),
         h('div.logo', 'V'),
         h('h1', 'Verbos'),
         h('p.lead', t('welcome.lead')),
@@ -152,8 +152,10 @@ function renderWelcome(root) {
           h('li', tn('welcome.feature.modes')),
           h('li', tn('welcome.feature.offline'))),
         h('button.btn.primary.big', { type: 'button', onclick: () => { step = 1; draw(); } }, t('welcome.start')),
-        h('button.link', { type: 'button', onclick: () => importFirst(t('welcome.haveSync.hint')) }, t('welcome.haveSync')),
-        h('button.link', { type: 'button', onclick: () => importFirst(t('welcome.haveFile.hint')) }, t('welcome.haveFile')));
+        // В магазинной сборке подключать нечего: iCloud (iOS) и резервная копия Android возвращают прогресс сами
+        isNative() ? null : h('button.link', { type: 'button', onclick: () => importFirst(t('welcome.haveSync.hint')) }, t('welcome.haveSync')),
+        h('button.link', { type: 'button', onclick: () => importFirst(t('welcome.haveFile.hint')) }, t('welcome.haveFile')),
+      ].filter(Boolean));
     } else if (step === 1) {
       page.append(
         h('h2', t('welcome.level.title')),

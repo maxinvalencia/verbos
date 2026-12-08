@@ -86,6 +86,21 @@ iOS 18+ (`scripts/icon-extras.mjs`). Новая иконка: замените �
   приложения будильники могут пропасть до следующего запуска. «Открыть настройки» — свой модуль
   `NotificationSettingsPlugin.java` (экран уведомлений приложения).
 
+## Синхронизация и резервная копия
+
+В магазинной сборке нет Gist и токенов GitHub (они остаются только в веб-версии).
+
+- **iOS — iCloud.** Модуль `CloudKV` (`ios/App/App/CloudKVPlugin.swift`, регистрируется в `AppViewController.swift`) —
+  хранилище «ключ — значение» iCloud (`NSUbiquitousKeyValueStore`, разрешение `com.apple.developer.ubiquity-kvstore-identifier`
+  в `App.entitlements`). Включено само, ничего подключать не нужно: данные идут под Apple ID устройства на другие
+  iPhone и iPad. `js/native/icloud.js` подставляет его в `js/sync.js` (`setCloudProvider`), правила объединения те же,
+  что у Gist (тесты `tests/cloud-sync.test.mjs`). На приложение iCloud даёт 1 МБ: прогресс в облаке сжат (gzip),
+  журнал ответов — за последние 6 месяцев. Без входа в iCloud раздел «Ещё» просит войти, прогресс остаётся на устройстве.
+  «Удалить всё» заменяет копию в iCloud пустой. Разработчику эти данные недоступны («Data Not Collected»).
+- **Android — резервная копия Android.** `android:allowBackup="true"`: система сама сохраняет данные приложения
+  (localStorage WebView и нативную копию прогресса) в Google-аккаунт пользователя и возвращает их при установке на
+  новый телефон. Живой синхронизации между двумя Android-устройствами нет.
+
 ## Альтернативные иконки (A/B-тест в App Store)
 
 В `ios/App/App/Assets.xcassets` кроме `AppIcon` лежат `AppIcon-Terracotta` (персонаж на терракоте) и `AppIcon-Letter`

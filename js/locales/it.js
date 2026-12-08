@@ -169,6 +169,7 @@ export default {
   'sync.error.bad-remote': 'La copia nel cloud è illeggibile. Puoi sostituirla con i progressi di questo dispositivo.',
   'sync.error.newer': 'La copia nel cloud viene da una versione più recente dell’app. Aggiorna l’app su questo dispositivo.',
   'sync.error.unknown': 'Sincronizzazione non riuscita. Riproverà più tardi.',
+  'sync.error.quota': 'La copia dei progressi non è entrata in iCloud. I progressi su questo dispositivo sono a posto; la sincronizzazione riproverà più tardi.',
 
   // ---------- riconoscimento vocale e registrazione ----------
   'speech.error.denied': 'Nessun accesso al microfono. Consentilo nelle impostazioni del browser.',
@@ -562,6 +563,13 @@ export default {
   'more.sync.overwrite.confirm': 'Sovrascrivere la copia nel cloud?',
   'more.sync.overwrite.confirm.text': 'La copia nel cloud verrà sostituita con i progressi di questo dispositivo. Le versioni precedenti restano nella cronologia del Gist su GitHub.',
   'more.sync.overwrite.ok': 'Sovrascrivi',
+  'more.icloud.title': 'Sincronizzazione con iCloud',
+  'more.icloud.on': 'Attiva',
+  'more.icloud.text': 'I tuoi progressi vengono salvati automaticamente nel tuo iCloud e compaiono sugli altri iPhone e iPad con lo stesso ID Apple. Le impostazioni restano proprie di ogni dispositivo.',
+  'more.icloud.unavailable': 'Per salvare i progressi in iCloud e ritrovarli sugli altri dispositivi, accedi a iCloud nelle Impostazioni dell’iPhone. Se hai già effettuato l’accesso, controlla che iCloud Drive sia attivo.',
+  'more.icloud.overwrite.text': 'La copia in iCloud verrà sostituita con i progressi di questo dispositivo.',
+  'more.gbackup.title': 'Backup su Google',
+  'more.gbackup.text': 'Android salva automaticamente i tuoi progressi nel backup del tuo account Google. Se installi Verbos su un nuovo telefono con lo stesso account, i progressi tornano. Il backup si attiva nelle impostazioni del telefono: Google → Backup.',
 
   'more.data.title': 'Progressi e backup',
   'more.data.text': 'I tuoi progressi sono salvati su questo dispositivo e restano dopo gli aggiornamenti dell’app. Ogni giorno e prima di ogni aggiornamento viene fatto un backup. Per spostarli su un altro dispositivo usa la sincronizzazione o l’esportazione in un file. Ultima esportazione: {last}.',
@@ -674,6 +682,7 @@ export default {
   'more.settings.delete.confirm': 'Eliminare tutti i progressi?',
   'more.settings.delete.confirm.text': 'Tutte le schede, la cronologia e le impostazioni verranno eliminate. Potrai recuperarle solo da un backup su questo dispositivo o da un file esportato.',
   'more.settings.delete.confirm.text.sync': 'Tutte le schede, la cronologia e le impostazioni verranno eliminate. Potrai recuperarle solo da un backup su questo dispositivo o da un file esportato. La sincronizzazione verrà disattivata su questo dispositivo; la copia nel cloud resterà.',
+  'more.settings.delete.confirm.text.icloud': 'Tutte le carte, la cronologia e le impostazioni verranno eliminate su questo dispositivo e in iCloud, quindi anche sugli altri tuoi dispositivi. Potrai recuperarle solo da un backup su questo dispositivo o da un file di esportazione.',
   'more.settings.delete.ok': 'Elimina',
   'more.settings.delete.confirm2': 'Eliminare davvero tutto?',
   'more.settings.delete.confirm2.text': 'Ripartirai da zero.',

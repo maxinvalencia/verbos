@@ -52,6 +52,7 @@ const SYNC_ERRORS = {
   rate: 'sync.error.rate',
   'bad-remote': 'sync.error.bad-remote',
   newer: 'sync.error.newer',
+  quota: 'sync.error.quota',
 };
 export const syncErrorText = (code) => t(SYNC_ERRORS[code] || 'sync.error.unknown');
 
