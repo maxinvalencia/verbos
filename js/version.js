@@ -1,2 +1,2 @@
 // Версия приложения. Должна совпадать с VERSION в sw.js (проверяется тестом).
-export const APP_VERSION = '1.18.0';
+export const APP_VERSION = '1.18.1';
