@@ -1071,7 +1071,7 @@ function showSummary() {
           h('b', m.inf),
           m.meaning ? h('span.muted', ' — ' + meaning(m.inf)) : h('span', ' · ', TENSE[m.tense].es, ' · ', personLabel(m.tense, m.p), ' → ', h('b.irr-soft', m.expected || '')))))) : null),
     h('div.actions', first
-      ? h('button.btn.primary.wide', { type: 'button', onclick: () => { S = null; navigate('#/welcome'); } }, t('common.next'))
+      ? h('div.btn-row', h('button.btn.primary.wide', { type: 'button', onclick: () => { S = null; navigate('#/welcome'); } }, t('common.next')))
       : h('div.btn-row',
         h('button.btn.ghost', { type: 'button', onclick: () => { S = null; navigate('#/'); } }, t('common.done')),
         more ? h('button.btn.primary', { type: 'button', onclick: () => startSession(buildSession(), { mode }) }, t('session.summary.more')) : null)),
