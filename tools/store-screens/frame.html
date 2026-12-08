@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!-- Шаблон снимков магазина (tools/store-screens.mjs): рамка с подписью, графика Google Play, иконка.
+     Приложения здесь нет: на этой же странице записывается демо-прогресс (seed.js). -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --green: #145F4D; --green-1: #1A735D; --green-2: #0F4D3E;
+    --coral: #E4552F; --paper: #FAF7F2; --ink: #23201C; --sun: #F4B942;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--green); overflow: hidden; }
+  /* Шрифт — тот же, что у приложения (css/app.css) */
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; overflow: hidden; background: radial-gradient(120% 70% at 50% 0%, #1D7A62 0%, var(--green) 55%, var(--green-2) 100%); }
+
+  .cap { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .cap h1 { color: var(--paper); font-weight: 800; letter-spacing: -.02em; line-height: 1.08; text-wrap: balance; }
+  .cap svg { display: block; }
+
+  .device { position: absolute; background: #17181B; box-shadow: 0 40px 90px rgba(0, 0, 0, .35), 0 8px 24px rgba(0, 0, 0, .25), inset 0 0 0 2px #3A3C42; }
+  .screen { position: absolute; overflow: hidden; background: var(--paper); }
+  .screen > img.shot { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  /* Строка состояния непрозрачная, цвета фона приложения: прокрученное содержимое под ней не видно */
+  .sb { position: absolute; left: 0; right: 0; top: 0; background: #FAF7F2; display: flex; align-items: center; justify-content: space-between; color: #1C1C1E; font-weight: 600; }
+  .sb .icons { display: flex; align-items: center; }
+  .island { position: absolute; background: #000; border-radius: 999px; left: 50%; transform: translateX(-50%); }
+  .homebar { position: absolute; left: 50%; transform: translateX(-50%); background: #1C1C1E; border-radius: 999px; }
+
+  /* Графика Google Play 1024×500 */
+  .fg { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 56px 0 64px; gap: 40px;
+    background: radial-gradient(90% 120% at 15% 10%, #1D7A62 0%, var(--green) 55%, var(--green-2) 100%); }
+  .fg-left { flex: 1; min-width: 0; }
+  .fg-brand { display: flex; align-items: center; gap: 22px; }
+  .fg-brand img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); }
+  .fg-brand b { color: var(--paper); font-size: 64px; font-weight: 800; letter-spacing: -.02em; }
+  .fg-tag { color: var(--paper); font-size: 40px; font-weight: 700; line-height: 1.12; margin-top: 30px; text-wrap: balance; letter-spacing: -.01em; }
+  .fg-card { width: 330px; flex: none; background: var(--paper); border-radius: 22px; padding: 22px 24px; color: var(--ink); box-shadow: 0 20px 50px rgba(0, 0, 0, .3); transform: rotate(3deg); }
+  .fg-card .v { font-size: 30px; font-weight: 800; }
+  .fg-card .t { display: inline-block; margin: 6px 0 12px; font-size: 15px; font-weight: 600; color: #fff; background: var(--green); border-radius: 999px; padding: 3px 12px; }
+  .fg-card table { width: 100%; border-collapse: collapse; font-size: 20px; }
+  .fg-card td { padding: 5px 0; border-top: 1px solid #E8E1D7; }
+  .fg-card td:first-child { color: #7A706A; width: 46%; }
+  .fg-card .irr { color: var(--coral); font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const $ = (tag, cls, style = {}) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  Object.assign(e.style, style);
+  return e;
+};
+// Значки строки состояния (сеть, Wi-Fi, батарея), высота h
+function statusIcons(h, color = '#1C1C1E') {
+  const w = h * 4.1;
+  const s = $('span', 'icons');
+  s.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 82 20" fill="${color}">
+    <rect x="0" y="13" width="4" height="7" rx="1.2"/><rect x="6" y="9" width="4" height="11" rx="1.2"/><rect x="12" y="5" width="4" height="15" rx="1.2"/><rect x="18" y="1" width="4" height="19" rx="1.2"/>
+    <path d="M37 6.5a14 14 0 0 1 19 0l-2.2 2.3a10.8 10.8 0 0 0-14.6 0z M40.2 10a9.2 9.2 0 0 1 12.6 0l-2.2 2.3a6 6 0 0 0-8.2 0z M43.5 13.6a4.4 4.4 0 0 1 6 0l-3 3.2z"/>
+    <rect x="58.5" y="3.5" width="20" height="13" rx="3.5" fill="none" stroke="${color}" stroke-opacity=".45" stroke-width="1.6"/><rect x="61" y="6" width="15" height="8" rx="1.8"/><rect x="80" y="8" width="1.8" height="4.5" rx=".9" fill-opacity=".45"/>
+  </svg>`;
+  return s;
+}
+
+// Перенос строк: тире не начинает строку, однобуквенные предлоги и союзы (в, с, z, w, i, à…) не остаются в конце
+const typo = (s) => s.replace(/ ([—–])/g, '\u00A0$1').replace(/(^|\s)([\p{L}]) /gu, '$1$2\u00A0');
+
+// Тильда-акцент под подписью (как «волна» на иконке)
+const tilde = (w) => `<svg width="${w}" height="${w * 0.22}" viewBox="0 0 100 22"><path d="M6 15 C22 0 38 0 50 11 S78 22 94 7" fill="none" stroke="#E4552F" stroke-width="7" stroke-linecap="round"/></svg>`;
+
+const KINDS = {
+  // css — размер экрана приложения в CSS px; sb/bottom — строка состояния и нижний отступ (CSS px приложения)
+  ios: { radius: 0.142, bezel: 0.034, sb: 54, island: true, home: true, sbFont: 17 },
+  ipad: { radius: 0.035, bezel: 0.022, sb: 26, island: false, home: true, sbFont: 13 },
+  android: { radius: 0.085, bezel: 0.03, sb: 30, punch: true, home: true, sbFont: 14 },
+};
+
+/**
+ * Снимок в рамке. o: { W, H, kind, shot (URL снимка), app: { w, h } (CSS px приложения), caption, capFont, capTop, capH }
+ */
+window.renderFrame = async (o) => {
+  const K = KINDS[o.kind];
+  const stage = document.getElementById('stage');
+  stage.replaceChildren();
+  Object.assign(stage.style, { width: o.W + 'px', height: o.H + 'px' });
+
+  // Подпись
+  const cap = $('div', 'cap', { top: o.capTop + 'px', height: o.capH + 'px', padding: `0 ${Math.round(o.W * 0.07)}px` });
+  const h1 = $('h1', '', { fontSize: o.capFont + 'px' });
+  h1.textContent = typo(o.caption);
+  cap.append(h1);
+  const deco = $('div', '', { marginTop: Math.round(o.capFont * 0.32) + 'px' });
+  deco.innerHTML = tilde(Math.round(o.capFont * 1.25));
+  cap.append(deco);
+  stage.append(cap);
+  // Длинная подпись: уменьшаем шрифт, пока не войдёт в отведённое место
+  let fs = o.capFont;
+  while ((cap.scrollHeight > o.capH || h1.scrollWidth > h1.clientWidth + 1) && fs > o.capFont * 0.6) {
+    fs -= 2;
+    h1.style.fontSize = fs + 'px';
+  }
+  const lines = Math.round(h1.getBoundingClientRect().height / (fs * 1.08));
+
+  // Устройство: вписывается в оставшееся место по высоте и ширине
+  const top = o.capTop + o.capH;
+  const availH = o.H - top - o.bottom;
+  const availW = o.W * o.maxW;
+  const ratio = o.app.h / o.app.w;
+  // экран + рамка: bezel — доля ширины экрана
+  let sw = Math.min(availW / (1 + 2 * K.bezel), availH / (ratio + 2 * K.bezel));
+  sw = Math.floor(sw);
+  const sh = Math.round(sw * ratio);
+  const bz = Math.round(sw * K.bezel);
+  const dw = sw + 2 * bz;
+  const dh = sh + 2 * bz;
+  const dev = $('div', 'device', {
+    width: dw + 'px', height: dh + 'px', left: Math.round((o.W - dw) / 2) + 'px', top: Math.round(top + (availH - dh) / 2) + 'px',
+    borderRadius: Math.round(sw * K.radius + bz) + 'px',
+  });
+  const scr = $('div', 'screen', { left: bz + 'px', top: bz + 'px', width: sw + 'px', height: sh + 'px', borderRadius: Math.round(sw * K.radius) + 'px' });
+  const img = $('img', 'shot');
+  img.src = o.shot;
+  scr.append(img);
+
+  // Строка состояния и полоска «домой» поверх пустых полей снимка
+  const k = sw / o.app.w; // CSS px приложения → пиксели итоговой картинки
+  const sb = $('div', 'sb', { height: K.sb * k + 'px', fontSize: K.sbFont * k + 'px', padding: `0 ${(o.kind === 'ios' ? 34 : 20) * k}px` });
+  const time = $('span');
+  time.textContent = '9:41';
+  sb.append(time, statusIcons(K.sbFont * 0.78 * k));
+  if (o.kind === 'ios') sb.style.paddingTop = 6 * k + 'px';
+  scr.append(sb);
+  if (K.island) scr.append($('div', 'island', { width: 124 * k + 'px', height: 36 * k + 'px', top: 11 * k + 'px' }));
+  if (K.punch) scr.append($('div', 'island', { width: 14 * k + 'px', height: 14 * k + 'px', top: 8 * k + 'px' }));
+  if (K.home && o.home !== false) scr.append($('div', 'homebar', { width: (o.kind === 'ipad' ? 300 : o.kind === 'android' ? 110 : 140) * k + 'px', height: (o.kind === 'android' ? 4 : 5) * k + 'px', bottom: 8 * k + 'px' }));
+  dev.append(scr);
+  stage.append(dev);
+  await img.decode();
+  await document.fonts.ready;
+  return { capFont: fs, lines, screen: [sw, sh] };
+};
+
+/** Графика Google Play: иконка, название, слоган; справа — карточка спряжения (испанский одинаков во всех языках). */
+window.renderFeature = async (o) => {
+  const stage = document.getElementById('stage');
+  Object.assign(stage.style, { width: '1024px', height: '500px' });
+  stage.innerHTML = `<div class="fg"><div class="fg-left">
+      <div class="fg-brand"><img src="${o.icon}" alt=""><b>Verbos</b></div>
+      <div class="fg-tag"></div>
+      <div style="margin-top:26px">${tilde(96)}</div></div>
+    <div class="fg-card"><div class="v">tener</div><div class="t">Pretérito indefinido</div>
+      <table>${o.rows.map(([p, f]) => `<tr><td>${p}</td><td>${f}</td></tr>`).join('')}</table></div></div>`;
+  const tag = stage.querySelector('.fg-tag');
+  tag.textContent = typo(o.tagline);
+  let fs = 40;
+  while (tag.scrollHeight > 140 && fs > 28) {
+    fs -= 1;
+    tag.style.fontSize = fs + 'px';
+  }
+  await Promise.all([...stage.querySelectorAll('img')].map((i) => i.decode()));
+  await document.fonts.ready;
+  return { fs };
+};
+
+/** Иконка 512×512 из исходника 1024×1024. */
+window.renderIcon = async (src) => {
+  const stage = document.getElementById('stage');
+  Object.assign(stage.style, { width: '512px', height: '512px', background: 'none' });
+  stage.innerHTML = `<img src="${src}" style="display:block;width:512px;height:512px">`;
+  await stage.querySelector('img').decode();
+};
+</script>
+</body>
+</html>
