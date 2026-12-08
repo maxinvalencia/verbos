@@ -442,6 +442,11 @@ export default {
   'pro.done': 'Pro включён. Спасибо!',
   'pro.restore.none': 'Покупок не найдено.',
   'pro.error': 'Покупка не прошла. Попробуйте ещё раз.',
+  'pro.hint.text': 'Ещё {verbs} и {tenses} — одна покупка, без подписки.',
+  'pro.hint.hide': 'Скрыть',
+  'pro.trial.try': 'Попробовать',
+  'pro.trial.done': 'Понравилось?',
+  'pro.trial.done.text': 'Это время и ещё {tenses} — в Pro.',
 
   // ---------- свободная тренировка (js/ui/practice.js) ----------
   'practice.title': 'Тренировка',

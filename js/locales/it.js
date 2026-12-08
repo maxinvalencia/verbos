@@ -446,6 +446,11 @@ export default {
   'pro.done': 'Pro attivato. Grazie!',
   'pro.restore.none': 'Nessun acquisto trovato.',
   'pro.error': 'L’acquisto non è andato a buon fine. Riprova.',
+  'pro.hint.text': 'Altri {verbs} e {tenses}: un solo acquisto, nessun abbonamento.',
+  'pro.hint.hide': 'Nascondi',
+  'pro.trial.try': 'Prova',
+  'pro.trial.done': 'Ti è piaciuto?',
+  'pro.trial.done.text': 'Questo tempo e altri {tenses} fanno parte di Pro.',
 
   // ---------- pratica libera (js/ui/practice.js) ----------
   'practice.title': 'Pratica',

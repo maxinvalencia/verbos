@@ -541,6 +541,7 @@ textarea.answer.phrase { display: block; width: 100%; font: inherit; font-size: 
 .pro-card.on { border-color: var(--line); }
 .pro-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -6px -8px 0 0; }
 .pro-head h3 { margin: 0; }
+.pro-hint .card-title { margin-bottom: 0; }
 .pro-list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
 .pro-list li { display: flex; gap: 8px; align-items: flex-start; }
 .pro-list svg { color: var(--ok); flex: none; margin-top: 1px; }

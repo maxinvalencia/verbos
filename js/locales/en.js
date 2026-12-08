@@ -443,6 +443,11 @@ export default {
   'pro.done': 'Pro is on. Thank you!',
   'pro.restore.none': 'No purchases found.',
   'pro.error': 'The purchase didn’t go through. Please try again.',
+  'pro.hint.text': 'Another {verbs} and {tenses} — one purchase, no subscription.',
+  'pro.hint.hide': 'Hide',
+  'pro.trial.try': 'Try it',
+  'pro.trial.done': 'Enjoyed it?',
+  'pro.trial.done.text': 'This tense and another {tenses} are part of Pro.',
 
   // ---------- free practice (js/ui/practice.js) ----------
   'practice.title': 'Practice',

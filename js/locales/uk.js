@@ -443,6 +443,11 @@ export default {
   'pro.done': 'Pro увімкнено. Дякуємо!',
   'pro.restore.none': 'Покупок не знайдено.',
   'pro.error': 'Покупка не вдалася. Спробуйте ще раз.',
+  'pro.hint.text': 'Ще {verbs} і {tenses} — одна покупка, без підписки.',
+  'pro.hint.hide': 'Сховати',
+  'pro.trial.try': 'Спробувати',
+  'pro.trial.done': 'Сподобалося?',
+  'pro.trial.done.text': 'Цей час і ще {tenses} — у Pro.',
 
   // ---------- вільне тренування (js/ui/practice.js) ----------
   'practice.title': 'Тренування',

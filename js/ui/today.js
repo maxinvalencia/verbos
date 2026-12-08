@@ -9,7 +9,9 @@ import { meaning, tenseText } from '../data/lang.js';
 import { avatarImg } from './avatar.js';
 import { syncInfo, syncNeedsAttention } from '../sync.js';
 import { t, tn } from '../i18n.js';
-import { isLockedTense, PRO_VERB_COUNT } from '../pro.js';
+import {
+  isLockedTense, isPro, PRO_VERB_COUNT, PRO_TENSE_COUNT, showProHint, proHintHidden, hideProHint, canTrial,
+} from '../pro.js';
 import { openPro, proCard, proBadge } from './pro.js';
 
 export function renderToday(root) {
@@ -49,6 +51,20 @@ export function renderToday(root) {
 
   const blocks = [hello, main];
 
+  // Карточка Pro после первого удачного занятия — пока её не закрыли. Если ниже уже есть другая карточка Pro
+  // (бесплатные глаголы кончились, следующее время закрыто), вторую подряд не показываем.
+  const sugTense = unlockSuggestion();
+  const otherPro = (!next.length && verbsDone) || (sugTense && isLockedTense(sugTense.id));
+  if (!otherPro && showProHint({ pro: isPro(), days: state.days, hidden: proHintHidden() })) {
+    const hint = h('section.card.pro-card.pro-hint',
+      h('div.pro-head',
+        h('div.card-title', icon('star', 18), ' ' + t('pro.title')),
+        h('button.icon-btn', { type: 'button', 'aria-label': t('pro.hint.hide'), title: t('pro.hint.hide'), onclick: () => { hideProHint(); hint.remove(); } }, icon('close'))),
+      h('p.small', t('pro.hint.text', { verbs: t('count.verbs', { n: PRO_VERB_COUNT }), tenses: t('count.tenses', { n: PRO_TENSE_COUNT }) })),
+      h('button.btn.ghost', { type: 'button', onclick: () => openPro() }, t('pro.more')));
+    blocks.push(hint);
+  }
+
   if (next.length) {
     blocks.push(h('section.card',
       h('div.card-title', t('today.next')),
@@ -66,7 +82,10 @@ export function renderToday(root) {
       h('p', tn('today.suggest.text', { name: sug.es, gloss: tenseText(sug.id).name, what: tenseText(sug.id).what })),
       locked ? h('p.small.muted', t('today.suggest.pro')) : null,
       locked
-        ? h('button.btn.primary', { type: 'button', onclick: () => openPro() }, t('pro.more'))
+        ? h('div.btn-row',
+          h('button.btn.primary', { type: 'button', onclick: () => openPro() }, t('pro.more')),
+          // Пробная тренировка — на странице времени (одна на каждое закрытое время)
+          canTrial(sug.id) ? h('a.btn.ghost', { href: '#/tense/' + sug.id }, t('pro.trial.try')) : null)
         : h('a.btn.primary', { href: '#/tense/' + sug.id }, t('today.suggest.open'))));
   }
 

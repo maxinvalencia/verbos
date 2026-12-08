@@ -21,6 +21,8 @@ import { recordCompare, recordIconBtn } from './voice.js';
 import { navigate } from '../router.js';
 import { t, tn, tr } from '../i18n.js';
 import { haptic } from '../haptics.js';
+import { PRO_TENSE_COUNT } from '../pro.js';
+import { proCard } from './pro.js';
 
 let S = null; // текущее занятие
 
@@ -1071,7 +1073,8 @@ function showSummary() {
       mistakes.length ? h('div', h('div.learn-sub', t('session.summary.mistakes')),
         h('div.mistakes', mistakes.slice(0, 12).map((m) => h('a.mistake', { href: '#/verb/' + encodeURIComponent(m.inf) },
           h('b', m.inf),
-          m.meaning ? h('span.muted', ' — ' + meaning(m.inf)) : h('span', ' · ', TENSE[m.tense].es, ' · ', personLabel(m.tense, m.p), ' → ', h('b.irr-soft', m.expected || '')))))) : null),
+          m.meaning ? h('span.muted', ' — ' + meaning(m.inf)) : h('span', ' · ', TENSE[m.tense].es, ' · ', personLabel(m.tense, m.p), ' → ', h('b.irr-soft', m.expected || '')))))) : null,
+      mode === 'trial' ? trialProCard() : null),
     h('div.actions', first
       ? h('div.btn-row', h('button.btn.primary.wide', { type: 'button', onclick: () => { S = null; navigate('#/welcome'); } }, t('common.next')))
       : h('div.btn-row',
@@ -1083,6 +1086,11 @@ function showSummary() {
   // Занятие закончено: магазинная сборка перестраивает напоминания (js/native/remind-app.js)
   // и после удачного занятия может попросить оценку (js/native/review-app.js)
   if (S.answered) globalThis.dispatchEvent?.(new CustomEvent('verbos:session-end', { detail: { answered: S.answered, correct: S.correct, mode } }));
+}
+
+// Итоги пробной тренировки закрытого времени (js/ui/tenses.js): это время и остальные — в Pro
+function trialProCard() {
+  return proCard(t('pro.trial.done'), t('pro.trial.done.text', { tenses: t('count.tenses', { n: PRO_TENSE_COUNT - 1 }) }));
 }
 
 export function startDaily() {

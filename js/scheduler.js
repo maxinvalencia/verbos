@@ -355,12 +355,15 @@ export function requeue(queue, it, grade) {
 }
 
 // ---------- свободная тренировка ----------
-// Без Pro закрытые глаголы и времена в тренировку не попадают, даже уже начатые
-export function buildPractice({ tenses, verbs, count = 20, exercises = ['type'] }) {
+// Без Pro закрытые глаголы и времена в тренировку не попадают, даже уже начатые.
+// trial — пробная тренировка одного закрытого времени (tenses из одного элемента): его пропускаем.
+// Элементы — practice: карточек record() для них не создаёт (free и карточки нет).
+export function buildPractice({ tenses, verbs, count = 20, exercises = ['type'], trial = false }) {
+  const pass = trial && tenses.length === 1 ? tenses[0] : null;
   const pool = [];
   for (const inf of verbs) {
     if (isLockedVerb(inf)) continue;
-    for (const t of tenses) if (hasTense(inf, t) && !isLockedTense(t)) pool.push([inf, t]);
+    for (const t of tenses) if (hasTense(inf, t) && (t === pass || !isLockedTense(t))) pool.push([inf, t]);
   }
   const out = [];
   let bag = [];

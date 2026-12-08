@@ -443,6 +443,11 @@ export default {
   'pro.done': 'Pro ist aktiviert. Danke!',
   'pro.restore.none': 'Keine Käufe gefunden.',
   'pro.error': 'Der Kauf hat nicht geklappt. Versuch es noch einmal.',
+  'pro.hint.text': 'Weitere {verbs} und {tenses}: einmal kaufen, kein Abo.',
+  'pro.hint.hide': 'Ausblenden',
+  'pro.trial.try': 'Ausprobieren',
+  'pro.trial.done': 'Hat es dir gefallen?',
+  'pro.trial.done.text': 'Diese Zeitform und weitere {tenses} gibt es mit Pro.',
 
   // ---------- free practice (js/ui/practice.js) ----------
   'practice.title': 'Üben',

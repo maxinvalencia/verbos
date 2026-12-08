@@ -445,6 +445,11 @@ export default {
   'pro.done': 'Pro ativado. Obrigado!',
   'pro.restore.none': 'Nenhuma compra encontrada.',
   'pro.error': 'A compra não foi concluída. Tente de novo.',
+  'pro.hint.text': 'Mais {verbs} e {tenses}: uma compra só, sem assinatura.',
+  'pro.hint.hide': 'Ocultar',
+  'pro.trial.try': 'Experimentar',
+  'pro.trial.done': 'Gostou?',
+  'pro.trial.done.text': 'Este tempo e mais {tenses} fazem parte do Pro.',
 
   // ---------- treino livre (js/ui/practice.js) ----------
   'practice.title': 'Treino',

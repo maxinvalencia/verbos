@@ -445,6 +445,11 @@ export default {
   'pro.done': 'Pro włączone. Dziękujemy!',
   'pro.restore.none': 'Nie znaleziono zakupów.',
   'pro.error': 'Zakup się nie udał. Spróbuj jeszcze raz.',
+  'pro.hint.text': 'Kolejne {verbs} i {tenses} – jeden zakup, bez subskrypcji.',
+  'pro.hint.hide': 'Ukryj',
+  'pro.trial.try': 'Wypróbuj',
+  'pro.trial.done': 'Podobało ci się?',
+  'pro.trial.done.text': 'Ten czas i kolejne {tenses} są w Pro.',
 
   // ---------- trening swobodny (js/ui/practice.js) ----------
   'practice.title': 'Trening',
