@@ -52,6 +52,7 @@ iOS 18+ (`scripts/icon-extras.mjs`). Новая иконка: замените �
 | Копия прогресса | файл в `Library/verbos/` | файл в `files/verbos/` |
 | Экспорт | файл + меню «Поделиться» (`@capacitor/share`) | то же |
 | Импорт | прежнее поле выбора файла | прежнее поле выбора файла (системный выбор документа) |
+| Вибрация на ответ | `@capacitor/haptics` (UINotificationFeedbackGenerator / UIImpactFeedbackGenerator) | тот же модуль (Vibrator) |
 | Напоминания | `@capacitor/local-notifications` (UNUserNotificationCenter) | тот же модуль (AlarmManager, неточные будильники), канал «Напоминания о занятиях» |
 | Просьба об оценке | свой модуль `StoreReviewPlugin.swift` (StoreKit, `AppStore.requestReview`) | свой модуль `StoreReviewPlugin.java` (Google Play In-App Review, `com.google.android.play:review`) |
 

@@ -645,6 +645,7 @@ export default {
   'more.settings.accents.strict': 'Strict',
   'more.settings.accents.hint': 'Souple : un accent oublié compte comme « presque ». Strict : c’est une erreur',
   'more.settings.autoAdvance': 'Passer à la suite après une bonne réponse',
+  'more.settings.haptics': 'Vibrer à chaque réponse',
   'more.settings.sound': 'Son et voix',
   'more.settings.autoplay': 'Lire les réponses automatiquement',
   'more.settings.pronoun': 'Prononcer aussi le pronom',

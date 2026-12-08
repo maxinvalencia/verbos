@@ -643,6 +643,7 @@ export default {
   'more.settings.accents.strict': 'Strict',
   'more.settings.accents.hint': 'Lenient: a missing accent counts as “almost.” Strict: it’s a mistake',
   'more.settings.autoAdvance': 'Move on after a correct answer',
+  'more.settings.haptics': 'Vibrate on answer',
   'more.settings.sound': 'Sound and speech',
   'more.settings.autoplay': 'Play answers automatically',
   'more.settings.pronoun': 'Say the pronoun too',

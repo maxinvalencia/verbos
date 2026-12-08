@@ -641,6 +641,7 @@ export default {
   'more.settings.accents.strict': 'Строго',
   'more.settings.accents.hint': 'Мягко: забытое ударение — «почти верно». Строго: ошибка',
   'more.settings.autoAdvance': 'Автопереход после верного ответа',
+  'more.settings.haptics': 'Вибрация при ответе',
   'more.settings.sound': 'Звук и речь',
   'more.settings.autoplay': 'Озвучивать ответы автоматически',
   'more.settings.pronoun': 'Озвучивать с местоимением',

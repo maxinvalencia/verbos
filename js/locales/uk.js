@@ -643,6 +643,7 @@ export default {
   'more.settings.accents.strict': 'Суворо',
   'more.settings.accents.hint': 'М’яко: пропущений наголос — «майже правильно». Суворо: помилка',
   'more.settings.autoAdvance': 'Автоперехід після правильної відповіді',
+  'more.settings.haptics': 'Вібрація під час відповіді',
   'more.settings.sound': 'Звук і мовлення',
   'more.settings.autoplay': 'Озвучувати відповіді автоматично',
   'more.settings.pronoun': 'Озвучувати із займенником',

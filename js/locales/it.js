@@ -646,6 +646,7 @@ export default {
   'more.settings.accents.strict': 'Rigoroso',
   'more.settings.accents.hint': 'Tollerante: un accento dimenticato vale «quasi». Rigoroso: è un errore',
   'more.settings.autoAdvance': 'Vai avanti dopo una risposta giusta',
+  'more.settings.haptics': 'Vibrazione alla risposta',
   'more.settings.sound': 'Suono e voce',
   'more.settings.autoplay': 'Leggi le risposte in automatico',
   'more.settings.pronoun': 'Pronuncia anche il pronome',

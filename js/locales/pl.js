@@ -645,6 +645,7 @@ export default {
   'more.settings.accents.strict': 'Surowo',
   'more.settings.accents.hint': 'Łagodnie: brak akcentu to „prawie dobrze”. Surowo: błąd',
   'more.settings.autoAdvance': 'Dalej automatycznie po dobrej odpowiedzi',
+  'more.settings.haptics': 'Wibracja przy odpowiedzi',
   'more.settings.sound': 'Dźwięk i mowa',
   'more.settings.autoplay': 'Odtwarzaj odpowiedzi automatycznie',
   'more.settings.pronoun': 'Odczytuj z zaimkiem',

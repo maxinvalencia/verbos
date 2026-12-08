@@ -31,6 +31,7 @@ const FILES = [
   'js/move.js',
   'js/theme.js',
   'js/platform.js',
+  'js/haptics.js',
   'js/engine/conjugate.js',
   'js/data/verbs.js',
   'js/data/tenses.js',

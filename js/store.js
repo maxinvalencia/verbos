@@ -28,6 +28,7 @@ export const DEFAULT_SETTINGS = {
   recogLang: 'es-ES',
   theme: 'auto',
   autoAdvance: true,
+  haptics: true, // вибрация на ответ в занятии (js/haptics.js)
   // Язык интерфейса (код из js/locales/index.js). Свой у каждого устройства, как тема и голос.
   // '' — ещё не выбран: при запуске берётся по языкам браузера (js/app.js)
   lang: '',

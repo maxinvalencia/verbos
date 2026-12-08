@@ -643,6 +643,7 @@ export default {
   'more.settings.accents.strict': 'Streng',
   'more.settings.accents.hint': 'Locker: Ein fehlender Akzent zählt als „fast“. Streng: Er zählt als Fehler',
   'more.settings.autoAdvance': 'Nach richtiger Antwort weiter',
+  'more.settings.haptics': 'Bei Antwort vibrieren',
   'more.settings.sound': 'Ton und Sprache',
   'more.settings.autoplay': 'Antworten automatisch abspielen',
   'more.settings.pronoun': 'Pronomen mitsprechen',

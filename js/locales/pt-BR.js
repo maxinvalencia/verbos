@@ -645,6 +645,7 @@ export default {
   'more.settings.accents.strict': 'Rigoroso',
   'more.settings.accents.hint': 'Flexível: acento esquecido conta como “quase certo”. Rigoroso: é erro',
   'more.settings.autoAdvance': 'Avançar sozinho depois de acertar',
+  'more.settings.haptics': 'Vibrar ao responder',
   'more.settings.sound': 'Som e fala',
   'more.settings.autoplay': 'Tocar as respostas automaticamente',
   'more.settings.pronoun': 'Falar com o pronome',

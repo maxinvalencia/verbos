@@ -20,6 +20,7 @@ import { listen, canRecognize, stopSpeaking } from '../speech.js';
 import { recordCompare, recordIconBtn } from './voice.js';
 import { navigate } from '../router.js';
 import { t, tn, tr } from '../i18n.js';
+import { haptic } from '../haptics.js';
 
 let S = null; // текущее занятие
 
@@ -247,6 +248,7 @@ function showFeedback(ctx, ui, result) {
   S.pending = { it, result };
   const ok = result.status === 'correct';
   const almost = result.status === 'accent';
+  haptic(ok ? 'ok' : almost ? 'almost' : 'bad');
   ui.card.classList.add(ok ? 'is-ok' : almost ? 'is-almost' : 'is-bad');
 
   const tense = result.tense || it.tense;
