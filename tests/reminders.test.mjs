@@ -116,6 +116,40 @@ test('Спасение серии: в день, когда серия от 2 д�
   }
 });
 
+test('Заморозки сдвигают спасение серии на день, когда она действительно прервётся', () => {
+  const now = at(0, 10);
+  const plan = (sk, o = {}) => planReminders(base({ now, streak: sk, due: Array(8).fill(0), ...o }));
+  const saverDay = (sk, o) => plan(sk, o).filter((x) => x.kind === 'saver').map((x) => dayOf(x, now));
+  // Сегодня не засчитан: одна заморозка покроет сегодня — спасение завтра, две — послезавтра
+  assert.deepEqual(saverDay({ days: 4, todayDone: false, freezes: 0 }), [0]);
+  assert.deepEqual(saverDay({ days: 4, todayDone: false, freezes: 1 }), [1]);
+  assert.deepEqual(saverDay({ days: 4, todayDone: false, freezes: 2 }), [2]);
+  // Сегодня засчитан: завтра, а с заморозками — ещё на 1 и 2 дня позже
+  assert.deepEqual(saverDay({ days: 4, todayDone: true, freezes: 0 }), [1]);
+  assert.deepEqual(saverDay({ days: 4, todayDone: true, freezes: 1 }), [2]);
+  assert.deepEqual(saverDay({ days: 4, todayDone: true, freezes: 2 }), [3]);
+  // Номер один, число в тексте — текущая серия; без серии и без спасения в настройках — ничего
+  const s = plan({ days: 7, todayDone: true, freezes: 2 }).filter((x) => x.kind === 'saver');
+  assert.deepEqual(s.map((x) => [x.id, x.params.n, minuteOfDay(x.at)]), [[SAVER_ID, 7, 21 * 60]]);
+  assert.deepEqual(saverDay({ days: 1, todayDone: true, freezes: 2 }), []);
+  assert.deepEqual(saverDay({ days: 4, todayDone: false, freezes: 1 }, { saver: false }), []);
+  // Позднее основное время: спасение вместо основного — в тот же день
+  const late = plan({ days: 5, todayDone: false, freezes: 1 }, { time: '21:15' }).filter((x) => dayOf(x, now) <= 2);
+  assert.deepEqual(late.map((x) => [dayOf(x, now), x.kind]), [[0, 'daily'], [1, 'saver'], [2, 'daily']]);
+  // Серия в основных напоминаниях: известна до дня, когда прервётся, включительно; дальше — нет
+  const streakN = (sk) => [...Array(HORIZON + 1)].map((_, i) => {
+    const tpl = DAILY_SLOTS[(dayNumber(now) + i) % 7].find((x) => x.needs === 'streak');
+    const it = plan(sk).find((x) => x.kind === 'daily' && dayOf(x, now) === i);
+    return tpl && it ? [i, it.template === tpl.id ? it.params.n : null] : null;
+  }).filter(Boolean);
+  for (const [sk, last] of [[{ days: 4, todayDone: false, freezes: 1 }, 1], [{ days: 4, todayDone: true, freezes: 2 }, 3]]) {
+    for (const [i, n] of streakN(sk)) {
+      if (i <= last) assert.ok(n === 4 || n === null, `день ${i}: серия известна`);
+      else assert.equal(n, null, `день ${i}: серия неизвестна, шаблон про серию не берётся`);
+    }
+  }
+});
+
 test('Затухание: 1–3 дня каждый день, потом через день, на 7-й — прощание, дальше тишина', () => {
   assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(fadeKind), ['daily', 'daily', 'daily', 'daily', null, 'daily', null, 'goodbye', null, null]);
   const now = at(0, 7);
