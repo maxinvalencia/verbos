@@ -723,7 +723,7 @@ export default {
   'remind.daily.vamos.title': '¡Vamos!',
   'remind.daily.vamos.body': 'Deine Verben sind aufgewärmt und warten. Eine Lerneinheit, ~{min} Min.',
   'remind.saver.1.title': 'Serie in Gefahr!',
-  'remind.saver.1.body': { one: 'Heute noch keine Antwort, und {n} Tag in Folge steht auf dem Spiel. ~{min} Min. reichen.', other: 'Heute noch keine Antwort, und {n} Tage in Folge stehen auf dem Spiel. ~{min} Min. reichen.' },
+  'remind.saver.1.body': { one: 'Der heutige Tag zählt noch nicht, und {n} Tag in Folge steht auf dem Spiel. ~{min} Min. reichen.', other: 'Der heutige Tag zählt noch nicht, und {n} Tage in Folge stehen auf dem Spiel. ~{min} Min. reichen.' },
   'remind.saver.2.title': 'Ñ macht sich Sorgen',
   'remind.saver.2.body': { one: 'Deine Serie von {n} Tag endet um Mitternacht. Retten wir sie in ~{min} Min.?', other: 'Deine Serie von {n} Tagen endet um Mitternacht. Retten wir sie in ~{min} Min.?' },
   'remind.saver.3.title': 'Noch ist es nicht zu spät!',

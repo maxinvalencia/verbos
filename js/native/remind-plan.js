@@ -7,8 +7,9 @@
 //     (по журналу ответов), с округлением до четверти часа и в пределах 08:00–21:30; без истории — 19:00;
 //   план — на сегодня и 7 дней вперёд, строится заново при запуске, возвращении в приложение, после занятия
 //     и при смене настроек; цель на сегодня выполнена — сегодня не напоминаем;
-//   спасение серии — только сегодня: серия от 2 дней, сегодня ещё не занимались — второе напоминание
-//     в 21:00 или через 2 часа после основного (не позже 21:45); ближе часа к основному — вместо него;
+//   спасение серии — в день, когда серия от 2 дней прервётся без занятия: сегодня, а если сегодня уже засчитан —
+//     завтра (его получит и тот, кто завтра приложение не откроет); второе напоминание в 21:00 или через 2 часа
+//     после основного (не позже 21:45); ближе часа к основному — вместо него;
 //   затухание — дни без открытия приложения: 1–3 — каждый день, 4–6 — через день (5-й), 7-й — последнее
 //     «больше не напоминаем», дальше тишина; открыли приложение — план обычный;
 //   тихие часы — с 22:00 до 08:00 уведомлений нет.
@@ -33,7 +34,7 @@ export const AUTO_DAYS = 30;
 export const PHRASE_MAX = 45;
 export const ANSWER_MAX = 40;
 
-// Номера уведомлений приложения: основное на день i — MAIN_ID + i, спасение серии, прощальное
+// Номера уведомлений приложения: основное на день i — MAIN_ID + i, спасение серии (одно: сегодня или завтра), прощальное
 export const MAIN_ID = 7100;
 export const SAVER_ID = 7110;
 export const GOODBYE_ID = 7120;
@@ -194,6 +195,10 @@ export function planReminders(input) {
   const add = (id, kind, tpl, at, ctx) => out.push({ id, at, kind, template: tpl.id, title: tpl.title, body: tpl.body, params: paramsFor(tpl, ctx) });
   const today = dayNumber(now);
   const sinceOpen = today - dayNumber(lastOpen);
+  // День, когда серия прервётся без занятия: сегодня, а если сегодня уже засчитан — завтра. Дальше неизвестно:
+  // не позанимаются — серии уже не будет, позанимаются — план перестроится. -1 — спасать нечего
+  const riskDay = input.saver && sinceOpen === 0 && streak.days >= 2 ? (streak.todayDone ? 1 : 0) : -1;
+  const saverMin = saverTime(main);
 
   for (let i = 0; i <= HORIZON; i++) {
     const kind = fadeKind(sinceOpen + i);
@@ -214,19 +219,18 @@ export function planReminders(input) {
       continue;
     }
     if (i === 0 && goalMet) continue;
-    // Сегодня: серия под угрозой — спасение серии вечером; если вечером места нет, оно и есть основное
-    if (i === 0 && input.saver && streak.days >= 2 && !streak.todayDone && saverTime(main) == null) {
-      add(MAIN_ID, 'saver', saverTemplate(dayNo), at, ctx);
+    // Серия под угрозой — спасение серии вечером; если вечером места нет, оно и есть основное
+    if (i === riskDay && saverMin == null) {
+      add(MAIN_ID + i, 'saver', saverTemplate(dayNo), at, ctx);
       continue;
     }
     add(MAIN_ID + i, 'daily', dailyTemplate(dayNo, ctx), at, ctx);
   }
 
-  // Спасение серии — только сегодня
-  if (input.saver && sinceOpen === 0 && streak.days >= 2 && !streak.todayDone) {
-    const s = saverTime(main);
-    const at = s == null ? null : atDay(now, 0, s);
-    if (at != null && at > now) add(SAVER_ID, 'saver', saverTemplate(today), at, { streak: streak.days, minutes });
+  // Спасение серии — вечером того дня, когда она прервётся
+  if (riskDay >= 0 && saverMin != null) {
+    const at = atDay(now, riskDay, saverMin);
+    if (at > now) add(SAVER_ID, 'saver', saverTemplate(today + riskDay), at, { streak: streak.days, minutes });
   }
   return out.sort((a, b) => a.at - b.at);
 }

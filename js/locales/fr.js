@@ -725,7 +725,7 @@ export default {
   'remind.daily.vamos.title': '¡Vamos!',
   'remind.daily.vamos.body': 'Vos verbes sont échauffés et vous attendent. Une séance, ~{min} min.',
   'remind.saver.1.title': 'Série en danger !',
-  'remind.saver.1.body': { one: 'Pas encore de réponse aujourd’hui, et {n} jour d’affilée est en jeu. ~{min} min suffisent.', many: 'Pas encore de réponse aujourd’hui, et {n} de jours d’affilée sont en jeu. ~{min} min suffisent.', other: 'Pas encore de réponse aujourd’hui, et {n} jours d’affilée sont en jeu. ~{min} min suffisent.' },
+  'remind.saver.1.body': { one: 'Aujourd’hui ne compte pas encore, et {n} jour d’affilée est en jeu. ~{min} min suffisent.', many: 'Aujourd’hui ne compte pas encore, et {n} de jours d’affilée sont en jeu. ~{min} min suffisent.', other: 'Aujourd’hui ne compte pas encore, et {n} jours d’affilée sont en jeu. ~{min} min suffisent.' },
   'remind.saver.2.title': 'Ñ s’inquiète',
   'remind.saver.2.body': { one: 'Votre série de {n} jour s’arrête à minuit. On la sauve en ~{min} min ?', many: 'Votre série de {n} de jours s’arrête à minuit. On la sauve en ~{min} min ?', other: 'Votre série de {n} jours s’arrête à minuit. On la sauve en ~{min} min ?' },
   'remind.saver.3.title': 'Il n’est pas trop tard !',

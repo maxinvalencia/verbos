@@ -336,3 +336,24 @@ test('Версия приложения совпадает с версией ser
   const { existsSync } = await import('node:fs');
   for (const [, f] of sw.matchAll(/^ {2}'([^']+)',?$/gm)) if (f !== './') assert.ok(existsSync(new URL('../' + f, import.meta.url)), `${f} из sw.js существует`);
 });
+
+test('День засчитан в серию — событие verbos:day-counted ровно на пороговом ответе', () => {
+  const seen = [];
+  globalThis.dispatchEvent = (e) => seen.push(e.type);
+  const d = store.today();
+  const goal = store.streakGoal();
+  d.n = goal - 2;
+  try {
+    const it = { kind: 'm', id: sch.idM('tener'), inf: 'tener', ex: 'm-choice-es', retry: 0, step: 0 };
+    sch.record(it, 3, 1000);
+    assert.deepEqual(seen, []);
+    assert.equal(store.streak().todayDone, false);
+    sch.record(it, 1, 1000); // неверный ответ тоже считается
+    assert.deepEqual(seen, ['verbos:day-counted']);
+    assert.equal(store.streak().todayDone, true);
+    sch.record(it, 3, 1000);
+    assert.equal(seen.length, 1, 'после порога событие не повторяется');
+  } finally {
+    delete globalThis.dispatchEvent;
+  }
+});

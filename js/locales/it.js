@@ -726,7 +726,7 @@ export default {
   'remind.daily.vamos.title': '¡Vamos!',
   'remind.daily.vamos.body': 'I verbi si sono scaldati e ti aspettano. Una sessione, ~{min} min.',
   'remind.saver.1.title': 'Serie a rischio!',
-  'remind.saver.1.body': { one: 'Oggi ancora nessuna risposta e la serie di {n} giorno è in gioco. Bastano ~{min} min.', many: 'Oggi ancora nessuna risposta e la serie di {n} di giorni è in gioco. Bastano ~{min} min.', other: 'Oggi ancora nessuna risposta e la serie di {n} giorni è in gioco. Bastano ~{min} min.' },
+  'remind.saver.1.body': { one: 'Oggi non conta ancora e la serie di {n} giorno è in gioco. Bastano ~{min} min.', many: 'Oggi non conta ancora e la serie di {n} di giorni è in gioco. Bastano ~{min} min.', other: 'Oggi non conta ancora e la serie di {n} giorni è in gioco. Bastano ~{min} min.' },
   'remind.saver.2.title': 'Ñ è in pensiero',
   'remind.saver.2.body': { one: 'La tua serie di {n} giorno finisce a mezzanotte. La salviamo in ~{min} min?', many: 'La tua serie di {n} di giorni finisce a mezzanotte. La salviamo in ~{min} min?', other: 'La tua serie di {n} giorni finisce a mezzanotte. La salviamo in ~{min} min?' },
   'remind.saver.3.title': 'Non è troppo tardi!',

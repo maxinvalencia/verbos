@@ -60,14 +60,14 @@ test('Цель на сегодня выполнена — сегодня не н
   assert.equal(open.filter((x) => dayOf(x, now) === 0).length, 1);
   const done = planReminders(base({ now, goalMet: true, streak: { days: 3, todayDone: true } }));
   assert.equal(done.filter((x) => dayOf(x, now) === 0).length, 0);
-  assert.equal(done.filter((x) => dayOf(x, now) === 1).length, 1);
+  assert.deepEqual(done.filter((x) => dayOf(x, now) === 1).map((x) => x.kind), ['daily', 'saver']);
   // Время уже прошло — на сегодня ничего; выключено или нет прогресса — ничего вообще
   assert.equal(planReminders(base({ now: at(0, 19, 30) })).filter((x) => dayOf(x, at(0, 19, 30)) === 0).length, 0);
   assert.deepEqual(planReminders(base({ on: false })), []);
   assert.deepEqual(planReminders(base({ active: false })), []);
 });
 
-test('Спасение серии: только сегодня, только при серии от 2 дней и без занятия сегодня', () => {
+test('Спасение серии: в день, когда серия от 2 дней прервётся, — сегодня, а если сегодня засчитан — завтра', () => {
   const now = at(0, 10);
   const savers = (o) => planReminders(base({ now, ...o })).filter((x) => x.kind === 'saver');
   // 19:00 → 21:00
@@ -78,8 +78,22 @@ test('Спасение серии: только сегодня, только п�
   assert.equal(minuteOfDay(s[0].at), 21 * 60);
   assert.equal(s[0].params.n, 4);
   assert.equal(savers({ streak: { days: 1, todayDone: false } }).length, 0, 'серии нет');
-  assert.equal(savers({ streak: { days: 4, todayDone: true } }).length, 0, 'сегодня уже занимались');
   assert.equal(savers({ streak: { days: 4, todayDone: false }, saver: false }).length, 0, 'выключено');
+  // Сегодня засчитан — спасение на завтрашний вечер: его получит и тот, кто завтра приложение не откроет
+  const next = savers({ streak: { days: 4, todayDone: true } });
+  assert.equal(next.length, 1);
+  assert.equal(next[0].id, SAVER_ID);
+  assert.equal(dayOf(next[0], now), 1);
+  assert.equal(minuteOfDay(next[0].at), 21 * 60);
+  assert.equal(next[0].params.n, 4);
+  assert.notEqual(next[0].template, s[0].template, 'у завтрашнего дня свой текст');
+  // И после того, как сегодняшнее время спасения прошло
+  assert.equal(dayOf(planReminders(base({ now: at(0, 23), streak: { days: 4, todayDone: true } })).find((x) => x.kind === 'saver'), at(0, 23)), 1);
+  assert.equal(savers({ streak: { days: 1, todayDone: true } }).length, 0, 'первый день — ещё не серия');
+  assert.equal(savers({ streak: { days: 4, todayDone: true }, saver: false }).length, 0, 'выключено');
+  assert.equal(savers({ streak: { days: 4, todayDone: true }, lastOpen: at(-1, 20) }).length, 0, 'приложение сегодня не открывали — серия неизвестна');
+  // Дальше завтра спасения нет: не позанимаются — серии уже не будет
+  assert.ok(planReminders(base({ now, streak: { days: 4, todayDone: true } })).every((x) => x.kind !== 'saver' || dayOf(x, now) === 1));
   // Основное в 20:30 → спасение через 2 часа, но не позже 21:45
   assert.equal(saverTime(20 * 60 + 30), 21 * 60 + 45);
   assert.equal(saverTime(18 * 60), 21 * 60);
@@ -89,6 +103,8 @@ test('Спасение серии: только сегодня, только п�
   const late = planReminders(base({ now, time: '21:15', streak: { days: 5, todayDone: false } })).filter((x) => dayOf(x, now) === 0);
   assert.equal(late.length, 1);
   assert.equal(late[0].kind, 'saver');
+  const lateNext = planReminders(base({ now, time: '21:15', streak: { days: 5, todayDone: true } })).filter((x) => dayOf(x, now) <= 1);
+  assert.deepEqual(lateNext.map((x) => [dayOf(x, now), x.kind, x.id]), [[0, 'daily', MAIN_ID], [1, 'saver', MAIN_ID + 1]]);
   // Время спасения прошло — нет
   assert.equal(planReminders(base({ now: at(0, 21, 30), time: '08:00', streak: { days: 5, todayDone: false } })).filter((x) => x.kind === 'saver').length, 0);
   // Серия упоминается завтра, только если сегодня уже засчитан
@@ -169,8 +185,10 @@ test('Тексты: за любые 7 дней подряд шаблон не п
     }
   }
   // В одном плане шаблоны не повторяются
-  const one = planReminders(base({ streak: { days: 5, todayDone: false } }));
-  assert.equal(new Set(one.map((x) => x.template)).size, one.length);
+  for (const todayDone of [false, true]) {
+    const one = planReminders(base({ streak: { days: 5, todayDone } }));
+    assert.equal(new Set(one.map((x) => x.template)).size, one.length);
+  }
 });
 
 test('Тексты: все шаблоны на всех языках, с числами и короткие для экрана блокировки', async () => {

@@ -725,7 +725,7 @@ export default {
   'remind.daily.vamos.title': '¡Vamos!',
   'remind.daily.vamos.body': 'Os verbos já aqueceram e estão esperando você. Uma sessão, ~{min} min.',
   'remind.saver.1.title': 'Sequência em risco!',
-  'remind.saver.1.body': { one: 'Nenhuma resposta hoje ainda, e {n} dia seguido está em jogo. ~{min} min bastam.', many: 'Nenhuma resposta hoje ainda, e {n} de dias seguidos estão em jogo. ~{min} min bastam.', other: 'Nenhuma resposta hoje ainda, e {n} dias seguidos estão em jogo. ~{min} min bastam.' },
+  'remind.saver.1.body': { one: 'Hoje ainda não conta, e {n} dia seguido está em jogo. ~{min} min bastam.', many: 'Hoje ainda não conta, e {n} de dias seguidos estão em jogo. ~{min} min bastam.', other: 'Hoje ainda não conta, e {n} dias seguidos estão em jogo. ~{min} min bastam.' },
   'remind.saver.2.title': 'Ñ está de olho',
   'remind.saver.2.body': { one: 'Sua sequência de {n} dia acaba à meia-noite. Vamos salvar em ~{min} min?', many: 'Sua sequência de {n} de dias acaba à meia-noite. Vamos salvar em ~{min} min?', other: 'Sua sequência de {n} dias acaba à meia-noite. Vamos salvar em ~{min} min?' },
   'remind.saver.3.title': 'Ainda dá tempo!',

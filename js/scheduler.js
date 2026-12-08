@@ -7,7 +7,7 @@
 import { VERBS, BY_INF, personsFor, irregularPersons, hasTense, getVerb } from './engine/conjugate.js';
 import { TENSES, TENSE } from './data/tenses.js';
 import { EXAMPLES } from './data/examples.js';
-import { state, save, today, endOfToday } from './store.js';
+import { state, save, today, endOfToday, streakGoal } from './store.js';
 import { review, currentR, DAY } from './fsrs.js';
 import { canRecognize, canSpeak } from './speech.js';
 import { logAnswer, F } from './log.js';
@@ -271,6 +271,9 @@ export function record(it, grade, ms = 0, { free = false, hinted = false, overri
   const now = Date.now();
   const d = today();
   d.n += 1;
+  // День только что засчитан в серию: магазинная сборка сразу переносит вечернее напоминание о серии на завтра
+  // (итог занятия для этого поздно — из приложения могут уйти посреди занятия)
+  if (d.n === streakGoal()) globalThis.dispatchEvent?.(new Event('verbos:day-counted'));
   if (grade > 1) d.ok += 1;
   d.ms += Math.min(ms, 60000);
 

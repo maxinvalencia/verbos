@@ -723,7 +723,7 @@ export default {
   'remind.daily.vamos.title': '¡Vamos!',
   'remind.daily.vamos.body': 'Your verbs are warmed up and waiting. One session, ~{min} min.',
   'remind.saver.1.title': 'Streak in danger!',
-  'remind.saver.1.body': { one: 'No answers yet today, and your {n}-day streak is on the line. ~{min} min will do.', other: 'No answers yet today, and your {n}-day streak is on the line. ~{min} min will do.' },
+  'remind.saver.1.body': { one: 'Today doesn’t count yet, and your {n}-day streak is on the line. ~{min} min will do.', other: 'Today doesn’t count yet, and your {n}-day streak is on the line. ~{min} min will do.' },
   'remind.saver.2.title': 'Ñ is worried',
   'remind.saver.2.body': { one: 'Your {n}-day streak ends at midnight. Save it in ~{min} min?', other: 'Your {n}-day streak ends at midnight. Save it in ~{min} min?' },
   'remind.saver.3.title': 'It’s not too late!',

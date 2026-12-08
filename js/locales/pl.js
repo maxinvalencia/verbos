@@ -725,7 +725,7 @@ export default {
   'remind.daily.vamos.title': '¡Vamos!',
   'remind.daily.vamos.body': 'Czasowniki są rozgrzane i czekają na ciebie. Jedna lekcja, ~{min} min.',
   'remind.saver.1.title': 'Seria zagrożona!',
-  'remind.saver.1.body': { one: 'Dziś jeszcze ani jednej odpowiedzi, a w grze jest {n} dzień z rzędu. Wystarczy ~{min} min.', few: 'Dziś jeszcze ani jednej odpowiedzi, a w grze są {n} dni z rzędu. Wystarczy ~{min} min.', many: 'Dziś jeszcze ani jednej odpowiedzi, a w grze jest {n} dni z rzędu. Wystarczy ~{min} min.', other: 'Dziś jeszcze ani jednej odpowiedzi, a w grze jest {n} dnia z rzędu. Wystarczy ~{min} min.' },
+  'remind.saver.1.body': { one: 'Dzisiejszy dzień jeszcze się nie liczy, a w grze jest {n} dzień z rzędu. Wystarczy ~{min} min.', few: 'Dzisiejszy dzień jeszcze się nie liczy, a w grze są {n} dni z rzędu. Wystarczy ~{min} min.', many: 'Dzisiejszy dzień jeszcze się nie liczy, a w grze jest {n} dni z rzędu. Wystarczy ~{min} min.', other: 'Dzisiejszy dzień jeszcze się nie liczy, a w grze jest {n} dnia z rzędu. Wystarczy ~{min} min.' },
   'remind.saver.2.title': 'Ñ się martwi',
   'remind.saver.2.body': { one: 'Twoja seria – {n} dzień – skończy się o północy. Ratujemy ją w ~{min} min?', few: 'Twoja seria – {n} dni – skończy się o północy. Ratujemy ją w ~{min} min?', many: 'Twoja seria – {n} dni – skończy się o północy. Ratujemy ją w ~{min} min?', other: 'Twoja seria – {n} dnia – skończy się o północy. Ratujemy ją w ~{min} min?' },
   'remind.saver.3.title': 'Jeszcze nie jest za późno!',

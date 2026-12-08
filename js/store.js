@@ -162,8 +162,11 @@ export function today() {
   return state.days[k];
 }
 
+/** Сколько ответов за день засчитывают его в серию. */
+export const streakGoal = () => Math.min(10, state.settings.dailyGoal);
+
 export function streak() {
-  const goal = Math.min(10, state.settings.dailyGoal);
+  const goal = streakGoal();
   let n = 0;
   const d = new Date();
   // сегодняшний день не обрывает серию, если ещё не занимались
