@@ -44,6 +44,7 @@ export default {
   'app.saveError': 'Nie udało się zapisać postępów: w przeglądarce brakuje miejsca. Zrób eksport („Więcej” → „Eksport”).',
   'app.saveError.ok': 'Rozumiem',
   'app.restored': 'Postępy przywrócono z kopii zapasowej z {date}.',
+  'app.moved': 'Verbos przeniósł się pod nowy adres, Twoje postępy też.',
   'app.synced': 'Postępy pobrano z chmury.',
   'app.update': 'Dostępna jest nowa wersja',
   'app.update.action': 'Aktualizuj',
@@ -432,6 +433,8 @@ export default {
   // ---------- Pro (js/ui/pro.js) ----------
   'pro.title': 'Verbos Pro',
   'pro.lead': 'Jeden zakup na zawsze, bez subskrypcji.',
+  'pro.web.lead': 'Pro jest w aplikacji Verbos na iPhone’a i Androida: jeden zakup na zawsze, bez subskrypcji.',
+  'pro.web.move': 'Postępy możesz zabrać ze sobą: tutaj Więcej → Eksport, potem Import w aplikacji.',
   'pro.feature.verbs': '+{verbs} z poziomów A2–B2',
   'pro.feature.tenses': '+{tenses} z poziomów B1–B2',
   'pro.feature.stats': 'Szczegółowe statystyki i dziennik odpowiedzi',
@@ -447,10 +450,6 @@ export default {
   'pro.done': 'Pro włączone. Dziękujemy!',
   'pro.restore.none': 'Nie znaleziono zakupów.',
   'pro.error': 'Zakup się nie udał. Spróbuj jeszcze raz.',
-  'pro.stub.title': 'Zakup testowy',
-  'pro.stub.purchase': 'To wersja testowa: nic nie zapłacisz. Włączyć Pro?',
-  'pro.stub.restore': 'To wersja testowa bez zakupów w sklepie. Włączyć Pro?',
-  'pro.stub.ok': 'Włącz Pro',
 
   // ---------- trening swobodny (js/ui/practice.js) ----------
   'practice.title': 'Trening',

@@ -18,9 +18,16 @@
 import { BY_INF } from './engine/conjugate.js';
 import { TENSES, TENSE } from './data/tenses.js';
 
-// В веб-версии (PWA на GitHub Pages) Pro включён по умолчанию: у её пользователей уже есть всё,
-// и после обновления они ничего не теряют. Владелец может поменять на false.
-export const WEB_PRO_DEFAULT = true;
+// В веб-версии (PWA на relaxgames.studio/verbos/app/) покупки нет: бесплатная часть, а Pro — в приложении
+// для iPhone и Android (лист Pro показывает ссылки на магазины). Кто занимался в старой веб-версии на GitHub
+// Pages, где Pro был у всех, сохраняет его при переезде (js/move.js).
+export const WEB_PRO_DEFAULT = false;
+
+// Приложение в магазинах: сюда ведёт лист Pro веб-версии
+export const STORE_LINKS = {
+  appStore: 'https://apps.apple.com/app/id6844278113',
+  googlePlay: 'https://play.google.com/store/apps/details?id=studio.relaxgames.verbos',
+};
 
 export const PRODUCT_ID = 'verbos.pro.forever';
 export const PRO_KEY = 'verbos.pro';
@@ -37,8 +44,9 @@ export const PRO_TENSE_COUNT = TENSES.filter((x) => isProTense(x.id)).length;
 export const FREE_VERB_COUNT = Object.keys(BY_INF).length - PRO_VERB_COUNT;
 export const FREE_TENSE_COUNT = TENSES.length - PRO_TENSE_COUNT;
 
-// ---------- тестовый поставщик веб-версии ----------
-// Покупки нет: purchase() и restore() включают Pro после подтверждения на экране (setStubConfirm).
+// ---------- поставщик веб-версии ----------
+// Покупки нет: лист Pro ведёт в приложение (proInStoreApps). purchase() и restore() остались для тестов
+// и включают Pro после подтверждения (setStubConfirm).
 // Переключить для проверки границы без правки кода — параметром адреса (applyTestSwitch):
 //   ?pro=0 — бесплатная версия, ?pro=1 — Pro, ?pro=default — как по умолчанию (WEB_PRO_DEFAULT).
 let stubConfirm = async () => true;
@@ -54,6 +62,8 @@ export const webStubProvider = {
 
 let provider = webStubProvider;
 export const getProvider = () => provider;
+/** Веб-версия: купить Pro здесь нельзя, он есть в приложении. */
+export const proInStoreApps = () => provider === webStubProvider;
 export function setProvider(p) {
   provider = p;
   notify();

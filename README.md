@@ -41,13 +41,14 @@ python3 -m http.server 8080
 
 ## Установка на телефон
 
-PWA ставится только с HTTPS-адреса. Проще всего — GitHub Pages:
+PWA ставится только с HTTPS-адреса. Публичная веб-версия живёт на сайте студии:
+**https://relaxgames.studio/verbos/app/** (бесплатно до Pro; Pro — в приложениях для iPhone и Android).
+Выкладка новой версии: `node tools/publish-web.mjs <репозиторий сайта>`, затем коммит и push в `main`
+сайта — Cloudflare Pages выкладывает сам. Заголовки для папки (CSP с service worker, микрофон) —
+в `site/public/_headers` сайта.
 
-1. Создайте репозиторий и загрузите в него файлы проекта.
-2. Settings → Pages → Source: «Deploy from a branch», ветка `main`, папка `/ (root)`.
-3. Через минуту приложение будет доступно по адресу `https://<логин>.github.io/<репозиторий>/`.
-
-Подойдёт и любой другой статический хостинг: Netlify, Cloudflare Pages, Vercel, свой сервер с HTTPS.
+Старый адрес на GitHub Pages (`maxinvalencia.github.io/verbos/`) только переносит людей на новый:
+сборка там отправляет прогресс в адресе страницы (`#move=…`), новый адрес его принимает (`js/move.js`).
 
 Затем на телефоне:
 

@@ -42,6 +42,7 @@ export default {
   'app.saveError': 'Fortschritt konnte nicht gespeichert werden: Der Browser hat keinen Speicherplatz mehr. Exportiere deinen Fortschritt (Mehr → Exportieren).',
   'app.saveError.ok': 'Verstanden',
   'app.restored': 'Fortschritt aus dem Backup vom {date} wiederhergestellt.',
+  'app.moved': 'Verbos ist umgezogen, dein Fortschritt ist mitgekommen.',
   'app.synced': 'Fortschritt aus der Cloud geladen.',
   'app.update': 'Eine neue Version ist verfügbar',
   'app.update.action': 'Aktualisieren',
@@ -430,6 +431,8 @@ export default {
   // ---------- Pro (js/ui/pro.js) ----------
   'pro.title': 'Verbos Pro',
   'pro.lead': 'Einmal kaufen, für immer nutzen. Kein Abo.',
+  'pro.web.lead': 'Pro gibt es in der Verbos-App für iPhone und Android: einmal kaufen, für immer, ohne Abo.',
+  'pro.web.move': 'Dein Fortschritt kommt mit: hier Mehr → Exportieren, dann in der App Importieren.',
   'pro.feature.verbs': '+{verbs} der Niveaus A2–B2',
   'pro.feature.tenses': '+{tenses} der Niveaus B1–B2',
   'pro.feature.stats': 'Ausführliche Statistik und Antwortprotokoll',
@@ -445,10 +448,6 @@ export default {
   'pro.done': 'Pro ist aktiviert. Danke!',
   'pro.restore.none': 'Keine Käufe gefunden.',
   'pro.error': 'Der Kauf hat nicht geklappt. Versuch es noch einmal.',
-  'pro.stub.title': 'Testkauf',
-  'pro.stub.purchase': 'Das ist eine Testversion, es wird nichts berechnet. Pro aktivieren?',
-  'pro.stub.restore': 'Das ist eine Testversion ohne Käufe im Store. Pro aktivieren?',
-  'pro.stub.ok': 'Pro aktivieren',
 
   // ---------- free practice (js/ui/practice.js) ----------
   'practice.title': 'Üben',

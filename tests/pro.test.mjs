@@ -41,21 +41,23 @@ test('Граница: 106 глаголов A1 и 7 времён A1–A2 бесп
   assert.equal(pro.FREE_TENSE_COUNT, 7);
 });
 
-test('Статус: в веб-версии Pro по умолчанию, переключается и забывается', () => {
-  assert.equal(pro.WEB_PRO_DEFAULT, true);
-  assert.equal(pro.isPro(), true, 'пользователи PWA ничего не теряют');
-  assert.equal(pro.isLockedVerb(B1_VERB), false);
-  const seen = [];
-  const off = pro.onProChange((on) => seen.push(on));
-  pro.setPro(false);
+test('Статус: в веб-версии Pro нет по умолчанию, переключается и забывается', () => {
+  assert.equal(pro.WEB_PRO_DEFAULT, false);
+  assert.equal(pro.proInStoreApps(), true, 'в вебе Pro — в приложении');
   assert.equal(pro.isPro(), false);
   assert.ok(pro.isLockedVerb(B1_VERB) && pro.isLockedTense('subj'));
   assert.ok(!pro.isLockedVerb('ser') && !pro.isLockedTense('imp'));
+  const seen = [];
+  const off = pro.onProChange((on) => seen.push(on));
+  pro.setPro(true);
+  assert.equal(pro.isPro(), true);
+  assert.equal(pro.isLockedVerb(B1_VERB), false);
   pro.setPro(null);
-  assert.equal(pro.isPro(), true, 'без записи — значение по умолчанию');
+  assert.equal(pro.isPro(), false, 'без записи — значение по умолчанию');
   off();
-  pro.setPro(false);
-  assert.deepEqual(seen, [false, true], 'подписчики узнают о смене; после отписки — нет');
+  pro.setPro(true);
+  assert.deepEqual(seen, [true, false], 'подписчики узнают о смене; после отписки — нет');
+  pro.setPro(null);
 });
 
 test('Тестовый переключатель из адреса: ?pro=0, ?pro=1, ?pro=default', () => {
@@ -67,7 +69,7 @@ test('Тестовый переключатель из адреса: ?pro=0, ?pr
   pro.applyTestSwitch(loc('?sw'));
   assert.equal(pro.isPro(), false, 'без параметра ничего не меняется');
   pro.applyTestSwitch(loc('?pro=default'));
-  assert.equal(pro.isPro(), true);
+  assert.equal(pro.isPro(), false, 'по умолчанию в вебе Pro нет');
   pro.setPro(false);
 });
 

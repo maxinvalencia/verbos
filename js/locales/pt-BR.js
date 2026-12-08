@@ -44,6 +44,7 @@ export default {
   'app.saveError': 'Não foi possível salvar o progresso: falta espaço no navegador. Exporte-o (Mais → Exportar).',
   'app.saveError.ok': 'Entendi',
   'app.restored': 'Progresso restaurado do backup de {date}.',
+  'app.moved': 'O Verbos mudou de endereço, e o seu progresso veio junto.',
   'app.synced': 'Progresso carregado da nuvem.',
   'app.update': 'Nova versão disponível',
   'app.update.action': 'Atualizar',
@@ -432,6 +433,8 @@ export default {
   // ---------- Pro (js/ui/pro.js) ----------
   'pro.title': 'Verbos Pro',
   'pro.lead': 'Uma compra só, para sempre. Sem assinatura.',
+  'pro.web.lead': 'O Pro está no app Verbos para iPhone e Android: uma compra só, para sempre, sem assinatura.',
+  'pro.web.move': 'Seu progresso vai junto: aqui Mais → Exportar, depois Importar no app.',
   'pro.feature.verbs': '+{verbs} dos níveis A2–B2',
   'pro.feature.tenses': '+{tenses} dos níveis B1–B2',
   'pro.feature.stats': 'Estatísticas detalhadas e histórico de respostas',
@@ -447,10 +450,6 @@ export default {
   'pro.done': 'Pro ativado. Obrigado!',
   'pro.restore.none': 'Nenhuma compra encontrada.',
   'pro.error': 'A compra não foi concluída. Tente de novo.',
-  'pro.stub.title': 'Compra de teste',
-  'pro.stub.purchase': 'Esta é uma versão de teste: nada será cobrado. Ativar o Pro?',
-  'pro.stub.restore': 'Esta é uma versão de teste, sem compras na loja. Ativar o Pro?',
-  'pro.stub.ok': 'Ativar o Pro',
 
   // ---------- treino livre (js/ui/practice.js) ----------
   'practice.title': 'Treino',

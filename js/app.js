@@ -16,9 +16,14 @@ import { startSync, onSyncStatus } from './sync.js';
 import { applyTestSwitch, onProChange, isLockedTense } from './pro.js';
 import { proBadge } from './ui/pro.js';
 import { isNative } from './platform.js';
+import { leaveOldHome, arriveFromOldHome } from './move.js';
 import {
   t, tn, setLang, getLang, detectLang, onLangChange, localeCodes, LOCALES, fmtNumber, fmtDateTime,
 } from './i18n.js';
+
+// Веб-версия переехала на сайт студии: старый адрес отправляет туда вместе с прогрессом (js/move.js)
+if (await leaveOldHome()) await new Promise(() => {});
+const moved = await arriveFromOldHome();
 
 // Язык интерфейса свой у каждого устройства; при первом запуске — по языкам браузера.
 // Записывается вместе с прогрессом при ближайшем сохранении.
@@ -227,6 +232,7 @@ startBackups().then((snap) => {
   console.warn('Backups unavailable', e);
   startSync();
 });
+if (moved) toast(t('app.moved'), { ms: 6000 });
 if (sessionStorage.getItem(RESTORED)) {
   const at = new Date(+sessionStorage.getItem(RESTORED));
   sessionStorage.removeItem(RESTORED);

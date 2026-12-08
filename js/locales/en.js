@@ -42,6 +42,7 @@ export default {
   'app.saveError': 'Couldn’t save your progress: the browser is out of storage. Export it (More → Export).',
   'app.saveError.ok': 'Got it',
   'app.restored': 'Progress restored from the backup of {date}.',
+  'app.moved': 'Verbos has moved to a new address, and your progress came along.',
   'app.synced': 'Progress loaded from the cloud.',
   'app.update': 'A new version is available',
   'app.update.action': 'Update',
@@ -430,6 +431,8 @@ export default {
   // ---------- Pro (js/ui/pro.js) ----------
   'pro.title': 'Verbos Pro',
   'pro.lead': 'One purchase, yours forever. No subscription.',
+  'pro.web.lead': 'Pro is in the Verbos app for iPhone and Android: one purchase, yours forever, no subscription.',
+  'pro.web.move': 'Your progress comes with you: More → Export here, then Import in the app.',
   'pro.feature.verbs': '+{verbs} at levels A2–B2',
   'pro.feature.tenses': '+{tenses} at levels B1–B2',
   'pro.feature.stats': 'Detailed stats and the answer log',
@@ -445,10 +448,6 @@ export default {
   'pro.done': 'Pro is on. Thank you!',
   'pro.restore.none': 'No purchases found.',
   'pro.error': 'The purchase didn’t go through. Please try again.',
-  'pro.stub.title': 'Test purchase',
-  'pro.stub.purchase': 'This is a test version, so you won’t be charged. Turn on Pro?',
-  'pro.stub.restore': 'This is a test version with no store purchases. Turn on Pro?',
-  'pro.stub.ok': 'Turn on Pro',
 
   // ---------- free practice (js/ui/practice.js) ----------
   'practice.title': 'Practice',
