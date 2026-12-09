@@ -14,6 +14,8 @@ import {
 } from '../pro.js';
 import { openPro, proCard, proBadge } from './pro.js';
 import { goalState, goalOptions } from '../streak-goal.js';
+import { syncAchievements } from './achievements.js';
+import { weeklyCard } from './weekly.js';
 
 // Окно серии: сколько дней, когда день засчитывается, заморозки
 function streakInfo(sk) {
@@ -48,6 +50,8 @@ function freezeNotice(sk) {
 export function renderToday(root) {
   // Всё на сегодня сделано — день засчитан в серию, даже если ответов меньше нормы
   settleDay();
+  // Достижения, заработанные не в занятии (импорт, другое устройство, обновление), записываются молча
+  syncAchievements();
   const d = today();
   const st = sessionStats();
   const sk = streak();
@@ -145,6 +149,9 @@ export function renderToday(root) {
   // Цель серии — третьей карточкой, сразу после главной
   const goalCard = streakGoalCard(sk.days);
   if (goalCard) blocks.splice(2, 0, goalCard);
+  // Итог прошедшей недели — сразу после главной, пока его не закрыли
+  const weekly = weeklyCard({ dismissable: true });
+  if (weekly) blocks.splice(2, 0, weekly);
 
   const unlocked = unlockedTenses().map((t) => TENSE[t].es);
   blocks.push(h('section.card.small-card',

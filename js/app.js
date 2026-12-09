@@ -10,6 +10,7 @@ import { renderVerbs, renderVerb } from './ui/verbs.js';
 import { renderTenses, renderTense } from './ui/tenses.js';
 import { renderPractice } from './ui/practice.js';
 import { renderMore } from './ui/more.js';
+import { renderAchievements } from './ui/achievements.js';
 import { TENSES } from './data/tenses.js';
 import { canRecognize, canSpeak } from './speech.js';
 import { startSync, onSyncStatus } from './sync.js';
@@ -67,6 +68,7 @@ route('/verb/:inf', guard(renderVerb), { tab: 'verbs' });
 route('/tenses', guard(renderTenses), { tab: 'tenses' });
 route('/tense/:id', guard(renderTense), { tab: 'tenses' });
 route('/more', guard(renderMore), { tab: 'more' });
+route('/achievements', guard(renderAchievements), { tab: 'more' });
 route('/welcome', renderWelcome, { tab: 'welcome' });
 
 // Нижняя панель вкладок

@@ -321,6 +321,33 @@ a.chip.small { cursor: pointer; }
 .goal-card .bar { margin: 8px 0 4px; }
 .goal-card p { margin: 0 0 6px; }
 .goal-opts { margin-top: 6px; }
+/* достижения: экран, карточка в статистике, блок в итогах занятия */
+.ach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; margin-top: 10px; }
+.ach-grid.wide { grid-template-columns: repeat(2, 1fr); }
+.ach { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; min-width: 0; }
+.ach .bar { flex: none; width: 100%; max-width: 96px; height: 6px; }
+.ach-name { font-size: 13px; font-weight: 600; line-height: 1.2; }
+.ach:not(.on) .ach-name { color: var(--muted); }
+.ach-medal { flex: none; width: 56px; height: 56px; border-radius: 50%; border: 2px dashed var(--line); color: var(--muted); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
+.ach-medal.on { border: 0; background: var(--accent); color: #2A2522; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .14); }
+.ach-medal.sm { width: 38px; height: 38px; font-size: 12px; border-width: 1.5px; }
+.ach-line { display: flex; gap: 6px; margin: 8px 0; }
+.ach-count { margin-left: auto; font-weight: 400; font-size: 14px; }
+.ach-next { margin: 6px 0 2px; }
+.ach-prog { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.ach-row { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; }
+.sum-ach { background: var(--accent-soft); border-radius: 14px; padding: 12px; margin: 4px 0 12px; text-align: center; display: grid; gap: 6px; animation: pop .5s ease .15s both; }
+.sum-ach .sum-streak-head { color: var(--almost); }
+/* итог недели */
+.weekly-card .card-title { margin-bottom: 0; flex: 1; }
+.weekly-card .pro-head { margin-top: 0; }
+.weekly-card .stats-row { margin: 10px 0 6px; gap: 4px; }
+.weekly-card .stat { flex: 1; min-width: 0; text-align: center; }
+.weekly-card .stat b { font-size: 22px; }
+.weekly-card .stat small { font-size: 12px; line-height: 1.2; }
+.weekly-card p { margin: 6px 0; }
+.weekly-hard:empty { display: none; }
+.weekly-hard .link { display: block; text-align: left; }
 .mistakes { display: grid; gap: 6px; }
 .mistake { display: block; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 14px; }
 

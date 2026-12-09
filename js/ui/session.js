@@ -24,6 +24,7 @@ import { t, tn, tr, getLang } from '../i18n.js';
 import { haptic } from '../haptics.js';
 import { PRO_TENSE_COUNT } from '../pro.js';
 import { proCard } from './pro.js';
+import { syncAchievements, newAchievementsBlock } from './achievements.js';
 
 let S = null; // текущее занятие
 
@@ -39,6 +40,8 @@ export function startSession(queue, { mode = 'daily', title = t('session.title')
     toast(t('session.empty'));
     return;
   }
+  // Достижения, заработанные до занятия, записываются молча: в итогах покажем только полученные за занятие
+  syncAchievements();
   S = {
     queue,
     mode,
@@ -1096,6 +1099,7 @@ function showSummary() {
   const mode = S.mode;
   // Знакомство при первом запуске (js/app.js): дальше — вопросы об уровне и темпе
   const first = mode === 'first';
+  const fresh = S.answered && !first ? syncAchievements() : [];
   S.view.stage.replaceChildren(
     h('div.ex-card.summary',
       h('h2', !S.answered ? t('session.summary.closed') : withName(acc >= 85 ? pick(['¡Excelente!', '¡Perfecto!', '¡Bravo!']) : acc >= 60 ? pick(['¡Muy bien!', '¡Buen trabajo!']) : '¡Sigue así!')),
@@ -1106,6 +1110,7 @@ function showSummary() {
         h('div.stat', h('b', acc + '%'), h('small', t('session.summary.correct'))),
         h('div.stat', h('b', String(mins)), h('small', t('session.summary.minutes')))),
       S.answered && !first ? streakBlock() : null,
+      newAchievementsBlock(fresh),
       S.newVerbs.length ? h('div', h('div.learn-sub', t('session.summary.newVerbs')), h('div.chips', S.newVerbs.map((inf) => h('a.chip', { href: '#/verb/' + encodeURIComponent(inf) }, inf)))) : null,
       mistakes.length ? h('div', h('div.learn-sub', t('session.summary.mistakes')),
         h('div.mistakes', mistakes.slice(0, 12).map((m) => h('a.mistake', { href: '#/verb/' + encodeURIComponent(m.inf) },
