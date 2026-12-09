@@ -6,6 +6,8 @@ import { state, save } from '../store.js';
 import { achievements, grantAchievements, TENSE_NEED, KNOWN_S } from '../achievements.js';
 import { TENSE } from '../data/tenses.js';
 import { t, fmtDate } from '../i18n.js';
+import { isPro, isLockedTense, FREE_VERB_COUNT, FREE_TENSE_COUNT } from '../pro.js';
+import { proBadge } from './pro.js';
 
 const GROUPS = [
   ['started', 'ach.group.started', ''],
@@ -33,6 +35,16 @@ export function syncAchievements() {
   return fresh;
 }
 
+// Без Pro недостижимо: закрытое время, уровень с закрытыми временами, ступень выше числа бесплатных глаголов и форм.
+// Уже полученное (Pro был раньше) закрытым не считается
+function locked(a) {
+  if (a.at || isPro()) return false;
+  if (a.group === 'tenses') return isLockedTense(a.tense);
+  if (a.group === 'levels') return Object.values(TENSE).some((x) => x.lvl === a.lvl && isLockedTense(x.id));
+  if (a.group === 'forms') return a.n > FREE_VERB_COUNT * FREE_TENSE_COUNT;
+  return a.n > FREE_VERB_COUNT;
+}
+
 // Значок: число ступени, уровень или часы у времени
 function medal(a, size = '') {
   const mark = a.group === 'tenses' ? icon('clock', size ? 18 : 24) : a.group === 'levels' ? a.lvl : String(a.n);
@@ -43,6 +55,7 @@ function tile(a) {
   return h('div.ach' + (a.at ? '.on' : ''),
     medal(a),
     h('div.ach-name', achTitle(a)),
+    locked(a) ? proBadge() : null,
     a.at
       ? h('small.muted', fmtDate(a.at, { day: 'numeric', month: 'short', year: 'numeric' }))
       : [bar(a.have / a.n), h('small.muted', `${a.have} / ${a.n}`)]);
@@ -62,10 +75,11 @@ export function renderAchievements(root) {
       h('div.ach-grid' + (group === 'tenses' || group === 'levels' ? '.wide' : ''), list.filter((a) => a.group === group).map(tile))))));
 }
 
-// Ближайшее: неполученное с наибольшей долей сделанного (при равенстве — первое по порядку показа)
+// Ближайшее: неполученное и достижимое (без Pro — не из закрытых) с наибольшей долей сделанного;
+// при равенстве — первое по порядку показа
 function nearest(list) {
   let best = null;
-  for (const a of list) if (!a.at && (!best || a.have / a.n > best.have / best.n)) best = a;
+  for (const a of list) if (!a.at && !locked(a) && (!best || a.have / a.n > best.have / best.n)) best = a;
   return best;
 }
 
@@ -73,7 +87,8 @@ function nearest(list) {
 export function achievementsCard() {
   syncAchievements();
   const list = achievements(state);
-  const got = list.filter((a) => a.at).sort((a, b) => b.at - a.at);
+  // Последние полученные; при равном времени (после обновления всё записывается разом) — старшие ступени первыми
+  const got = list.filter((a) => a.at).sort((a, b) => b.at - a.at || list.indexOf(b) - list.indexOf(a));
   const next = nearest(list);
   return h('section.card',
     h('div.card-title', icon('star', 18), ' ' + t('ach.title'), h('small.muted.ach-count', t('ach.count', { have: got.length, total: list.length }))),

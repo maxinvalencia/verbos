@@ -560,3 +560,15 @@ test('Статус Pro не синхронизируется: его нет в �
   assert.equal(mem.get('verbos.pro'), '0', 'статус лежит отдельно от прогресса');
   pro.setPro(null);
 });
+
+test('Подпись прогресса меняется от цели серии и достижений: такая правка уходит в облако без новых ответов', () => {
+  const s = store.parseImport(JSON.stringify(store.state));
+  const before = sync.progressSig(s);
+  assert.equal(sync.progressSig({ ...s, streakGoal: { days: 30, at: 5 } }) === before, false);
+  assert.equal(sync.progressSig({ ...s, ach: { v1: 5 } }) === before, false);
+  // Прогресс прежних версий без этих полей даёт ту же подпись, что и с пустыми
+  const old = { ...s };
+  delete old.ach;
+  delete old.streakGoal;
+  assert.equal(sync.progressSig(old), sync.progressSig({ ...s, ach: {}, streakGoal: null }));
+});

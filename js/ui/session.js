@@ -13,7 +13,7 @@ import { state, save, streak, dayKey, dayCounted, dayQuota } from '../store.js';
 import { isMilestone, goalState } from '../streak-goal.js';
 import {
   chooseExercise, choosePracticeExercise, record, requeue, gradeFor, introduceVerb, markTenseSeen, pick, shuffle,
-  idM, examplesOf, exampleFor, sessionStats, buildSession, unlockedTenses,
+  idM, examplesOf, exampleFor, sessionStats, buildSession, unlockedTenses, settleDay,
 } from '../scheduler.js';
 import { checkForm, checkInfinitive, normalize, stripSubject, matchSpokenForm } from '../check.js';
 import { phraseBank, checkBuilt, checkPhrase, phraseWords, clozeYouPerson } from '../phrase.js';
@@ -22,7 +22,7 @@ import { recordCompare, recordIconBtn } from './voice.js';
 import { navigate } from '../router.js';
 import { t, tn, tr, getLang } from '../i18n.js';
 import { haptic } from '../haptics.js';
-import { PRO_TENSE_COUNT } from '../pro.js';
+import { PRO_TENSE_COUNT, markTrial } from '../pro.js';
 import { proCard } from './pro.js';
 import { syncAchievements, newAchievementsBlock } from './achievements.js';
 
@@ -35,7 +35,7 @@ addEventListener('pagehide', () => {
   }
 });
 
-export function startSession(queue, { mode = 'daily', title = t('session.title') } = {}) {
+export function startSession(queue, { mode = 'daily', title = t('session.title'), trial = null } = {}) {
   if (!queue.length) {
     toast(t('session.empty'));
     return;
@@ -46,6 +46,7 @@ export function startSession(queue, { mode = 'daily', title = t('session.title')
     queue,
     mode,
     title,
+    trial, // пробная тренировка закрытого времени: его код (проба тратится на первом ответе)
     answered: 0,
     correct: 0,
     startedAt: Date.now(),
@@ -76,11 +77,14 @@ function personText(inf, tense, p, { short = false } = {}) {
 }
 
 export function renderSession(root) {
-  document.body.classList.add('in-session');
+  // Итоги уже показаны, а сюда вернулись кнопкой «назад» (со страницы глагола или достижений): занятие кончилось,
+  // второй раз итоги не показываем и событие verbos:session-end не повторяем
+  if (S?.done) S = null;
   if (!S) {
     navigate('#/');
     return;
   }
+  document.body.classList.add('in-session');
   const remaining = () => S.queue.filter((x) => x.kind !== 'intro').length;
   const progFill = h('div.bar-fill');
   const counter = h('span.counter');
@@ -174,6 +178,8 @@ function commitPending() {
   record(it, grade, result.ms, { free: it.practice, hinted, override: !!result.override });
   if (!it.retry && !it.step) {
     S.answered++;
+    // Проба закрытого времени тратится на первом ответе: открыли и сразу закрыли — попытка остаётся
+    if (S.trial && S.answered === 1) markTrial(S.trial);
     if (grade > 1) S.correct++;
     else if (it.kind === 'c') S.mistakes.push({ inf: it.inf, tense: result.tense || it.tense, p: result.p ?? it.p, expected: result.expectedText });
     else S.mistakes.push({ inf: it.inf, meaning: true });
@@ -1077,7 +1083,7 @@ function streakBlock() {
     h('div.sum-streak-head', icon('flame', 24), h('b', title)),
     party ? h('div.small', t('streak.cheer')) : null,
     !sk.todayDone && left > 0 ? h('div.small.muted', t('streak.left', { answers: t('count.answers', { n: left }) })) : null,
-    goal.kind !== 'none' && !goalHit ? h('div.small.muted', t('streak.goal.day', { x: goal.current, n: goal.days })) : null,
+    goal.kind === 'active' ? h('div.small.muted', t('streak.goal.day', { x: goal.current, n: goal.days })) : null,
     h('div.week', week));
 }
 
@@ -1099,7 +1105,11 @@ function showSummary() {
   const mode = S.mode;
   // Знакомство при первом запуске (js/app.js): дальше — вопросы об уровне и темпе
   const first = mode === 'first';
+  // Занятие могло закрыть все долги раньше нормы ответов: день засчитывается до того, как рисуется серия
+  if (S.answered && !first) settleDay();
   const fresh = S.answered && !first ? syncAchievements() : [];
+  // До настройки (знакомство) страницы глаголов закрыты: чипы — не ссылки
+  const verbChip = (inf) => (first ? h('span.chip', inf) : h('a.chip', { href: '#/verb/' + encodeURIComponent(inf) }, inf));
   S.view.stage.replaceChildren(
     h('div.ex-card.summary',
       h('h2', !S.answered ? t('session.summary.closed') : withName(acc >= 85 ? pick(['¡Excelente!', '¡Perfecto!', '¡Bravo!']) : acc >= 60 ? pick(['¡Muy bien!', '¡Buen trabajo!']) : '¡Sigue así!')),
@@ -1111,12 +1121,12 @@ function showSummary() {
         h('div.stat', h('b', String(mins)), h('small', t('session.summary.minutes')))),
       S.answered && !first ? streakBlock() : null,
       newAchievementsBlock(fresh),
-      S.newVerbs.length ? h('div', h('div.learn-sub', t('session.summary.newVerbs')), h('div.chips', S.newVerbs.map((inf) => h('a.chip', { href: '#/verb/' + encodeURIComponent(inf) }, inf)))) : null,
+      S.newVerbs.length ? h('div', h('div.learn-sub', t('session.summary.newVerbs')), h('div.chips', S.newVerbs.map(verbChip))) : null,
       mistakes.length ? h('div', h('div.learn-sub', t('session.summary.mistakes')),
-        h('div.mistakes', mistakes.slice(0, 12).map((m) => h('a.mistake', { href: '#/verb/' + encodeURIComponent(m.inf) },
+        h('div.mistakes', mistakes.slice(0, 12).map((m) => h(first ? 'div.mistake' : 'a.mistake', first ? {} : { href: '#/verb/' + encodeURIComponent(m.inf) },
           h('b', m.inf),
           m.meaning ? h('span.muted', ' — ' + meaning(m.inf)) : h('span', ' · ', TENSE[m.tense].es, ' · ', personLabel(m.tense, m.p), ' → ', h('b.irr-soft', m.expected || '')))))) : null,
-      mode === 'trial' ? trialProCard() : null),
+      mode === 'trial' && S.answered ? trialProCard() : null),
     h('div.actions', first
       ? h('div.btn-row', h('button.btn.primary.wide', { type: 'button', onclick: () => { S = null; navigate('#/welcome'); } }, t('common.next')))
       : h('div.btn-row',
@@ -1124,6 +1134,7 @@ function showSummary() {
         more ? h('button.btn.primary', { type: 'button', onclick: () => startSession(buildSession(), { mode }) }, t('session.summary.more')) : null)),
   );
   S.queue = [];
+  S.done = true;
   S.view.updateProgress();
   // Занятие закончено: магазинная сборка перестраивает напоминания (js/native/remind-app.js)
   // и после удачного занятия может попросить оценку (js/native/review-app.js)

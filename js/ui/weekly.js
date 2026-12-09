@@ -77,8 +77,9 @@ export function weeklyCard({ dismissable = false, now = Date.now() } = {}) {
       parts.push(h('p.small', tn('weekly.hard', { tense: TENSE[worst.id].es, pct: worst.acc })));
       if (!isLockedTense(worst.id)) parts.push(h('button.btn.ghost.sm', { type: 'button', onclick: () => practiceTense(worst.id) }, t('weekly.practice')));
     }
-    // Точность по всем временам и упражнениям — в Pro: здесь видно одно время, остальное — по ссылке
-    if (!isPro() && rows.length) parts.push(h('button.link', { type: 'button', onclick: () => openPro() }, t('weekly.pro')));
+    // Точность по всем временам и упражнениям — в Pro: здесь видно одно время, остальное — по ссылке.
+    // В статистике ниже уже есть карточка Pro, там вторая ссылка не нужна
+    if (dismissable && !isPro() && rows.length) parts.push(h('button.link', { type: 'button', onclick: () => openPro() }, t('weekly.pro')));
     hard.replaceChildren(...parts);
   }).catch(() => { /* журнал недоступен: карточка остаётся без строки о трудном времени */ });
   return card;

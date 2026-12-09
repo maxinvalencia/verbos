@@ -1,6 +1,6 @@
 // Вибрация на ответ в занятии: верно, почти (пропущено ударение), неверно. Без звука — он мешал бы озвучке ответа.
 // Магазинная сборка — модуль Capacitor Haptics (@capacitor/haptics), веб — navigator.vibrate (есть на Android;
-// в Safari на iOS и на компьютере его нет — тогда ничего не происходит). Выключается настройкой haptics.
+// в Safari на iOS его нет, в Chrome на компьютере есть, но вибрировать нечем). Выключается настройкой haptics.
 import { isNative, plugin } from './platform.js';
 import { state } from './store.js';
 
@@ -12,7 +12,8 @@ const webVibrate = () => (typeof navigator !== 'undefined' && typeof navigator.v
 /** Есть ли чем вибрировать на этом устройстве (для переключателя в настройках). */
 export function canHaptic() {
   if (isNative()) return !!plugin('Haptics');
-  return !!webVibrate();
+  // Chrome на компьютере тоже даёт navigator.vibrate: переключатель показываем только на сенсорном устройстве
+  return !!webVibrate() && (navigator.maxTouchPoints || 0) > 0;
 }
 
 /** kind: 'ok' | 'almost' | 'bad'. Ошибки модуля и браузера не мешают занятию. */

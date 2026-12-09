@@ -66,7 +66,11 @@ export function renderToday(root) {
   const hello = h('div.hello',
     h('a.hello-av', { href: '#/more', 'aria-label': t(state.profile.avatar ? 'today.profile' : 'today.profile.empty') }, av),
     h('div.hello-main', h('h1', greeting(state.profile.name)), h('div.muted', t('today.summary', { learning: t('count.verbs', { n: c.introduced }), known: t('today.known', { n: c.known }) }))),
-    h('button.streak' + (sk.todayDone ? '.on' : ''), { type: 'button', title: t('today.streak'), onclick: () => streakInfo(sk) },
+    h('button.streak' + (sk.todayDone ? '.on' : ''), {
+      type: 'button', title: t('today.streak'), onclick: () => streakInfo(sk),
+      // Без имени экранный диктор читает «5 2, кнопка»
+      'aria-label': t('freeze.title', { n: sk.days }) + (sk.freezes ? '. ' + t('freeze.stock', { n: sk.freezes, max: FREEZE_MAX }) : ''),
+    },
       icon('flame', 22), h('b', String(sk.days)),
       sk.freezes ? h('span.streak-freeze', icon('snow', 18), h('b', String(sk.freezes))) : null));
   freezeNotice(sk);

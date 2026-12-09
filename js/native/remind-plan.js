@@ -64,7 +64,7 @@ export const SAVERS = [
   T('remind.saver.3.title', 'remind.saver.3.body', 'streak'),
   T('remind.saver.4.title', 'remind.saver.4.body', 'streak'),
   T('remind.saver.5.title', 'remind.saver.5.body', 'streak'),
-  T('remind.saver.6.title', 'remind.saver.6.body', 'streak'),
+  { ...T('remind.saver.6.title', 'remind.saver.6.body', 'streak'), noMiss: true }, // «N дней без пропусков»
   T('remind.saver.7.title', 'remind.saver.7.body', 'streak'),
 ];
 export const GOODBYES = [
@@ -165,7 +165,15 @@ export function dailyTemplate(dayNo, ctx) {
   const ok = slot.filter((tpl) => eligible(tpl, ctx));
   return ok[Math.floor(dayNo / 7) % ok.length];
 }
-export const saverTemplate = (dayNo) => SAVERS[((dayNo % SAVERS.length) + SAVERS.length) % SAVERS.length];
+/**
+ * Шаблон спасения серии на день dayNo. missed — в серии был пропуск, покрытый заморозкой (или он будет до этого дня):
+ * тогда текст «без пропусков» не берётся, вместо него — следующий по кругу.
+ */
+export function saverTemplate(dayNo, missed = false) {
+  const at = (n) => SAVERS[((n % SAVERS.length) + SAVERS.length) % SAVERS.length];
+  const tpl = at(dayNo);
+  return missed && tpl.noMiss ? at(dayNo + 1) : tpl;
+}
 export const goodbyeTemplate = (dayNo) => GOODBYES[Math.floor(dayNo / 7) % GOODBYES.length];
 
 function paramsFor(tpl, ctx) {
@@ -202,6 +210,8 @@ export function planReminders(input) {
   const lastDay = (streak.todayDone ? 1 : 0) + (streak.freezes || 0);
   const riskDay = input.saver && sinceOpen === 0 && streak.days >= 2 ? lastDay : -1; // -1 — спасать нечего
   const saverMin = saverTime(main);
+  // До дня спасения заморозки в запасе потратятся на пропуски; замороженные дни могли быть в серии и раньше
+  const missed = (streak.freezes || 0) > 0 || (streak.frozen?.length || 0) > 0;
 
   for (let i = 0; i <= HORIZON; i++) {
     const kind = fadeKind(sinceOpen + i);
@@ -224,7 +234,7 @@ export function planReminders(input) {
     if (i === 0 && goalMet) continue;
     // Серия под угрозой — спасение серии вечером; если вечером места нет, оно и есть основное
     if (i === riskDay && saverMin == null) {
-      add(MAIN_ID + i, 'saver', saverTemplate(dayNo), at, ctx);
+      add(MAIN_ID + i, 'saver', saverTemplate(dayNo, missed), at, ctx);
       continue;
     }
     add(MAIN_ID + i, 'daily', dailyTemplate(dayNo, ctx), at, ctx);
@@ -233,7 +243,7 @@ export function planReminders(input) {
   // Спасение серии — вечером того дня, когда она прервётся
   if (riskDay >= 0 && saverMin != null) {
     const at = atDay(now, riskDay, saverMin);
-    if (at > now) add(SAVER_ID, 'saver', saverTemplate(today + riskDay), at, { streak: streak.days, minutes });
+    if (at > now) add(SAVER_ID, 'saver', saverTemplate(today + riskDay, missed), at, { streak: streak.days, minutes });
   }
   return out.sort((a, b) => a.at - b.at);
 }

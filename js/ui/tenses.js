@@ -10,7 +10,7 @@ import { tenseMastery, unlockTense, buildPractice, isIntroduced, examplesOf, shu
 import { startSession } from './session.js';
 import { segs } from './dom.js';
 import { t } from '../i18n.js';
-import { isLockedTense, isLockedVerb, canTrial, markTrial, TRIAL_COUNT } from '../pro.js';
+import { isLockedTense, isLockedVerb, canTrial, TRIAL_COUNT } from '../pro.js';
 import { openPro, proBadge } from './pro.js';
 
 // Наклонение (поле mood в data/tenses.js) → ключ названия
@@ -132,8 +132,8 @@ export function renderTense(root, { id }) {
       tenses: [id], verbs: intro.length >= 8 ? intro : free.slice(0, 30).map((v) => v.inf),
       count: TRIAL_COUNT, exercises: ['type', 'choice', 'context', 'cloze'], trial: true,
     });
-    if (queue.length) markTrial(id);
-    startSession(queue, { mode: 'trial', title: T.es });
+    // Проба отмечается использованной на первом ответе (js/ui/session.js)
+    startSession(queue, { mode: 'trial', title: T.es, trial: id });
   };
   const practiceBtn = locked ? (canTrial(id)
     ? h('button.btn.ghost', { type: 'button', onclick: trial }, t('pro.trial.try')) // проба бесплатна — без замка

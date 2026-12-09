@@ -436,6 +436,8 @@ export function adoptRemote(incoming, { since = null, full = false } = {}) {
       if (mine.unlocked.includes(t)) delta.unlocked.push(t);
     }
     if ((mine.streakGoal?.at || 0) > since) delta.streakGoal = mine.streakGoal;
+    // Вступления к временам, показанные здесь после since: иначе их покажут ещё раз
+    for (const [t, ts] of Object.entries(mine.seenTenses || {})) if (ts > since) delta.seenTenses[t] = ts;
     for (const [id, at] of Object.entries(mine.ach || {})) if (at > since) delta.ach[id] = at;
     mergeProgress(next, delta);
   }
