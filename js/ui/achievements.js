@@ -77,7 +77,8 @@ export function achievementsCard() {
   const next = nearest(list);
   return h('section.card',
     h('div.card-title', icon('star', 18), ' ' + t('ach.title'), h('small.muted.ach-count', t('ach.count', { have: got.length, total: list.length }))),
-    got.length ? h('div.ach-line', got.slice(0, 5).map((a) => h('div.ach-mini', { title: achTitle(a) }, medal(a, 'sm')))) : null,
+    // Последние полученные — названиями: одни числа на значках («10» и «10») не различить
+    got.length ? h('div.chips', got.slice(0, 3).map((a) => h('span.chip.small.ach-chip', achTitle(a)))) : null,
     next ? h('div.ach-next',
       h('div.small', t('ach.next', { name: achTitle(next) })),
       h('div.ach-prog', bar(next.have / next.n), h('small.muted', `${next.have} / ${next.n}`))) : null,

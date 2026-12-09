@@ -121,9 +121,9 @@ export default {
   'freeze.title': { one: 'Sequência: {n} dia seguido', many: 'Sequência: {n} de dias seguidos', other: 'Sequência: {n} dias seguidos' },
   'freeze.rule': { one: 'Um dia conta a partir de {n} resposta, ou quando tudo de hoje já estiver feito.', many: 'Um dia conta a partir de {n} de respostas, ou quando tudo de hoje já estiver feito.', other: 'Um dia conta a partir de {n} respostas, ou quando tudo de hoje já estiver feito.' },
   'freeze.stock': 'Congelamentos guardados: {n} de {max}.',
-  'freeze.next': { one: 'O próximo vem em {n} dia contado.', many: 'O próximo vem em {n} de dias contados.', other: 'O próximo vem em {n} dias contados.' },
-  'freeze.full': 'Seu estoque está cheio: novos congelamentos voltam a se acumular quando um for usado.',
-  'freeze.how': { one: 'Você ganha um congelamento a cada {n} dia contado seguido. Se você perder um dia, ele é usado automaticamente e sua sequência continua.', many: 'Você ganha um congelamento a cada {n} de dias contados seguidos. Se você perder um dia, ele é usado automaticamente e sua sequência continua.', other: 'Você ganha um congelamento a cada {n} dias contados seguidos. Se você perder um dia, ele é usado automaticamente e sua sequência continua.' },
+  'freeze.next': { one: 'O próximo vem em {n} dia válido.', many: 'O próximo vem em {n} de dias válidos.', other: 'O próximo vem em {n} dias válidos.' },
+  'freeze.full': 'Sua reserva está cheia: novos congelamentos voltam a se acumular quando um for usado.',
+  'freeze.how': { one: 'Você ganha um congelamento a cada {n} dia válido seguido. Se você perder um dia, o congelamento é usado automaticamente e sua sequência continua.', many: 'Você ganha um congelamento a cada {n} de dias válidos seguidos. Se você perder um dia, o congelamento é usado automaticamente e sua sequência continua.', other: 'Você ganha um congelamento a cada {n} dias válidos seguidos. Se você perder um dia, o congelamento é usado automaticamente e sua sequência continua.' },
   'freeze.saved': 'Um congelamento salvou sua sequência',
 
   // ---------- elementos comuns (js/ui/common.js) ----------

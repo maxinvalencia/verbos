@@ -123,8 +123,8 @@ export default {
   'freeze.rule': { one: 'Un giorno conta dopo {n} risposta, oppure quando hai fatto tutto per oggi.', many: 'Un giorno conta dopo {n} di risposte, oppure quando hai fatto tutto per oggi.', other: 'Un giorno conta dopo {n} risposte, oppure quando hai fatto tutto per oggi.' },
   'freeze.stock': 'Congelamenti di riserva: {n} su {max}.',
   'freeze.next': { one: 'Il prossimo tra {n} giorno valido.', many: 'Il prossimo tra {n} di giorni validi.', other: 'Il prossimo tra {n} giorni validi.' },
-  'freeze.full': 'La tua riserva è piena: nuovi congelamenti si accumulano di nuovo quando ne usi uno.',
-  'freeze.how': { one: 'Ricevi un congelamento ogni {n} giorno valido di fila. Se salti un giorno, viene usato da solo e la serie continua.', many: 'Ricevi un congelamento ogni {n} di giorni validi di fila. Se salti un giorno, viene usato da solo e la serie continua.', other: 'Ricevi un congelamento ogni {n} giorni validi di fila. Se salti un giorno, viene usato da solo e la serie continua.' },
+  'freeze.full': 'La tua riserva è piena: ricominci ad accumularne quando ne usi uno.',
+  'freeze.how': { one: 'Ricevi un congelamento ogni {n} giorno valido di fila. Se salti un giorno, viene usato in automatico e la serie continua.', many: 'Ricevi un congelamento ogni {n} di giorni validi di fila. Se salti un giorno, viene usato in automatico e la serie continua.', other: 'Ricevi un congelamento ogni {n} giorni validi di fila. Se salti un giorno, viene usato in automatico e la serie continua.' },
   'freeze.saved': 'Un congelamento ha salvato la tua serie',
 
   // ---------- elementi comuni (js/ui/common.js) ----------
@@ -375,9 +375,9 @@ export default {
   'ach.group.forms': 'Forme imparate',
   'ach.group.forms.hint': 'Conta ogni coppia verbo-tempo la cui coniugazione resta in memoria per almeno {days} giorni.',
   'ach.group.tenses': 'Tempi',
-  'ach.group.tenses.hint': 'Raggiungi un tempo quando hai imparato la coniugazione di {n} verbi in quel tempo.',
+  'ach.group.tenses.hint': 'Completi un tempo quando hai imparato la coniugazione di {n} verbi in quel tempo.',
   'ach.group.levels': 'Livelli',
-  'ach.group.levels.hint': 'Raggiungi un livello quando hai raggiunto tutti i suoi tempi.',
+  'ach.group.levels.hint': 'Completi un livello quando hai completato tutti i suoi tempi.',
   'weekly.title': 'Riepilogo della settimana',
   'weekly.hide': 'Nascondi',
   'weekly.days': 'giorni di pratica',

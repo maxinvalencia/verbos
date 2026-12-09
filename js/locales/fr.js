@@ -121,10 +121,10 @@ export default {
   'freeze.title': { one: 'Série : {n} jour d’affilée', many: 'Série : {n} de jours d’affilée', other: 'Série : {n} jours d’affilée' },
   'freeze.rule': { one: 'Une journée compte à partir de {n} réponse, ou dès que tout est fait pour aujourd’hui.', many: 'Une journée compte à partir de {n} de réponses, ou dès que tout est fait pour aujourd’hui.', other: 'Une journée compte à partir de {n} réponses, ou dès que tout est fait pour aujourd’hui.' },
   'freeze.stock': 'Gels de série en réserve : {n} sur {max}.',
-  'freeze.next': { one: 'Le prochain dans {n} jour validé.', many: 'Le prochain dans {n} de jours validés.', other: 'Le prochain dans {n} jours validés.' },
+  'freeze.next': { one: 'Le prochain arrive dans {n} jour validé.', many: 'Le prochain arrive dans {n} de jours validés.', other: 'Le prochain arrive dans {n} jours validés.' },
   'freeze.full': 'Votre réserve est pleine : de nouveaux gels s’accumuleront dès que l’un d’eux sera utilisé.',
   'freeze.how': { one: 'Vous gagnez un gel pour chaque {n} jour validé d’affilée. Si vous manquez un jour, il est utilisé automatiquement et votre série continue.', many: 'Vous gagnez un gel tous les {n} de jours validés d’affilée. Si vous manquez un jour, il est utilisé automatiquement et votre série continue.', other: 'Vous gagnez un gel tous les {n} jours validés d’affilée. Si vous manquez un jour, il est utilisé automatiquement et votre série continue.' },
-  'freeze.saved': 'Un gel de série a sauvé votre série',
+  'freeze.saved': 'Un gel a sauvé votre série',
 
   // ---------- éléments communs (js/ui/common.js) ----------
   'common.listen.example': 'Écouter l’exemple',
@@ -374,9 +374,9 @@ export default {
   'ach.group.forms': 'Formes apprises',
   'ach.group.forms.hint': 'Chaque paire verbe-temps compte quand sa conjugaison reste en mémoire {days} jours ou plus.',
   'ach.group.tenses': 'Temps',
-  'ach.group.tenses.hint': 'Vous obtenez un temps quand vous y avez appris la conjugaison de {n} verbes.',
+  'ach.group.tenses.hint': 'Un temps est validé quand vous y avez appris la conjugaison de {n} verbes.',
   'ach.group.levels': 'Niveaux',
-  'ach.group.levels.hint': 'Vous obtenez un niveau quand vous avez obtenu tous ses temps.',
+  'ach.group.levels.hint': 'Un niveau est validé quand tous ses temps le sont.',
   'weekly.title': 'Bilan de la semaine',
   'weekly.hide': 'Masquer',
   'weekly.days': 'jours de pratique',
@@ -384,7 +384,7 @@ export default {
   'weekly.up': '{pct} % de réponses en plus par rapport à la semaine d’avant.',
   'weekly.hard': 'Le plus difficile : <b>{tense}</b>, {pct} % de bonnes réponses.',
   'weekly.practice': 'S’entraîner sur ce temps',
-  'weekly.pro': 'La précision pour tous les temps est dans Pro',
+  'weekly.pro': 'La précision pour tous les temps est disponible avec Pro',
 
   // ---------- verbes (js/ui/verbs.js) ----------
   'verbs.title': 'Verbes',

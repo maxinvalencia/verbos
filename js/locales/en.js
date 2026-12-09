@@ -348,7 +348,7 @@ export default {
   'streak.inRow': '{days} in a row',
   'streak.milestone': '{days} in a row!',
   'streak.cheer': 'Keep it up — the habit is taking shape.',
-  'streak.left': '{answers} more and today counts.',
+  'streak.left': '{answers} to go and today counts.',
   'streak.goal.title': 'Streak goal',
   'streak.goal.day': 'Day {x} of {n}',
   'streak.goal.reached': 'Goal reached: {days}!',
