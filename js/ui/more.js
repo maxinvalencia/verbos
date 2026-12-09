@@ -24,6 +24,8 @@ import { isNative, nativePlatform } from '../platform.js';
 import { canHaptic } from '../haptics.js';
 import { proSection, proCard } from './pro.js';
 import { remindersSection } from './reminders.js';
+import { achievementsCard } from './achievements.js';
+import { weeklyCard } from './weekly.js';
 
 // Дни недели в прогнозе, по Date.getDay() (0 — воскресенье)
 const WEEKDAYS = [
@@ -129,6 +131,8 @@ function statsSection() {
       stat(acc + '%', t('more.stats.accuracy')),
       stat(total, t('more.stats.answers')),
       stat(Math.round(ms30 / 60000), t('more.stats.minutes'))),
+    achievementsCard(),
+    weeklyCard(),
     h('section.card', h('div.card-title', t('more.stats.activity')), heatmap()),
     h('section.card', h('div.card-title', t('more.stats.forecast')), fcBars),
     tm.length ? h('section.card', h('div.card-title', t('more.stats.mastery')), tm) : null,

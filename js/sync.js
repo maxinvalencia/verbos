@@ -128,6 +128,10 @@ export function progressSig(s) {
     unlockedAt: s.unlockedAt || {},
     seenTenses: s.seenTenses,
     profile: s.profile,
+    // Цель серии и достижения меняются и без ответов (выбор цели, достижения после обновления или импорта):
+    // без них в подписи такая правка не уходила в облако до следующего ответа
+    streakGoal: s.streakGoal || null,
+    ach: s.ach || {},
   }));
 }
 

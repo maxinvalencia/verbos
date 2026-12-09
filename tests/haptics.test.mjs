@@ -78,7 +78,7 @@ test('Веб: navigator.vibrate вызывается с импульсом ил�
   store.state.settings.haptics = true;
   web();
   const calls = [];
-  setNavigator({ vibrate(p) { calls.push(p); return true; } });
+  setNavigator({ maxTouchPoints: 5, vibrate(p) { calls.push(p); return true; } });
   assert.equal(canHaptic(), true);
   haptic('ok');
   haptic('almost');
@@ -89,6 +89,14 @@ test('Веб: navigator.vibrate вызывается с импульсом ил�
   // Браузер бросает (например, запрет в iframe) — занятие идёт дальше
   setNavigator({ vibrate() { throw new Error('blocked'); } });
   assert.doesNotThrow(() => haptic('bad'));
+});
+
+test('Chrome на компьютере: navigator.vibrate есть, экран не сенсорный — переключателя нет', () => {
+  web();
+  setNavigator({ maxTouchPoints: 0, vibrate() { return true; } });
+  assert.equal(canHaptic(), false);
+  setNavigator({ vibrate() { return true; } });
+  assert.equal(canHaptic(), false);
 });
 
 test('Веб без navigator.vibrate (iOS Safari, компьютер) — тихо и без исключений', () => {

@@ -412,3 +412,21 @@ test('Android: значок уведомления, без точных буди
   assert.deepEqual(cfg.presentationOptions, []);
   assert.equal(JSON.parse(readFileSync(join(ROOT, 'native/package.json'), 'utf8')).dependencies['@capacitor/local-notifications'].split('.')[0], '9');
 });
+
+test('Спасение серии не говорит «без пропусков», если в серии есть или будет замороженный день', () => {
+  const noMiss = P.SAVERS.find((x) => x.noMiss);
+  assert.equal(noMiss.id, 'saver.6');
+  // Каждый из 7 дней недели: без пропусков шаблоны идут по кругу, с пропуском вместо saver.6 — следующий
+  const ids = (missed) => Array.from({ length: 7 }, (_, d) => P.saverTemplate(d, missed).id);
+  assert.ok(ids(false).includes('saver.6'));
+  assert.ok(!ids(true).includes('saver.6'));
+  assert.equal(new Set(ids(false)).size, 7);
+  // План на каждую из 7 стартовых дат: заморозка в запасе или замороженный день в серии — saver.6 не берётся
+  for (let d = 0; d < 7; d++) {
+    const now = at(d, 10);
+    const saver = (sk) => planReminders(base({ now, streak: sk, due: Array(8).fill(0) })).filter((x) => x.kind === 'saver').map((x) => x.template);
+    assert.ok(!saver({ days: 6, todayDone: false, freezes: 1, frozen: [] }).includes('saver.6'), `заморозка в запасе, день ${d}`);
+    assert.ok(!saver({ days: 6, todayDone: false, freezes: 0, frozen: ['2027-02-27'] }).includes('saver.6'), `был замороженный день, день ${d}`);
+    assert.equal(saver({ days: 6, todayDone: false, freezes: 0, frozen: [] }).length, 1);
+  }
+});

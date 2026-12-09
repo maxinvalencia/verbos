@@ -114,3 +114,13 @@ test('adoptRemote: цель, выбранная на устройстве пос
   store.adoptRemote(copy(remote));
   assert.deepEqual(store.state.streakGoal, { days: 14, at: since - 1000 }, 'без since — копия целиком');
 });
+
+test('adoptRemote: вступления к временам, увиденные после since, остаются', () => {
+  const since = Date.UTC(2026, 10, 1);
+  const remote = store.parseImport(RAW_V1);
+  remote.seenTenses = { pres: since - 9000 };
+  store.importData(store.parseImport(RAW_V1), 'replace');
+  store.state.seenTenses = { pres: since - 5000, indef: since + 200, fut: since - 100 };
+  store.adoptRemote(copy(remote), { since });
+  assert.deepEqual(store.state.seenTenses, { pres: since - 9000, indef: since + 200 });
+});

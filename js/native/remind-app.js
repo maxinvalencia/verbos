@@ -81,7 +81,8 @@ function planInput(prefs) {
     time: prefs.time,
     auto,
     active: !!state.onboarded,
-    goalMet: (state.days[dayKey(now)]?.n || 0) >= state.settings.dailyGoal,
+    // Цель выполнена — или на сегодня всё сделано и день закрыт без ответов (settleDay): напоминать не о чем
+    goalMet: (state.days[dayKey(now)]?.n || 0) >= state.settings.dailyGoal || !!state.days[dayKey(now)]?.done,
     streak: sk,
     due,
     minutes: sessionMinutes(),
